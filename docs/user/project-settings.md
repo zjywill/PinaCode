@@ -83,6 +83,11 @@ to override its environment defaults. Worktree directories keep their original n
 If generation fails, or a custom name is invalid or already taken, the temporary
 branch name remains.
 
+A project folder inside another repository needs its own Git repository to
+start a worktree. If Pina Code reports the parent repository, add that repository
+root as the project, or run `git init` in the project folder and make an initial
+commit.
+
 ## Scheduled tasks on mobile
 
 Open **Settings → Scheduled tasks** to create scheduled tasks or manage existing
