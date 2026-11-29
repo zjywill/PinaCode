@@ -311,7 +311,9 @@ const serviceRestartCommand = Command.make("restart", projectLocationFlags).pipe
               ? `Queued a restart of the Pina Code service${onVersion}. This session runs inside the service and disconnects when it goes down.\nLogs: ${status.logPath}`
               : status.otherBaseDir !== undefined
                 ? `The Pina Code service serves ${status.otherBaseDir}, so it was not restarted. Pass \`${BootService.formatBootServiceBaseDirOption(status.otherBaseDir)}\` to restart it.`
-                : "Pina Code service is not installed.",
+                : status.installed
+                  ? `A Pina Code service definition was found, but its Pina Code home could not be determined, so it was not restarted. Check ${status.unitPath}.`
+                  : "Pina Code service is not installed.",
         );
       }),
     ),
