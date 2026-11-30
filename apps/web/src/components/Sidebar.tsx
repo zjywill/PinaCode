@@ -3291,11 +3291,6 @@ export default function Sidebar({ routeReveal }: { routeReveal: SidebarRouteReve
                       if (isMobile) setOpenMobile(false);
                       await pina.openThread(id);
                     }}
-                    onCreate={async (title) => {
-                      const created = await pina.create(title);
-                      if (created && isMobile) setOpenMobile(false);
-                      return created;
-                    }}
                   />
                 )}
               </div>

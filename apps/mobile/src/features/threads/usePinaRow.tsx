@@ -31,7 +31,6 @@ import { Menu } from "../../components/ui/Menu";
 import { SymbolView } from "../../components/ui/AppSymbol";
 import * as Dialog from "../../components/ui/Dialog";
 import { m } from "../../i18n/messages";
-import { uuidv4 } from "../../lib/uuid";
 import { useEnvironmentServerConfig, useServerConfigs } from "../../state/entities";
 import { threadEnvironment } from "../../state/threads";
 import { useAtomCommand } from "../../state/use-atom-command";
@@ -106,7 +105,6 @@ export function useOpenPina(
     supportsConversations: config.environment.capabilities.pinaConversations === true,
     open,
     openThread,
-    create: (title: string) => openFromServer({ newConversation: { title, requestId: uuidv4() } }),
   };
 }
 
@@ -201,7 +199,6 @@ export function usePinaRow(props: {
       {pina.supportsConversations && (
         <Menu
           actions={[
-            { id: "new", title: gt("New Pina conversation"), image: "plus" },
             ...props.conversations.map((item) => ({
               id: item.id,
               title: item.title,
@@ -216,25 +213,7 @@ export function usePinaRow(props: {
             { id: "history", title: gt("Archived conversations"), image: "archivebox" },
           ]}
           onPressAction={({ nativeEvent }) => {
-            if (nativeEvent.event === "new") {
-              Dialog.prompt({
-                title: gt("New Pina conversation"),
-                initialValue: "",
-                confirmText: gt("Create"),
-                onConfirm: (value) => {
-                  const name = value.trim();
-                  if (!name) return;
-                  if (name.length > 120) {
-                    Dialog.alert(
-                      PINA_ASSISTANT_NAME,
-                      gt("Conversation names can have up to 120 characters."),
-                    );
-                    return;
-                  }
-                  void pina.create(name);
-                },
-              });
-            } else if (nativeEvent.event === "archive" && current) {
+            if (nativeEvent.event === "archive" && current) {
               props.onArchive(current);
             } else if (nativeEvent.event === "rename" && current) {
               props.onRename(current);

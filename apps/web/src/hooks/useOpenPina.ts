@@ -28,7 +28,6 @@ import {
 } from "@t3tools/client-runtime/state/runtime";
 import { m } from "../i18n/messages";
 import { toastManager } from "../components/ui/toast";
-import { randomUUID } from "../lib/utils";
 
 export function useOpenPina(
   preferred: EnvironmentId | null | undefined,
@@ -85,7 +84,5 @@ export function useOpenPina(
     supportsConversations,
     open,
     openThread,
-    create: (title: string) =>
-      openFromServer({ newConversation: { title, requestId: randomUUID() } }),
   };
 }

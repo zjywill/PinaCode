@@ -87,7 +87,8 @@ was queued. Pina starts with the environment’s default access mode. If a threa
 requires higher access, follow its link to send the message there, or change
 Pina’s access mode in the composer before asking it to send again.
 
-Open the menu beside **Pina** to name a new conversation or switch between topics.
+Send `/clear` in Pina to start a fresh session. Open the menu beside **Pina** to
+switch between existing conversations.
 You can archive a conversation and restore it to reopen its history. Tasks
 report back to the conversation that sent them. Connect your phone and desktop
 to the same environment to open the same conversations on both devices.

@@ -16,7 +16,6 @@ import {
   WS_METHODS,
   type IssueDetail,
   type IssueRef,
-  type OpenPinaInput,
   type OrchestrationV2ProviderThread,
   type ProviderUploadFeedbackInput,
   type ThreadIssueLink,
@@ -670,7 +669,7 @@ it("opens the thread actions menu for an older settled thread the shell leaves o
     .toBeVisible();
 });
 
-it("creates a named Pina conversation, switches topics, and opens archived history", async () => {
+it("switches existing Pina conversations and opens archived history", async () => {
   await page.viewport(1400, 900);
   const style = document.createElement("style");
   style.textContent = stylesheet;
@@ -706,8 +705,6 @@ it("creates a named Pina conversation, switches topics, and opens archived histo
   using _environment = installFakeEnvironment([source, release, incident, archived], {
     acceptCommands: true,
   });
-  const create = vi.fn((_input: OpenPinaInput) => Effect.succeed({ threadId: release.id }));
-  using _create = answerRpc(WS_METHODS.openPina, create);
   __setClientSettingsForTests({
     ...DEFAULT_CLIENT_SETTINGS,
     onboardingCompletedAt: "2026-01-01T00:00:00.000Z",
@@ -720,15 +717,9 @@ it("creates a named Pina conversation, switches topics, and opens archived histo
   await using _app = await render(<AppRoot router={router} />, { router: false });
   const switcher = page.getByRole("button", { name: "Pina conversations", exact: true });
   await switcher.click();
-  await page.getByRole("menuitem", { name: "New Pina conversation" }).click();
-  await userEvent.type(page.getByRole("textbox", { name: "Conversation name" }), "Release");
-  await page.getByRole("button", { name: "Create", exact: true }).click();
+  expect(page.getByRole("menuitem", { name: "New Pina conversation" }).query()).toBeNull();
+  await page.getByRole("menuitem", { name: "Release", exact: true }).click();
   await expect.element(page.getByText(`Answer 0 for ${release.id}.`)).toBeVisible();
-  expect(create).toHaveBeenCalledOnce();
-  expect(create.mock.calls[0]?.[0].newConversation).toEqual({
-    title: "Release",
-    requestId: expect.any(String),
-  });
   await switcher.click();
   await page.getByRole("menuitem", { name: "Incident", exact: true }).click();
   await expect.element(page.getByText(`Answer 0 for ${incident.id}.`)).toBeVisible();
@@ -740,7 +731,6 @@ it("creates a named Pina conversation, switches topics, and opens archived histo
   expect(dispatchedCommands()).toContainEqual(
     expect.objectContaining({ type: "thread.unarchive", threadId: archived.id }),
   );
-  expect(create).toHaveBeenCalledOnce();
 });
 
 it("keeps Pina's composer intact when switching from another thread", async () => {
