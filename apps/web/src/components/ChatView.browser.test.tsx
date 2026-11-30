@@ -37,6 +37,7 @@ import { DraftId, useComposerDraftStore } from "~/composerDraftStore";
 import { selectThreadDiffPanelSelection, useDiffPanelStore } from "~/diffPanelStore";
 import { __setClientSettingsForTests } from "~/hooks/useSettings";
 import stylesheet from "~/index.css?inline";
+import { refreshArchivedThreadsForEnvironment } from "~/lib/archivedThreadsState";
 import { environmentContextRecord } from "~/lib/composerContextRecords";
 import { startWorkspaceFocus } from "~/lib/workspaceFocus";
 import { usePromptStashStore } from "~/promptStashStore";
@@ -704,6 +705,9 @@ it("switches existing Pina conversations and opens archived history", async () =
   );
   await router.load();
   await using _app = await render(<AppRoot router={router} />, { router: false });
+  await expect.element(page.getByText(`Answer 0 for ${release.id}.`)).toBeVisible();
+  // The fake environment replaces its archive fixtures without a shell removal event.
+  refreshArchivedThreadsForEnvironment(ENVIRONMENT_ID);
   const switcher = page.getByRole("button", { name: "Pina conversations", exact: true });
   await switcher.click();
   expect(page.getByRole("menuitem", { name: "New Pina conversation" }).query()).toBeNull();
@@ -751,6 +755,7 @@ it("keeps Pina's composer intact when switching from another thread", async () =
   await expect.element(panelToggle).toBeVisible();
   await page.getByRole("button", { name: "Pina", exact: true }).click();
   await expect.element(page.getByText(`Answer 0 for ${pina.id}.`), { timeout: 3000 }).toBeVisible();
+  refreshArchivedThreadsForEnvironment(ENVIRONMENT_ID);
   await expect
     .element(page.getByRole("button", { name: "Pina conversations", exact: true }))
     .not.toBeInTheDocument();
