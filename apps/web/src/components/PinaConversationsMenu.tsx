@@ -1,7 +1,11 @@
-import { isPinaThread, type EnvironmentId, type ThreadId } from "@t3tools/contracts";
+import {
+  isNamedPinaConversation,
+  isPinaThread,
+  type EnvironmentId,
+  type ThreadId,
+} from "@t3tools/contracts";
 import { useGT } from "gt-react";
 import { ArchiveIcon, CheckIcon, ChevronDownIcon, MessageCircleIcon } from "lucide-react";
-import { useState } from "react";
 import {
   refreshArchivedThreadsForEnvironment,
   useArchivedThreadSnapshots,
@@ -17,23 +21,24 @@ export function PinaConversationsMenu(props: {
   readonly onRestore: (id: ThreadId) => void;
 }) {
   const gt = useGT();
-  const [menuOpen, setMenuOpen] = useState(false);
-  const [archiveEnvironment, setArchiveEnvironment] = useState<EnvironmentId | null>(null);
-  const { snapshots, isLoading } = useArchivedThreadSnapshots(
-    archiveEnvironment === props.environmentId ? [props.environmentId] : [],
-  );
+  const { snapshots, isLoading } = useArchivedThreadSnapshots([props.environmentId]);
   const archived = snapshots.flatMap(({ snapshot }) =>
     snapshot.threads.filter((thread) => isPinaThread(thread.id)),
   );
   const label = gt("Pina conversations");
+  const [firstConversation] = props.conversations;
+  const hasOtherConversation =
+    props.conversations.length > 1 ||
+    (firstConversation !== undefined &&
+      (props.selectedId === null
+        ? isNamedPinaConversation(firstConversation.id)
+        : firstConversation.id !== props.selectedId));
+  if (!hasOtherConversation && archived.length === 0) return null;
 
   return (
     <Menu
-      open={menuOpen}
       onOpenChange={(open) => {
-        setMenuOpen(open);
         if (open) {
-          setArchiveEnvironment(props.environmentId);
           refreshArchivedThreadsForEnvironment(props.environmentId);
         }
       }}
@@ -52,7 +57,7 @@ export function PinaConversationsMenu(props: {
             <span className="min-w-0 truncate">{conversation.title}</span>
           </MenuItem>
         ))}
-        {archived.length > 0 && <MenuSeparator />}
+        {props.conversations.length > 0 && archived.length > 0 && <MenuSeparator />}
         {archived.map((conversation) => (
           <MenuItem
             key={conversation.id}

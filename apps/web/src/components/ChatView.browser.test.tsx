@@ -677,20 +677,9 @@ it("switches existing Pina conversations and opens archived history", async () =
   using _style = { [Symbol.dispose]: () => style.remove() };
   const projectId = ProjectId.make("project-scratch");
   const release = {
-    ...threadWithHistory(
-      pinaConversationThreadId(projectId, "b5ba1253-d1b0-4cf7-b0af-d94ac077509f"),
-      1,
-    ),
+    ...threadWithHistory(pinaThreadId(projectId, 0), 1),
     projectId,
     title: "Release",
-  };
-  const incident = {
-    ...threadWithHistory(
-      pinaConversationThreadId(projectId, "e375beae-8817-4095-9e1f-c1b297247073"),
-      1,
-    ),
-    projectId,
-    title: "Incident",
   };
   const archived = {
     ...threadWithHistory(
@@ -702,7 +691,7 @@ it("switches existing Pina conversations and opens archived history", async () =
     archived: true as const,
   };
   const source = threadWithHistory("app", 1);
-  using _environment = installFakeEnvironment([source, release, incident, archived], {
+  using _environment = installFakeEnvironment([source, release, archived], {
     acceptCommands: true,
   });
   __setClientSettingsForTests({
@@ -711,26 +700,22 @@ it("switches existing Pina conversations and opens archived history", async () =
   });
 
   const router = getRouter(
-    createMemoryHistory({ initialEntries: [`/${ENVIRONMENT_ID}/${source.id}`] }),
+    createMemoryHistory({ initialEntries: [`/${ENVIRONMENT_ID}/${release.id}`] }),
   );
   await router.load();
   await using _app = await render(<AppRoot router={router} />, { router: false });
   const switcher = page.getByRole("button", { name: "Pina conversations", exact: true });
   await switcher.click();
   expect(page.getByRole("menuitem", { name: "New Pina conversation" }).query()).toBeNull();
-  await page.getByRole("menuitem", { name: "Release", exact: true }).click();
-  await expect.element(page.getByText(`Answer 0 for ${release.id}.`)).toBeVisible();
-  await switcher.click();
-  await page.getByRole("menuitem", { name: "Incident", exact: true }).click();
-  await expect.element(page.getByText(`Answer 0 for ${incident.id}.`)).toBeVisible();
-  await expect.element(switcher).toHaveAttribute("aria-expanded", "false");
-  await switcher.click();
-  await expect.element(switcher).toHaveAttribute("aria-expanded", "true");
   await page.getByRole("menuitem", { name: "Restore and open Past release" }).click();
   await expect.element(page.getByText(`Answer 0 for ${archived.id}.`)).toBeVisible();
   expect(dispatchedCommands()).toContainEqual(
     expect.objectContaining({ type: "thread.unarchive", threadId: archived.id }),
   );
+  await expect.element(switcher).toHaveAttribute("aria-expanded", "false");
+  await switcher.click();
+  await page.getByRole("menuitem", { name: "Release", exact: true }).click();
+  await expect.element(page.getByText(`Answer 0 for ${release.id}.`)).toBeVisible();
 });
 
 it("keeps Pina's composer intact when switching from another thread", async () => {
@@ -766,6 +751,9 @@ it("keeps Pina's composer intact when switching from another thread", async () =
   await expect.element(panelToggle).toBeVisible();
   await page.getByRole("button", { name: "Pina", exact: true }).click();
   await expect.element(page.getByText(`Answer 0 for ${pina.id}.`), { timeout: 3000 }).toBeVisible();
+  await expect
+    .element(page.getByRole("button", { name: "Pina conversations", exact: true }))
+    .not.toBeInTheDocument();
   expect(useUiStateStore.getState().sidebarProjectScopeKeys).toEqual([
     `${ENVIRONMENT_ID}:${PROJECT_ID}`,
   ]);

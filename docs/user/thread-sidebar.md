@@ -87,11 +87,11 @@ was queued. Pina starts with the environment’s default access mode. If a threa
 requires higher access, follow its link to send the message there, or change
 Pina’s access mode in the composer before asking it to send again.
 
-Send `/clear` in Pina to start a fresh session. Open the menu beside **Pina** to
-switch between existing conversations.
-You can archive a conversation and restore it to reopen its history. Tasks
-report back to the conversation that sent them. Connect your phone and desktop
-to the same environment to open the same conversations on both devices.
+Send `/clear` in Pina to start a fresh session. When other conversations are
+available, use the menu beside **Pina** to switch to them or restore an archived
+conversation. Tasks report back to the conversation that sent them. Connect your
+phone and desktop to the same environment to open the same conversations on both
+devices.
 
 To start a batch, give Pina the issues in one project and say what each must pass.
 Pina links the project coordinator. Ask Pina how the batch is doing to see each
