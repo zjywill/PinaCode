@@ -132,6 +132,7 @@ import Migration0119 from "./Migrations/119_WorkflowRunSubject.ts";
 import Migration0120 from "./Migrations/120_PinaTurnReports.ts";
 import Migration0121 from "./Migrations/121_DelegationRecoveryIndex.ts";
 import Migration0122 from "./Migrations/122_PeerLinkReachabilityErrors.ts";
+import Migration0123 from "./Migrations/123_WorkflowOpenedRunReceipts.ts";
 
 const migrationEntries = [
   [1, "OrchestrationEvents", Migration0001],
@@ -256,6 +257,7 @@ const migrationEntries = [
   [120, "PinaTurnReports", Migration0120],
   [121, "DelegationRecoveryIndex", Migration0121],
   [122, "PeerLinkReachabilityErrors", Migration0122],
+  [123, "WorkflowOpenedRunReceipts", Migration0123],
 ] as const;
 
 export const migrationManifest = migrationEntries.map(([id, name]) => [id, name] as const);

@@ -135,6 +135,7 @@ type WatchEndReason =
   | "unreadable"
   | "comment-limit"
   | "settled"
+  | "moved"
   | "subagent"
   | "stopped";
 
@@ -616,13 +617,15 @@ export const make = Effect.gen(function* () {
     { thread, link }: WatchTarget,
     parentLinks: ReadonlyArray<ThreadPullRequestLink>,
   ): WatchEndReason | undefined =>
-    thread.settledOverride === "settled" || thread.settledAt !== null
-      ? "settled"
-      : thread.lineage.relationshipToParent === "subagent" ||
-          (thread.lineage.relationshipToParent === "delegation" &&
-            parentOwnsPullRequestFollowUp(parentLinks, thread.id, link))
-        ? "subagent"
-        : undefined;
+    thread.handoff?.state === "departed"
+      ? "moved"
+      : thread.settledOverride === "settled" || thread.settledAt !== null
+        ? "settled"
+        : thread.lineage.relationshipToParent === "subagent" ||
+            (thread.lineage.relationshipToParent === "delegation" &&
+              parentOwnsPullRequestFollowUp(parentLinks, thread.id, link))
+          ? "subagent"
+          : undefined;
 
   const eachTarget = <E>(
     group: WatchGroup,
@@ -913,6 +916,8 @@ export const make = Effect.gen(function* () {
         ending.push([target, reason]);
         continue;
       }
+      // The watch must survive a failed handoff, but it cannot wake the source during the move.
+      if (target.thread.handoff?.state === "departing") continue;
       // Group by project because checkout access differs; one failure must not end another project's watches.
       const key = `${target.thread.projectId} ${threadPullRequestKeyOf(target.link)}`;
       byPullRequest.set(key, [...(byPullRequest.get(key) ?? []), target]);

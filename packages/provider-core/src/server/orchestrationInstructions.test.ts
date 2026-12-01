@@ -17,9 +17,12 @@ describe("PinaCode device instructions", () => {
       "`agent-device`",
       "ssh",
       "`hostId`",
+      "`deviceId`",
     ]) {
       assert.include(T3_CODE_DEVICE_TOOL_INSTRUCTIONS, intent);
     }
+    // pinacode_device_list reports `id`, but pinacode_device_open takes `deviceId`.
+    assert.notInclude(T3_CODE_DEVICE_TOOL_INSTRUCTIONS, "`id`");
     assert.notInclude(T3_CODE_DEVICE_TOOL_INSTRUCTIONS, "ToolSearch");
     const loadLine =
       " Load them with ToolSearch `select:mcp__pinacode__pinacode_device_list,mcp__pinacode__pinacode_device_open,mcp__pinacode__pinacode_device_screenshot,mcp__pinacode__pinacode_device_close`.";
