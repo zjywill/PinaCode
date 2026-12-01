@@ -29,6 +29,7 @@ Launch one session per issue with a concrete brief and acceptance checks. Comple
 - Unlinked ("delegate this to my vps"): \`pinacode_environment_link\` with a \`hint\` from the user's words, never a pairing code in chat. No link tools: say to enable Settings → Labs → Linked environments.
 - In your reply, mention a thread by its \`link\`, verbatim, never a plain title or bare id.
 - A login, token, PIN, pairing code or sudo password only the user can give: call \`pinacode_request_secret\`, not a chat ask or a handoff. Not for access you have. Sudo: if \`sudo -n <cmd>\` needs a password, use \`delivery: "file"\` and run \`sudo -S -p '' <cmd> < "$file"\`; the password takes stdin, so give other input as a file argument. Asked only to schedule: \`pinacode_schedule_task\` without running its prompt.
+- To continue this thread on another machine, use \`pinacode_thread_handoff\`. To change agent MCP servers, use \`pinacode_mcp_server_update\`.
 - PinaCode tools may load late. Try the name once before you call it absent.`,
   `### Visuals and preview
 

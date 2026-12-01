@@ -13,8 +13,10 @@ import {
   ATTACHMENT_ONLY_BOOTSTRAP_PROMPT,
   collectComposerContextReferences,
   composerProjectReferencesToPlainText,
-  formatComposerContextHref,
   formatComposerProjectReference,
+  composerContextProviderTextForDisplay,
+  formatComposerContextHref,
+  formatComposerContextReference,
   isImageReferencesOnly,
   parseComposerContextHref,
   projectComposerContextForProvider,
@@ -472,8 +474,34 @@ describe("provider projection", () => {
     expect(projected).toContain('<context kind="environment" id="env_vps">');
     expect(projected).toContain("label: vps");
     expect(projected).toContain("environmentId: environment-vps");
-    expect(projected).toContain("pinacode_environment_link with this environmentId");
+    expect(projected).toContain("pass this environmentId to pinacode_thread_handoff");
+    expect(projected).toContain("link it if needed with pinacode_environment_link");
     expect(projected).not.toMatch(/https?:/);
+  });
+
+  it("shows a context-tag label without its envelope in answer display text", () => {
+    const annotation: ComposerContextRecord = {
+      version: 1,
+      contextId: ctx("preview-annotation_a1"),
+      kind: "preview-annotation",
+      label: "Fix <CONTEXT> and </t3_context> parsing",
+      annotationId: "a1",
+      pageUrl: "http://localhost:3000/",
+      pageTitle: "Home",
+      comment: "Fix <CONTEXT> and </t3_context> parsing",
+      targetSummary: "Page",
+      styleChanges: [],
+      elements: [],
+    };
+    const projected = projectComposerContextForProvider({
+      text: `see ${formatComposerContextReference(annotation)}`,
+      records: [annotation],
+    });
+    expect(composerContextProviderTextForDisplay(projected)).toBe(
+      "see [Preview annotation: Fix <CONTEXT> and </t3_context> parsing]",
+    );
+    const literal = projected.replace("&lt;CONTEXT>", "&lt;div>");
+    expect(composerContextProviderTextForDisplay(literal)).toBe(literal);
   });
 
   it("marks duplicate identities unavailable instead of choosing one payload", () => {

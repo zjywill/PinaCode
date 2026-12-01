@@ -124,7 +124,7 @@ const webSocketTicketPath = (use: AuthWebSocketTicketUse | undefined) =>
  * Its tickets are the unbound kind it always issued, so the bare path is the
  * right request there, not an error.
  */
-const issueWebSocketTicketWithFallback = <E, R>(
+export const issueWebSocketTicketWithFallback = <E, R>(
   use: AuthWebSocketTicketUse | undefined,
   issue: (
     use: AuthWebSocketTicketUse | undefined,
@@ -194,13 +194,28 @@ export const issueRemoteDpopWebSocketTicket = Effect.fn(
   );
 });
 
-function rpcSocketUrl(wsBaseUrl: string): URL {
+function rpcSocketUrl(wsBaseUrl: string, connectionMethod?: ClientConnectionMethod): URL {
   const url = new URL(wsBaseUrl);
   if (url.pathname === "" || url.pathname === "/") {
     url.pathname = "/ws";
   }
+  if (connectionMethod === "direct") url.searchParams.set("connectionMethod", connectionMethod);
   return url;
 }
+
+export const resolveDirectBearerWebSocketConnection = Effect.fn(
+  "clientRuntime.authorization.resolveDirectBearerWebSocketConnection",
+)(
+  (input: {
+    readonly wsBaseUrl: string;
+    readonly bearerToken: string;
+    readonly connectionMethod?: ClientConnectionMethod;
+  }) =>
+    Effect.sync(() => ({
+      socketUrl: rpcSocketUrl(input.wsBaseUrl, input.connectionMethod).toString(),
+      socketHeaders: { authorization: `Bearer ${input.bearerToken}` },
+    })),
+);
 
 export const resolveRemoteWebSocketConnectionUrl = Effect.fn(
   "clientRuntime.authorization.resolveRemoteWebSocketConnectionUrl",
@@ -219,7 +234,7 @@ export const resolveRemoteWebSocketConnectionUrl = Effect.fn(
     ...(input.timeoutMs ? { timeoutMs: input.timeoutMs } : {}),
   });
 
-  const url = rpcSocketUrl(input.wsBaseUrl);
+  const url = rpcSocketUrl(input.wsBaseUrl, input.connectionMethod);
   url.searchParams.set("wsTicket", Redacted.value(issued.ticket));
   return url.toString();
 });
@@ -263,7 +278,7 @@ export const resolveRemoteDpopWebSocketConnectionUrl = Effect.fn(
     ),
     ...(input.timeoutMs ? { timeoutMs: input.timeoutMs } : {}),
   });
-  const url = rpcSocketUrl(input.wsBaseUrl);
+  const url = rpcSocketUrl(input.wsBaseUrl, input.connectionMethod);
   const upgradeProof = yield* input.createProof({
     method: "GET",
     url: `${url.protocol === "wss:" ? "https:" : "http:"}//${url.host}${url.pathname}`,

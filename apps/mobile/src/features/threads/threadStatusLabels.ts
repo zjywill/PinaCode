@@ -2,7 +2,7 @@ import type { AppSymbolName } from "../../components/ui/AppSymbol";
 import { msg } from "gt-react-native";
 import type { ThreadListV2Status } from "./threadListV2";
 
-interface StatusLabel {
+export interface StatusLabel {
   // Null when the icon and timer carry the status on their own.
   readonly label: string | null;
   readonly icon: AppSymbolName;
