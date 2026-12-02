@@ -141,7 +141,7 @@ const layerAdvertisedTools = McpHttpServer.layerTools.pipe(
 
 // Claude Code loads these tools up front instead of behind ToolSearch, outside this budget.
 it.effect(
-  "only pinacode_request_secret and pinacode_send_to_user ask Claude Code to load them up front",
+  "only pinacode_background_wait, pinacode_request_secret, and pinacode_send_to_user ask Claude Code to load them up front",
   () =>
     Effect.gen(function* () {
       const mcp = yield* McpServer.McpServer;
@@ -150,6 +150,7 @@ it.effect(
         .filter(({ tool }) => tool._meta?.["anthropic/alwaysLoad"] !== undefined)
         .map(({ tool }) => [tool.name, tool._meta]);
       expect(alwaysLoad).toEqual([
+        ["pinacode_background_wait", { "anthropic/alwaysLoad": true }],
         ["pinacode_request_secret", { "anthropic/alwaysLoad": true }],
         ["pinacode_send_to_user", { "anthropic/alwaysLoad": true }],
       ]);

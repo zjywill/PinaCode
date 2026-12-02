@@ -1,5 +1,6 @@
 import * as NodeURL from "node:url";
 import { toolOutputImages } from "@t3tools/shared/toolOutput";
+import { T3_MCP_TOOL_NAMES } from "@t3tools/shared/t3McpToolPresentation";
 import * as NodeCrypto from "@effect/platform-node/NodeCrypto";
 import * as NodeServices from "@effect/platform-node/NodeServices";
 import { assert, it } from "@effect/vitest";
@@ -96,7 +97,7 @@ const durable = { durable: { aggregateID: SESSION, seq: 1, version: 1 } };
 
 const mcpRules = [
   { action: "pinacode-*", resource: "*", effect: "deny" },
-  { action: "pinacode-thread_opencode2-adapter_*", resource: "*", effect: "allow" },
+  { action: "pinacode-c26f2f1fb6fbbcc_*", resource: "*", effect: "allow" },
   { action: "t3u-*", resource: "*", effect: "deny" },
 ];
 const t3Rules = [{ action: "*", resource: "*", effect: "allow" }, ...mcpRules];
@@ -5534,7 +5535,7 @@ it.layer(McpProviderSessions.layer)("OpenCode2 adapter", (it) => {
     Effect.gen(function* () {
       const mcpSessions = yield* McpProviderSessions.McpProviderSessions;
       yield* Effect.addFinalizer(() => mcpSessions.clear(threadId));
-      const server = "pinacode-thread_opencode2-adapter";
+      const server = "pinacode-c26f2f1fb6fbbcc";
       const pages = [
         { html: "<p>orbits</p>", title: "Orbits", height: 480 },
         { html: "<p>scale</p>", title: "Scale", height: 1490 },
@@ -5603,7 +5604,7 @@ it.layer(McpProviderSessions.layer)("OpenCode2 adapter", (it) => {
     Effect.gen(function* () {
       const mcpSessions = yield* McpProviderSessions.McpProviderSessions;
       yield* Effect.addFinalizer(() => mcpSessions.clear(threadId));
-      const server = "pinacode-thread_opencode2-adapter";
+      const server = "pinacode-c26f2f1fb6fbbcc";
       const messages = ["First mid-turn note", "Second mid-turn note"];
       yield* Effect.forEach(messages, (message) =>
         mcpSessions.recordToolResult(
@@ -5707,7 +5708,7 @@ it.layer(McpProviderSessions.layer)("OpenCode2 adapter", (it) => {
       const mcpSessions = yield* McpProviderSessions.McpProviderSessions;
       yield* Effect.addFinalizer(() => mcpSessions.clear(threadId));
       // Subagent sessions call the root thread's server, which records under the root thread.
-      const server = "pinacode-thread_opencode2-adapter";
+      const server = "pinacode-c26f2f1fb6fbbcc";
       const message = "Subagent mid-turn note";
       yield* mcpSessions.recordToolResult(
         threadId,
@@ -5801,7 +5802,7 @@ it.layer(McpProviderSessions.layer)("OpenCode2 adapter", (it) => {
       const metadata = {
         toolCalls: [
           {
-            tool: "pinacode-thread_opencode2-adapter.pinacode_html_render",
+            tool: "pinacode-c26f2f1fb6fbbcc.pinacode_html_render",
             status: "completed",
             input: page,
           },
@@ -5977,7 +5978,7 @@ it.layer(McpProviderSessions.layer)("OpenCode2 adapter", (it) => {
         browserToolsAvailable: false,
       });
       yield* Effect.addFinalizer(() => mcpSessions.clear(threadId));
-      const server = "pinacode-thread_opencode2-adapter";
+      const server = "pinacode-c26f2f1fb6fbbcc";
       const add = out("mcp.add", {
         server,
         "location[directory]": WORK,
@@ -6190,7 +6191,7 @@ it.layer(McpProviderSessions.layer)("OpenCode2 adapter", (it) => {
       const child = ThreadId.make(
         "thread:delegated-task:command%3Amcp%3A48bef2bf-6d0e-4f7a-9c3b-2e5d8a1f7c40%3Adelegate-task%3Asubproject-b-round1",
       );
-      const server = "pinacode-aa73fa1e03099934";
+      const server = "pinacode-aa73fa1e0309993";
       const mcpSessions = yield* McpProviderSessions.McpProviderSessions;
       yield* mcpSessions.set({
         environmentId: EnvironmentId.make("environment:opencode2-adapter"),
@@ -6260,13 +6261,18 @@ it.layer(McpProviderSessions.layer)("OpenCode2 adapter", (it) => {
         `${project}:d3b2d715-c4a1-4b63-bb65-1634c3a3a8c5`,
         "thread:delegated-task:command%3Amcp%3A48bef2bf-6d0e-4f7a-9c3b-2e5d8a1f7c40%3Adelegate-task%3Around1",
         "thread:delegated-task:command%3Amcp%3A48bef2bf-6d0e-4f7a-9c3b-2e5d8a1f7c40%3Adelegate-task%3Around2",
+        // A plain UUID thread ID: its unhashed server name leaves no room for a long tool name.
+        "d4ecfe87-382d-47a5-80cc-e86859fc985e",
       ];
       const names = yield* Effect.forEach(ids, t3McpServerName);
-      for (const name of names) assert.match(name, /^pinacode-[A-Za-z0-9_-]{1,56}$/);
+      for (const name of names) {
+        assert.match(name, /^pinacode-[0-9a-f]{15}$/);
+        for (const tool of T3_MCP_TOOL_NAMES) assert.isAtMost(`${name}_${tool}`.length, 64);
+      }
       assert.equal(new Set(names).size, ids.length);
       assert.deepEqual(yield* Effect.forEach(ids, t3McpServerName), names);
-      assert.equal(names[0], "pinacode-63abb5df2b188bdd");
-      assert.equal(yield* t3McpServerName(threadId), "pinacode-thread_opencode2-adapter");
+      assert.equal(names[0], "pinacode-63abb5df2b188bd");
+      assert.equal(yield* t3McpServerName(threadId), "pinacode-c26f2f1fb6fbbcc");
     }).pipe(Effect.provide(NodeCrypto.layer)),
   );
 
@@ -7989,7 +7995,7 @@ it.layer(McpProviderSessions.layer)("OpenCode2 adapter", (it) => {
           permissions: [
             { action: "*", resource: "*", effect: "allow" },
             { action: "pinacode-*", resource: "*", effect: "deny" },
-            { action: "pinacode-thread_opencode2-adapter_fork_*", resource: "*", effect: "allow" },
+            { action: "pinacode-7c81f4ba9686074_*", resource: "*", effect: "allow" },
             { action: "t3u-*", resource: "*", effect: "deny" },
           ],
         }),
