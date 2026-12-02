@@ -13,7 +13,6 @@ import { clampFileAttachmentUploadBytes } from "@t3tools/client-runtime/state/at
 import { pastedTextDisposition, replaceTextSelection } from "@t3tools/client-runtime/text-paste";
 import {
   AuthOrchestrationOperateScope,
-  isPinaThread,
   PROVIDER_SEND_TURN_MAX_ATTACHMENTS,
   PROVIDER_SEND_TURN_MAX_INPUT_CHARS,
   type EnvironmentId,
@@ -287,6 +286,7 @@ export const ThreadComposer = function ThreadComposer(props: ThreadComposerProps
   const gt = useGT();
   const messages = useMessages();
   const project = useProject(scopeProjectRef(props.environmentId, props.selectedThread.projectId));
+  const projects = useProjects();
   const { themeVariables: materialTheme } = useAppearancePreferences();
   const composerPanel = materialTheme["--color-composer-panel"];
   const navigation = useNavigation();
@@ -457,11 +457,11 @@ export const ThreadComposer = function ThreadComposer(props: ThreadComposerProps
     props.selectedThread.projectId,
   );
   const composerMenu = useComposerCommandMenu({
+    projects,
     draftMessage: draftMessage,
     ownerKey: composerDraftKey,
     environmentId: props.environmentId,
     threadShells: useVisibleThreadShells(),
-    projects: useProjects(isPinaThread(props.selectedThread.id)),
     environments: offersLinkedEnvironments(props.serverConfig)
       ? mentionableEnvironments
       : NO_MACHINES,

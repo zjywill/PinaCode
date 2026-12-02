@@ -12,6 +12,7 @@ import {
   composerProjectPrompt,
   matchPinaProjectItems,
   matchComposerEnvironmentItems,
+  matchComposerProjectItems,
   matchComposerThreadItems,
 } from "@t3tools/client-runtime/composerThreadItems";
 import type {
@@ -581,6 +582,11 @@ export function useComposerCommandMenu({
         ...projectItems,
         ...environmentItems,
         ...modelItems,
+        ...(environmentId && !pinaThreadPicker
+          ? matchComposerProjectItems({ projects, environmentId, query: trigger.query }).map(
+              (item) => ({ ...item, kind: "directory" as const }),
+            )
+          : []),
         ...pathSearch.entries.map((entry) => {
           const parts = entry.path.normalize("NFC").split("/");
           return {
