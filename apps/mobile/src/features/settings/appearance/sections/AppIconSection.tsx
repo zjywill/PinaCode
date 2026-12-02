@@ -49,13 +49,13 @@ const native = requireOptionalNativeModule<{
 export function AppIconSection() {
   const gt = useGT();
   const labels = {
-    Default: gt("Default"),
-    Gold: gt("Gold"),
-    Amethyst: gt("Amethyst"),
-    Diamond: gt("Diamond"),
-    Pineapple: Platform.OS === "android" ? gt("Pineapple") : gt("Pineapple crystal"),
-    Normal: gt("Normal"),
-    DiscoBall: gt("Disco Ball"),
+    Default: gt`Default`,
+    Gold: gt`Gold`,
+    Amethyst: gt`Amethyst`,
+    Diamond: gt`Diamond`,
+    Pineapple: Platform.OS === "android" ? gt`Pineapple` : gt`Pineapple crystal`,
+    Normal: gt`Normal`,
+    DiscoBall: gt`Disco Ball`,
   };
   const [current, setCurrent] = useState<MobileAppIconName | null>(null);
   const [busy, setBusy] = useState(false);
@@ -86,7 +86,7 @@ export function AppIconSection() {
         );
       }
     } catch (error) {
-      Alert.alert(gt("Could not change app icon"), String(error));
+      Alert.alert(gt`Could not change app icon`, String(error));
     }
     setBusy(false);
   }
@@ -96,7 +96,7 @@ export function AppIconSection() {
         <Menu
           accessible
           accessibilityRole="button"
-          accessibilityLabel={`${gt("App icon")}, ${labels[current]}`}
+          accessibilityLabel={`${gt`App icon`}, ${labels[current]}`}
           actions={APP_ICON_NAMES.map((name) => ({
             id: name,
             title: labels[name],
@@ -109,7 +109,7 @@ export function AppIconSection() {
           }}
         >
           <ListRowLayout
-            label={gt("App icon")}
+            label={gt`App icon`}
             detail={labels[current]}
             leading={<Image source={previews[current]} style={{ width: 32, height: 32 }} />}
             accessory={
@@ -121,7 +121,7 @@ export function AppIconSection() {
     );
   }
   return (
-    <SettingsSection title={gt("App icon")}>
+    <SettingsSection title={gt`App icon`}>
       <View accessibilityRole="radiogroup">
         {androidIconNames.map((name, index) => (
           <ListChoiceRow

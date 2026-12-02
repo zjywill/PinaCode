@@ -25,7 +25,7 @@ export function PinaConversationsMenu(props: {
   const archived = snapshots.flatMap(({ snapshot }) =>
     snapshot.threads.filter((thread) => isPinaThread(thread.id)),
   );
-  const label = gt("Pina conversations");
+  const label = gt`Pina conversations`;
   const [firstConversation] = props.conversations;
   const hasOtherConversation =
     props.conversations.length > 1 ||
@@ -62,13 +62,13 @@ export function PinaConversationsMenu(props: {
           <MenuItem
             key={conversation.id}
             onClick={() => props.onRestore(conversation.id)}
-            aria-label={gt("Restore and open {title}", { title: conversation.title })}
+            aria-label={gt`Restore and open ${{ title: conversation.title }}`}
           >
             <ArchiveIcon aria-hidden />
             <span className="min-w-0 truncate">{conversation.title}</span>
           </MenuItem>
         ))}
-        {isLoading && <MenuItem disabled>{gt("Loading archived conversations…")}</MenuItem>}
+        {isLoading && <MenuItem disabled>{gt`Loading archived conversations…`}</MenuItem>}
       </MenuPopup>
     </Menu>
   );

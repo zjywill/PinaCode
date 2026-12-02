@@ -10,6 +10,7 @@ import {
   isNamedPinaConversation,
   isOrchestrationV2WorkActive,
 } from "@t3tools/contracts";
+import { plural, part } from "gt-react";
 import { useGT } from "gt-react";
 import { BotIcon, MessageCircleQuestionMarkIcon } from "lucide-react";
 import {
@@ -55,7 +56,7 @@ function TaskItem({
       }
     >
       {task.needsInput ? (
-        <MessageCircleQuestionMarkIcon aria-label={gt("Needs input")} />
+        <MessageCircleQuestionMarkIcon aria-label={gt`Needs input`} />
       ) : (
         <BotIcon aria-hidden />
       )}
@@ -93,7 +94,7 @@ export function PinaTasksMenu({
     if (!ref) continue;
     tasks.set(threadKey(ref), {
       ref,
-      title: formatSubagentDisplayTitle(agent.title ?? remote?.title ?? gt("Untitled thread")),
+      title: formatSubagentDisplayTitle(agent.title ?? remote?.title ?? gt`Untitled thread`),
       needsInput: false,
       ...(remote ? { remote } : {}),
     });
@@ -151,12 +152,8 @@ export function PinaTasksMenu({
   const waiting = visible.filter((task) => task.needsInput);
   const label =
     waiting.length > 0
-      ? gt("{count, plural, one {{count} task needs input} other {{count} tasks need input}}", {
-          count: waiting.length,
-        })
-      : gt("{count, plural, one {{count} task in progress} other {{count} tasks in progress}}", {
-          count: visible.length,
-        });
+      ? gt`${plural({ count: waiting.length }, { one: part`${{ count: waiting.length }} task needs input`, other: part`${{ count: waiting.length }} tasks need input` })}`
+      : gt`${plural({ count: visible.length }, { one: part`${{ count: visible.length }} task in progress`, other: part`${{ count: visible.length }} tasks in progress` })}`;
   return (
     <Menu>
       <MenuTrigger

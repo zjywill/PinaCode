@@ -109,7 +109,7 @@ export function PinaVoiceThreadHeader({
         ...(state.phase === "speaking" || canInterruptRun
           ? [
               {
-                accessibilityLabel: gt("Interrupt Pina"),
+                accessibilityLabel: gt`Interrupt Pina`,
                 icon: "stop.fill" as const,
                 onPress: () => {
                   if (canInterruptRun) void onInterruptVoice();
@@ -119,7 +119,7 @@ export function PinaVoiceThreadHeader({
             ]
           : []),
         {
-          accessibilityLabel: gt("End voice conversation"),
+          accessibilityLabel: gt`End voice conversation`,
           icon: "xmark",
           onPress: () => conversation.end(),
         },
@@ -128,7 +128,7 @@ export function PinaVoiceThreadHeader({
         recording.phase === "recording"
           ? [
               {
-                accessibilityLabel: gt("Send voice turn"),
+                accessibilityLabel: gt`Send voice turn`,
                 icon: "arrow.up" as const,
                 onPress: () => void session.controller.stop(),
               },
@@ -138,7 +138,7 @@ export function PinaVoiceThreadHeader({
     : canOperate
       ? [
           {
-            accessibilityLabel: gt("Start voice conversation with Pina"),
+            accessibilityLabel: gt`Start voice conversation with Pina`,
             icon: "mic",
             disabled: !available,
             onPress: startVoice,
@@ -148,28 +148,28 @@ export function PinaVoiceThreadHeader({
   const status = (() => {
     switch (state.phase) {
       case "listening":
-        return gt("Listening to you…");
+        return gt`Listening to you…`;
       case "transcribing":
-        return gt("Transcribing…");
+        return gt`Transcribing…`;
       case "waiting":
-        return gt("Waiting for Pina…");
+        return gt`Waiting for Pina…`;
       case "speaking":
-        return gt("Pina is speaking…");
+        return gt`Pina is speaking…`;
       case "idle":
         switch (state.reason) {
           case "connection":
-            return gt("Connection lost. Continue in chat.");
+            return gt`Connection lost. Continue in chat.`;
           case "microphone":
-            return gt("Microphone unavailable. Continue in chat.");
+            return gt`Microphone unavailable. Continue in chat.`;
           case "no-speech":
-            return gt("No speech detected. Continue in chat.");
+            return gt`No speech detected. Continue in chat.`;
           case "input-required":
-            return gt("Continue in chat to respond.");
+            return gt`Continue in chat to respond.`;
           case "send":
-            return gt("Voice message unsent. Check your draft.");
+            return gt`Voice message unsent. Check your draft.`;
           case "reply":
           case "playback":
-            return gt("Continue in chat to see Pina’s response.");
+            return gt`Continue in chat to see Pina’s response.`;
           default:
             return undefined;
         }

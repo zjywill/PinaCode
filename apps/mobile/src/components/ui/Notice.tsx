@@ -54,7 +54,7 @@ export function Notice(props: {
       {props.onDismiss ? (
         <Pressable
           accessibilityRole="button"
-          accessibilityLabel={props.dismissLabel ?? gt("Dismiss message")}
+          accessibilityLabel={props.dismissLabel ?? gt`Dismiss message`}
           onPress={props.onDismiss}
           className="-my-2 -me-2 size-[44px] shrink-0 items-center justify-center active:opacity-60 android:size-[48px]"
         >

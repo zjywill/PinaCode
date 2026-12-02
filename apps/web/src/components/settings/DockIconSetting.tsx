@@ -21,11 +21,11 @@ export function DockIconSetting({
   const gt = useGT();
   const searchableSetting = useSearchableSetting();
   const labels = {
-    Default: gt("Default"),
-    Gold: gt("Gold"),
-    Amethyst: gt("Amethyst"),
-    Diamond: gt("Diamond"),
-    Pineapple: gt("Pineapple crystal"),
+    Default: gt`Default`,
+    Gold: gt`Gold`,
+    Amethyst: gt`Amethyst`,
+    Diamond: gt`Diamond`,
+    Pineapple: gt`Pineapple crystal`,
   };
   const [icon, setIcon] = useState<AppIconName | null>(null);
   const [busy, setBusy] = useState(false);
@@ -47,8 +47,8 @@ export function DockIconSetting({
   return (
     <SettingsRow
       {...searchableSetting("dock-icon")}
-      title={gt("Dock icon")}
-      description={error ?? gt("Choose the icon shown in the Dock while Pina Code is running.")}
+      title={gt`Dock icon`}
+      description={error ?? gt`Choose the icon shown in the Dock while Pina Code is running.`}
       control={
         <Select
           value={icon}
@@ -66,7 +66,7 @@ export function DockIconSetting({
             setBusy(false);
           }}
         >
-          <SelectTrigger size="sm" aria-label={gt("Dock icon")}>
+          <SelectTrigger size="sm" aria-label={gt`Dock icon`}>
             <SelectValue>{icon ? labels[icon] : null}</SelectValue>
           </SelectTrigger>
           <SelectPopup align="end">

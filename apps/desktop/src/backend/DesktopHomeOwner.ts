@@ -100,7 +100,7 @@ export const homeOwnedMessage = (owner: Option.Option<HomeOwner>): string =>
         ),
       ),
     onSome: (owner) => {
-      const variables = {
+      const { pid, port, version } = {
         pid: String(owner.pid),
         port: String(owner.port),
         version: owner.serverVersion ?? "",
@@ -108,30 +108,18 @@ export const homeOwnedMessage = (owner: Option.Option<HomeOwner>): string =>
       if (owner.serviceManaged) {
         return owner.serverVersion
           ? m(
-              msg(
-                "The Pina Code background service is using this Pina Code home (PID {pid}, port {port}, version {version}). Stop it with `pinacode service uninstall`, passing `--base-dir` with this Pina Code home, and reopen Pina Code. You can also set a separate PINACODE_HOME and pair with the running server.",
-              ),
-              variables,
+              msg`The Pina Code background service is using this Pina Code home (PID ${{ pid }}, port ${{ port }}, version ${{ version }}). Stop it with \`pinacode service uninstall\`, passing \`--base-dir\` with this Pina Code home, and reopen Pina Code. You can also set a separate PINACODE_HOME and pair with the running server.`,
             )
           : m(
-              msg(
-                "The Pina Code background service is using this Pina Code home (PID {pid}, port {port}). Stop it with `pinacode service uninstall`, passing `--base-dir` with this Pina Code home, and reopen Pina Code. You can also set a separate PINACODE_HOME and pair with the running server.",
-              ),
-              variables,
+              msg`The Pina Code background service is using this Pina Code home (PID ${{ pid }}, port ${{ port }}). Stop it with \`pinacode service uninstall\`, passing \`--base-dir\` with this Pina Code home, and reopen Pina Code. You can also set a separate PINACODE_HOME and pair with the running server.`,
             );
       }
       return owner.serverVersion
         ? m(
-            msg(
-              "Another Pina Code server (for example `pinacode serve`, or one started over SSH) is using this Pina Code home (PID {pid}, port {port}, version {version}). If a Pina Code app on another machine started it over SSH, that app restarts it: remove or disconnect that SSH environment there, or quit that app. Then stop the server, and reopen Pina Code. You can also set a separate PINACODE_HOME and pair with the running server.",
-            ),
-            variables,
+            msg`Another Pina Code server (for example \`pinacode serve\`, or one started over SSH) is using this Pina Code home (PID ${{ pid }}, port ${{ port }}, version ${{ version }}). If a Pina Code app on another machine started it over SSH, that app restarts it: remove or disconnect that SSH environment there, or quit that app. Then stop the server, and reopen Pina Code. You can also set a separate PINACODE_HOME and pair with the running server.`,
           )
         : m(
-            msg(
-              "Another Pina Code server (for example `pinacode serve`, or one started over SSH) is using this Pina Code home (PID {pid}, port {port}). If a Pina Code app on another machine started it over SSH, that app restarts it: remove or disconnect that SSH environment there, or quit that app. Then stop the server, and reopen Pina Code. You can also set a separate PINACODE_HOME and pair with the running server.",
-            ),
-            variables,
+            msg`Another Pina Code server (for example \`pinacode serve\`, or one started over SSH) is using this Pina Code home (PID ${{ pid }}, port ${{ port }}). If a Pina Code app on another machine started it over SSH, that app restarts it: remove or disconnect that SSH environment there, or quit that app. Then stop the server, and reopen Pina Code. You can also set a separate PINACODE_HOME and pair with the running server.`,
           );
     },
   });

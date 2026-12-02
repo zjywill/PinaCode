@@ -52,7 +52,7 @@ export function ThreadHeader(props: {
   const filesAction: AppBarAction | null =
     props.hasThreadCwd && props.threadTools !== "hidden"
       ? {
-          accessibilityLabel: filesVisible ? gt("Close files") : gt("Open files"),
+          accessibilityLabel: filesVisible ? gt`Close files` : gt`Open files`,
           icon: "folder",
           selected: filesVisible,
           disabled: !props.gitControls.canOpenFiles,
@@ -69,7 +69,7 @@ export function ThreadHeader(props: {
     groupTools && (workspaceMenus.length > 0 || filesAction)
       ? [
           {
-            title: gt("Workspace"),
+            title: gt`Workspace`,
             icon: "ellipsis",
             items: [
               ...workspaceMenus.map((menu) => ({
@@ -102,7 +102,7 @@ export function ThreadHeader(props: {
     serverConfig?.availableEditors.includes("devin")
   ) {
     actions.push({
-      accessibilityLabel: gt("Open in {editor}", { editor: "Devin" }),
+      accessibilityLabel: gt`Open in ${{ editor: "Devin" }}`,
       icon: "desktopcomputer",
       subtitle: serverConfig.environment.label,
       overflowOnly: true,
@@ -115,10 +115,7 @@ export function ThreadHeader(props: {
           input: { cwd: props.cwd, editor: "devin" },
         });
         if (AsyncResult.isFailure(result)) {
-          Dialog.alert(
-            gt("Open in {editor}", { editor: "Devin" }),
-            String(Cause.squash(result.cause)),
-          );
+          Dialog.alert(gt`Open in ${{ editor: "Devin" }}`, String(Cause.squash(result.cause)));
         }
       },
     });
@@ -133,7 +130,7 @@ export function ThreadHeader(props: {
       backInSplitView={
         props.onReturnToThread
           ? {
-              accessibilityLabel: gt("Return to chat"),
+              accessibilityLabel: gt`Return to chat`,
               icon: "chevron.left",
               onPress: props.onReturnToThread,
             }

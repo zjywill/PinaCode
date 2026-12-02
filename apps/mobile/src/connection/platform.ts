@@ -159,9 +159,7 @@ const layerCapabilities = Layer.effectContext(
             return yield* new ConnectionBlockedError({
               reason: "authentication",
               detail: m(
-                msg("Sign in to {product} to connect this environment.", {
-                  product: "Pina Connect",
-                }),
+                msg`Sign in to ${{ product: "Pina Connect" }} to connect this environment.`,
               ),
             });
           }
@@ -177,7 +175,7 @@ const layerCapabilities = Layer.effectContext(
           if (token === null) {
             return yield* new ConnectionBlockedError({
               reason: "authentication",
-              detail: m(msg("The {product} session is unavailable.", { product: "Pina Connect" })),
+              detail: m(msg`The ${{ product: "Pina Connect" }} session is unavailable.`),
             });
           }
           return token;
@@ -199,9 +197,7 @@ const layerCapabilities = Layer.effectContext(
                 new ConnectionTransientError({
                   reason: "remote-unavailable",
                   detail: m(
-                    msg("Could not load the mobile device identity: {cause}", {
-                      cause: String(cause),
-                    }),
+                    msg`Could not load the mobile device identity: ${{ cause: String(cause) }}`,
                   ),
                 }),
             ),
@@ -223,9 +219,7 @@ const layerCapabilities = Layer.effectContext(
               new ConnectionBlockedError({
                 reason: "unsupported",
                 detail: m(
-                  msg("{feature} environments are only available in the desktop app.", {
-                    feature: "SSH",
-                  }),
+                  msg`${{ feature: "SSH" }} environments are only available in the desktop app.`,
                 ),
               }),
             ),
@@ -235,9 +229,7 @@ const layerCapabilities = Layer.effectContext(
               new ConnectionBlockedError({
                 reason: "unsupported",
                 detail: m(
-                  msg("{feature} environments are only available in the desktop app.", {
-                    feature: "SSH",
-                  }),
+                  msg`${{ feature: "SSH" }} environments are only available in the desktop app.`,
                 ),
               }),
             ),

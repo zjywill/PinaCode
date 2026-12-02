@@ -141,7 +141,7 @@ export function usePinaRow(props: {
     (woke
       ? {
           icon: "bell.badge" as const,
-          label: msg("Woke", { $context: "thread came back from snooze" }),
+          label: msg({ context: "thread came back from snooze" })`Woke`,
           iconTintClassName: "accent-foreground-muted",
         }
       : thread && !selected && threadHasUnseenCompletion(thread)
@@ -150,9 +150,9 @@ export function usePinaRow(props: {
   const statusLabel = statusIcon?.label
     ? resolve(statusIcon.label)
     : status === "waiting"
-      ? gt("Waiting", { $context: "thread status" })
+      ? gt({ context: "thread status" })`Waiting`
       : status === "working"
-        ? gt("Working", { $context: "thread status" })
+        ? gt({ context: "thread status" })`Working`
         : null;
   return (
     <View className={`${props.horizontalMargin === false ? "" : "mx-2 "}flex-row items-center`}>
@@ -205,12 +205,12 @@ export function usePinaRow(props: {
               state: item.id === current?.id ? ("on" as const) : ("off" as const),
             })),
             ...(current && isNamedPinaConversation(current.id)
-              ? [{ id: "rename", title: gt("Rename thread"), image: "pencil" }]
+              ? [{ id: "rename", title: gt`Rename thread`, image: "pencil" }]
               : []),
             ...(current
-              ? [{ id: "archive", title: gt("Archive conversation"), image: "archivebox" }]
+              ? [{ id: "archive", title: gt`Archive conversation`, image: "archivebox" }]
               : []),
-            { id: "history", title: gt("Archived conversations"), image: "archivebox" },
+            { id: "history", title: gt`Archived conversations`, image: "archivebox" },
           ]}
           onPressAction={({ nativeEvent }) => {
             if (nativeEvent.event === "archive" && current) {
@@ -227,7 +227,7 @@ export function usePinaRow(props: {
         >
           <IconButton
             icon="chevron.down"
-            accessibilityLabel={gt("Pina conversations")}
+            accessibilityLabel={gt`Pina conversations`}
             disabled={pina.opening}
           />
         </Menu>
