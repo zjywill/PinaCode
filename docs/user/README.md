@@ -6,6 +6,8 @@ Welcome to PinaCode. This guide explains how PinaCode works, what you need befor
 
 PinaCode is an open-source control plane for coding agents. It gives the coding agents already installed on your computer (or server) one fast, unified interface across **desktop**, **web** (hosted or local), and **mobile** (iOS and Android).
 
+![Desktop, web, and phone clients connect to the PinaCode server on your host, which drives the coding agents installed there; agents talk directly to your provider](./images/how-it-works.svg)
+
 ### Core concepts
 
 - **Host (Environment) vs. Clients**: A PinaCode **server** runs on the machine that holds your code and provider CLIs (your laptop, desktop, workstation, or VPS). Your desktop app, browser, and phone are **clients** connected to one or more environments.
