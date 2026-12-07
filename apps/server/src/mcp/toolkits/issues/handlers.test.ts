@@ -408,7 +408,7 @@ describe("issue toolkit handlers", () => {
     }),
   );
 
-  it.effect("links by key through the thread's project and reads the URL from the tracker", () =>
+  it.effect("reads but refuses to link an issue another project only lends its tracker for", () =>
     Effect.gen(function* () {
       const harness = yield* makeHarness();
       const result = yield* harness.call("pinacode_link_issue", { key: "7" });

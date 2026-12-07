@@ -157,14 +157,14 @@ const handlers = {
       return yield* service.createThreads(scope, input);
     }),
   ),
-  pinacode_thread_list: McpToolAccess.reads((input) =>
+  pinacode_thread_list: McpToolAccess.readsHistory((input) =>
     Effect.gen(function* () {
       const scope = yield* McpInvocationContext.McpInvocationContext;
       const service = yield* OrchestratorMcpService.OrchestratorMcpService;
       return yield* service.listThreads(scope, input);
     }),
   ),
-  pinacode_thread_read: McpToolAccess.reads((input) =>
+  pinacode_thread_read: McpToolAccess.readsHistory((input) =>
     Effect.gen(function* () {
       const scope = yield* McpInvocationContext.McpInvocationContext;
       const service = yield* OrchestratorMcpService.OrchestratorMcpService;

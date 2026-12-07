@@ -36,13 +36,15 @@ and the server log says which variable.
 
 A key an agent saved shows in the file as an empty value with `"valueRedacted": true`. Leave that
 line as it is to keep the key. Keys are stored under the server's name, so after renaming a server,
-ask an agent to set its keys again. PinaCode never changes a value you write: a key typed into the
-file stays there in plain text and reaches the server as written.
+ask an agent to set its keys again. PinaCode reads a value you write as written: a key typed into the
+file reaches the server as written. Header values and OAuth client secrets show hidden in the app,
+and the next settings save moves them to the secret store.
 
 Most servers that sign in with OAuth need nothing more: the first agent session that uses one shows
 a notice with a **Sign in** button. Some, such as Google's, only accept a client you registered with
-them yourself. Give that client's ID and secret under `oauth`, the secret as a `${NAME}` variable or
-saved by an agent like any other key:
+them yourself. In Settings → Tools, edit the server and fill in **OAuth client**, or give that
+client's ID and secret under `oauth` in the file, the secret as a `${NAME}` variable or saved by an
+agent like any other key:
 
 ```json
 {
@@ -58,7 +60,9 @@ saved by an agent like any other key:
 }
 ```
 
-Only Claude and Codex use `oauth`; other agents connect to the server without it.
+With **Settings → Labs → MCP gateway** on, T3 Code signs in to such servers itself, and every agent
+that gets your servers reaches them through T3 Code, which keeps the sign-in out of the agent's
+config. With it off, only Claude and Codex use `oauth`; other agents connect without it.
 
 Set `"enabled": false` on a server to switch it off without removing it. The names `pinacode` and
 `pinacode-direct` are taken by PinaCode's own servers.

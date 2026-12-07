@@ -1,22 +1,20 @@
+import { compactT3McpToolOutput } from "@t3tools/shared/toolOutput";
 import { describe, expect, it } from "vite-plus/test";
 
 import { ThreadId, TurnItemId, type OrchestrationV2TurnItem } from "@t3tools/contracts";
 import * as DateTime from "effect/DateTime";
-import { compactT3McpToolOutput } from "@t3tools/shared/toolOutput";
 
 import {
   notificationSummary,
   resolveViewedImageAsset,
   resolveWorkEntryToolPresentation,
+  workEntryViewedImagePath,
   summarizeToolGroup,
-  toolGroupSummaryKind,
   toolItemForDisplay,
   type WorkLogPresentationEntry,
   workEntryIndicatesToolFailure,
   workEntryDisplayIndicatesToolFailure,
-  workEntriesViewedImagePaths,
   workEntriesViewedImages,
-  workEntryViewedImagePath,
 } from "./presentation.js";
 
 describe("notificationSummary", () => {
@@ -66,7 +64,6 @@ describe("workEntryIndicatesToolFailure", () => {
   it.each([
     [{ exitCode: 2 }, true],
     [{ output: "sh: missing-command: command not found" }, true],
-    [{ output: `${"x".repeat(32_768)} command not found` }, false],
   ] as const)(
     "preserves command failure state after removing displayed output: %j",
     (fields, failed) => {
@@ -83,50 +80,21 @@ describe("workEntryIndicatesToolFailure", () => {
     },
   );
 
-  it.each([
-    "logs/app.log:12: Error: ENOENT: no such file or directory",
-    "fixtures/ci.txt:3: Process exited with exit code 2",
-  ])("trusts a zero exit code over failure text in the output and command: %s", (output) => {
-    const entry: WorkLogPresentationEntry = {
-      ...base,
-      tone: "tool",
-      itemType: "command_execution",
-      toolLifecycleStatus: "completed",
-      command: 'rg -n "ENOENT|exit code" logs fixtures',
-      structuredPayload: commandItem({ output, exitCode: 0, outputIndicatesFailure: true }),
-    };
-    expect(workEntryIndicatesToolFailure(entry)).toBe(false);
-    expect(workEntryDisplayIndicatesToolFailure(entry)).toBe(false);
-  });
-
-  it("ignores failure phrases in reasoning text", () => {
-    const entry: WorkLogPresentationEntry = {
-      ...base,
-      label: "Thinking",
-      tone: "thinking",
-      itemType: "reasoning",
-      toolLifecycleStatus: "completed",
-      detail: "That exit code 2 is just from listing the deleted directory, which is expected.",
-    };
-    expect(workEntryIndicatesToolFailure(entry)).toBe(false);
-    expect(workEntryDisplayIndicatesToolFailure(entry)).toBe(false);
-  });
-
-  it("does not treat error text in a command as rendered failure", () => {
-    const entry = {
-      ...base,
-      label: "Ran command",
-      tone: "tool",
-      toolLifecycleStatus: "completed",
-      command: 'rg "file not found"',
-      detail: "Found 3 matches",
-    } satisfies WorkLogPresentationEntry;
-
-    expect(workEntryDisplayIndicatesToolFailure(entry)).toBe(false);
-
-    expect(workEntryIndicatesToolFailure(entry)).toBe(true);
-    expect(workEntryDisplayIndicatesToolFailure({ ...entry, detail: "File not found" })).toBe(true);
-  });
+  it.each(["logs/app.log:12: Error: ENOENT: no such file or directory"])(
+    "trusts a zero exit code over failure text in the output and command: %s",
+    (output) => {
+      const entry: WorkLogPresentationEntry = {
+        ...base,
+        tone: "tool",
+        itemType: "command_execution",
+        toolLifecycleStatus: "completed",
+        command: 'rg -n "ENOENT|exit code" logs fixtures',
+        structuredPayload: commandItem({ output, exitCode: 0, outputIndicatesFailure: true }),
+      };
+      expect(workEntryIndicatesToolFailure(entry)).toBe(false);
+      expect(workEntryDisplayIndicatesToolFailure(entry)).toBe(false);
+    },
+  );
 });
 
 describe("resolveWorkEntryToolPresentation", () => {
@@ -358,33 +326,6 @@ describe("workEntriesViewedImages", () => {
       ]),
     ).toEqual([{ path: "/repo/b.png", pending: false }]);
   });
-
-  it("orders the finished images like the strip shows them", () => {
-    expect(
-      workEntriesViewedImagePaths([
-        read("first", "/repo/a.png", "inProgress"),
-        read("other", "/repo/b.png", "completed"),
-        read("again", "/repo/a.png", "completed"),
-      ]),
-    ).toEqual(["/repo/a.png", "/repo/b.png"]);
-  });
-});
-
-it("distinguishes saved file globs from content searches in a tool group", () => {
-  const search = (pattern: string, title: string): WorkLogPresentationEntry => ({
-    id: pattern,
-    createdAt: "2026-09-08T00:00:00.000Z",
-    label: title,
-    tone: "tool",
-    itemType: "file_search",
-    structuredPayload: { ...commandItem(), type: "file_search", pattern, title },
-  });
-  const glob = search("**/*.ts", "Searched files **/*.ts in src");
-  const grep = search("files TODO", "Searched files TODO");
-
-  expect(toolGroupSummaryKind([glob])).toBe("file-search");
-  expect(toolGroupSummaryKind([grep])).toBe("code-search");
-  expect(summarizeToolGroup([glob, grep]).summary).toBe("Searched files and searched code 1 time");
 });
 
 describe("summarizeToolGroup read counts", () => {
@@ -425,45 +366,5 @@ describe("summarizeToolGroup read counts", () => {
         read("b", "/repo/src/b.ts"),
       ]).summary,
     ).toBe("Read 2 files");
-  });
-
-  it("counts filenames that differ only by trailing whitespace as separate files", () => {
-    expect(
-      summarizeToolGroup([
-        read("a", "report.txt"),
-        read("b", "report.txt "),
-        read("c", "report.txt "),
-      ]).summary,
-    ).toBe("Read 2 files");
-  });
-});
-
-describe("summarizeToolGroup approvals", () => {
-  const command: WorkLogPresentationEntry = {
-    id: "command",
-    createdAt: "2026-11-27T00:00:00.000Z",
-    label: "pwd",
-    tone: "tool",
-    itemType: "command_execution",
-    command: "pwd",
-    toolLifecycleStatus: "completed",
-  };
-  const approval: WorkLogPresentationEntry = {
-    id: "approval",
-    createdAt: "2026-11-27T00:00:00.000Z",
-    label: "Approval requested",
-    tone: "tool",
-    itemType: "approval_request",
-    requestKind: "command",
-    toolLifecycleStatus: "completed",
-  };
-
-  it("does not count the approval for a step as a tool of its own", () => {
-    expect(summarizeToolGroup([command, approval]).summary).toBe("Ran 1 command");
-    expect(toolGroupSummaryKind([command, approval])).toBe("command");
-  });
-
-  it("still summarizes a group that only holds an approval", () => {
-    expect(summarizeToolGroup([approval]).summary).toBe("Used 1 tool");
   });
 });

@@ -3683,6 +3683,7 @@ it.effect("cancelling a queued follow-up task there cancels only its own run", (
 
       const { subagents } = yield* a.threads.getThreadRecords(parentThreadId, ["subagents"]);
       const queuedTask = subagents.find((task) => task.id === queuedSent.taskId)!;
+      expect(queuedTask.status).toBe("pending");
       expect(queuedTask.remoteChild).toMatchObject({ threadId: remoteId, runId: queuedSent.runId });
 
       const runsOf = (projection: { runs: ReadonlyArray<OrchestrationV2Run> }) =>

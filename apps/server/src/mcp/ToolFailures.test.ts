@@ -1,6 +1,7 @@
-import { expect, it } from "@effect/vitest";
-import { OrchestratorMcpFailure, ThreadId } from "@t3tools/contracts";
+import { ThreadId } from "@t3tools/contracts";
 import * as Effect from "effect/Effect";
+import { expect, it } from "@effect/vitest";
+import { OrchestratorMcpFailure } from "@t3tools/contracts";
 
 import * as ToolFailures from "./ToolFailures.ts";
 

@@ -1,3 +1,4 @@
+import WorkflowRunResultPreviewsMigration from "../../apps/server/src/persistence/Migrations/132_WorkflowRunResultPreviews.ts";
 // Grades a workflow file the way the server would use it: loaded by the real loader, registered
 // in the real engine on a throwaway database, and driven with a stand-in for agents.
 import * as NodeCrypto from "@effect/platform-node/NodeCrypto";
@@ -94,6 +95,7 @@ const world = Effect.fn("gradeWorkflow.world")(function* (
       Effect.andThen(WorkflowOpenedRunReceiptsMigration),
       Effect.andThen(WorkflowRunTagIndexMigration),
       Effect.andThen(WorkflowRunReferenceLookupMigration),
+      Effect.andThen(WorkflowRunResultPreviewsMigration),
     ),
     database,
   );

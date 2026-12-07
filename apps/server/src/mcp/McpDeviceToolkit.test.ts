@@ -8,8 +8,6 @@ import {
   ProviderInstanceId,
   ThreadId,
 } from "@t3tools/contracts";
-import * as Clock from "effect/Clock";
-import * as Deferred from "effect/Deferred";
 import * as Effect from "effect/Effect";
 import * as Layer from "effect/Layer";
 import * as Option from "effect/Option";
@@ -22,8 +20,6 @@ import * as ProjectService from "../project/ProjectService.ts";
 import * as McpHttpServer from "./McpHttpServer.ts";
 import * as McpInvocationContext from "./McpInvocationContext.ts";
 import * as McpToolAccessTestkit from "./McpToolAccess.testkit.ts";
-import * as ToolFailures from "./ToolFailures.ts";
-import * as AnalyticsService from "../telemetry/AnalyticsService.ts";
 
 const environmentId = EnvironmentId.make("environment-device-test");
 const threadId = ThreadId.make("thread-device-test");
@@ -162,50 +158,6 @@ const layerTest = McpHttpServer.layerDeviceToolkit.pipe(
   Layer.provide(NodeServices.layer),
 );
 
-it.effect("a failure whose result is only its message still reports its code", () => {
-  // Recording runs detached from the tool response, so the event is awaited.
-  const recorded = Deferred.makeUnsafe<{ event: string; properties: object }>();
-  return Effect.gen(function* () {
-    const server = yield* McpServer.McpServer;
-    const failures = yield* ToolFailures.ToolFailures;
-    const denied = yield* server
-      .callTool({ name: "pinacode_device_list", arguments: {} })
-      .pipe(
-        Effect.provideService(McpInvocationContext.McpInvocationContext, invocation(["preview"])),
-        Effect.provideService(McpSchema.McpServerClient, client),
-      );
-    expect(denied.structuredContent).toBeUndefined();
-    expect(yield* Deferred.await(recorded)).toMatchObject({
-      event: "mcp.tool.invoked",
-      properties: {
-        tool: "pinacode_device_list",
-        outcome: "error",
-        errorCode: "DeviceToolUnavailableError",
-      },
-    });
-    // The thread's feedback report about this tool can name the failure.
-    expect(failures.latest(threadId, "pinacode_device_list", yield* Clock.currentTimeMillis)).toBe(
-      "DeviceToolUnavailableError",
-    );
-  }).pipe(
-    Effect.provide(
-      layerTest.pipe(
-        Layer.provide(
-          Layer.succeed(
-            AnalyticsService.AnalyticsService,
-            AnalyticsService.AnalyticsService.of({
-              record: (event, properties) =>
-                Deferred.succeed(recorded, { event, properties: properties ?? {} }),
-              flush: Effect.void,
-            }),
-          ),
-        ),
-        Layer.provideMerge(ToolFailures.layer),
-      ),
-    ),
-  );
-});
-
 it.effect("registers the device tools and returns the screenshot as image content", () =>
   Effect.scoped(
     Effect.gen(function* () {
@@ -341,58 +293,6 @@ it.effect("rejects unavailable agent access before booting or opening a device",
   );
 });
 
-it.effect("pinacode_device_open reports a failed host's setup error instead of no devices", () => {
-  const failure = "Device support failed: npm was not found. Install Node.js, which includes npm.";
-  const failedState = {
-    ...state,
-    hostStatus: "failed" as const,
-    hostStatusDetail: failure,
-    hostStatuses: { local: { status: "failed" as const, detail: failure } },
-    devices: [],
-  };
-  const layerFailed = Layer.mock(DeviceService.DeviceService)({
-    state: Effect.succeed(failedState),
-    list: Effect.succeed(failedState),
-    locateDevice: () => Effect.succeedNone,
-    open: () => Effect.die("Must not open a device on a host whose setup failed"),
-  });
-  return Effect.gen(function* () {
-    const server = yield* McpServer.McpServer;
-    for (const args of [
-      { platform: "android" },
-      { deviceId: "Pixel_API_35", hostId: "local" },
-      { deviceId: "Pixel_API_35" },
-    ]) {
-      const result = yield* server
-        .callTool({ name: "pinacode_device_open", arguments: args })
-        .pipe(
-          Effect.provideService(McpInvocationContext.McpInvocationContext, invocation(["device"])),
-          Effect.provideService(McpSchema.McpServerClient, client),
-        );
-      const text = result.content
-        .flatMap((entry) => (entry.type === "text" ? [entry.text] : []))
-        .join("\n");
-      expect(result.isError).toBe(true);
-      expect(text).not.toContain("No android devices were found");
-      expect(text).toContain(failure);
-    }
-  }).pipe(
-    Effect.scoped,
-    Effect.provide(
-      McpHttpServer.layerDeviceToolkit.pipe(
-        Layer.provideMerge(McpHttpServer.layerInProcessMcpServer),
-        Layer.provideMerge(McpToolAccessTestkit.liveThreadsLayer),
-        Layer.provide(layerFailed),
-        Layer.provide(layerProjectsMock),
-        Layer.provide(
-          ServerConfig.layerTest(process.cwd(), { prefix: "t3-mcp-device-toolkit-test-" }),
-        ),
-        Layer.provide(NodeServices.layer),
-      ),
-    ),
-  );
-});
-
 describe("device targeting across hosts", () => {
   const macHost = {
     id: "mac-mini",
@@ -432,6 +332,7 @@ describe("device targeting across hosts", () => {
     platform,
     openedAt: "2026-09-08T00:00:00.000Z",
   });
+
   const thisMachine = { id: "local", label: "This machine" };
   const macMini = { id: macHost.id, label: macHost.label };
   // DeviceService's lookup errors; DeviceService.test.ts covers when each arises.

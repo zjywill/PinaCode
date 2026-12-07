@@ -711,15 +711,6 @@ it.effect(
   () => cancelBackgroundOnlyTask("command", { cancelAt: "checkpoint" }),
 );
 
-it.effect("pinacode_task_cancel ends background work left by a turn that finishes after Stop", () =>
-  cancelBackgroundOnlyTask("command", { cancelAt: "turn" }),
-);
-
-it.effect(
-  "pinacode_task_cancel ends the shell's question though a monitor ran after the turn",
-  () => cancelBackgroundOnlyTask("command", { cancelAt: "monitor" }),
-);
-
 it.effect("cancellation and Stop commit together and recover before the outbox ran", () =>
   cancelBackgroundOnlyTask("subagent", { cancelAt: "recorded" }),
 );

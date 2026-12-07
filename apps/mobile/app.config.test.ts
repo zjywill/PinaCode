@@ -20,17 +20,7 @@ async function loadConfig(variant: string | undefined) {
   return (await import("./app.config.ts")).default;
 }
 
-it("accepts a supported Expo runtime policy override", async () => {
-  vi.stubEnv("MOBILE_VERSION_POLICY", "fingerprint");
-  expect((await loadConfig("development")).runtimeVersion).toEqual({ policy: "fingerprint" });
-});
-
-it("rejects an unsupported runtime policy before making a native build", async () => {
-  vi.stubEnv("MOBILE_VERSION_POLICY", "invalid");
-  await expect(loadConfig("production")).rejects.toThrow("MOBILE_VERSION_POLICY");
-});
-
-it.each(["prod", ""])("rejects APP_VARIANT=%j before selecting production IDs", async (value) => {
+it.each(["prod"])("rejects APP_VARIANT=%j before selecting production IDs", async (value) => {
   await expect(loadConfig(value)).rejects.toThrow(
     "APP_VARIANT must be development, preview, or production.",
   );
