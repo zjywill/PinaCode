@@ -2630,12 +2630,19 @@ const make = Effect.gen(function* () {
   return OrchestratorMcpService.of({
     scheduleTask: Effect.fn("OrchestratorMcpService.scheduleTask")(function* (scope, input) {
       const { parent, limits } = yield* loadCaller(scope, ["runs"]);
+      const fromPina = parent !== undefined && isPinaThread(parent.thread.id);
       const projectId = yield* resolveProjectTarget(parent, input.projectId);
       yield* assertLiveCallerForOtherProject(scope, parent, projectId);
       const project = yield* requireProject(projectId);
+      if (fromPina && input.bindToCurrentThread === true) {
+        return yield* failure(
+          "invalid_request",
+          "Scheduled tasks cannot run in a Pina conversation.",
+        );
+      }
       const bindToCurrentThread =
         input.bindToCurrentThread ??
-        (parent !== undefined && parent.thread.projectId === projectId);
+        (!fromPina && parent !== undefined && parent.thread.projectId === projectId);
       if (bindToCurrentThread && (parent === undefined || parent.thread.projectId !== projectId)) {
         return yield* failure(
           "invalid_request",
@@ -2727,6 +2734,16 @@ const make = Effect.gen(function* () {
     updateScheduledTask: Effect.fn("OrchestratorMcpService.updateScheduledTask")(
       function* (scope, input) {
         const { parent, limits } = yield* loadCaller(scope, ["runs"]);
+        if (
+          input.bindToCurrentThread === true &&
+          parent !== undefined &&
+          isPinaThread(parent.thread.id)
+        ) {
+          return yield* failure(
+            "invalid_request",
+            "Scheduled tasks cannot run in a Pina conversation.",
+          );
+        }
         const existing = yield* loadScheduledTask(input.scheduledTaskId, limits);
         yield* assertLiveCallerForOtherProject(scope, parent, existing.projectId);
         if (

@@ -2256,6 +2256,7 @@ it.effect(
         expect(yield* deferring.listed).toEqual(["pinacode_delegate_task", "pinacode_tool_search"]);
         for (const coordinator of [pina, yield* session("pinaToken", false)]) {
           expect(yield* coordinator.listed).toEqual([
+            "pinacode_schedule_task",
             "pinacode_thread_list",
             "pinacode_thread_organize",
             "pinacode_thread_read",
@@ -2265,6 +2266,9 @@ it.effect(
             (yield* coordinator.call("pinacode_thread_organize", { threadId, action: "settle" }))
               .structuredContent,
           ).toEqual({ sequence: 1 });
+          expect((yield* coordinator.call("pinacode_schedule_task", {})).structuredContent).toEqual(
+            {},
+          );
           expect(yield* coordinator.call("pinacode_delegate_task", {})).toBeUndefined();
           expect(yield* coordinator.call("pinacode_preview_open", {})).toBeUndefined();
         }

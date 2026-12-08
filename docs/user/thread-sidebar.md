@@ -96,6 +96,10 @@ was queued. Pina starts with the environment’s default access mode. If a threa
 requires higher access, follow its link to send the message there, or change
 Pina’s access mode in the composer before asking it to send again.
 
+Ask Pina to schedule recurring work, such as “Check the Storefront service logs
+every hour and report errors.” Pina creates the schedule in the named project.
+For work without a project, Pina schedules it in Scratch.
+
 Send `/clear` in Pina to start a fresh session. When other conversations are
 available, use the menu beside **Pina** to switch to them or restore an archived
 conversation. Tasks report back to the conversation that sent them. Connect your

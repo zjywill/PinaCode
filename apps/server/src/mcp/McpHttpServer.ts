@@ -1706,21 +1706,6 @@ const layerToolExposure = Layer.effect(
   }),
 );
 
-const PINA_COORDINATION_TOOLS: ReadonlySet<string> = new Set([
-  "pinacode_thread_list",
-  "pinacode_thread_read",
-  "pinacode_thread_organize",
-  "pinacode_thread_send",
-  "pinacode_thread_launch",
-  "pinacode_project_list",
-  "pinacode_project_ensure_repository",
-  "pinacode_pull_request_checks",
-  "pinacode_environment_links",
-  "pinacode_task_status",
-  "pinacode_task_cancel",
-  "pinacode_list_scheduled_tasks",
-]);
-
 const isMcpInternalError = Schema.is(McpSchema.InternalError);
 
 /**
@@ -1862,7 +1847,7 @@ const layerDeferredListing = McpServer.visibility(
       const scope = yield* Effect.serviceOption(McpInvocationContext.McpInvocationContext);
       const threadScope = Option.getOrUndefined(scope)?.thread;
       if (threadScope && isPinaThread(threadScope.threadId))
-        return PINA_COORDINATION_TOOLS.has(target);
+        return McpToolExposure.PINA_COORDINATION_TOOLS.has(target);
       const providerSessionId = threadScope?.providerSessionId;
       if (
         providerSessionId !== undefined &&

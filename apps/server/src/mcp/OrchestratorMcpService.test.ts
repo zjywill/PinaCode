@@ -75,7 +75,7 @@ import * as ServerSettings from "../serverSettings.ts";
 import * as SecretRequests from "../secrets/SecretRequests.ts";
 import * as RemoteDelegation from "../peer/RemoteDelegation.ts";
 import type { McpInvocationScope } from "./McpInvocationContext.ts";
-import { liveThreadShell } from "./McpToolAccess.testkit.ts";
+import { idleThreadProjection, liveThreadShell } from "./McpToolAccess.testkit.ts";
 import * as OrchestratorMcpService from "./OrchestratorMcpService.ts";
 import { resolveRuntimeMode } from "./delegatedTaskModes.ts";
 import type { ProjectionRecordFilter } from "../orchestration-v2/ProjectionStore.ts";
@@ -3776,6 +3776,9 @@ describe("OrchestratorMcpService provider resolution", () => {
   describe("the base branch of an unbound scheduled task", () => {
     const projectId = ProjectId.make("project:scheduled-base");
     const workspaceRoot = "/repo/scheduled-base";
+    const pinaThread = liveThreadShell(ThreadId.make("pina-assistant-scratch-0"), {
+      runtimeMode: "approval-required",
+    });
     const existing: ScheduledTask = {
       id: ScheduledTaskId.make("scheduled-task:base"),
       title: "Nightly",
@@ -3828,7 +3831,8 @@ describe("OrchestratorMcpService provider resolution", () => {
             NodeServices.layer,
             NodeCrypto.layer,
             Layer.mock(ThreadManagementService.ThreadManagementService)({
-              getThreadShell: () => Effect.succeed(null),
+              getThreadRecords: () => Effect.succeed(idleThreadProjection(pinaThread)),
+              getThreadShell: (id) => Effect.succeed(id === pinaThread.id ? pinaThread : null),
             }),
             ServerSettings.layerTest(
               defaults.environment === undefined
@@ -3840,9 +3844,9 @@ describe("OrchestratorMcpService provider resolution", () => {
               list: () => Effect.succeed([]),
             }),
             Layer.mock(ProjectService.ProjectService)({
-              getById: () =>
+              getById: (id) =>
                 Effect.succeedSome({
-                  id: projectId,
+                  id,
                   workspaceRoot,
                   defaultModelSelection: defaults.project,
                 } as never),
@@ -3871,6 +3875,50 @@ describe("OrchestratorMcpService provider resolution", () => {
       resolveCommit: () => Effect.succeed({ commitSha: "abc123" }),
     };
     const schedule = { type: "interval", everyMs: 3_600_000 } as const;
+
+    it.effect("schedules from Pina in the selected project or Scratch in a separate thread", () =>
+      Effect.gen(function* () {
+        const saved = yield* Ref.make<ReadonlyArray<ScheduledTask["workspaceStrategy"]>>([]);
+        const inputs = yield* Ref.make<ReadonlyArray<ScheduledTaskUpsertInput>>([]);
+        const mcp = yield* OrchestratorMcpService.OrchestratorMcpService.pipe(
+          Effect.provide(service(masterRepository, saved, existing, inputs)),
+        );
+        const pina: McpInvocationScope = {
+          ...client,
+          client: undefined,
+          thread: {
+            threadId: pinaThread.id,
+            providerSessionId: "pina-session",
+            providerInstanceId: pinaThread.providerInstanceId,
+          },
+        };
+        const prompt = "Check the build";
+        yield* mcp.scheduleTask(pina, { projectId, prompt, schedule });
+        yield* mcp.scheduleTask(pina, { prompt, schedule });
+        const createBound = yield* mcp
+          .scheduleTask(pina, { prompt, schedule, bindToCurrentThread: true })
+          .pipe(Effect.flip);
+        assert.equal(createBound.code, "invalid_request");
+        const updateBound = yield* mcp
+          .updateScheduledTask(pina, { scheduledTaskId: existing.id, bindToCurrentThread: true })
+          .pipe(Effect.flip);
+        assert.equal(updateBound.code, "invalid_request");
+        assert.deepEqual(
+          (yield* Ref.get(inputs)).map(({ projectId, threadId, threadMode, runtimeMode }) => ({
+            projectId,
+            threadId,
+            threadMode,
+            runtimeMode,
+          })),
+          [projectId, pinaThread.projectId].map((id) => ({
+            projectId: id,
+            threadId: null,
+            threadMode: "new_thread" as const,
+            runtimeMode: pinaThread.runtimeMode,
+          })),
+        );
+      }),
+    );
 
     it.effect("starts from the project's default branch", () =>
       Effect.gen(function* () {

@@ -15,6 +15,22 @@ const DIRECT_TOOLS: ReadonlySet<string> = new Set([
 
 const PROXY_DIRECT_TOOLS: ReadonlySet<string> = new Set([...DIRECT_TOOLS, TOOL_CALL]);
 
+export const PINA_COORDINATION_TOOLS: ReadonlySet<string> = new Set([
+  "pinacode_thread_list",
+  "pinacode_thread_read",
+  "pinacode_thread_organize",
+  "pinacode_thread_send",
+  "pinacode_thread_launch",
+  "pinacode_project_list",
+  "pinacode_project_ensure_repository",
+  "pinacode_pull_request_checks",
+  "pinacode_environment_links",
+  "pinacode_task_status",
+  "pinacode_task_cancel",
+  "pinacode_schedule_task",
+  "pinacode_list_scheduled_tasks",
+]);
+
 const MAX_RESULTS = 10;
 // Antigravity caps inline MCP tool results around 10 KB; stay comfortably under it so JSON schemas never truncate.
 const MAX_PROXY_SCHEMA_BYTES = 8_000;
