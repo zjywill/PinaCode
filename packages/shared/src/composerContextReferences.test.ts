@@ -12,7 +12,9 @@ import { serializeAssistantCitation } from "./assistantCitations.ts";
 import {
   ATTACHMENT_ONLY_BOOTSTRAP_PROMPT,
   collectComposerContextReferences,
+  composerProjectReferencesToPlainText,
   formatComposerContextHref,
+  formatComposerProjectReference,
   isImageReferencesOnly,
   parseComposerContextHref,
   projectComposerContextForProvider,
