@@ -200,7 +200,7 @@ const config: ExpoConfig = {
   slug: "pinacode",
   platforms: ["ios", "android"],
   scheme: variant.scheme,
-  version: repoEnv.T3CODE_MOBILE_VERSION ?? "1.0.13",
+  version: repoEnv.T3CODE_MOBILE_VERSION ?? "1.0.14",
   runtimeVersion: {
     // Skip costly fingerprinting on dev launches; preview and production OTAs require matching native projects.
     policy: runtimeVersionPolicy,
@@ -216,7 +216,7 @@ const config: ExpoConfig = {
   },
   ios: {
     icon: variant.assets.iosIcon,
-    buildNumber: "23",
+    buildNumber: "24",
     supportsTablet: true,
     requireFullScreen: process.env.T3_SHOWCASE_CAPTURE_BUILD === "1",
     bundleIdentifier: iosBundleIdentifier,
@@ -258,7 +258,7 @@ const config: ExpoConfig = {
     },
   },
   android: {
-    versionCode: 14,
+    versionCode: 15,
     icon: variant.assets.androidIcon,
     package: variant.androidPackage,
     adaptiveIcon: {
