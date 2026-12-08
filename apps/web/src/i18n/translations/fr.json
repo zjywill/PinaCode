@@ -4416,12 +4416,12 @@
       "status",
       "select",
       {
-        "inProgress": "Création de fils Pina Code",
         "completed": "Fils Pina Code créés",
-        "failed": "Impossible de créer des fils Pina Code",
         "declined": "Refus de créer des fils Pina Code",
-        "stopped": "Arrêt de la création de fils Pina Code",
-        "other": "Création de fils Pina Code"
+        "failed": "Impossible de créer des fils Pina Code",
+        "inProgress": "Création de fils Pina Code",
+        "other": "Création de fils Pina Code",
+        "stopped": "Arrêt de la création de fils Pina Code"
       }
     ]
   ],
@@ -4430,12 +4430,12 @@
       "status",
       "select",
       {
-        "inProgress": "Démarrage d’un fil Pina Code",
         "completed": "Fil Pina Code démarré",
-        "failed": "Impossible de démarrer un fil Pina Code",
         "declined": "Refus de démarrer un fil Pina Code",
-        "stopped": "Arrêt du démarrage d’un fil Pina Code",
-        "other": "Démarrage d’un fil Pina Code"
+        "failed": "Impossible de démarrer un fil Pina Code",
+        "inProgress": "Démarrage d’un fil Pina Code",
+        "other": "Démarrage d’un fil Pina Code",
+        "stopped": "Arrêt du démarrage d’un fil Pina Code"
       }
     ]
   ],
@@ -4444,12 +4444,12 @@
       "status",
       "select",
       {
-        "inProgress": "Liste des fils Pina Code",
         "completed": "Fils Pina Code listés",
-        "failed": "Impossible de lister les fils Pina Code",
         "declined": "Refus de lister les fils Pina Code",
-        "stopped": "Arrêt de la liste des fils Pina Code",
-        "other": "Liste des fils Pina Code"
+        "failed": "Impossible de lister les fils Pina Code",
+        "inProgress": "Liste des fils Pina Code",
+        "other": "Liste des fils Pina Code",
+        "stopped": "Arrêt de la liste des fils Pina Code"
       }
     ]
   ],
@@ -4458,12 +4458,12 @@
       "status",
       "select",
       {
-        "inProgress": "Lecture d’un fil Pina Code",
         "completed": "Fil Pina Code lu",
-        "failed": "Impossible de lire un fil Pina Code",
         "declined": "Refus de lire un fil Pina Code",
-        "stopped": "Arrêt de la lecture d’un fil Pina Code",
-        "other": "Lecture d’un fil Pina Code"
+        "failed": "Impossible de lire un fil Pina Code",
+        "inProgress": "Lecture d’un fil Pina Code",
+        "other": "Lecture d’un fil Pina Code",
+        "stopped": "Arrêt de la lecture d’un fil Pina Code"
       }
     ]
   ],
@@ -4472,12 +4472,12 @@
       "status",
       "select",
       {
-        "inProgress": "Envoi vers un fil Pina Code",
         "completed": "Envoyé vers un fil Pina Code",
-        "failed": "Impossible d’envoyer vers un fil Pina Code",
         "declined": "Refus d’envoyer vers un fil Pina Code",
-        "stopped": "Arrêt de l’envoi vers un fil Pina Code",
-        "other": "Envoi vers un fil Pina Code"
+        "failed": "Impossible d’envoyer vers un fil Pina Code",
+        "inProgress": "Envoi vers un fil Pina Code",
+        "other": "Envoi vers un fil Pina Code",
+        "stopped": "Arrêt de l’envoi vers un fil Pina Code"
       }
     ]
   ],
@@ -4486,12 +4486,12 @@
       "status",
       "select",
       {
-        "inProgress": "Attente d’un fil Pina Code",
         "completed": "Fil Pina Code attendu",
-        "failed": "Impossible d’attendre un fil Pina Code",
         "declined": "Refus d’attendre un fil Pina Code",
-        "stopped": "Arrêt de l’attente d’un fil Pina Code",
-        "other": "Attente d’un fil Pina Code"
+        "failed": "Impossible d’attendre un fil Pina Code",
+        "inProgress": "Attente d’un fil Pina Code",
+        "other": "Attente d’un fil Pina Code",
+        "stopped": "Arrêt de l’attente d’un fil Pina Code"
       }
     ]
   ],
@@ -4528,12 +4528,12 @@
       "status",
       "select",
       {
-        "inProgress": "Interruption d’un fil Pina Code",
         "completed": "Interruption d’un fil Pina Code demandée",
-        "failed": "Impossible d’interrompre un fil Pina Code",
         "declined": "Refus d’interrompre un fil Pina Code",
-        "stopped": "Arrêt de l’interruption d’un fil Pina Code",
-        "other": "Interruption d’un fil Pina Code"
+        "failed": "Impossible d’interrompre un fil Pina Code",
+        "inProgress": "Interruption d’un fil Pina Code",
+        "other": "Interruption d’un fil Pina Code",
+        "stopped": "Arrêt de l’interruption d’un fil Pina Code"
       }
     ]
   ],
@@ -5186,12 +5186,12 @@
       "status",
       "select",
       {
-        "inProgress": "Mise à jour des métadonnées d’un fil Pina Code",
         "completed": "Métadonnées du fil Pina Code mises à jour",
-        "failed": "Impossible de mettre à jour les métadonnées d’un fil Pina Code",
         "declined": "Refus de mettre à jour les métadonnées d’un fil Pina Code",
-        "stopped": "Arrêt de la mise à jour des métadonnées d’un fil Pina Code",
-        "other": "Mise à jour des métadonnées d’un fil Pina Code"
+        "failed": "Impossible de mettre à jour les métadonnées d’un fil Pina Code",
+        "inProgress": "Mise à jour des métadonnées d’un fil Pina Code",
+        "other": "Mise à jour des métadonnées d’un fil Pina Code",
+        "stopped": "Arrêt de la mise à jour des métadonnées d’un fil Pina Code"
       }
     ]
   ],
@@ -6667,12 +6667,12 @@
     "Nouveau fil dans",
     " ",
     {
-      "t": "span",
-      "i": 1,
       "c": {
         "i": 2,
         "v": "v"
-      }
+      },
+      "i": 1,
+      "t": "span"
     }
   ],
   "dbc0288da29ce1d4": "Recherche dans les messages…",
@@ -7869,12 +7869,12 @@
     " n’est pas installé sur",
     " ",
     {
-      "t": "span",
-      "i": 2,
       "c": {
         "i": 3,
         "v": "v"
-      }
+      },
+      "i": 2,
+      "t": "span"
     },
     ", les requêtes utilisent donc ici votre propre connexion GitHub et sa limite de débit plus basse."
   ],
@@ -8316,9 +8316,9 @@
     },
     " prépare les fils en worktree avec ses propres commandes issues de ",
     {
-      "t": "code",
+      "c": "t3.json",
       "i": 2,
-      "c": "t3.json"
+      "t": "code"
     },
     ". Elles s’exécutent sur la machine de cet environnement avec vos autorisations, hors de tout bac à sable d’agent. La question vous sera reposée chaque fois que leur texte changera."
   ],
@@ -8468,9 +8468,9 @@
   "86f71ac04d41f95e": [
     "Appuyez sur un raccourci. Utilisez ",
     {
-      "t": "code",
+      "c": "Backspace",
       "i": 1,
-      "c": "Backspace"
+      "t": "code"
     },
     " pour l’effacer. Les raccourcis s’appliquent à tout l’environnement. Les projets qui utilisent la même action partagent son raccourci."
   ],
@@ -9111,12 +9111,12 @@
     "Cet agent veut utiliser les fils de tous les projets sur",
     " ",
     {
-      "t": "span",
-      "i": 1,
       "c": {
         "i": 2,
         "v": "v"
-      }
+      },
+      "i": 1,
+      "t": "span"
     },
     " ",
     "(",
@@ -9130,12 +9130,12 @@
     "Cet agent veut utiliser les fils de tous les projets sur",
     " ",
     {
-      "t": "span",
-      "i": 1,
       "c": {
         "i": 2,
         "v": "v"
-      }
+      },
+      "i": 1,
+      "t": "span"
     },
     "."
   ],
@@ -9147,9 +9147,9 @@
     },
     " ",
     {
-      "t": "span",
+      "c": "· nom défini par l’app",
       "i": 2,
-      "c": "· nom défini par l’app"
+      "t": "span"
     }
   ],
   "47d3ba1a39016131": "L’accès est accordé à",
@@ -9159,9 +9159,9 @@
       "v": "v"
     },
     {
-      "t": "span",
+      "c": [" ", "sur l’ordinateur qui a ouvert cette page"],
       "i": 2,
-      "c": [" ", "sur l’ordinateur qui a ouvert cette page"]
+      "t": "span"
     }
   ],
   "d45fa27e38818ed1": [
@@ -9170,9 +9170,9 @@
       "v": "v"
     },
     {
-      "t": "span",
+      "c": [" ", "· quiconque l’exécute obtient cet accès"],
       "i": 2,
-      "c": [" ", "· quiconque l’exécute obtient cet accès"]
+      "t": "span"
     }
   ],
   "c54cc9c75db9dc58": "N’approuvez qu’une connexion que vous venez de lancer.",
@@ -9181,9 +9181,9 @@
     "Obtenez-en un via Utiliser Pina Code dans une autre app (MCP), Paramètres → Partage et accès, ou",
     " ",
     {
-      "t": "code",
+      "c": "t3 auth pairing create",
       "i": 1,
-      "c": "t3 auth pairing create"
+      "t": "code"
     },
     " sur cette machine."
   ],
@@ -9221,12 +9221,12 @@
     "Hôte :",
     " ",
     {
-      "t": "span",
-      "i": 1,
       "c": {
         "i": 2,
         "v": "v"
-      }
+      },
+      "i": 1,
+      "t": "span"
     }
   ],
   "ff5f1c260e87ecde": "Vérifiez que le backend est joignable depuis ce navigateur, qu’il prend en charge CORS pour les clients hébergés et qu’il est servi en HTTPS si cette page est ouverte en HTTPS.",
@@ -9386,12 +9386,12 @@
     "Basculer sur",
     " ",
     {
-      "t": "code",
-      "i": 1,
       "c": {
         "i": 2,
         "v": "v"
-      }
+      },
+      "i": 1,
+      "t": "code"
     },
     " ?"
   ],
@@ -9987,8 +9987,8 @@
       "v": "v"
     },
     {
-      "t": "ArrowRightIcon",
-      "i": 3
+      "i": 3,
+      "t": "ArrowRightIcon"
     },
     {
       "i": 4,
@@ -10003,8 +10003,8 @@
       "v": "v"
     },
     {
-      "t": "ArrowRightIcon",
-      "i": 2
+      "i": 2,
+      "t": "ArrowRightIcon"
     },
     {
       "i": 3,
@@ -10140,21 +10140,21 @@
     "Saisissez un chemin relatif à",
     " ",
     {
-      "t": "code",
-      "i": 1,
       "c": {
         "i": 2,
         "v": "v"
-      }
+      },
+      "i": 1,
+      "t": "code"
     },
     "."
   ],
   "dcd203d82cc65b22": [
     "Saisissez un chemin relatif à ",
     {
-      "t": "code",
+      "c": "l’espace de travail",
       "i": 1,
-      "c": "l’espace de travail"
+      "t": "code"
     },
     "."
   ],
@@ -10357,9 +10357,9 @@
   ],
   "baec24b57be07732": [
     {
-      "t": "span",
+      "c": "Branche modifiée depuis",
       "i": 1,
-      "c": "Branche modifiée depuis"
+      "t": "span"
     },
     {
       "i": 2,
@@ -10379,8 +10379,8 @@
   "4a98174d589dc462": [
     "prochaine exécution ",
     {
-      "t": "ScheduledRelativeLabel",
-      "i": 1
+      "i": 1,
+      "t": "ScheduledRelativeLabel"
     }
   ],
   "768f1e16f55ea307": "en pause",
@@ -10901,82 +10901,82 @@
   "8fb2556815ae2a75": "Ouvrir le fil du sous-agent",
   "d75cf9ecf4f0be12": [
     {
-      "t": "span",
+      "c": "Fil « ",
       "i": 1,
-      "c": "Fil « "
+      "t": "span"
     },
     {
       "i": 2,
       "v": "v"
     },
     {
-      "t": "span",
+      "c": " » lu",
       "i": 3,
-      "c": " » lu"
+      "t": "span"
     }
   ],
   "39195783757e5b70": [
     {
-      "t": "span",
+      "c": "Impossible de lire le fil « ",
       "i": 1,
-      "c": "Impossible de lire le fil « "
+      "t": "span"
     },
     {
       "i": 2,
       "v": "v"
     },
     {
-      "t": "span",
+      "c": " »",
       "i": 3,
-      "c": " »"
+      "t": "span"
     }
   ],
   "07270db046c8f717": [
     {
-      "t": "span",
+      "c": "Refus de lire le fil « ",
       "i": 1,
-      "c": "Refus de lire le fil « "
+      "t": "span"
     },
     {
       "i": 2,
       "v": "v"
     },
     {
-      "t": "span",
+      "c": " »",
       "i": 3,
-      "c": " »"
+      "t": "span"
     }
   ],
   "79ff2f619fc1b4c2": [
     {
-      "t": "span",
+      "c": "Arrêt de la lecture du fil « ",
       "i": 1,
-      "c": "Arrêt de la lecture du fil « "
+      "t": "span"
     },
     {
       "i": 2,
       "v": "v"
     },
     {
-      "t": "span",
+      "c": " »",
       "i": 3,
-      "c": " »"
+      "t": "span"
     }
   ],
   "89934e70e0b21355": [
     {
-      "t": "span",
+      "c": "Lecture du fil « ",
       "i": 1,
-      "c": "Lecture du fil « "
+      "t": "span"
     },
     {
       "i": 2,
       "v": "v"
     },
     {
-      "t": "span",
+      "c": " »",
       "i": 3,
-      "c": " »"
+      "t": "span"
     }
   ],
   "91aadfc843c600de": "Vérifier le compte Google",
@@ -10994,8 +10994,8 @@
   "eb06160a98c4dd18": [
     "Travaille depuis ",
     {
-      "t": "WorkingTimer",
-      "i": 1
+      "i": 1,
+      "t": "WorkingTimer"
     }
   ],
   "90e4f528f3f30fc2": "Travail en cours...",
@@ -11003,8 +11003,8 @@
   "e81927b01b8b505c": [
     "Compactage depuis ",
     {
-      "t": "WorkingTimer",
-      "i": 1
+      "i": 1,
+      "t": "WorkingTimer"
     }
   ],
   "e9b38212eb281365": "Compactage…",
@@ -11028,12 +11028,12 @@
   "b5d49146d29126c6": [
     "ou exécutez",
     {
-      "t": "code",
-      "i": 1,
       "c": {
         "i": 2,
         "v": "v"
-      }
+      },
+      "i": 1,
+      "t": "code"
     }
   ],
   "46119b67f9a0235a": ["Reprise ", ["time"]],
@@ -11688,12 +11688,12 @@
     "Saisissez le mot de passe ou le code de vérification demandé par",
     " ",
     {
-      "t": "code",
-      "i": 1,
       "c": {
         "i": 2,
         "v": "v"
-      }
+      },
+      "i": 1,
+      "t": "code"
     },
     ". Pina Code transmet votre réponse au processus SSH local et la garde en mémoire pour la réutiliser avec cet hôte. Pina Code ne l’écrit pas sur le disque."
   ],
@@ -12139,24 +12139,24 @@
   "4e6e18388a5ac6da": [
     "Chemin tenté",
     {
-      "t": "code",
-      "i": 1,
       "c": {
         "i": 2,
         "v": "v"
-      }
+      },
+      "i": 1,
+      "t": "code"
     }
   ],
   "d7816034ced14c51": [
     "Dossier de l’espace de travail :",
     " ",
     {
-      "t": "code",
-      "i": 1,
       "c": {
         "i": 2,
         "v": "v"
-      }
+      },
+      "i": 1,
+      "t": "code"
     },
     ". Vérifiez le chemin du lien ou retrouvez le fichier dans Fichiers."
   ],
@@ -12632,12 +12632,12 @@
     "Code à approuver",
     " ",
     {
-      "t": "span",
-      "i": 1,
       "c": {
         "i": 2,
         "v": "v"
-      }
+      },
+      "i": 1,
+      "t": "span"
     }
   ],
   "bf753d700be48474": "Le code a expiré.",
@@ -12831,16 +12831,6 @@
   "805a3155a228be86": ["Configurer ", ["provider"]],
   "1f8486f9b5a75976": "Impossible d'enregistrer l'accès à l'utilisation",
   "76b95046237ec3d3": ["Impossible de vérifier les projets. ", ["error"]],
-  "86035892a3da1db2": [
-    [
-      "count",
-      "plural",
-      {
-        "one": ["Importer ", ["count"], " projet et ses fils"],
-        "other": ["Importer ", ["count"], " projets et leurs fils"]
-      }
-    ]
-  ],
   "c58ba8b3cb30b7ea": "Importer les projets et leurs fils",
   "acb2dde56f6e0bf1": "Masquer",
   "cd12ee95288b3b73": [
@@ -12916,9 +12906,9 @@
     "Consultez la",
     " ",
     {
-      "t": "a",
+      "c": "politique de confidentialité",
       "i": 1,
-      "c": "politique de confidentialité"
+      "t": "a"
     },
     "."
   ],
@@ -12968,12 +12958,12 @@
     "Exécutez",
     " ",
     {
-      "t": "code",
-      "i": 1,
       "c": {
         "i": 2,
         "v": "v"
-      }
+      },
+      "i": 1,
+      "t": "code"
     },
     " ",
     "dans ce terminal."
@@ -12988,18 +12978,18 @@
     ". Ouvrez un nouveau terminal pour utiliser",
     " ",
     {
-      "t": "code",
+      "c": "t3",
       "i": 2,
-      "c": "t3"
+      "t": "code"
     },
     "."
   ],
   "aa11fcec9c893353": [
     "Utilisez ",
     {
-      "t": "code",
+      "c": "t3",
       "i": 1,
-      "c": "t3"
+      "t": "code"
     },
     " depuis n’importe quel terminal. Ajoute une ligne à",
     " ",
@@ -13068,12 +13058,12 @@
   "8321ff20c739dafb": "Ce fichier ne peut pas être affiché ici",
   "b354ab9a5479dd58": [
     {
-      "t": "span",
-      "i": 1,
       "c": {
         "i": 2,
         "v": "v"
-      }
+      },
+      "i": 1,
+      "t": "span"
     },
     " ",
     "de ",
@@ -13088,12 +13078,12 @@
   "b1343b62b1b140cc": "Ce site est inaccessible",
   "931f5dd977eb31b5": [
     {
-      "t": "span",
-      "i": 1,
       "c": {
         "i": 2,
         "v": "v"
-      }
+      },
+      "i": 1,
+      "t": "span"
     },
     " : ",
     {
@@ -13366,48 +13356,48 @@
     "Copier le numéro de la",
     " ",
     {
-      "t": "Select",
-      "i": 1,
       "d": {
         "b": {
-          "mr": "MR",
           "cr": "demande de modification",
+          "mr": "MR",
           "other": "PR"
         },
         "t": "s"
-      }
+      },
+      "i": 1,
+      "t": "Select"
     }
   ],
   "b744895a9c0266ae": [
     "Rouvrir la",
     " ",
     {
-      "t": "Select",
-      "i": 1,
       "d": {
         "b": {
-          "mr": "merge request",
           "cr": "demande de modification",
+          "mr": "merge request",
           "other": "pull request"
         },
         "t": "s"
-      }
+      },
+      "i": 1,
+      "t": "Select"
     }
   ],
   "6d68e5b480f74ad2": [
     "Impossible de charger l’activité de la",
     " ",
     {
-      "t": "Select",
-      "i": 1,
       "d": {
         "b": {
-          "mr": "merge request",
           "cr": "demande de modification",
+          "mr": "merge request",
           "other": "pull request"
         },
         "t": "s"
-      }
+      },
+      "i": 1,
+      "t": "Select"
     }
   ],
   "92bb23bf0e906311": ["Cette branche n’est pas à jour par rapport à ", ["baseBranch"], "."],
@@ -13665,16 +13655,16 @@
     "Extraire cette",
     " ",
     {
-      "t": "Select",
-      "i": 1,
       "d": {
         "b": {
-          "mr": "merge request",
           "cr": "demande de modification",
+          "mr": "merge request",
           "other": "pull request"
         },
         "t": "s"
-      }
+      },
+      "i": 1,
+      "t": "Select"
     }
   ],
   "443742ebc45e90e4": "Dans un worktree séparé",
@@ -14136,9 +14126,9 @@
     },
     " ",
     {
-      "t": "span",
+      "c": "a commenté",
       "i": 2,
-      "c": "a commenté"
+      "t": "span"
     }
   ],
   "40aef797726fc7a7": ["Recherche de « ", ["query"], " » sur tous les hôtes"],
@@ -14755,16 +14745,16 @@
     "Associer la",
     " ",
     {
-      "t": "Select",
-      "i": 1,
       "d": {
         "b": {
-          "mr": "merge request",
           "cr": "demande de modification",
+          "mr": "merge request",
           "other": "pull request"
         },
         "t": "s"
-      }
+      },
+      "i": 1,
+      "t": "Select"
     },
     " ",
     "à un fil"
@@ -14835,9 +14825,9 @@
     },
     " ",
     {
-      "t": "span",
+      "c": "a fait une revue",
       "i": 2,
-      "c": "a fait une revue"
+      "t": "span"
     }
   ],
   "04ea50285b00dcdd": "Vue d’ensemble",
@@ -16026,8 +16016,8 @@
     "Connecté en tant que",
     " ",
     {
-      "t": "RedactedSensitiveText",
-      "i": 1
+      "i": 1,
+      "t": "RedactedSensitiveText"
     },
     "."
   ],
@@ -16047,12 +16037,12 @@
     "En attente d’approbation ·",
     " ",
     {
-      "t": "span",
-      "i": 1,
       "c": {
         "i": 2,
         "v": "v"
-      }
+      },
+      "i": 1,
+      "t": "span"
     }
   ],
   "03bb02ededb84783": [
@@ -16497,12 +16487,12 @@
     "Vérifié il y a",
     " ",
     {
-      "t": "span",
-      "i": 1,
       "c": {
         "i": 2,
         "v": "v"
-      }
+      },
+      "i": 1,
+      "t": "span"
     }
   ],
   "42765186ac32bfb7": "Ouvrir le dossier des journaux",
@@ -16950,16 +16940,16 @@
     "Ouvrez des simulateurs et des émulateurs dans le panneau Appareils. Hub :",
     " ",
     {
-      "t": "DeviceToolVersions",
-      "i": 1
+      "i": 1,
+      "t": "DeviceToolVersions"
     }
   ],
   "151f86b6dcd56244": [
     "Les nouvelles sessions d’agent peuvent ouvrir et piloter ces appareils. agent-device :",
     " ",
     {
-      "t": "DeviceToolVersions",
-      "i": 1
+      "i": 1,
+      "t": "DeviceToolVersions"
     }
   ],
   "093c68324c1b1280": "Ajouter un profil",
@@ -17170,9 +17160,9 @@
     "Les invités peuvent suivre un fil et vous envoyer des messages à approuver. Un tunnel Pina Connect doit déjà être configuré. Gérez l’accès dans",
     " ",
     {
-      "t": "Link",
+      "c": "Partage et accès",
       "i": 1,
-      "c": "Partage et accès"
+      "t": "Link"
     },
     ". La désactivation ferme tous les liens invités."
   ],
@@ -17180,9 +17170,9 @@
     "Permet aux agents d’ici de travailler sur vos autres machines, et aux leurs de travailler ici. Activez l’option sur chaque machine, puis associez-les dans",
     " ",
     {
-      "t": "Link",
+      "c": "Connexions",
       "i": 1,
-      "c": "Connexions"
+      "t": "Link"
     },
     ". Tant qu’elle est désactivée, rien de nouveau ne démarre via une association ; les tâches en cours se terminent."
   ],
@@ -17190,18 +17180,18 @@
     "Permet au panneau Appareils de louer des simulateurs et des émulateurs depuis votre propre pool",
     " ",
     {
-      "t": "a",
+      "c": "Simlock",
       "i": 1,
-      "c": "Simlock"
+      "t": "a"
     },
     ",",
     " ",
     "ajouté dans",
     " ",
     {
-      "t": "Link",
+      "c": "Appareils",
       "i": 2,
-      "c": "Appareils"
+      "t": "Link"
     },
     ". Une version alpha susceptible de changer ou de casser. Pina Code n’installe jamais Simlock."
   ],
@@ -17383,9 +17373,9 @@
   "51084dc8b78ed141": [
     "Écrivez ",
     {
-      "t": "code",
+      "c": "${NAME}",
       "i": 1,
-      "c": "${NAME}"
+      "t": "code"
     },
     " pour lire une valeur dans les variables de l’environnement au lieu de l’enregistrer ici."
   ],
@@ -17456,9 +17446,9 @@
     " dans Pina Code.",
     " ",
     {
-      "t": "a",
+      "c": "En savoir plus",
       "i": 2,
-      "c": "En savoir plus"
+      "t": "a"
     }
   ],
   "e9dd1aeb039905f4": "Alertes système quand un fil se termine, échoue ou attend une réponse ou une approbation. S’applique à cet appareil tant que Pina Code est ouvert.",
@@ -17687,9 +17677,9 @@
   "f206891e124c77b0": [
     "Le ",
     {
-      "t": "code",
+      "c": "t3.json",
       "i": 1,
-      "c": "t3.json"
+      "t": "code"
     },
     " de ce projet prépare les fils en worktree avec ses propres commandes. Elles s’exécutent sur la machine de cet environnement avec vos autorisations, et uniquement telles qu’approuvées ici : une commande dont le texte change doit être approuvée de nouveau."
   ],
@@ -17748,8 +17738,8 @@
     "Connecté en tant que",
     " ",
     {
-      "t": "RedactedSensitiveText",
-      "i": 1
+      "i": 1,
+      "t": "RedactedSensitiveText"
     }
   ],
   "f507d41f66760d83": "Valeur par défaut du fournisseur",
@@ -17761,12 +17751,12 @@
     "Saisissez le code",
     " ",
     {
-      "t": "code",
-      "i": 1,
       "c": {
         "i": 2,
         "v": "v"
-      }
+      },
+      "i": 1,
+      "t": "code"
     },
     " ",
     "dans votre navigateur."
@@ -17834,12 +17824,12 @@
     "Cette instance utilise",
     " ",
     {
-      "t": "code",
-      "i": 1,
       "c": {
         "i": 2,
         "v": "v"
-      }
+      },
+      "i": 1,
+      "t": "code"
     },
     ", qui n’est pas disponible dans cette version. Sa configuration est conservée."
   ],
@@ -18348,24 +18338,24 @@
     "Mis à jour il y a",
     " ",
     {
-      "t": "span",
-      "i": 1,
       "c": {
         "i": 2,
         "v": "v"
-      }
+      },
+      "i": 1,
+      "t": "span"
     }
   ],
   "1bccddb2dd8150c9": [
     "Mis à jour",
     " ",
     {
-      "t": "span",
-      "i": 1,
       "c": {
         "i": 2,
         "v": "v"
-      }
+      },
+      "i": 1,
+      "t": "span"
     }
   ],
   "33822b085993c953": "CPU moyen",
@@ -18401,9 +18391,9 @@
   "ebd63e7a302c5790": [
     "Identité : ",
     {
-      "t": "span",
+      "c": "PID + heure de démarrage",
       "i": 1,
-      "c": "PID + heure de démarrage"
+      "t": "span"
     }
   ],
   "e3f32bcf2e8f7f4e": "Octets logiques par opération",
@@ -18613,8 +18603,8 @@
   "8273d53bd6a6f665": [
     "Prochaine exécution ",
     {
-      "t": "ScheduledRelativeLabel",
-      "i": 1
+      "i": 1,
+      "t": "ScheduledRelativeLabel"
     }
   ],
   "f2a687289f3b3c81": "Livraisons",
@@ -19073,160 +19063,160 @@
   "3a062e698b951ddc": "Projet indisponible",
   "4621c679ba854397": [
     {
-      "t": "span",
-      "i": 1,
       "c": [
         {
-          "t": "span",
+          "c": "Paramètres appliqués à",
           "i": 2,
-          "c": "Paramètres appliqués à"
+          "t": "span"
         },
         {
           "i": 3,
           "v": "v"
         }
-      ]
+      ],
+      "i": 1,
+      "t": "span"
     },
     {
-      "t": "span",
-      "i": 4,
       "c": [
         {
-          "t": "span",
+          "c": "sur",
           "i": 5,
-          "c": "sur"
+          "t": "span"
         },
         {
           "i": 6,
           "v": "v"
         }
-      ]
+      ],
+      "i": 4,
+      "t": "span"
     },
     {
-      "t": "span",
-      "i": 7,
       "c": [
         {
-          "t": "span",
+          "c": "dans",
           "i": 8,
-          "c": "dans"
+          "t": "span"
         },
         {
           "i": 9,
           "v": "v"
         }
-      ]
+      ],
+      "i": 7,
+      "t": "span"
     }
   ],
   "351f6930c132a3fc": [
     {
-      "t": "span",
-      "i": 1,
       "c": [
         {
-          "t": "span",
+          "c": "Paramètres appliqués à",
           "i": 2,
-          "c": "Paramètres appliqués à"
+          "t": "span"
         },
         {
           "i": 3,
           "v": "v"
         }
-      ]
+      ],
+      "i": 1,
+      "t": "span"
     },
     {
-      "t": "span",
-      "i": 4,
       "c": [
         {
-          "t": "span",
+          "c": "sur",
           "i": 5,
-          "c": "sur"
+          "t": "span"
         },
         {
           "i": 6,
           "v": "v"
         }
-      ]
+      ],
+      "i": 4,
+      "t": "span"
     }
   ],
   "c67257a88f8de917": [
     {
-      "t": "span",
-      "i": 1,
       "c": [
         {
-          "t": "span",
+          "c": "Paramètres appliqués à",
           "i": 2,
-          "c": "Paramètres appliqués à"
+          "t": "span"
         },
         {
           "i": 3,
           "v": "v"
         }
-      ]
+      ],
+      "i": 1,
+      "t": "span"
     },
     {
-      "t": "span",
-      "i": 4,
       "c": [
         {
-          "t": "span",
+          "c": "sur",
           "i": 5,
-          "c": "sur"
+          "t": "span"
         },
         {
           "i": 6,
           "v": "v"
         }
-      ]
+      ],
+      "i": 4,
+      "t": "span"
     },
     {
-      "t": "span",
-      "i": 7,
       "c": [
         {
-          "t": "span",
+          "c": "dans",
           "i": 8,
-          "c": "dans"
+          "t": "span"
         },
         {
           "i": 9,
           "v": "v"
         }
-      ]
+      ],
+      "i": 7,
+      "t": "span"
     }
   ],
   "f657b90c8abb7649": [
     {
-      "t": "span",
-      "i": 1,
       "c": [
         {
-          "t": "span",
+          "c": "Paramètres appliqués à",
           "i": 2,
-          "c": "Paramètres appliqués à"
+          "t": "span"
         },
         {
           "i": 3,
           "v": "v"
         }
-      ]
+      ],
+      "i": 1,
+      "t": "span"
     },
     {
-      "t": "span",
-      "i": 4,
       "c": [
         {
-          "t": "span",
+          "c": "sur",
           "i": 5,
-          "c": "sur"
+          "t": "span"
         },
         {
           "i": 6,
           "v": "v"
         }
-      ]
+      ],
+      "i": 4,
+      "t": "span"
     }
   ],
   "a8c2b705bbb43a80": "Aucun résultat trouvé.",
@@ -19312,23 +19302,23 @@
     "Loue, pilote et diffuse les appareils. Créez-en un par environnement avec",
     " ",
     {
-      "t": "code",
+      "c": "simlock --gateway token create --role agent",
       "i": 1,
-      "c": "simlock --gateway token create --role agent"
+      "t": "code"
     },
     ", ou laissez vide pour l’ajouter plus tard. Un jeton vide utilise la variable",
     " ",
     {
-      "t": "code",
+      "c": "AGENT_DEVICE_DAEMON_AUTH_TOKEN",
       "i": 2,
-      "c": "AGENT_DEVICE_DAEMON_AUTH_TOKEN"
+      "t": "code"
     },
     " de la machine quand sa variable",
     " ",
     {
-      "t": "code",
+      "c": "AGENT_DEVICE_DAEMON_BASE_URL",
       "i": 3,
-      "c": "AGENT_DEVICE_DAEMON_BASE_URL"
+      "t": "code"
     },
     " pointe vers cette passerelle."
   ],
@@ -19336,23 +19326,23 @@
     "Loue, pilote et diffuse les appareils. Créez-en un avec",
     " ",
     {
-      "t": "code",
+      "c": "simlock --gateway token create --role agent",
       "i": 1,
-      "c": "simlock --gateway token create --role agent"
+      "t": "code"
     },
     ", ou laissez vide pour l’ajouter plus tard. Un jeton vide utilise la variable",
     " ",
     {
-      "t": "code",
+      "c": "AGENT_DEVICE_DAEMON_AUTH_TOKEN",
       "i": 2,
-      "c": "AGENT_DEVICE_DAEMON_AUTH_TOKEN"
+      "t": "code"
     },
     " de la machine quand sa variable",
     " ",
     {
-      "t": "code",
+      "c": "AGENT_DEVICE_DAEMON_BASE_URL",
       "i": 3,
-      "c": "AGENT_DEVICE_DAEMON_BASE_URL"
+      "t": "code"
     },
     " pointe vers cette passerelle."
   ],
@@ -19419,9 +19409,9 @@
   "b8366d1d16d38d54": [
     "Whoosh ",
     {
-      "t": "span",
+      "c": "(par défaut)",
       "i": 1,
-      "c": "(par défaut)"
+      "t": "span"
     }
   ],
   "86c2717cb88828fa": "Toujours impossible de vérifier l’accès. Consultez Avancé pour obtenir de l’aide.",
@@ -19549,12 +19539,12 @@
     "Connectez-vous avec",
     " ",
     {
-      "t": "code",
-      "i": 1,
       "c": {
         "i": 2,
         "v": "v"
-      }
+      },
+      "i": 1,
+      "t": "code"
     },
     " ",
     "sur l’hôte du serveur, puis relancez l’analyse pour choisir les comptes ici."
@@ -19563,12 +19553,12 @@
     "Choisissez l’identifiant",
     " ",
     {
-      "t": "code",
-      "i": 1,
       "c": {
         "i": 2,
         "v": "v"
-      }
+      },
+      "i": 1,
+      "t": "code"
     },
     " ",
     "utilisé par chaque hôte ",
@@ -19587,8 +19577,8 @@
     },
     " actif (",
     {
-      "t": "RedactedLogin",
-      "i": 2
+      "i": 2,
+      "t": "RedactedLogin"
     },
     ")"
   ],
@@ -19612,31 +19602,29 @@
   "6e72b298ef439944": "Utiliser l’identifiant actif",
   "5698a24295f0b108": [
     {
-      "t": "RedactedLogin",
-      "i": 1
+      "i": 1,
+      "t": "RedactedLogin"
     },
     " ",
     {
-      "t": "span",
-      "i": 2,
       "c": [
         "ne peut pas être utilisé : ",
         {
           "i": 3,
           "v": "v"
         }
-      ]
+      ],
+      "i": 2,
+      "t": "span"
     }
   ],
   "2eebd695249c75c9": [
     {
-      "t": "RedactedLogin",
-      "i": 1
+      "i": 1,
+      "t": "RedactedLogin"
     },
     " ",
     {
-      "t": "span",
-      "i": 2,
       "c": [
         "ne peut pas être utilisé : ",
         {
@@ -19644,7 +19632,9 @@
           "v": "v"
         },
         " signale cet identifiant comme non valide."
-      ]
+      ],
+      "i": 2,
+      "t": "span"
     }
   ],
   "745025392ac984d3": [
@@ -19667,8 +19657,8 @@
   "c97e21dd6897fa79": [
     "Connecté en tant que ",
     {
-      "t": "RedactedSensitiveText",
-      "i": 1
+      "i": 1,
+      "t": "RedactedSensitiveText"
     }
   ],
   "a9d6996c73500a5c": "Copier le code et ouvrir GitHub",
@@ -19732,12 +19722,12 @@
     " n’est pas authentifié sur ce serveur. Connectez-vous ou configurez des identifiants avec l’outil",
     " ",
     {
-      "t": "code",
-      "i": 2,
       "c": {
         "i": 3,
         "v": "v"
-      }
+      },
+      "i": 2,
+      "t": "code"
     },
     " ",
     "sur l’hôte du serveur pour activer les fonctionnalités de demande de modification."
@@ -19775,23 +19765,23 @@
     "Un jeton enregistré ici est utilisé avant",
     " ",
     {
-      "t": "code",
-      "i": 1,
       "c": {
         "i": 2,
         "v": "v"
-      }
+      },
+      "i": 1,
+      "t": "code"
     },
     " ",
     "et l’identifiant",
     " ",
     {
-      "t": "code",
-      "i": 3,
       "c": {
         "i": 4,
         "v": "v"
-      }
+      },
+      "i": 3,
+      "t": "code"
     },
     ", ",
     "donc ",
@@ -19859,12 +19849,12 @@
     " :",
     " ",
     {
-      "t": "strong",
-      "i": 2,
       "c": {
         "i": 3,
         "v": "v"
-      }
+      },
+      "i": 2,
+      "t": "strong"
     },
     " ",
     "(",
@@ -19887,15 +19877,15 @@
     "Vitesse :",
     " ",
     {
-      "t": "strong",
-      "i": 1,
       "c": [
         {
           "i": 2,
           "v": "v"
         },
         " s"
-      ]
+      ],
+      "i": 1,
+      "t": "strong"
     },
     " ",
     "/ 30 s"
@@ -20044,24 +20034,24 @@
     " depuis",
     " ",
     {
-      "t": "code",
-      "i": 2,
       "c": {
         "i": 3,
         "v": "v"
-      }
+      },
+      "i": 2,
+      "t": "code"
     }
   ],
   "8fb3727695864f33": [
     "Exécution : désactivée depuis",
     " ",
     {
-      "t": "code",
-      "i": 1,
       "c": {
         "i": 2,
         "v": "v"
-      }
+      },
+      "i": 1,
+      "t": "code"
     }
   ],
   "97585565390197f6": "Abandonner",
@@ -21430,12 +21420,12 @@
     "Serveurs vers",
     " ",
     {
-      "t": "span",
-      "i": 1,
       "c": {
         "i": 2,
         "v": "v"
-      }
+      },
+      "i": 1,
+      "t": "span"
     }
   ],
   "3d9a2f6b9c114039": "Fournisseurs",
@@ -21785,8 +21775,6 @@
   "a00e74aaa421c524": "restant",
   "79dc57b3b1a40f91": [
     {
-      "t": "span",
-      "i": 1,
       "c": [
         "↻ +",
         {
@@ -21794,7 +21782,9 @@
           "v": "v"
         },
         "%"
-      ]
+      ],
+      "i": 1,
+      "t": "span"
     },
     " ",
     "dans ",
@@ -21829,12 +21819,12 @@
     "Premium",
     " ",
     {
-      "t": "span",
-      "i": 1,
       "c": {
         "i": 2,
         "v": "v"
-      }
+      },
+      "i": 1,
+      "t": "span"
     }
   ],
   "982fab1ffc4881b4": [["label"], " (", ["shortcut"], ")"],
@@ -22059,12 +22049,12 @@
     "Chaque fichier de",
     " ",
     {
-      "t": "code",
-      "i": 1,
       "c": {
         "i": 2,
         "v": "v"
-      }
+      },
+      "i": 1,
+      "t": "code"
     },
     " ",
     "définit des workflows. Toute modification est prise en compte sans redémarrage."
@@ -22102,8 +22092,8 @@
       "count",
       "plural",
       {
-        "one": [["count"], " exécution"],
         "many": [["count"], " exécutions"],
+        "one": [["count"], " exécution"],
         "other": [["count"], " exécutions"]
       }
     ]
@@ -22130,8 +22120,8 @@
       "count",
       "plural",
       {
-        "one": [["count"], " autre attend hors de ce filtre."],
         "many": [["count"], " autres attendent hors de ce filtre."],
+        "one": [["count"], " autre attend hors de ce filtre."],
         "other": [["count"], " autres attendent hors de ce filtre."]
       }
     ]
@@ -22139,9 +22129,9 @@
   "ca238566fb4e2e4a": "Raccourcis clavier",
   "cae5c3205c01d062": [
     {
-      "t": "span",
+      "c": "Un fichier de workflow présente un problème.",
       "i": 1,
-      "c": "Un fichier de workflow présente un problème."
+      "t": "span"
     },
     " ",
     "La dernière version valide continue de s’exécuter."
@@ -22151,9 +22141,9 @@
     "Cet environnement n’a aucune exécution avec ce lien.",
     " ",
     {
-      "t": "button",
+      "c": "Retour aux exécutions",
       "i": 1,
-      "c": "Retour aux exécutions"
+      "t": "button"
     }
   ],
   "7934a79b6cf5cf3e": "Retour à la liste",
@@ -22161,16 +22151,16 @@
     "Un workflow réunit agents, code, planifications et questions qui vous sont posées en une seule exécution qui survit aux redémarrages. Écrivez-en un dans",
     " ",
     {
-      "t": "button",
+      "c": "Définitions",
       "i": 1,
-      "c": "Définitions"
+      "t": "button"
     },
     ", ou demandez-le à un agent.",
     " ",
     {
-      "t": "a",
+      "c": "Lire le guide",
       "i": 2,
-      "c": "Lire le guide"
+      "t": "a"
     }
   ],
   "4af0894e3bf41cce": "Chargement de l'exécution…",
@@ -22354,12 +22344,12 @@
     " a répondu",
     " ",
     {
-      "t": "span",
-      "i": 2,
       "c": {
         "i": 3,
         "v": "v"
-      }
+      },
+      "i": 2,
+      "t": "span"
     },
     "."
   ],
@@ -22371,12 +22361,12 @@
     " a répondu",
     " ",
     {
-      "t": "span",
-      "i": 2,
       "c": {
         "i": 3,
         "v": "v"
-      }
+      },
+      "i": 2,
+      "t": "span"
     },
     ": ",
     {
@@ -22388,12 +22378,12 @@
     "Vous avez répondu",
     " ",
     {
-      "t": "span",
-      "i": 1,
       "c": {
         "i": 2,
         "v": "v"
-      }
+      },
+      "i": 1,
+      "t": "span"
     },
     "."
   ],
@@ -22401,12 +22391,12 @@
     "Vous avez répondu",
     " ",
     {
-      "t": "span",
-      "i": 1,
       "c": {
         "i": 2,
         "v": "v"
-      }
+      },
+      "i": 1,
+      "t": "span"
     },
     " : ",
     {
@@ -22472,9 +22462,9 @@
     "Activez-les pour ce serveur dans",
     " ",
     {
-      "t": "Link",
+      "c": "Paramètres → Labs",
       "i": 1,
-      "c": "Paramètres → Labs"
+      "t": "Link"
     },
     "."
   ],
@@ -22563,12 +22553,12 @@
     " de",
     " ",
     {
-      "t": "span",
-      "i": 1,
       "c": {
         "i": 2,
         "v": "v"
-      }
+      },
+      "i": 1,
+      "t": "span"
     },
     " ne sont pas dans le diff chargé."
   ],
@@ -22642,5 +22632,19 @@
   "8a7fde7c3ead39fc": "Guide de revue prêt",
   "6d7f7e9d1c304fbf": "Échec du guide de revue",
   "3c0251c48f1b09b1": "Ouvrir le guide",
-  "f105ebba00bd4f07": "Impossible de démarrer un guide de revue"
+  "f105ebba00bd4f07": "Impossible de démarrer un guide de revue",
+  "b6b373dd217d8ca9": "Demander en discussion annexe",
+  "00599d4c3d46849e": "Rechercher dans le fichier",
+  "9af3044441db5f02": [
+    [
+      "count",
+      "plural",
+      {
+        "one": ["Importer ", ["count"], " projet et ses fils"],
+        "other": ["Importer ", ["count"], " projets et leurs fils"]
+      }
+    ]
+  ],
+  "9cbfb8fc9be6b579": ["Suivi des demandes de fusion ", ["references"]],
+  "8aa9ad39cfb09049": "Le relais limite les mises à jour d'activité de l'agent provenant de cet environnement."
 }

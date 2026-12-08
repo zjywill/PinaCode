@@ -2933,6 +2933,7 @@
     ["reason"],
     ")."
   ],
+  "8aa9ad39cfb09049": "Reläet begränsar uppdateringar av agentaktivitet från den här miljön.",
   "60b223a4ed49fb07": "Datorns nyckel har ändrats. Uppdatera och jämför koden igen.",
   "93cd1976850fed52": ["Relay avvisade datorbegäran (", ["reason"], ")."],
   "2bd26446508bc312": "Den här datorbegäran finns inte längre.",
@@ -3495,6 +3496,7 @@
     ]
   ],
   "e9f7bbee69f6ff6b": [["items"], " och ", ["last"]],
+  "9cbfb8fc9be6b579": ["Bevakar pull requests ", ["references"]],
   "6c9cb181dee397d3": ["Väntar · ", ["label"]],
   "d6e16bc660376879": ["Kör · ", ["label"]],
   "82aeb2358dc16045": ["Väntar på ", ["groups"]],
@@ -4358,12 +4360,12 @@
       "status",
       "select",
       {
-        "inProgress": "Skapar Pina Code-trådar",
         "completed": "Skapade Pina Code-trådar",
-        "failed": "Kunde inte skapa Pina Code-trådar",
         "declined": "Avböjde att skapa Pina Code-trådar",
-        "stopped": "Slutade skapa Pina Code-trådar",
-        "other": "Skapar Pina Code-trådar"
+        "failed": "Kunde inte skapa Pina Code-trådar",
+        "inProgress": "Skapar Pina Code-trådar",
+        "other": "Skapar Pina Code-trådar",
+        "stopped": "Slutade skapa Pina Code-trådar"
       }
     ]
   ],
@@ -4372,12 +4374,12 @@
       "status",
       "select",
       {
-        "inProgress": "Startar en Pina Code-tråd",
         "completed": "Startade en Pina Code-tråd",
-        "failed": "Kunde inte starta en Pina Code-tråd",
         "declined": "Avböjde att starta en Pina Code-tråd",
-        "stopped": "Slutade starta en Pina Code-tråd",
-        "other": "Startar en Pina Code-tråd"
+        "failed": "Kunde inte starta en Pina Code-tråd",
+        "inProgress": "Startar en Pina Code-tråd",
+        "other": "Startar en Pina Code-tråd",
+        "stopped": "Slutade starta en Pina Code-tråd"
       }
     ]
   ],
@@ -4386,12 +4388,12 @@
       "status",
       "select",
       {
-        "inProgress": "Listar Pina Code-trådar",
         "completed": "Listade Pina Code-trådar",
-        "failed": "Kunde inte lista Pina Code-trådar",
         "declined": "Avböjde att lista Pina Code-trådar",
-        "stopped": "Slutade lista Pina Code-trådar",
-        "other": "Listar Pina Code-trådar"
+        "failed": "Kunde inte lista Pina Code-trådar",
+        "inProgress": "Listar Pina Code-trådar",
+        "other": "Listar Pina Code-trådar",
+        "stopped": "Slutade lista Pina Code-trådar"
       }
     ]
   ],
@@ -4400,12 +4402,12 @@
       "status",
       "select",
       {
-        "inProgress": "Läser en Pina Code-tråd",
         "completed": "Läste en Pina Code-tråd",
-        "failed": "Kunde inte läsa en Pina Code-tråd",
         "declined": "Avböjde att läsa en Pina Code-tråd",
-        "stopped": "Slutade läsa en Pina Code-tråd",
-        "other": "Läser en Pina Code-tråd"
+        "failed": "Kunde inte läsa en Pina Code-tråd",
+        "inProgress": "Läser en Pina Code-tråd",
+        "other": "Läser en Pina Code-tråd",
+        "stopped": "Slutade läsa en Pina Code-tråd"
       }
     ]
   ],
@@ -4414,12 +4416,12 @@
       "status",
       "select",
       {
-        "inProgress": "Skickar till en Pina Code-tråd",
         "completed": "Skickade till en Pina Code-tråd",
-        "failed": "Kunde inte skicka till en Pina Code-tråd",
         "declined": "Avböjde att skicka till en Pina Code-tråd",
-        "stopped": "Slutade skicka till en Pina Code-tråd",
-        "other": "Skickar till en Pina Code-tråd"
+        "failed": "Kunde inte skicka till en Pina Code-tråd",
+        "inProgress": "Skickar till en Pina Code-tråd",
+        "other": "Skickar till en Pina Code-tråd",
+        "stopped": "Slutade skicka till en Pina Code-tråd"
       }
     ]
   ],
@@ -4428,12 +4430,12 @@
       "status",
       "select",
       {
-        "inProgress": "Väntar på en Pina Code-tråd",
         "completed": "Väntade på en Pina Code-tråd",
-        "failed": "Kunde inte vänta på en Pina Code-tråd",
         "declined": "Avböjde att vänta på en Pina Code-tråd",
-        "stopped": "Slutade vänta på en Pina Code-tråd",
-        "other": "Väntar på en Pina Code-tråd"
+        "failed": "Kunde inte vänta på en Pina Code-tråd",
+        "inProgress": "Väntar på en Pina Code-tråd",
+        "other": "Väntar på en Pina Code-tråd",
+        "stopped": "Slutade vänta på en Pina Code-tråd"
       }
     ]
   ],
@@ -4470,12 +4472,12 @@
       "status",
       "select",
       {
-        "inProgress": "Avbryter en Pina Code-tråd",
         "completed": "Begärde avbrott av en Pina Code-tråd",
-        "failed": "Kunde inte avbryta en Pina Code-tråd",
         "declined": "Avböjde att avbryta en Pina Code-tråd",
-        "stopped": "Slutade försöka avbryta en Pina Code-tråd",
-        "other": "Avbryter en Pina Code-tråd"
+        "failed": "Kunde inte avbryta en Pina Code-tråd",
+        "inProgress": "Avbryter en Pina Code-tråd",
+        "other": "Avbryter en Pina Code-tråd",
+        "stopped": "Slutade försöka avbryta en Pina Code-tråd"
       }
     ]
   ],
@@ -5128,12 +5130,12 @@
       "status",
       "select",
       {
-        "inProgress": "Uppdaterar Pina Code-trådens metadata",
         "completed": "Uppdaterade Pina Code-trådens metadata",
-        "failed": "Kunde inte uppdatera Pina Code-trådens metadata",
         "declined": "Avböjde att uppdatera Pina Code-trådens metadata",
-        "stopped": "Slutade uppdatera Pina Code-trådens metadata",
-        "other": "Uppdaterar Pina Code-trådens metadata"
+        "failed": "Kunde inte uppdatera Pina Code-trådens metadata",
+        "inProgress": "Uppdaterar Pina Code-trådens metadata",
+        "other": "Uppdaterar Pina Code-trådens metadata",
+        "stopped": "Slutade uppdatera Pina Code-trådens metadata"
       }
     ]
   ],
@@ -6095,6 +6097,8 @@
   "dc7e5a6180d4c3c2": ["Kunde inte läsa '", ["name"], "'."],
   "272eb179bb3070e5": "Bildbiblioteket är inte tillgängligt just nu.",
   "a8f24103897e078c": ["Du kan bifoga upp till ", ["max"], " bilagor per meddelande."],
+  "b3e9819921187846": "Det gick inte att öppna kameran.",
+  "9d66c6d090b00f0d": "Kameraåtkomst nekades för den här appen. Öppna Inställningar för att aktivera den.",
   "669bcd01847bdf30": "Kunde inte öppna bildbiblioteket.",
   "ae8491fba28c9fc7": "Videobilagor är inte tillgängliga här.",
   "7e6a42242727cb0a": ["Filtypen stöds inte för '", ["name"], "'."],
@@ -6917,21 +6921,21 @@
   ],
   "50a3f1ad686cf15d": "Följ och styr webbläsarflikar som är öppna i den här tråden",
   "d600a23042aca16a": {
-    "t": "Select",
-    "i": 1,
     "d": {
       "b": {
-        "singular": "En flik öppen",
         "other": [
           {
             "i": 2,
             "v": "v"
           },
           " flikar öppna"
-        ]
+        ],
+        "singular": "En flik öppen"
       },
       "t": "s"
-    }
+    },
+    "i": 1,
+    "t": "Select"
   },
   "d3525873a1d4f72a": "Ny flik",
   "cecfa113874fcc15": "Tillgänglig · Reläet online",
@@ -7048,7 +7052,6 @@
   "ce40c21be0818962": "Kopierar spårnings-id:t",
   "c084c4ddc415080e": ["Kopiera spårnings-id ", ["traceId"]],
   "8250168b4848d840": "Kameraåtkomst krävs",
-  "9d66c6d090b00f0d": "Kameraåtkomst nekades för den här appen. Öppna Inställningar för att aktivera den.",
   "82d9625338708d43": "Öppna Inställningar",
   "01b45ad6a6f25940": "Ogiltig QR-kod",
   "67fd501fd7aa6a46": "Den skannade QR-koden kändes inte igen.",
@@ -7152,9 +7155,9 @@
   "28494052dfb4647a": [
     "Tryck på ",
     {
-      "t": "Text",
+      "c": "+",
       "i": 1,
-      "c": "+"
+      "t": "Text"
     },
     " för att lägga till en."
   ],
@@ -7228,21 +7231,21 @@
   ],
   "67f0f24add51966c": "Följ och styr enheter som är öppna i den här tråden",
   "de3efe0728808a78": {
-    "t": "Select",
-    "i": 1,
     "d": {
       "b": {
-        "singular": "En enhet öppen",
         "other": [
           {
             "i": 2,
             "v": "v"
           },
           " enheter öppna"
-        ]
+        ],
+        "singular": "En enhet öppen"
       },
       "t": "s"
-    }
+    },
+    "i": 1,
+    "t": "Select"
   },
   "16f7045d6e848fd9": "Krascher vid start",
   "464403aea87c6189": "Kraschloggen är inte tillgänglig",
@@ -7391,8 +7394,6 @@
       "v": "v"
     },
     {
-      "t": "Text",
-      "i": 2,
       "c": [
         " ",
         "av ",
@@ -7400,7 +7401,9 @@
           "i": 3,
           "v": "v"
         }
-      ]
+      ],
+      "i": 2,
+      "t": "Text"
     }
   ],
   "e37a0d0f47315ac9": [
@@ -7480,6 +7483,39 @@
   "b80b9f86f2172c46": "Alla projekt",
   "52df2c66071357de": "Filtrera trådar efter projekt",
   "e0b74d6b4e32d3af": "Återställ trådfilter",
+  "48be2e3b88eaa9d1": "Markera",
+  "80573729671bc914": "Avbryt markering",
+  "eef86042b35e9374": "Markera trådar",
+  "2e7823c3a1ea0564": [
+    [
+      "count",
+      "plural",
+      {
+        "one": ["Markerade ", ["count"], " tråd som klar"],
+        "other": ["Markerade ", ["count"], " trådar som klara"]
+      }
+    ]
+  ],
+  "665b0fefb5dad10b": [
+    [
+      "count",
+      "plural",
+      {
+        "one": ["Snoozade ", ["count"], " tråd"],
+        "other": ["Snoozade ", ["count"], " trådar"]
+      }
+    ]
+  ],
+  "30592e2c1fb19357": [
+    [
+      "count",
+      "plural",
+      {
+        "one": ["Lossade ", ["count"], " tråd"],
+        "other": ["Lossade ", ["count"], " trådar"]
+      }
+    ]
+  ],
   "b4ccae094c938f64": "Klar tråd",
   "a8fc51f0b2663813": "Snoozad tråd",
   "01d4c303ea0528cd": "Lossad tråd",
@@ -7514,9 +7550,9 @@
   "c81f48a1488d2e78": "Ta bort tråden?",
   "64030fb4a166c441": ["”", ["title"], "” tas bort permanent, inklusive dess terminalhistorik."],
   "b380e2b9067dce82": "Ta bort",
+  "d1d4186f433d5161": "Kunde inte återställa snoozen",
   "62665fcc9d0035d5": "Kunde inte ångra lossningen",
   "462b43405ff77a6b": "Kunde inte ångra markeringen som klar",
-  "d1d4186f433d5161": "Kunde inte återställa snoozen",
   "94a3b12ed12fc440": "Tråden kunde inte snoozas.",
   "094a9abda77d1989": "Kunde inte ångra trådåtgärden",
   "1afc6188772d29dd": "Kunde inte snooza tråden",
@@ -7545,6 +7581,128 @@
   "97be0bc26acbaf9b": "Kunde inte flytta tråden",
   "81e765a9d8205e0d": "Miljöns server stöder inte omordning av de här trådarna. Uppdatera servern för att ordna dem.",
   "a43197fc01c3931b": "Tråden kunde inte flyttas.",
+  "f47d10ffa0b3695e": [
+    [
+      "count",
+      "plural",
+      {
+        "one": ["Kunde inte markera ", ["count"], " tråd som klar"],
+        "other": ["Kunde inte markera ", ["count"], " trådar som klara"]
+      }
+    ]
+  ],
+  "039627a71a320b43": [
+    [
+      "count",
+      "plural",
+      {
+        "one": ["Kunde inte markera ", ["count"], " tråd som ej klar"],
+        "other": ["Kunde inte markera ", ["count"], " trådar som ej klara"]
+      }
+    ]
+  ],
+  "0d201fedf15c35be": [
+    [
+      "count",
+      "plural",
+      {
+        "one": ["Kunde inte snooza ", ["count"], " tråd"],
+        "other": ["Kunde inte snooza ", ["count"], " trådar"]
+      }
+    ]
+  ],
+  "767a48d6d8f93ee5": [
+    [
+      "count",
+      "plural",
+      {
+        "one": ["Kunde inte väcka ", ["count"], " tråd"],
+        "other": ["Kunde inte väcka ", ["count"], " trådar"]
+      }
+    ]
+  ],
+  "589c51f650ba0b4d": [
+    [
+      "count",
+      "plural",
+      {
+        "one": ["Kunde inte fästa ", ["count"], " tråd"],
+        "other": ["Kunde inte fästa ", ["count"], " trådar"]
+      }
+    ]
+  ],
+  "0ed2ab439be022b6": [
+    [
+      "count",
+      "plural",
+      {
+        "one": ["Kunde inte lossa ", ["count"], " tråd"],
+        "other": ["Kunde inte lossa ", ["count"], " trådar"]
+      }
+    ]
+  ],
+  "a7d31a790bc73175": [
+    [
+      "count",
+      "plural",
+      {
+        "one": ["Kunde inte generera om ", ["count"], " titel"],
+        "other": ["Kunde inte generera om ", ["count"], " titlar"]
+      }
+    ]
+  ],
+  "892bb98d33e1ccf2": "Tråden kunde inte markeras som oläst.",
+  "4c0c891c91aca1dd": "Kunde inte markera tråden som oläst",
+  "a34a4a636f193311": [
+    [
+      "count",
+      "plural",
+      {
+        "one": ["Kunde inte markera ", ["count"], " tråd som oläst"],
+        "other": ["Kunde inte markera ", ["count"], " trådar som olästa"]
+      }
+    ]
+  ],
+  "34967004640915a5": [
+    [
+      "count",
+      "plural",
+      {
+        "one": ["Kunde inte arkivera ", ["count"], " tråd"],
+        "other": ["Kunde inte arkivera ", ["count"], " trådar"]
+      }
+    ]
+  ],
+  "67b15904fced4288": [
+    [
+      "count",
+      "plural",
+      {
+        "one": ["Ta bort ", ["count"], " tråd?"],
+        "other": ["Ta bort ", ["count"], " trådar?"]
+      }
+    ]
+  ],
+  "46d17a7af9b7dd41": [
+    [
+      "count",
+      "plural",
+      {
+        "one": ["Denna ", ["count"], " tråd tas bort permanent, inklusive terminalhistoriken."],
+        "other": ["Dessa ", ["count"], " trådar tas bort permanent, inklusive terminalhistoriken."]
+      }
+    ]
+  ],
+  "5fb8231d1d42c797": [
+    [
+      "count",
+      "plural",
+      {
+        "one": ["Kunde inte ta bort ", ["count"], " tråd"],
+        "other": ["Kunde inte ta bort ", ["count"], " trådar"]
+      }
+    ]
+  ],
   "ec7b0cdfbad3781b": "Senaste sökningar",
   "864ca44018ff0359": "Rensa sökhistorik",
   "bc34dd4771eb7472": "Kunde inte ändra tilldelade",
@@ -8636,62 +8794,62 @@
   "61f42539358d6835": ["Visa commit ", ["sha"], ", ", ["headline"]],
   "928d3424675dfce4": [
     {
-      "t": "Text",
-      "i": 1,
       "c": {
         "i": 2,
         "v": "v"
-      }
+      },
+      "i": 1,
+      "t": "Text"
     },
     {
-      "t": "Text",
+      "c": " godkände",
       "i": 3,
-      "c": " godkände"
+      "t": "Text"
     }
   ],
   "e22ef57cbb035e7f": [
     {
-      "t": "Text",
-      "i": 1,
       "c": {
         "i": 2,
         "v": "v"
-      }
+      },
+      "i": 1,
+      "t": "Text"
     },
     {
-      "t": "Text",
+      "c": " begärde ändringar",
       "i": 3,
-      "c": " begärde ändringar"
+      "t": "Text"
     }
   ],
   "d8c589a7b99420a2": [
     {
-      "t": "Text",
-      "i": 1,
       "c": {
         "i": 2,
         "v": "v"
-      }
+      },
+      "i": 1,
+      "t": "Text"
     },
     {
-      "t": "Text",
+      "c": " kommenterade",
       "i": 3,
-      "c": " kommenterade"
+      "t": "Text"
     }
   ],
   "e8209ed8444d2a47": [
     {
-      "t": "Text",
-      "i": 1,
       "c": {
         "i": 2,
         "v": "v"
-      }
+      },
+      "i": 1,
+      "t": "Text"
     },
     {
-      "t": "Text",
+      "c": " startade en diskussion",
       "i": 3,
-      "c": " startade en diskussion"
+      "t": "Text"
     }
   ],
   "29f0824614831f53": "Översikt",
@@ -9567,6 +9725,9 @@
   "e36ec1053d6d6d48": "Styr om",
   "4f45df35356752d3": "Ditt meddelande når agenten direkt och ändrar det den arbetar med.",
   "c6b68b5251170cac": "Medan agenten körs",
+  "5963543c7c6a2c47": "Haptik",
+  "b5db608b982cf547": "Haptik vid strömning",
+  "83b0225b2d79b155": "Vibrera medan svar strömmas in.",
   "009cca2f3dd7fb4d": "Chatt",
   "c44d11fba59128ae": [
     "Tryck länge på skicka-knappen för att använda det andra alternativet för ett enskilt meddelande. Med ett fysiskt tangentbord håller du ned ",
@@ -10106,12 +10267,12 @@
     },
     " ",
     {
-      "t": "Text",
-      "i": 2,
       "c": {
         "i": 3,
         "v": "v"
-      }
+      },
+      "i": 2,
+      "t": "Text"
     },
     " ",
     "(",
@@ -10335,6 +10496,10 @@
   "b20b211e83d282ce": "köa",
   "70e10e8240b25752": "styr om",
   "29af836a9813fd87": "medan agenten körs",
+  "d10ff70f121a7296": "haptik",
+  "b81bb062c27f461b": "haptik vid strömning",
+  "a1c25237e923958d": "vibration",
+  "0a118e17be80ac33": "vibrera",
   "56dd442cf27bf0b9": "arkivera",
   "298e2b4f7b736140": "arkiverade",
   "7ad97e99a67c320a": "återställ",
@@ -10461,6 +10626,10 @@
   "a931b140eb11a189": "Avslutad",
   "3dd825618f648e2b": "Fel",
   "d541200967925ba0": "Inte startad",
+  "9ce481a7fc9fd402": "Starta ett till skal för den här tråden",
+  "36e611becc48c0fc": "Inga projektskript",
+  "e4cc0c9d2dab4b7a": "Projektet har inga sparade skript än",
+  "e656320ba55dca04": "Terminal",
   "d8253f319a36de54": "Tokendelning med ChatGPT är aktiv",
   "38686ba99bc82e59": "ChatGPT-delning är på",
   "7aa72bb35c3ece19": "Berättigad användning använder ditt ChatGPT-abonnemang. Kreditinställningar och gränser hanteras i ChatGPT.",
@@ -10477,6 +10646,7 @@
   ],
   "43c5fbd02c6f330a": "Visa mindre",
   "918cd5477d0c0e9b": "Visa hela meddelandet",
+  "56ef974c72b05473": "Ta foto",
   "9291d0f6e8eeb956": "Bildbibliotek",
   "bff221736dc3a885": "Välj filer",
   "cfa7bb72203c70a8": "Lägg till bilaga",
@@ -10856,20 +11026,18 @@
   "fab1b6c87b210073": "Stäng utan att svara",
   "4a498d0b15b91d52": "Användarindata krävs",
   "c13b0dcd28ab3056": {
-    "t": "Plural",
-    "i": 1,
     "d": {
       "b": {
         "one": {
-          "t": "C2",
-          "i": 2,
           "c": [
             {
               "i": 3,
               "v": "v"
             },
             " fråga"
-          ]
+          ],
+          "i": 2,
+          "t": "C2"
         },
         "other": [
           {
@@ -10880,7 +11048,9 @@
         ]
       },
       "t": "p"
-    }
+    },
+    "i": 1,
+    "t": "Plural"
   },
   "a5ab121035166e53": "Fyll i de väntande svaren",
   "545e67cafc32dc6b": "Den här anslutningen kan inte skicka svar.",
@@ -11138,10 +11308,6 @@
       }
     ]
   ],
-  "e656320ba55dca04": "Terminal",
-  "36e611becc48c0fc": "Inga projektskript",
-  "e4cc0c9d2dab4b7a": "Projektet har inga sparade skript än",
-  "9ce481a7fc9fd402": "Starta ett till skal för den här tråden",
   "8731715f1dd2fde8": "Frånkopplat HEAD",
   "a788b88c997a29aa": "Git är inte tillgängligt",
   "776aa8e1314f266d": "Arbetsytan är inte ett Git-repo.",
@@ -11171,6 +11337,18 @@
   ],
   "cf20397fb465d00d": "Välj en funktionsgren",
   "94518658fce7d46b": "Byt gren innan du publicerar ändringar från det här utkastet.",
+  "b5140c5243da2f01": [
+    [
+      "term",
+      "select",
+      {
+        "cr": "Länkade ändringsbegäranden",
+        "mr": "Länkade merge requests",
+        "other": "Länkade pull requests"
+      }
+    ]
+  ],
+  "62f99ca5873199c0": [["open"], " öppna · ", ["linked"], " länkade"],
   "71c90c732af1b506": "Git-kontroller",
   "84d24bf68d37e3e5": "Repo-worktrees",
   "724655f2f371ad8d": "Omgångsdiffar",
@@ -11180,6 +11358,8 @@
   "40676cb9dd979252": "Mer",
   "2a91e070e09c10f2": "Commit, grenar, repon",
   "0bd50ddaa62021e1": "Commit, filer, grenar",
+  "2a2fa55f8a6965af": "Målbeskrivning",
+  "a49ef781dc54ea85": "Kopiera mål",
   "c5385a5c132bc69a": "Sluta dela?",
   "cbd275d81dc7eb35": "Gästen förlorar åtkomsten och länken slutar fungera.",
   "cf022fee5e77cd2f": "Sluta dela",
@@ -11250,6 +11430,35 @@
   "8f9d7e25b9257659": "Försök spela ljudet igen",
   "7304ce075cc49112": "Spela upp ljudet",
   "470e06009bb38fb8": "Inte tillgängligt · tryck på spela för att försöka igen",
+  "9b51a3499fc09585": "Anpassat…",
+  "feb74aaaa671c005": "Den snooze-tiden har passerat. Välj en annan tid.",
+  "4155b76a259950e4": ["Markera som klar (", ["count"], ")"],
+  "6b3182e820b112bf": ["Markera som ej klar (", ["count"], ")"],
+  "9880288bddc83b5a": ["Arkivera (", ["count"], ")"],
+  "d49a2e7210b8429e": "Arkivera",
+  "09c559484f1464e3": ["Snooza (", ["count"], ")"],
+  "ac0e7f48d9a9bd7e": "Snooza",
+  "28fac855eaafbc19": ["Väck (", ["count"], ")"],
+  "9a51a5f0242574c1": "Väck",
+  "cf2eb95127c7b368": ["Fäst (", ["count"], ")"],
+  "b94750dcbef2bb4d": ["Lossa (", ["count"], ")"],
+  "d5c00487eb087c4c": ["Generera om titlar (", ["count"], ")"],
+  "d16419640330f989": "Generera om titlar",
+  "0dd9c50df357f591": ["Markera som oläst (", ["count"], ")"],
+  "9d28d58651b90271": "Markera som oläst",
+  "fc5b2a4b55f5fcc0": ["Ta bort (", ["count"], ")"],
+  "52bae2226f9ab016": "Ta bort",
+  "8738fbeb3a1cf5db": [
+    [
+      "count",
+      "plural",
+      {
+        "one": [["count"], " markerad"],
+        "other": [["count"], " markerade"]
+      }
+    ]
+  ],
+  "6f083128b9828423": "Avmarkera alla",
   "b3aaece85b792759": "Markdown-bild",
   "9fe86c1eda93d28b": ["Bilden är inte tillgänglig. ", ["detail"]],
   "280c97ea2a4db41e": "Läser in bild…",
@@ -11257,18 +11466,6 @@
   "5576fbfe6ee82d77": "Läser in trådar…",
   "234faf7d865dd9e7": "Kunde inte söka i trådmeddelanden",
   "de4527462589ccca": ["Inga trådar i ", ["project"]],
-  "b5140c5243da2f01": [
-    [
-      "term",
-      "select",
-      {
-        "cr": "Länkade ändringsbegäranden",
-        "mr": "Länkade merge requests",
-        "other": "Länkade pull requests"
-      }
-    ]
-  ],
-  "62f99ca5873199c0": [["open"], " öppna · ", ["linked"], " länkade"],
   "62c7726581979402": [
     [
       "term",
@@ -11343,6 +11540,8 @@
       }
     ]
   ],
+  "de533f3b7a625f7b": "Modellen är inte tillgänglig",
+  "a7a253c5faa4cd0d": "Konfigurera leverantören på webben eller skrivbordet, eller välj en annan modell.",
   "3affeaee1763fbcb": "Favoriter",
   "9102cb0042528fe0": "Körläge",
   "664bacfabd36b936": "Sessionsbehörigheter",
@@ -11357,11 +11556,13 @@
   "c5d0d5f1f2266b17": "Hitta en modell",
   "cd31d4062208981f": "Alla leverantörer",
   "fd0e3dabf28f6c06": "Trådinställningar",
-  "172840d0f1bef435": "Stäng trådinställningar",
+  "92482884b20a2264": "Avbryt trådinställningar",
   "686ff5c5493e3e5b": "Modellfilter",
   "056a7d2d40da10d3": "Endast favoriter",
   "c1899370994a56c8": "Leverantör",
   "3810eda57e4cf9bb": "Visa äldre modeller",
+  "6981a79a41fb2188": "Spara",
+  "58ca2fa0558f5710": "Klar",
   "44e006e05711cd76": "Alternativ",
   "7e1628e78b2e4870": "Alternativ",
   "45c215da3febd92d": "Ta bort sidochatt",
@@ -11472,6 +11673,7 @@
     ]
   ],
   "17b875b68b15c9d7": "Rulla till slutet",
+  "8a4854e7c82b6069": "Visar målbeskrivning och användning",
   "0670e7f30dbecd48": "Väntar på godkännande av enheten",
   "54749e4dbf685fcb": "Återansluter…",
   "20973d6691a119af": "Försöker ansluta igen…",
@@ -11527,9 +11729,7 @@
   "ee1504893044fff8": "Maximera tråden",
   "97ef817cf428fd96": "Stäng tråden",
   "ceaaa8a697aee9fd": "Mål",
-  "52bae2226f9ab016": "Ta bort",
   "b4ed06cfd051c3f4": "Väck tråd",
-  "d49a2e7210b8429e": "Arkivera",
   "d5b0e09ba936e07b": "Arbetar",
   "d6b473a058bd2034": [
     [
@@ -11600,24 +11800,19 @@
       }
     ]
   ],
-  "9b51a3499fc09585": "Anpassat…",
   "44cce1ae2a0c6181": "Ordna trådar…",
   "662e3aee2fab6995": "Beteende för automatisk markering som klar",
   "b342eb56e62beedd": "Följ inställningarna",
   "14d96e3d6fdce978": "Aldrig",
   "675a7f43fe2f3eea": "Byt namn",
-  "9d28d58651b90271": "Markera som oläst",
   "be9c6f9e4e9bd781": "Gör om till projekt",
   "646a8bc95b317f8c": "Kopiera tråd",
   "90b4f7b247511d54": "Kopiera tråd-id",
-  "ac0e7f48d9a9bd7e": "Snooza",
   "76381aba1fa60acd": "Försök kopiera tråden igen.",
-  "feb74aaaa671c005": "Den snooze-tiden har passerat. Välj en annan tid.",
   "b824dc7196e552ef": ["Arkivera ", ["title"]],
   "3f2c947ba5cd21d9": "Öppnar tråden. Svep åt vänster för att arkivera.",
   "efa198520bc8e843": "Öppnar tråden. Svep åt vänster för arkiverings- och snooze-åtgärder.",
   "15261d0bfcaedaa1": ["Väck ", ["title"], " nu"],
-  "9a51a5f0242574c1": "Väck",
   "5d62b7e79f946033": "Öppnar tråden. Svep åt vänster för att väcka.",
   "3f8eed427c97803b": "Öppnar tråden. Svep åt vänster för väcknings- och snooze-åtgärder.",
   "a7795d3f8e482c38": ["Markera ", ["title"], " som ej klar"],
@@ -11628,6 +11823,8 @@
   "b24786c2d168ef2b": "Öppnar tråden. Svep åt vänster för att markera som klar eller snooza.",
   "b457763e63509c34": ["Välj när ", ["title"], " ska snoozas"],
   "898d04352debc06e": "Öppnar tråden",
+  "aee6ee218f9a6d73": "Avmarkerar denna tråd.",
+  "7e2ae05570ad9a39": "Markerar denna tråd.",
   "864f0a31bf1635a1": ["Dölj delegerade sessioner för ", ["thread"]],
   "c0626cc19819968a": ["Visa delegerade sessioner för ", ["thread"]],
   "5444079f8bd3a9bf": [["active"], " aktiva · ", ["blocked"], " blockerade"],
@@ -11938,15 +12135,15 @@
   "689e6589f69aad05": "Källa",
   "15e5138588b1ae1d": [
     {
-      "t": "Text",
-      "i": 1,
       "c": [
         {
           "i": 2,
           "v": "v"
         },
         " %"
-      ]
+      ],
+      "i": 1,
+      "t": "Text"
     },
     " ",
     "kvar"
@@ -12317,13 +12514,13 @@
   "32dfb3ede9a2a65f": "Redigera navigeringsflikar",
   "abea4309fea8f0d0": "Navigering",
   "a7d580b66c9dff55": [["product"], ", ", ["title"]],
-  "a959d634705a5dc5": "Ny chatt",
   "d818bb7d6e141dec": "Trådar",
   "266afba0a5935799": "PR",
   "307416b42698c471": "Ärenden",
   "7fff1526d95995cd": "Arbetsflöden",
   "3230b4dad06dff84": "Användning",
   "d203713c8ff65b1e": "PR",
+  "a959d634705a5dc5": "Ny chatt",
   "3abbdc3094b1008f": "Granskningsguide",
   "05b8028688fb47d5": "Återanslut eller be någon med skrivåtkomst att försöka igen.",
   "3fecff5649026a6e": "Att skriva en guide kräver en anslutning och skrivåtkomst.",
@@ -12524,7 +12721,6 @@
   "cc6d02876c26af67": "Avbryt commit",
   "ee97d9388a5da031": "Commit-meddelande",
   "dd905a924a0fe461": "Beskriv dina ändringar…",
-  "6f083128b9828423": "Avmarkera alla",
   "cfcc3d020c77e1bb": "Markera alla",
   "17ba2250d62892e7": "Committa på en ny gren",
   "7842a9e016fbdf50": "Du är på standardgrenen. Du kan skapa en ny gren när du committar.",

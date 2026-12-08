@@ -6,6 +6,7 @@ import * as HostProcess from "@t3tools/shared/HostProcess";
 import * as Effect from "effect/Effect";
 import * as Deferred from "effect/Deferred";
 import * as Fiber from "effect/Fiber";
+import { ChildProcess, ChildProcessSpawner } from "effect/process";
 
 import {
   SERVICE_LAUNCHER_CONTEXT_ENV,
@@ -65,13 +66,20 @@ it.effect.each([3])(
       const root = yield* fs.makeTempDirectoryScoped({ prefix: "t3-trial-" });
       const baseDir = path.join(root, ".t3");
       const exe = (version: string) => path.join(baseDir, "runtime/versions", version, "t3");
-      const installed = path.join(root, ".local/bin/t3");
-      for (const file of [exe("1.0.0"), exe("1.1.0")]) {
+      const installed = path.join(root, ".local/bin/pinacode");
+      const recordedLauncher = path.join(root, "custom/bin/pinacode");
+      for (const version of ["1.0.0", "1.1.0"]) {
+        const file = exe(version);
         yield* fs.makeDirectory(path.dirname(file), { recursive: true });
-        yield* fs.writeFileString(file, "");
+        yield* fs.writeFileString(file, `#!/bin/sh\necho '${version}'\n`, { mode: 0o755 });
       }
       yield* fs.makeDirectory(path.dirname(installed), { recursive: true });
       yield* fs.symlink(exe("1.0.0"), installed);
+      yield* fs.makeDirectory(path.dirname(recordedLauncher), { recursive: true });
+      yield* fs.writeFileString(recordedLauncher, posixLauncherScript(exe("1.0.0")), {
+        mode: 0o755,
+      });
+      yield* fs.writeFileString(path.join(baseDir, "runtime/launchers"), `${recordedLauncher}\n`);
 
       const pending = {
         id: "update-1",
@@ -130,6 +138,9 @@ it.effect.each([3])(
       host.emit({ type: "committed", updateId: committed.id });
       expect(yield* Fiber.join(prepared)).toEqual(committed);
       assert.equal(yield* fs.readFileString(installed), posixLauncherScript(exe("1.1.0")));
+      const spawner = yield* ChildProcessSpawner.ChildProcessSpawner;
+      const version = yield* spawner.string(ChildProcess.make(recordedLauncher, ["--version"]));
+      expect(version.trim()).toBe("1.1.0");
 
       // A later start replays the stored outcome; user pins made since then stay put.
       yield* fs.remove(installed);
@@ -230,8 +241,8 @@ it.layer(NodeServices.layer)("self-update launchers", (it) => {
         const root = yield* fs.makeTempDirectoryScoped({ prefix: "t3-update-" });
         const baseDir = path.join(root, ".t3");
         const exe = (version: string) => path.join(baseDir, "runtime/versions", version, "t3");
-        const installed = path.join(root, "custom/bin/t3");
-        const onPath = path.join(root, "bin/t3");
+        const installed = path.join(root, "custom/bin/pinacode");
+        const onPath = path.join(root, "bin/pinacode");
         for (const file of [exe("1.0.0"), exe("1.5.0"), exe("2.0.0")]) {
           yield* fs.makeDirectory(path.dirname(file), { recursive: true });
           yield* fs.writeFileString(file, "");
@@ -255,15 +266,15 @@ it.layer(NodeServices.layer)("self-update launchers", (it) => {
       }).pipe(Effect.provideService(HostProcess.Platform, "linux")),
   );
 
-  // regression: #45698 an update from the app left the Windows t3.cmd shim on the old runtime
-  it.effect("moves the Windows t3.cmd shim the installer wrote to the new runtime", () =>
+  // regression: #45698 an update from the app left the Windows pinacode.cmd shim on the old runtime
+  it.effect("moves the Windows pinacode.cmd shim the installer wrote to the new runtime", () =>
     Effect.gen(function* () {
       const fs = yield* FileSystem.FileSystem;
       const path = yield* Path.Path;
       const root = yield* fs.makeTempDirectoryScoped({ prefix: "t3-update-" });
       const baseDir = path.join(root, ".t3");
       const exe = (version: string) => path.join(baseDir, "runtime/versions", version, "t3.exe");
-      const shim = path.join(root, ".local/bin/t3.cmd");
+      const shim = path.join(root, ".local/bin/pinacode.cmd");
       for (const file of [exe("1.0.0"), exe("2.0.0")]) {
         yield* fs.makeDirectory(path.dirname(file), { recursive: true });
         yield* fs.writeFileString(file, "");
@@ -290,8 +301,8 @@ it.layer(NodeServices.layer)("self-update launchers", (it) => {
       const path = yield* Path.Path;
       const root = yield* fs.makeTempDirectoryScoped({ prefix: "t3-update-" });
       const baseDir = path.join(root, ".t3");
-      const installed = path.join(root, ".local/bin/t3");
-      const onPath = path.join(root, "bin/t3");
+      const installed = path.join(root, ".local/bin/pinacode");
+      const onPath = path.join(root, "bin/pinacode");
       const foreign = path.join(root, "other-home/runtime/versions/1.0.0/t3");
       const target = path.join(baseDir, "runtime/versions/2.0.0/t3");
       for (const file of [installed, foreign, target]) {

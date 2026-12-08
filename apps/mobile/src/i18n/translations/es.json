@@ -2944,6 +2944,7 @@
     ["reason"],
     ")."
   ],
+  "8aa9ad39cfb09049": "El relay está limitando las actualizaciones de actividad del agente de este entorno.",
   "60b223a4ed49fb07": "La clave de este equipo cambió. Actualiza y vuelve a comparar el código.",
   "93cd1976850fed52": ["El relay rechazó la solicitud del equipo (", ["reason"], ")."],
   "2bd26446508bc312": "Esta solicitud de equipo ya no existe.",
@@ -3524,6 +3525,7 @@
     ]
   ],
   "e9f7bbee69f6ff6b": [["items"], " y ", ["last"]],
+  "9cbfb8fc9be6b579": ["Siguiendo las solicitudes de incorporación ", ["references"]],
   "6c9cb181dee397d3": ["Esperando · ", ["label"]],
   "d6e16bc660376879": ["Ejecutando · ", ["label"]],
   "82aeb2358dc16045": ["Esperando a ", ["groups"]],
@@ -4391,12 +4393,12 @@
       "status",
       "select",
       {
-        "inProgress": "Creando hilos de Pina Code",
         "completed": "Creó hilos de Pina Code",
-        "failed": "No se pudo crear hilos de Pina Code",
         "declined": "Se rechazó crear hilos de Pina Code",
-        "stopped": "Se dejó de crear hilos de Pina Code",
-        "other": "Creando hilos de Pina Code"
+        "failed": "No se pudo crear hilos de Pina Code",
+        "inProgress": "Creando hilos de Pina Code",
+        "other": "Creando hilos de Pina Code",
+        "stopped": "Se dejó de crear hilos de Pina Code"
       }
     ]
   ],
@@ -4405,12 +4407,12 @@
       "status",
       "select",
       {
-        "inProgress": "Iniciando un hilo de Pina Code",
         "completed": "Inició un hilo de Pina Code",
-        "failed": "No se pudo iniciar un hilo de Pina Code",
         "declined": "Se rechazó iniciar un hilo de Pina Code",
-        "stopped": "Se dejó de iniciar un hilo de Pina Code",
-        "other": "Iniciando un hilo de Pina Code"
+        "failed": "No se pudo iniciar un hilo de Pina Code",
+        "inProgress": "Iniciando un hilo de Pina Code",
+        "other": "Iniciando un hilo de Pina Code",
+        "stopped": "Se dejó de iniciar un hilo de Pina Code"
       }
     ]
   ],
@@ -4419,12 +4421,12 @@
       "status",
       "select",
       {
-        "inProgress": "Listando hilos de Pina Code",
         "completed": "Listó hilos de Pina Code",
-        "failed": "No se pudo listar hilos de Pina Code",
         "declined": "Se rechazó listar hilos de Pina Code",
-        "stopped": "Se dejó de listar hilos de Pina Code",
-        "other": "Listando hilos de Pina Code"
+        "failed": "No se pudo listar hilos de Pina Code",
+        "inProgress": "Listando hilos de Pina Code",
+        "other": "Listando hilos de Pina Code",
+        "stopped": "Se dejó de listar hilos de Pina Code"
       }
     ]
   ],
@@ -4433,12 +4435,12 @@
       "status",
       "select",
       {
-        "inProgress": "Leyendo un hilo de Pina Code",
         "completed": "Leyó un hilo de Pina Code",
-        "failed": "No se pudo leer un hilo de Pina Code",
         "declined": "Se rechazó leer un hilo de Pina Code",
-        "stopped": "Se dejó de leer un hilo de Pina Code",
-        "other": "Leyendo un hilo de Pina Code"
+        "failed": "No se pudo leer un hilo de Pina Code",
+        "inProgress": "Leyendo un hilo de Pina Code",
+        "other": "Leyendo un hilo de Pina Code",
+        "stopped": "Se dejó de leer un hilo de Pina Code"
       }
     ]
   ],
@@ -4447,12 +4449,12 @@
       "status",
       "select",
       {
-        "inProgress": "Enviando a un hilo de Pina Code",
         "completed": "Envió a un hilo de Pina Code",
-        "failed": "No se pudo enviar a un hilo de Pina Code",
         "declined": "Se rechazó enviar a un hilo de Pina Code",
-        "stopped": "Se dejó de enviar a un hilo de Pina Code",
-        "other": "Enviando a un hilo de Pina Code"
+        "failed": "No se pudo enviar a un hilo de Pina Code",
+        "inProgress": "Enviando a un hilo de Pina Code",
+        "other": "Enviando a un hilo de Pina Code",
+        "stopped": "Se dejó de enviar a un hilo de Pina Code"
       }
     ]
   ],
@@ -4461,12 +4463,12 @@
       "status",
       "select",
       {
-        "inProgress": "Esperando a un hilo de Pina Code",
         "completed": "Esperó a un hilo de Pina Code",
-        "failed": "No se pudo esperar a un hilo de Pina Code",
         "declined": "Se rechazó esperar a un hilo de Pina Code",
-        "stopped": "Se dejó de esperar a un hilo de Pina Code",
-        "other": "Esperando a un hilo de Pina Code"
+        "failed": "No se pudo esperar a un hilo de Pina Code",
+        "inProgress": "Esperando a un hilo de Pina Code",
+        "other": "Esperando a un hilo de Pina Code",
+        "stopped": "Se dejó de esperar a un hilo de Pina Code"
       }
     ]
   ],
@@ -4503,12 +4505,12 @@
       "status",
       "select",
       {
-        "inProgress": "Interrumpiendo un hilo de Pina Code",
         "completed": "Solicitó interrumpir un hilo de Pina Code",
-        "failed": "No se pudo interrumpir un hilo de Pina Code",
         "declined": "Se rechazó interrumpir un hilo de Pina Code",
-        "stopped": "Se dejó de interrumpir un hilo de Pina Code",
-        "other": "Interrumpiendo un hilo de Pina Code"
+        "failed": "No se pudo interrumpir un hilo de Pina Code",
+        "inProgress": "Interrumpiendo un hilo de Pina Code",
+        "other": "Interrumpiendo un hilo de Pina Code",
+        "stopped": "Se dejó de interrumpir un hilo de Pina Code"
       }
     ]
   ],
@@ -5161,12 +5163,12 @@
       "status",
       "select",
       {
-        "inProgress": "Actualizando los metadatos del hilo de Pina Code",
         "completed": "Actualizó los metadatos del hilo de Pina Code",
-        "failed": "No se pudo actualizar los metadatos del hilo de Pina Code",
         "declined": "Se rechazó actualizar los metadatos del hilo de Pina Code",
-        "stopped": "Se dejó de actualizar los metadatos del hilo de Pina Code",
-        "other": "Actualizando los metadatos del hilo de Pina Code"
+        "failed": "No se pudo actualizar los metadatos del hilo de Pina Code",
+        "inProgress": "Actualizando los metadatos del hilo de Pina Code",
+        "other": "Actualizando los metadatos del hilo de Pina Code",
+        "stopped": "Se dejó de actualizar los metadatos del hilo de Pina Code"
       }
     ]
   ],
@@ -6142,6 +6144,8 @@
   "dc7e5a6180d4c3c2": ["No se pudo leer «", ["name"], "»."],
   "272eb179bb3070e5": "La fototeca no está disponible en este momento.",
   "a8f24103897e078c": ["Puedes adjuntar hasta ", ["max"], " archivos por mensaje."],
+  "b3e9819921187846": "No se pudo abrir la cámara.",
+  "9d66c6d090b00f0d": "Se denegó el acceso a la cámara para esta app. Abre Ajustes para activarlo.",
   "669bcd01847bdf30": "No se pudo abrir la fototeca.",
   "ae8491fba28c9fc7": "Los adjuntos de vídeo no están disponibles aquí.",
   "7e6a42242727cb0a": ["Tipo de archivo no compatible para «", ["name"], "»."],
@@ -6967,21 +6971,21 @@
   ],
   "50a3f1ad686cf15d": "Mira y controla las pestañas del navegador abiertas en este hilo",
   "d600a23042aca16a": {
-    "t": "Select",
-    "i": 1,
     "d": {
       "b": {
-        "singular": "Una pestaña abierta",
         "other": [
           {
             "i": 2,
             "v": "v"
           },
           " pestañas abiertas"
-        ]
+        ],
+        "singular": "Una pestaña abierta"
       },
       "t": "s"
-    }
+    },
+    "i": 1,
+    "t": "Select"
   },
   "d3525873a1d4f72a": "Nueva pestaña",
   "cecfa113874fcc15": "Disponible · Relay en línea",
@@ -7102,7 +7106,6 @@
   "ce40c21be0818962": "Copia el ID de traza",
   "c084c4ddc415080e": ["Copiar ID de traza ", ["traceId"]],
   "8250168b4848d840": "Se necesita acceso a la cámara",
-  "9d66c6d090b00f0d": "Se denegó el acceso a la cámara para esta app. Abre Ajustes para activarlo.",
   "82d9625338708d43": "Abrir Ajustes",
   "01b45ad6a6f25940": "Código QR no válido",
   "67fd501fd7aa6a46": "No se reconoció el código QR escaneado.",
@@ -7206,9 +7209,9 @@
   "28494052dfb4647a": [
     "Toca ",
     {
-      "t": "Text",
+      "c": "+",
       "i": 1,
-      "c": "+"
+      "t": "Text"
     },
     " para añadir uno."
   ],
@@ -7282,21 +7285,21 @@
   ],
   "67f0f24add51966c": "Mira y controla los dispositivos abiertos en este hilo",
   "de3efe0728808a78": {
-    "t": "Select",
-    "i": 1,
     "d": {
       "b": {
-        "singular": "Un dispositivo abierto",
         "other": [
           {
             "i": 2,
             "v": "v"
           },
           " dispositivos abiertos"
-        ]
+        ],
+        "singular": "Un dispositivo abierto"
       },
       "t": "s"
-    }
+    },
+    "i": 1,
+    "t": "Select"
   },
   "16f7045d6e848fd9": "Fallos al iniciar",
   "464403aea87c6189": "Registro de fallos no disponible",
@@ -7445,8 +7448,6 @@
       "v": "v"
     },
     {
-      "t": "Text",
-      "i": 2,
       "c": [
         " ",
         "de ",
@@ -7454,7 +7455,9 @@
           "i": 3,
           "v": "v"
         }
-      ]
+      ],
+      "i": 2,
+      "t": "Text"
     }
   ],
   "e37a0d0f47315ac9": [
@@ -7535,6 +7538,39 @@
   "b80b9f86f2172c46": "Todos los proyectos",
   "52df2c66071357de": "Filtrar hilos por proyecto",
   "e0b74d6b4e32d3af": "Restablecer filtros de hilos",
+  "48be2e3b88eaa9d1": "Seleccionar",
+  "80573729671bc914": "Cancelar selección",
+  "eef86042b35e9374": "Seleccionar hilos",
+  "2e7823c3a1ea0564": [
+    [
+      "count",
+      "plural",
+      {
+        "one": [["count"], " hilo resuelto"],
+        "other": [["count"], " hilos resueltos"]
+      }
+    ]
+  ],
+  "665b0fefb5dad10b": [
+    [
+      "count",
+      "plural",
+      {
+        "one": [["count"], " hilo pospuesto"],
+        "other": [["count"], " hilos pospuestos"]
+      }
+    ]
+  ],
+  "30592e2c1fb19357": [
+    [
+      "count",
+      "plural",
+      {
+        "one": [["count"], " hilo desfijado"],
+        "other": [["count"], " hilos desfijados"]
+      }
+    ]
+  ],
   "b4ccae094c938f64": "Hilo resuelto",
   "a8fc51f0b2663813": "Hilo pospuesto",
   "01d4c303ea0528cd": "Hilo desfijado",
@@ -7577,9 +7613,9 @@
     "» se eliminará de forma permanente, incluido su historial de terminal."
   ],
   "b380e2b9067dce82": "Eliminar",
+  "d1d4186f433d5161": "No se pudo restaurar el pospuesto",
   "62665fcc9d0035d5": "No se pudo deshacer el desfijado",
   "462b43405ff77a6b": "No se pudo deshacer la resolución",
-  "d1d4186f433d5161": "No se pudo restaurar el pospuesto",
   "94a3b12ed12fc440": "No se pudo posponer el hilo.",
   "094a9abda77d1989": "No se pudo deshacer la acción del hilo",
   "1afc6188772d29dd": "No se pudo posponer el hilo",
@@ -7608,6 +7644,136 @@
   "97be0bc26acbaf9b": "No se pudo mover el hilo",
   "81e765a9d8205e0d": "El servidor de este entorno no admite reordenar estos hilos. Actualiza el servidor para organizarlos.",
   "a43197fc01c3931b": "No se pudo mover el hilo.",
+  "f47d10ffa0b3695e": [
+    [
+      "count",
+      "plural",
+      {
+        "one": ["No se pudo resolver ", ["count"], " hilo"],
+        "other": ["No se pudieron resolver ", ["count"], " hilos"]
+      }
+    ]
+  ],
+  "039627a71a320b43": [
+    [
+      "count",
+      "plural",
+      {
+        "one": ["No se pudo quitar ", ["count"], " hilo de resueltos"],
+        "other": ["No se pudieron quitar ", ["count"], " hilos de resueltos"]
+      }
+    ]
+  ],
+  "0d201fedf15c35be": [
+    [
+      "count",
+      "plural",
+      {
+        "one": ["No se pudo posponer ", ["count"], " hilo"],
+        "other": ["No se pudieron posponer ", ["count"], " hilos"]
+      }
+    ]
+  ],
+  "767a48d6d8f93ee5": [
+    [
+      "count",
+      "plural",
+      {
+        "one": ["No se pudo reactivar ", ["count"], " hilo"],
+        "other": ["No se pudieron reactivar ", ["count"], " hilos"]
+      }
+    ]
+  ],
+  "589c51f650ba0b4d": [
+    [
+      "count",
+      "plural",
+      {
+        "one": ["No se pudo fijar ", ["count"], " hilo"],
+        "other": ["No se pudieron fijar ", ["count"], " hilos"]
+      }
+    ]
+  ],
+  "0ed2ab439be022b6": [
+    [
+      "count",
+      "plural",
+      {
+        "one": ["No se pudo desfijar ", ["count"], " hilo"],
+        "other": ["No se pudieron desfijar ", ["count"], " hilos"]
+      }
+    ]
+  ],
+  "a7d31a790bc73175": [
+    [
+      "count",
+      "plural",
+      {
+        "one": ["No se pudo regenerar ", ["count"], " título"],
+        "other": ["No se pudieron regenerar ", ["count"], " títulos"]
+      }
+    ]
+  ],
+  "892bb98d33e1ccf2": "No se pudo marcar el hilo como no leído.",
+  "4c0c891c91aca1dd": "No se pudo marcar el hilo como no leído",
+  "a34a4a636f193311": [
+    [
+      "count",
+      "plural",
+      {
+        "one": ["No se pudo marcar ", ["count"], " hilo como no leído"],
+        "other": ["No se pudieron marcar ", ["count"], " hilos como no leídos"]
+      }
+    ]
+  ],
+  "34967004640915a5": [
+    [
+      "count",
+      "plural",
+      {
+        "one": ["No se pudo archivar ", ["count"], " hilo"],
+        "other": ["No se pudieron archivar ", ["count"], " hilos"]
+      }
+    ]
+  ],
+  "67b15904fced4288": [
+    [
+      "count",
+      "plural",
+      {
+        "one": ["¿Eliminar ", ["count"], " hilo?"],
+        "other": ["¿Eliminar ", ["count"], " hilos?"]
+      }
+    ]
+  ],
+  "46d17a7af9b7dd41": [
+    [
+      "count",
+      "plural",
+      {
+        "one": [
+          "Este ",
+          ["count"],
+          " hilo se eliminará permanentemente, incluido su historial de terminal."
+        ],
+        "other": [
+          "Estos ",
+          ["count"],
+          " hilos se eliminarán permanentemente, incluido su historial de terminal."
+        ]
+      }
+    ]
+  ],
+  "5fb8231d1d42c797": [
+    [
+      "count",
+      "plural",
+      {
+        "one": ["No se pudo eliminar ", ["count"], " hilo"],
+        "other": ["No se pudieron eliminar ", ["count"], " hilos"]
+      }
+    ]
+  ],
   "ec7b0cdfbad3781b": "Búsquedas recientes",
   "864ca44018ff0359": "Borrar historial de búsqueda",
   "bc34dd4771eb7472": "No se pudieron cambiar los asignados",
@@ -8708,62 +8874,62 @@
   "61f42539358d6835": ["Ver el commit ", ["sha"], ", ", ["headline"]],
   "928d3424675dfce4": [
     {
-      "t": "Text",
-      "i": 1,
       "c": {
         "i": 2,
         "v": "v"
-      }
+      },
+      "i": 1,
+      "t": "Text"
     },
     {
-      "t": "Text",
+      "c": " aprobó",
       "i": 3,
-      "c": " aprobó"
+      "t": "Text"
     }
   ],
   "e22ef57cbb035e7f": [
     {
-      "t": "Text",
-      "i": 1,
       "c": {
         "i": 2,
         "v": "v"
-      }
+      },
+      "i": 1,
+      "t": "Text"
     },
     {
-      "t": "Text",
+      "c": " solicitó cambios",
       "i": 3,
-      "c": " solicitó cambios"
+      "t": "Text"
     }
   ],
   "d8c589a7b99420a2": [
     {
-      "t": "Text",
-      "i": 1,
       "c": {
         "i": 2,
         "v": "v"
-      }
+      },
+      "i": 1,
+      "t": "Text"
     },
     {
-      "t": "Text",
+      "c": " comentó",
       "i": 3,
-      "c": " comentó"
+      "t": "Text"
     }
   ],
   "e8209ed8444d2a47": [
     {
-      "t": "Text",
-      "i": 1,
       "c": {
         "i": 2,
         "v": "v"
-      }
+      },
+      "i": 1,
+      "t": "Text"
     },
     {
-      "t": "Text",
+      "c": " inició una conversación",
       "i": 3,
-      "c": " inició una conversación"
+      "t": "Text"
     }
   ],
   "29f0824614831f53": "Resumen",
@@ -9650,6 +9816,9 @@
   "e36ec1053d6d6d48": "Redirigir",
   "4f45df35356752d3": "Tu mensaje llega al agente al instante y cambia aquello en lo que está trabajando.",
   "c6b68b5251170cac": "Mientras el agente trabaja",
+  "5963543c7c6a2c47": "Respuesta háptica",
+  "b5db608b982cf547": "Háptica al transmitir",
+  "83b0225b2d79b155": "Vibrar mientras llegan las respuestas.",
   "009cca2f3dd7fb4d": "Chat",
   "c44d11fba59128ae": [
     "Mantén pulsado el botón de enviar para usar la otra opción con un solo mensaje. Con un teclado físico, mantén ",
@@ -10185,12 +10354,12 @@
     },
     " ",
     {
-      "t": "Text",
-      "i": 2,
       "c": {
         "i": 3,
         "v": "v"
-      }
+      },
+      "i": 2,
+      "t": "Text"
     },
     " ",
     "(",
@@ -10422,6 +10591,10 @@
   "b20b211e83d282ce": "cola",
   "70e10e8240b25752": "redirigir",
   "29af836a9813fd87": "mientras el agente trabaja",
+  "d10ff70f121a7296": "háptica",
+  "b81bb062c27f461b": "háptica al transmitir",
+  "a1c25237e923958d": "vibración",
+  "0a118e17be80ac33": "vibrar",
   "56dd442cf27bf0b9": "archivar",
   "298e2b4f7b736140": "archivados",
   "7ad97e99a67c320a": "restaurar",
@@ -10548,6 +10721,10 @@
   "a931b140eb11a189": "Finalizada",
   "3dd825618f648e2b": "Error",
   "d541200967925ba0": "Sin iniciar",
+  "9ce481a7fc9fd402": "Iniciar otro shell para este hilo",
+  "36e611becc48c0fc": "No hay scripts del proyecto",
+  "e4cc0c9d2dab4b7a": "Este proyecto aún no tiene scripts guardados",
+  "e656320ba55dca04": "Terminal",
   "d8253f319a36de54": "El uso compartido de tokens de ChatGPT está activo",
   "38686ba99bc82e59": "El uso compartido de ChatGPT está activado",
   "7aa72bb35c3ece19": "El uso apto se descuenta de tu plan de ChatGPT. Los ajustes de créditos y los límites se gestionan en ChatGPT.",
@@ -10564,6 +10741,7 @@
   ],
   "43c5fbd02c6f330a": "Mostrar menos",
   "918cd5477d0c0e9b": "Mostrar el mensaje completo",
+  "56ef974c72b05473": "Hacer foto",
   "9291d0f6e8eeb956": "Fototeca",
   "bff221736dc3a885": "Elegir archivos",
   "cfa7bb72203c70a8": "Añadir adjunto",
@@ -10942,20 +11120,18 @@
   "fab1b6c87b210073": "Descartar sin responder",
   "4a498d0b15b91d52": "Se necesita una respuesta del usuario",
   "c13b0dcd28ab3056": {
-    "t": "Plural",
-    "i": 1,
     "d": {
       "b": {
         "one": {
-          "t": "C2",
-          "i": 2,
           "c": [
             {
               "i": 3,
               "v": "v"
             },
             " pregunta"
-          ]
+          ],
+          "i": 2,
+          "t": "C2"
         },
         "other": [
           {
@@ -10966,7 +11142,9 @@
         ]
       },
       "t": "p"
-    }
+    },
+    "i": 1,
+    "t": "Plural"
   },
   "a5ab121035166e53": "Completa las respuestas pendientes",
   "545e67cafc32dc6b": "Esta conexión no puede enviar respuestas.",
@@ -11224,10 +11402,6 @@
       }
     ]
   ],
-  "e656320ba55dca04": "Terminal",
-  "36e611becc48c0fc": "No hay scripts del proyecto",
-  "e4cc0c9d2dab4b7a": "Este proyecto aún no tiene scripts guardados",
-  "9ce481a7fc9fd402": "Iniciar otro shell para este hilo",
   "8731715f1dd2fde8": "HEAD desacoplado",
   "a788b88c997a29aa": "Git no disponible",
   "776aa8e1314f266d": "Este espacio de trabajo no es un repositorio git.",
@@ -11257,6 +11431,18 @@
   ],
   "cf20397fb465d00d": "Elige una rama de funcionalidad",
   "94518658fce7d46b": "Cambia de rama antes de publicar cambios desde este borrador.",
+  "b5140c5243da2f01": [
+    [
+      "term",
+      "select",
+      {
+        "cr": "Solicitudes de cambios vinculadas",
+        "mr": "Merge requests vinculadas",
+        "other": "Pull requests vinculadas"
+      }
+    ]
+  ],
+  "62f99ca5873199c0": [["open"], " abiertas · ", ["linked"], " vinculadas"],
   "71c90c732af1b506": "Controles de git",
   "84d24bf68d37e3e5": "Worktrees de repositorio",
   "724655f2f371ad8d": "Diffs de turnos",
@@ -11266,6 +11452,8 @@
   "40676cb9dd979252": "Más",
   "2a91e070e09c10f2": "Commit, ramas, repositorios",
   "0bd50ddaa62021e1": "Commit, archivos, ramas",
+  "2a2fa55f8a6965af": "Objetivo",
+  "a49ef781dc54ea85": "Copiar objetivo",
   "c5385a5c132bc69a": "¿Dejar de compartir?",
   "cbd275d81dc7eb35": "El invitado pierde el acceso y el enlace deja de funcionar.",
   "cf022fee5e77cd2f": "Dejar de compartir",
@@ -11336,6 +11524,35 @@
   "8f9d7e25b9257659": "Reintentar audio",
   "7304ce075cc49112": "Reproducir audio",
   "470e06009bb38fb8": "No disponible · toca reproducir para reintentar",
+  "9b51a3499fc09585": "Personalizado…",
+  "feb74aaaa671c005": "Esa hora para posponer ya pasó. Elige otra.",
+  "4155b76a259950e4": ["Resolver (", ["count"], ")"],
+  "6b3182e820b112bf": ["Quitar de resueltos (", ["count"], ")"],
+  "9880288bddc83b5a": ["Archivar (", ["count"], ")"],
+  "d49a2e7210b8429e": "Archivar",
+  "09c559484f1464e3": ["Posponer (", ["count"], ")"],
+  "ac0e7f48d9a9bd7e": "Posponer",
+  "28fac855eaafbc19": ["Reactivar (", ["count"], ")"],
+  "9a51a5f0242574c1": "Reactivar",
+  "cf2eb95127c7b368": ["Fijar (", ["count"], ")"],
+  "b94750dcbef2bb4d": ["Desfijar (", ["count"], ")"],
+  "d5c00487eb087c4c": ["Regenerar títulos (", ["count"], ")"],
+  "d16419640330f989": "Regenerar títulos",
+  "0dd9c50df357f591": ["Marcar como no leído (", ["count"], ")"],
+  "9d28d58651b90271": "Marcar como no leído",
+  "fc5b2a4b55f5fcc0": ["Eliminar (", ["count"], ")"],
+  "52bae2226f9ab016": "Eliminar",
+  "8738fbeb3a1cf5db": [
+    [
+      "count",
+      "plural",
+      {
+        "one": [["count"], " seleccionado"],
+        "other": [["count"], " seleccionados"]
+      }
+    ]
+  ],
+  "6f083128b9828423": "Deseleccionar todo",
   "b3aaece85b792759": "Imagen de Markdown",
   "9fe86c1eda93d28b": ["Imagen no disponible. ", ["detail"]],
   "280c97ea2a4db41e": "Cargando la imagen…",
@@ -11343,18 +11560,6 @@
   "5576fbfe6ee82d77": "Cargando hilos…",
   "234faf7d865dd9e7": "No se pudo buscar en los mensajes de los hilos",
   "de4527462589ccca": ["No hay hilos en ", ["project"]],
-  "b5140c5243da2f01": [
-    [
-      "term",
-      "select",
-      {
-        "cr": "Solicitudes de cambios vinculadas",
-        "mr": "Merge requests vinculadas",
-        "other": "Pull requests vinculadas"
-      }
-    ]
-  ],
-  "62f99ca5873199c0": [["open"], " abiertas · ", ["linked"], " vinculadas"],
   "62c7726581979402": [
     [
       "term",
@@ -11429,6 +11634,8 @@
       }
     ]
   ],
+  "de533f3b7a625f7b": "Modelo no disponible",
+  "a7a253c5faa4cd0d": "Configura este proveedor en la web o el escritorio, o selecciona otro modelo.",
   "3affeaee1763fbcb": "Favoritos",
   "9102cb0042528fe0": "Modo de ejecución",
   "664bacfabd36b936": "Permisos de la sesión",
@@ -11443,11 +11650,13 @@
   "c5d0d5f1f2266b17": "Buscar un modelo",
   "cd31d4062208981f": "Todos los proveedores",
   "fd0e3dabf28f6c06": "Ajustes del hilo",
-  "172840d0f1bef435": "Cerrar ajustes del hilo",
+  "92482884b20a2264": "Cancelar ajustes del hilo",
   "686ff5c5493e3e5b": "Filtros de modelos",
   "056a7d2d40da10d3": "Solo favoritos",
   "c1899370994a56c8": "Proveedor",
   "3810eda57e4cf9bb": "Mostrar modelos antiguos",
+  "6981a79a41fb2188": "Guardar",
+  "58ca2fa0558f5710": "Hecho",
   "44e006e05711cd76": "Opción",
   "7e1628e78b2e4870": "Opciones",
   "45c215da3febd92d": "Eliminar chat lateral",
@@ -11558,6 +11767,7 @@
     ]
   ],
   "17b875b68b15c9d7": "Desplazarse al final",
+  "8a4854e7c82b6069": "Muestra el objetivo y el uso",
   "0670e7f30dbecd48": "Esperando la aprobación del dispositivo",
   "54749e4dbf685fcb": "Reconectando…",
   "20973d6691a119af": "Reintentando la conexión…",
@@ -11618,9 +11828,7 @@
   "ee1504893044fff8": "Maximizar hilo",
   "97ef817cf428fd96": "Cerrar hilo",
   "ceaaa8a697aee9fd": "Objetivo",
-  "52bae2226f9ab016": "Eliminar",
   "b4ed06cfd051c3f4": "Reactivar hilo",
-  "d49a2e7210b8429e": "Archivar",
   "d5b0e09ba936e07b": "En curso",
   "d6b473a058bd2034": [
     [
@@ -11691,24 +11899,19 @@
       }
     ]
   ],
-  "9b51a3499fc09585": "Personalizado…",
   "44cce1ae2a0c6181": "Organizar hilos…",
   "662e3aee2fab6995": "Resolución automática",
   "b342eb56e62beedd": "Según los ajustes",
   "14d96e3d6fdce978": "Nunca",
   "675a7f43fe2f3eea": "Renombrar",
-  "9d28d58651b90271": "Marcar como no leído",
   "be9c6f9e4e9bd781": "Convertir en proyecto",
   "646a8bc95b317f8c": "Copiar hilo",
   "90b4f7b247511d54": "Copiar ID del hilo",
-  "ac0e7f48d9a9bd7e": "Posponer",
   "76381aba1fa60acd": "Prueba a copiar este hilo de nuevo.",
-  "feb74aaaa671c005": "Esa hora para posponer ya pasó. Elige otra.",
   "b824dc7196e552ef": ["Archivar ", ["title"]],
   "3f2c947ba5cd21d9": "Abre el hilo. Desliza a la izquierda para archivarlo.",
   "efa198520bc8e843": "Abre el hilo. Desliza a la izquierda para archivar o posponer.",
   "15261d0bfcaedaa1": ["Reactivar ", ["title"], " ahora"],
-  "9a51a5f0242574c1": "Reactivar",
   "5d62b7e79f946033": "Abre el hilo. Desliza a la izquierda para reactivarlo.",
   "3f8eed427c97803b": "Abre el hilo. Desliza a la izquierda para reactivar o posponer.",
   "a7795d3f8e482c38": ["Quitar ", ["title"], " de resueltos"],
@@ -11719,6 +11922,8 @@
   "b24786c2d168ef2b": "Abre el hilo. Desliza a la izquierda para resolver o posponer.",
   "b457763e63509c34": ["Elige hasta cuándo posponer ", ["title"]],
   "898d04352debc06e": "Abre el hilo",
+  "aee6ee218f9a6d73": "Deselecciona este hilo.",
+  "7e2ae05570ad9a39": "Selecciona este hilo.",
   "864f0a31bf1635a1": ["Contraer las sesiones delegadas de ", ["thread"]],
   "c0626cc19819968a": ["Expandir las sesiones delegadas de ", ["thread"]],
   "5444079f8bd3a9bf": [["active"], " activas · ", ["blocked"], " bloqueadas"],
@@ -12038,15 +12243,15 @@
     "Queda un",
     " ",
     {
-      "t": "Text",
-      "i": 1,
       "c": [
         {
           "i": 2,
           "v": "v"
         },
         " %"
-      ]
+      ],
+      "i": 1,
+      "t": "Text"
     }
   ],
   "ef6f24ec951d5f6b": [
@@ -12441,13 +12646,13 @@
   "32dfb3ede9a2a65f": "Editar pestañas de navegación",
   "abea4309fea8f0d0": "Navegación",
   "a7d580b66c9dff55": [["product"], ", ", ["title"]],
-  "a959d634705a5dc5": "Nuevo chat",
   "d818bb7d6e141dec": "Hilos",
   "266afba0a5935799": "PR",
   "307416b42698c471": "Issues",
   "7fff1526d95995cd": "Flujos de trabajo",
   "3230b4dad06dff84": "Uso",
   "d203713c8ff65b1e": "PR",
+  "a959d634705a5dc5": "Nuevo chat",
   "3abbdc3094b1008f": "Guía de revisión",
   "05b8028688fb47d5": "Vuelve a conectarte o pide a alguien con acceso de escritura que lo reintente.",
   "3fecff5649026a6e": "Para escribir una guía se necesita conexión y acceso de escritura.",
@@ -12652,7 +12857,6 @@
   "cc6d02876c26af67": "Cancelar commit",
   "ee97d9388a5da031": "Mensaje de commit",
   "dd905a924a0fe461": "Describe tus cambios…",
-  "6f083128b9828423": "Deseleccionar todo",
   "cfcc3d020c77e1bb": "Seleccionar todo",
   "17ba2250d62892e7": "Hacer commit en una rama nueva",
   "7842a9e016fbdf50": "Estás en la rama predeterminada. Puedes crear una rama nueva al hacer commit.",
