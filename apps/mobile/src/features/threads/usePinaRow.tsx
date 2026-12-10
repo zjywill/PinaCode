@@ -210,7 +210,7 @@ export function usePinaRow(props: {
             ...(current
               ? [{ id: "archive", title: gt`Archive conversation`, image: "archivebox" }]
               : []),
-            { id: "history", title: gt`Archived conversations`, image: "archivebox" },
+            { id: "history", title: gt`Archived`, image: "archivebox" },
           ]}
           onPressAction={({ nativeEvent }) => {
             if (nativeEvent.event === "archive" && current) {
