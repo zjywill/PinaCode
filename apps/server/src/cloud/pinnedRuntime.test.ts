@@ -23,10 +23,11 @@ import {
   pinnedRuntimeCommand,
   pinnedRuntimePaths,
   PinnedRuntimeInstallError,
+  pointServicePathAtRuntime,
   type PinnedRuntimeProgress,
   prunePinnedRuntimes,
 } from "./pinnedRuntime.ts";
-import { SERVICE_LAUNCHER_PROTOCOL } from "./serviceProtocol.ts";
+import { SERVICE_LAUNCHER_CONTEXT_ENV, SERVICE_LAUNCHER_PROTOCOL } from "./serviceProtocol.ts";
 
 const version = "1.2.3";
 const archiveName = `t3-${version}-linux-x64.tar.gz`;
@@ -252,6 +253,144 @@ it.layer(NodeServices.layer)("ensurePinnedRuntimeInstalled", (it) => {
     }),
   );
 
+  it.effect("reconnects a trickling archive and resumes it past the retry budget", () =>
+    Effect.gen(function* () {
+      const fs = yield* FileSystem.FileSystem;
+      const path = yield* Path.Path;
+      const baseDir = yield* fs.makeTempDirectoryScoped({ prefix: "t3-pinned-trickle-" });
+      const slice = 128 * 1024;
+      const archive = new Uint8Array(32 * slice);
+      const total = archive.length;
+      const ranges: Array<string | undefined> = [];
+      const requested = yield* Deferred.make<void>();
+      const install = yield* ensurePinnedRuntimeInstalled({
+        baseDir,
+        version,
+        fs,
+        path,
+        platform: "linux",
+        arch: "x64",
+        httpClient: HttpClient.make((request) => {
+          if (request.url.endsWith("/SHA256SUMS")) {
+            return archiveHex(archive).pipe(
+              Effect.map((hex) =>
+                HttpClientResponse.fromWeb(request, new Response(`${hex}  ${archiveName}\n`)),
+              ),
+            );
+          }
+          ranges.push(request.headers["range"]);
+          Deferred.doneUnsafe(requested, Effect.void);
+          const start = Number(/^bytes=(\d+)-$/.exec(request.headers["range"] ?? "")?.[1] ?? 0);
+          const response = HttpClientResponse.fromWeb(
+            request,
+            new Response(null, {
+              status: start > 0 ? 206 : 200,
+              headers:
+                start > 0
+                  ? { "content-range": `bytes ${start}-${total - 1}/${total}` }
+                  : { "content-length": `${total}` },
+            }),
+          );
+          // Every connection is slow: one 128 KiB slice each 20 seconds, never stalling.
+          const slices = Array.from({ length: (total - start) / slice }, (_, index) =>
+            archive.slice(start + index * slice, start + (index + 1) * slice),
+          );
+          const trickle = Stream.fromIterable(slices).pipe(
+            Stream.mapEffect((bytes) => Effect.sleep("20 seconds").pipe(Effect.as(bytes))),
+          );
+          return Effect.succeed(Object.create(response, { stream: { value: trickle } }));
+        }),
+        runner: extractingRunner(fs, path),
+        validate: () => Effect.void,
+      }).pipe(Effect.forkScoped);
+      yield* Deferred.await(requested);
+      yield* TestClock.adjust(Duration.minutes(15));
+      const installed = yield* Fiber.join(install);
+      assert.equal(yield* fs.readFileString(installed.sentinelPath), `${version}\n`);
+      // Four slices per one-minute window, so eight connections, each resuming the last.
+      assert.deepEqual(
+        ranges,
+        Array.from({ length: 8 }, (_, index) =>
+          index === 0 ? undefined : `bytes=${index * 4 * slice}-`,
+        ),
+      );
+    }),
+  );
+
+  it.effect("keeps a lengthless archive whose last window is slow", () =>
+    Effect.gen(function* () {
+      const fs = yield* FileSystem.FileSystem;
+      const path = yield* Path.Path;
+      const baseDir = yield* fs.makeTempDirectoryScoped({ prefix: "t3-pinned-lengthless-" });
+      const unit = 256 * 1024;
+      const archive = new Uint8Array(32 * unit);
+      const checksums = yield* archiveHex(archive).pipe(
+        Effect.map((hex) => `${hex}  ${archiveName}\n`),
+      );
+      // A mirror without a length: 7.5 MiB in the first window, then 0.5 MiB across the
+      // second one, which ends the stream right after it closes.
+      const body = Stream.concat(
+        Stream.make(archive.slice(0, 26 * unit)),
+        Stream.concat(
+          Stream.fromEffect(
+            Effect.sleep("30 seconds").pipe(Effect.as(archive.slice(26 * unit, 28 * unit))),
+          ),
+          Stream.concat(
+            Stream.fromEffect(
+              Effect.sleep("30 seconds").pipe(Effect.as(archive.slice(28 * unit, 30 * unit))),
+            ),
+            Stream.concat(
+              Stream.fromEffect(
+                Effect.sleep("30 seconds").pipe(Effect.as(archive.slice(30 * unit, 31 * unit))),
+              ),
+              Stream.fromEffect(
+                Effect.sleep("30 seconds").pipe(Effect.as(archive.slice(31 * unit))),
+              ),
+            ),
+          ),
+        ),
+      );
+      const requested = yield* Deferred.make<void>();
+      const progress: PinnedRuntimeProgress[] = [];
+      let downloads = 0;
+      const install = yield* ensurePinnedRuntimeInstalled({
+        baseDir,
+        version,
+        fs,
+        path,
+        platform: "linux",
+        arch: "x64",
+        httpClient: HttpClient.make((request) => {
+          if (request.url.endsWith("/SHA256SUMS")) {
+            return Effect.succeed(HttpClientResponse.fromWeb(request, new Response(checksums)));
+          }
+          downloads += 1;
+          Deferred.doneUnsafe(requested, Effect.void);
+          const response = HttpClientResponse.fromWeb(request, new Response(null));
+          return Effect.succeed(Object.create(response, { stream: { value: body } }));
+        }),
+        runner: extractingRunner(fs, path),
+        validate: () => Effect.void,
+        onProgress: (event) => progress.push(event),
+      }).pipe(Effect.forkScoped);
+      yield* Deferred.await(requested);
+      yield* TestClock.adjust(Duration.seconds(30));
+      yield* TestClock.adjust(Duration.minutes(4));
+      const installed = yield* Fiber.join(install);
+      assert.equal(yield* fs.readFileString(installed.sentinelPath), `${version}\n`);
+      // A complete archive must not be thrown away and fetched again.
+      assert.equal(downloads, 1);
+      assert.deepEqual(
+        progress.findLast((event) => event.stage === "download"),
+        {
+          stage: "download",
+          received: archive.length,
+          total: archive.length,
+        },
+      );
+    }),
+  );
+
   it.effect("refuses an archive whose checksum does not match the release", () =>
     Effect.gen(function* () {
       const fs = yield* FileSystem.FileSystem;
@@ -457,7 +596,8 @@ it.layer(NodeServices.layer)("ensurePinnedRuntimeInstalled", (it) => {
           authorization: request.headers.authorization,
         });
         if (
-          request.url === "https://api.github.com/repos/zjywill/t3code/releases?per_page=100&page=1"
+          request.url ===
+          "https://api.github.com/repos/zjywill/PinaCode/releases?per_page=100&page=1"
         ) {
           return Effect.succeed(
             HttpClientResponse.fromWeb(
@@ -469,11 +609,11 @@ it.layer(NodeServices.layer)("ensurePinnedRuntimeInstalled", (it) => {
                   assets: [
                     {
                       name: "SHA256SUMS",
-                      url: "https://api.github.com/repos/zjywill/t3code/releases/assets/101",
+                      url: "https://api.github.com/repos/zjywill/PinaCode/releases/assets/101",
                     },
                     {
                       name: previewArchive,
-                      url: "https://api.github.com/repos/zjywill/t3code/releases/assets/102",
+                      url: "https://api.github.com/repos/zjywill/PinaCode/releases/assets/102",
                     },
                   ],
                 },
@@ -481,10 +621,10 @@ it.layer(NodeServices.layer)("ensurePinnedRuntimeInstalled", (it) => {
             ),
           );
         }
-        if (request.url === "https://api.github.com/repos/zjywill/t3code/releases/assets/101") {
+        if (request.url === "https://api.github.com/repos/zjywill/PinaCode/releases/assets/101") {
           return Effect.succeed(HttpClientResponse.fromWeb(request, new Response(checksums)));
         }
-        if (request.url === "https://api.github.com/repos/zjywill/t3code/releases/assets/102") {
+        if (request.url === "https://api.github.com/repos/zjywill/PinaCode/releases/assets/102") {
           return Effect.succeed(HttpClientResponse.fromWeb(request, new Response(archiveBytes)));
         }
         return Effect.die(`unexpected url ${request.url}`);
@@ -506,17 +646,17 @@ it.layer(NodeServices.layer)("ensurePinnedRuntimeInstalled", (it) => {
       assert.equal(paths.entryPath, path.join(paths.versionDir, "t3"));
       assert.deepEqual(requests, [
         {
-          url: "https://api.github.com/repos/zjywill/t3code/releases?per_page=100&page=1",
+          url: "https://api.github.com/repos/zjywill/PinaCode/releases?per_page=100&page=1",
           accept: "application/vnd.github+json",
           authorization: "Bearer gh-secret",
         },
         {
-          url: "https://api.github.com/repos/zjywill/t3code/releases/assets/101",
+          url: "https://api.github.com/repos/zjywill/PinaCode/releases/assets/101",
           accept: "application/octet-stream",
           authorization: "Bearer gh-secret",
         },
         {
-          url: "https://api.github.com/repos/zjywill/t3code/releases/assets/102",
+          url: "https://api.github.com/repos/zjywill/PinaCode/releases/assets/102",
           accept: "application/octet-stream",
           authorization: "Bearer gh-secret",
         },
@@ -630,7 +770,7 @@ it.layer(NodeServices.layer)("prunePinnedRuntimes", (it) => {
       yield* fs.makeDirectory(customBinDir);
       // Chained: the launcher reaches its runtime through a second link.
       yield* fs.symlink(path.join(versionsDir, "1.2.0", "t3"), path.join(baseDir, "alias-t3"));
-      yield* fs.symlink(path.join(baseDir, "alias-t3"), path.join(binDir, "t3"));
+      yield* fs.symlink(path.join(baseDir, "alias-t3"), path.join(binDir, "pinacode"));
       yield* fs.symlink(path.join(versionsDir, "1.2.5", "t3"), path.join(customBinDir, "t3"));
       yield* fs.writeFileString(
         path.join(baseDir, "runtime", "launchers"),
@@ -665,7 +805,7 @@ it.layer(NodeServices.layer)("prunePinnedRuntimes", (it) => {
       // The launcher found on PATH is remembered for a service that cannot see it.
       assert.equal(
         yield* fs.readFileString(path.join(baseDir, "runtime", "launchers")),
-        `${path.join(customBinDir, "t3")}\n\n${path.join(binDir, "t3")}\n`,
+        `${path.join(customBinDir, "t3")}\n\n${path.join(binDir, "pinacode")}\n`,
       );
       assert.deepEqual((yield* fs.readDirectory(versionsDir)).toSorted(), [
         ".staging-abc",
@@ -755,6 +895,26 @@ it.layer(NodeServices.layer)("prunePinnedRuntimes", (it) => {
           Effect.provide(ProcessRunner.layer),
         );
         assert.deepEqual(removed, ["1.1.0"]);
+      }),
+  );
+});
+
+it.layer(NodeServices.layer)("pointServicePathAtRuntime", (it) => {
+  it.effect.skipIf(HostProcess.Platform.defaultValue() === "win32")(
+    "points only a service child's PATH at its own runtime",
+    () =>
+      Effect.gen(function* () {
+        const installedPath = "/home/user/.t3/runtime/versions/1.0.0:/usr/bin:/bin";
+        const service = { PATH: installedPath, [SERVICE_LAUNCHER_CONTEXT_ENV]: "{}" };
+        const foreground = { PATH: installedPath };
+        for (const environment of [service, foreground]) {
+          yield* pointServicePathAtRuntime("/home/user/.t3", "1.1.0").pipe(
+            Effect.provideService(HostProcess.Platform, "darwin"),
+            Effect.provideService(HostProcess.Environment, environment),
+          );
+        }
+        assert.equal(service.PATH, "/home/user/.t3/runtime/versions/1.1.0:/usr/bin:/bin");
+        assert.equal(foreground.PATH, installedPath);
       }),
   );
 });

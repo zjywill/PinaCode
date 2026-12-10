@@ -625,6 +625,7 @@ function ThreadNavigationSidebarPane(props: ThreadNavigationSidebarProps) {
             delegation={item.delegation}
             onToggleDelegation={toggleDelegation}
             variant={item.item.variant}
+            outline={item.item.outline}
             hasQueuedMessages={item.hasQueuedMessages}
             snoozed={item.item.snoozed}
             pinned={item.item.pinned}

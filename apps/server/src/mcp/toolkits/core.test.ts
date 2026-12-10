@@ -242,7 +242,7 @@ it.effect("returns an HTML render reference that Codex and Claude tool rows both
           name,
           arguments: {
             html,
-            ...(name === "html_render" ? { title: "Revenue", height: 240 } : {}),
+            ...(name === "pinacode_html_render" ? { title: "Revenue", height: 240 } : {}),
           },
         })
         .pipe(
@@ -254,16 +254,16 @@ it.effect("returns an HTML render reference that Codex and Claude tool rows both
       '<img src="/t3-missing-dir/private.png">',
       '<p title="<head>">"/t3-missing-dir/private.png"</p>',
     ];
-    for (const name of ["html_preview", "html_render"]) {
+    for (const name of ["pinacode_html_preview", "pinacode_html_render"]) {
       for (const html of localImagePages) {
         expect(yield* withLocalImage(name, scope, html), `${name}: ${html}`).toContain(
           "Only full-access threads may pass a local image path",
         );
       }
     }
-    expect(yield* withLocalImage("html_render", fullAccess, localImagePages[0]!)).toContain(
-      "could not be read: /t3-missing-dir/private.png",
-    );
+    expect(
+      yield* withLocalImage("pinacode_html_render", fullAccess, localImagePages[0]!),
+    ).toContain("could not be read: /t3-missing-dir/private.png");
   }).pipe(
     Effect.provide(
       McpHttpServer.layerHtmlToolkit.pipe(
@@ -1127,9 +1127,13 @@ function scheduledTask(id: string, runtimeMode: "auto" | "full-access"): never {
   } as never;
 }
 
-it.effect.each(["pinacode_thread_interrupt", "pinacode_workflow_stop"])(
-  "a caller cannot use %s on a thread that runs above its own modes",
-  (toolName) =>
+it.effect.each([
+  { toolName: "pinacode_thread_interrupt", args: {} },
+  { toolName: "pinacode_thread_force_stop", args: { runId: "run:active" } },
+  { toolName: "pinacode_workflow_stop", args: { subagentId: "workflow-coordinator" } },
+])(
+  "a caller cannot use $toolName on a thread that runs above its own modes",
+  ({ toolName, args }) =>
     Effect.gen(function* () {
       const server = yield* McpServer.McpServer;
       const result = yield* server
@@ -1137,9 +1141,7 @@ it.effect.each(["pinacode_thread_interrupt", "pinacode_workflow_stop"])(
           name: toolName,
           arguments: {
             threadId: "full-access-thread",
-            ...(toolName === "pinacode_workflow_stop"
-              ? { subagentId: "workflow-coordinator" }
-              : {}),
+            ...args,
           },
         })
         .pipe(
@@ -1174,6 +1176,7 @@ it.effect.each(["pinacode_thread_interrupt", "pinacode_workflow_stop"])(
                 } as never),
               stopWorkflow: () => Effect.die("workflow stop must not dispatch above the ceiling"),
               interruptThread: () => Effect.die("interrupt must not dispatch above the ceiling"),
+              forceStopThread: () => Effect.die("force stop must not dispatch above the ceiling"),
             }),
           ),
           Layer.provide(ServerSettings.layerTest()),

@@ -1282,37 +1282,26 @@ const make = Effect.gen(function* () {
   });
 
   const readCloudLinkState = Effect.fn("environment.cloud.readLinkState")(function* () {
-    const [
-      cloudUserId,
-      relayUrl,
-      relayIssuer,
-      endpointRuntimeConfig,
-      holdWebhooks,
-      revoked,
-      latestReachability,
-    ] = yield* Effect.all(
-      [
-        secrets.get(CLOUD_LINKED_USER_ID),
-        secrets.get(RELAY_URL_SECRET),
-        secrets.get(RELAY_ISSUER_SECRET),
-        secrets.get(CLOUD_ENDPOINT_RUNTIME_CONFIG),
-        secrets.get(HOLD_WEBHOOKS_WHILE_OFFLINE_SECRET),
-        secrets.get(CLOUD_LINK_REVOKED),
-        reachability.latest,
-      ],
-      { concurrency: 8 },
-    );
+    const [cloudUserId, relayUrl, relayIssuer, endpointRuntimeConfig, holdWebhooks, revoked] =
+      yield* Effect.all(
+        [
+          secrets.get(CLOUD_LINKED_USER_ID),
+          secrets.get(RELAY_URL_SECRET),
+          secrets.get(RELAY_ISSUER_SECRET),
+          secrets.get(CLOUD_ENDPOINT_RUNTIME_CONFIG),
+          secrets.get(HOLD_WEBHOOKS_WHILE_OFFLINE_SECRET),
+          secrets.get(CLOUD_LINK_REVOKED),
+        ],
+        { concurrency: 8 },
+      );
     // The hostname arrives once cloudflared connects, before any check passes.
     const connector = Option.isSome(endpointRuntimeConfig)
       ? yield* endpointRuntime.inspectConnector
       : null;
-    // A not-linked check predates the stored tunnel config; the next check replaces it.
-    const currentReachability = Option.filter(
-      latestReachability,
-      (result) =>
-        Option.isNone(endpointRuntimeConfig) ||
-        !(result.status === "unreachable" && result.cause === "not_linked"),
-    );
+    const latestReachability = yield* reachability.latest({
+      configured: Option.isSome(endpointRuntimeConfig),
+      connectorPid: connector?.pid ?? null,
+    });
     return {
       linked: Option.isSome(cloudUserId),
       linkRevoked: Option.isSome(cloudUserId) && Option.isSome(revoked),
@@ -1323,7 +1312,7 @@ const make = Effect.gen(function* () {
       publishAgentActivity: false,
       holdWebhooksWhileOffline:
         Option.isSome(holdWebhooks) && bytesToString(holdWebhooks.value) === "true",
-      ...(Option.isSome(currentReachability) ? { reachability: currentReachability.value } : {}),
+      ...(Option.isSome(latestReachability) ? { reachability: latestReachability.value } : {}),
       ...(connector?.hostname ? { tunnelHostname: connector.hostname } : {}),
     } satisfies EnvironmentCloudLinkStateResult;
   });

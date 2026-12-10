@@ -2651,6 +2651,11 @@
   "bc1e9f13486ec3a5": [["host"], " está esperando a que alguien apruebe este dispositivo"],
   "0eaf744b3c032199": [["host"], " ejecuta una versión antigua de Pina Code"],
   "1264a8595d7f54c0": "El reloj de este dispositivo no está en hora",
+  "4b3c32488aeb6888": ["La sesión de este dispositivo en ", ["host"], " caducó"],
+  "4f999b756625e3c9": ["El acceso de este dispositivo a ", ["host"], " fue revocado"],
+  "9ff3c09504bd827f": ["Pina Code on ", ["host"], " did not receive this device's sign-in"],
+  "a904ad0946b9c530": "Pina Connect rejected this device's sign-in proof",
+  "5225c907d42d0d15": ["Pina Code on ", ["host"], " rejected this device's sign-in proof"],
   "e4e8857e478d5082": [["host"], " no está vinculado a tu cuenta de Pina Connect"],
   "89bc45e3e6bd2215": "Pina Connect devolvió un error",
   "9cb566bb725d2984": ["El túnel de ", ["host"], " aún se está configurando"],
@@ -2667,6 +2672,7 @@
   "cfddbb9d3de2d254": "Este dispositivo no puede acceder a Pina Connect",
   "8f820ec6dbabefd2": ["Este dispositivo no puede acceder al túnel de ", ["host"]],
   "bae8dfee68013e68": ["Pina Connect no pudo acceder al túnel de ", ["host"]],
+  "99764ff16fb386f2": ["Este dispositivo no tiene permiso para acceder a ", ["host"]],
   "4f19842812488429": ["Pina Code en ", ["host"], " no aceptó este dispositivo"],
   "005002c5a0bae2e3": ["Pina Code en ", ["host"], " no respondió"],
   "a7d795954d754a89": [
@@ -2702,6 +2708,45 @@
     ["host"],
     ", y vuelve a intentarlo."
   ],
+  "63f1de2ced6087d6": [
+    "This device's session on ",
+    ["host"],
+    " expired. Retry, or sign out of Pina Connect and sign in again."
+  ],
+  "296de0abdaad2844": [
+    "La sesión de este dispositivo en ",
+    ["host"],
+    " caducó. Emparéjalo de nuevo con un enlace de emparejamiento nuevo de ",
+    ["host"],
+    "."
+  ],
+  "055014fc8f5555d6": [
+    "El acceso de este dispositivo a ",
+    ["host"],
+    " fue revocado. Reintenta o aprueba este dispositivo de nuevo en ",
+    ["host"],
+    "."
+  ],
+  "f74bda2f439dc17e": [
+    "El acceso de este dispositivo a ",
+    ["host"],
+    " fue revocado. Emparéjalo de nuevo con un enlace de emparejamiento nuevo de ",
+    ["host"],
+    "."
+  ],
+  "497f2d207dc438e2": "Retry. If it keeps failing, sign out of Pina Connect and sign in again.",
+  "16c7db717f07a9cc": [
+    "Comprueba si un proxy inverso delante de ",
+    ["host"],
+    " está eliminando la cabecera Authorization, o empareja este dispositivo de nuevo con un enlace de emparejamiento nuevo de ",
+    ["host"],
+    "."
+  ],
+  "f6b8265f592c9ff9": [
+    "Reintenta. Si sigue fallando, revisa cualquier proxy entre este dispositivo y ",
+    ["host"],
+    ", o empareja este dispositivo de nuevo."
+  ],
   "2d35ecb0b5e8bd12": "Comprueba que este dispositivo ha iniciado sesión en la misma cuenta de Pina Connect que el host.",
   "3ea7ebb322f15dd4": [
     "En ",
@@ -2734,6 +2779,23 @@
   "6e1751b11fba8825": "Una VPN, un firewall o un bloqueador de anuncios en este dispositivo puede bloquear Pina Connect.",
   "78e71c35396e1200": "Una VPN, un firewall o un filtro DNS en este dispositivo puede bloquear el túnel.",
   "1a91e028fcc66d25": "Prueba otra red o añade una ruta directa, como una dirección de Tailscale.",
+  "bc1c25e10a3acbfa": [
+    "This device's sign-in to ",
+    ["host"],
+    " does not grant the required access. Retry, or sign out of Pina Connect and sign in again."
+  ],
+  "be9c037310085460": [
+    "El inicio de sesión de este dispositivo en ",
+    ["host"],
+    " no concede el acceso necesario. Emparéjalo de nuevo con un enlace de emparejamiento de ",
+    ["host"],
+    " que incluya los permisos necesarios."
+  ],
+  "53dc48794e9ff3bd": [
+    "Pina Code on ",
+    ["host"],
+    " did not accept this device's sign-in. Retry, or sign out of Pina Connect and sign in again."
+  ],
   "a13e24621d73dee1": [
     "El inicio de sesión de este dispositivo en ",
     ["host"],
@@ -2766,6 +2828,9 @@
     ["expected"],
     "). Elimina esta conexión y vuelve a añadirla."
   ],
+  "57b997ea239b01eb": "El entorno no recibió credenciales para esta solicitud.",
+  "4e35f20768655e8d": "La sesión del entorno ha caducado.",
+  "3db2fe8775c0c11c": "La sesión del entorno fue revocada.",
   "6a7eefcdebd51956": "La credencial del entorno no es válida.",
   "0a923bdf389555ac": "La credencial del entorno no concede el acceso necesario.",
   "b554ce38015db36b": "El entorno rechazó la solicitud de autenticación.",
@@ -2794,6 +2859,14 @@
     ["host"],
     ", otra máquina. Añádela como un entorno propio."
   ],
+  "dfd87bf18edf0ce5": "Only an address Pina Connect found can be paired directly.",
+  "3706b4712aa54731": "Conéctate a este entorno antes de emparejar directamente.",
+  "80bc6e3fd6447eca": "Connect to this environment through Pina Connect before pairing directly.",
+  "31a5bba23e9c8825": "Update PinaCode on this environment to pair directly.",
+  "2f27f3ecb9bf8c15": ["El entorno no pudo emitir un código de emparejamiento: ", ["cause"]],
+  "fdf05ae83a79abfe": "Este entorno ya no está guardado.",
+  "515cd49a93147b17": "Este dispositivo no pudo firmar la solicitud de emparejamiento.",
+  "b210acb846d66c7e": "You signed out of Pina Connect while pairing.",
   "9e0bfb0117e752dd": "La URL del entorno no es válida.",
   "78b74c9039fcde9a": "Solo se pueden editar los entornos bearer guardados.",
   "3aebd53b885b54da": "La credencial bearer guardada no está disponible.",
@@ -2822,6 +2895,7 @@
     ["host"],
     ", que ya está guardado. Añádela como ruta desde los ajustes de ese entorno."
   ],
+  "cf60d69dc03bf548": "Esta ruta se modificó o se eliminó durante el emparejamiento.",
   "dbd54874f8c4c135": "El orden de rutas debe incluir cada ruta guardada una vez.",
   "35ae3cbd471897be": ["El perfil de conexión ", ["connectionId"], " no es una conexión bearer."],
   "da5aa1c1c5cb3638": ["El perfil de conexión ", ["connectionId"], " no es una conexión SSH."],
@@ -2843,6 +2917,7 @@
   "52b4d993806cfd39": ["Este navegador no puede decodificar ", ["codec"], "."],
   "76db937530aeb1a3": ["Decodificador de vídeo: ", ["message"]],
   "9689a1f05388dacc": "Este navegador no puede reproducir la transmisión WebRTC de este dispositivo.",
+  "fb333d76045b519b": "Este dispositivo ya no está disponible. Ábrelo de nuevo para continuar.",
   "a39d28427152ff07": "Este Device Hub no ofrece transmisiones fijas de las pantallas del Duo.",
   "f87190afbed03e8a": "La transmisión del dispositivo dejó de recibir vídeo. Reconectando…",
   "734a300760368b8c": [
@@ -3343,6 +3418,8 @@
   "bebcd316dae945d9": "Esto solo quita las entradas del proyecto, no los archivos del disco.",
   "35dbd4fa0d95b57e": "Las demás entradas de este proyecto agrupado no se ven afectadas.",
   "0e54bead1984a4c7": "Esta acción no se puede deshacer.",
+  "dfed99393c514126": "Esta sesión del entorno ha caducado. Actualiza la página o empareja este dispositivo de nuevo.",
+  "e86e515f1ecc08b7": "Esta sesión del entorno fue revocada. Empareja este dispositivo de nuevo para restaurar el acceso.",
   "f14dd91513faa9d6": "Esta sesión del entorno ya no es válida (invalid_credential). Actualiza la página o cierra y vuelve a abrir Pina Code.",
   "f35ed412353e4761": "El entorno no respondió a la solicitud de la PR.",
   "fbd8f6c6e68baa18": "Se eliminó el entorno.",
@@ -6226,7 +6303,6 @@
   "53f8c86c48b6c357": "Cita del asistente",
   "6c2de1d96da46394": "Abrir cita",
   "08423c29da470aa7": "Enviar mensaje",
-  "0bb229440fb631b5": "Nueva tarea",
   "876f4159bfb0513b": "Ocultar teclado",
   "a0fc44bac27fef26": "Buscar",
   "350ec8605ea56527": "La transcripción de voz en el dispositivo no está disponible para el idioma de este dispositivo.",
@@ -6971,21 +7047,21 @@
   ],
   "50a3f1ad686cf15d": "Mira y controla las pestañas del navegador abiertas en este hilo",
   "d600a23042aca16a": {
+    "t": "Select",
+    "i": 1,
     "d": {
       "b": {
+        "singular": "Una pestaña abierta",
         "other": [
           {
             "i": 2,
             "v": "v"
           },
           " pestañas abiertas"
-        ],
-        "singular": "Una pestaña abierta"
+        ]
       },
       "t": "s"
-    },
-    "i": 1,
-    "t": "Select"
+    }
   },
   "d3525873a1d4f72a": "Nueva pestaña",
   "cecfa113874fcc15": "Disponible · Relay en línea",
@@ -7209,9 +7285,9 @@
   "28494052dfb4647a": [
     "Toca ",
     {
-      "c": "+",
+      "t": "Text",
       "i": 1,
-      "t": "Text"
+      "c": "+"
     },
     " para añadir uno."
   ],
@@ -7285,21 +7361,21 @@
   ],
   "67f0f24add51966c": "Mira y controla los dispositivos abiertos en este hilo",
   "de3efe0728808a78": {
+    "t": "Select",
+    "i": 1,
     "d": {
       "b": {
+        "singular": "Un dispositivo abierto",
         "other": [
           {
             "i": 2,
             "v": "v"
           },
           " dispositivos abiertos"
-        ],
-        "singular": "Un dispositivo abierto"
+        ]
       },
       "t": "s"
-    },
-    "i": 1,
-    "t": "Select"
+    }
   },
   "16f7045d6e848fd9": "Fallos al iniciar",
   "464403aea87c6189": "Registro de fallos no disponible",
@@ -7448,6 +7524,8 @@
       "v": "v"
     },
     {
+      "t": "Text",
+      "i": 2,
       "c": [
         " ",
         "de ",
@@ -7455,9 +7533,7 @@
           "i": 3,
           "v": "v"
         }
-      ],
-      "i": 2,
-      "t": "Text"
+      ]
     }
   ],
   "e37a0d0f47315ac9": [
@@ -7930,6 +8006,7 @@
   "9a9813c9ac981d18": "Analizar un problema",
   "c994fd04f92ed6ed": "En esta máquina",
   "8253bf01dd74b3f5": "Ir al archivo",
+  "ee4d104c54e60bd3": "Agentes",
   "b0fa7077d63b1b71": "Abrir terminal",
   "e5303c69b96c06dc": "Revisar cambios",
   "d06b4f34bb41ab30": "Copiar enlace de la PR o hilo",
@@ -8874,62 +8951,62 @@
   "61f42539358d6835": ["Ver el commit ", ["sha"], ", ", ["headline"]],
   "928d3424675dfce4": [
     {
+      "t": "Text",
+      "i": 1,
       "c": {
         "i": 2,
         "v": "v"
-      },
-      "i": 1,
-      "t": "Text"
+      }
     },
     {
-      "c": " aprobó",
+      "t": "Text",
       "i": 3,
-      "t": "Text"
+      "c": " aprobó"
     }
   ],
   "e22ef57cbb035e7f": [
     {
+      "t": "Text",
+      "i": 1,
       "c": {
         "i": 2,
         "v": "v"
-      },
-      "i": 1,
-      "t": "Text"
+      }
     },
     {
-      "c": " solicitó cambios",
+      "t": "Text",
       "i": 3,
-      "t": "Text"
+      "c": " solicitó cambios"
     }
   ],
   "d8c589a7b99420a2": [
     {
+      "t": "Text",
+      "i": 1,
       "c": {
         "i": 2,
         "v": "v"
-      },
-      "i": 1,
-      "t": "Text"
+      }
     },
     {
-      "c": " comentó",
+      "t": "Text",
       "i": 3,
-      "t": "Text"
+      "c": " comentó"
     }
   ],
   "e8209ed8444d2a47": [
     {
+      "t": "Text",
+      "i": 1,
       "c": {
         "i": 2,
         "v": "v"
-      },
-      "i": 1,
-      "t": "Text"
+      }
     },
     {
-      "c": " inició una conversación",
+      "t": "Text",
       "i": 3,
-      "t": "Text"
+      "c": " inició una conversación"
     }
   ],
   "29f0824614831f53": "Resumen",
@@ -9571,6 +9648,7 @@
   "b68080a68e1a8229": "Volver a los proveedores",
   "5dcbe777fa8e5518": "Proveedores en la nube",
   "a2f4d7c36423bbe5": "Ningún modelo de transcripción coincide.",
+  "d26940b4c84bc412": "No se pudo emparejar directamente",
   "13ae98076a9970ef": ["¿Quitar ", ["route"], "?"],
   "7f209eb6bb209579": "Rutas",
   "78901263cee625c0": "Tus permisos",
@@ -9580,10 +9658,15 @@
   "9baafd679777cbfd": "El host rechazó el inicio de sesión de este dispositivo. Vuelve a emparejar esta dirección con Añadir ruta.",
   "7b7075fbefa09a51": ["Quitar la ruta ", ["route"]],
   "8b2c656056276495": "Encontrada automáticamente",
+  "e5b172ccc7d67441": "Emparejado directamente",
+  "c7711a77ccf1d190": "Removed when you sign out of Pina Connect or switch accounts.",
   "d6d44db75e57322b": "En uso",
   "40f2237f3d34185f": "Inicio de sesión rechazado",
   "3d4be11b053efa4a": ["Ruta ", ["position"], " de ", ["count"]],
   "ebecc712208e02ad": [["address"], " · encontrada automáticamente"],
+  "5a6ecd53c23f1ef1": [["address"], " · emparejado directamente"],
+  "ef47854ab3206640": "Emparejando…",
+  "38d7dab5d4d934bd": "Emparejar directamente",
   "369d06ab8037283f": "Se aplica a la ruta marcada como En uso. Otras rutas pueden tener permisos distintos y no se han comprobado.",
   "09b131a81b2a523b": "No se pudo iniciar sesión con OpenRouter. Inténtalo de nuevo.",
   "02157f2744ed96c4": "OpenRouter no aceptó este inicio de sesión. Vuelve a iniciar sesión.",
@@ -9741,6 +9824,8 @@
   "2db0c95613f59c24": "App",
   "e40a1b7e99d28699": "Licencia de PinaCode",
   "18040c4f55f3b533": "Versión",
+  "c3a48b9bbe9004ae": "Mostrar uso consumido",
+  "9fb5b0ab2b41bf4d": "Llenar las barras de límites del 0 % al 100 % usado en lugar de vaciar la cuota restante.",
   "89607fc089432360": ["¿Borrar la caché de ", ["environment"], "?"],
   "439396cf73bd66d6": "Esto quita los hilos sin conexión, los metadatos del servidor y las ramas en caché de este entorno. La conexión guardada y las credenciales se mantienen.",
   "8c213eeb0e2cd68e": "Borrar caché",
@@ -9976,7 +10061,6 @@
   "b35682794f0edef1": "Conexiones",
   "a2e7c3bdcb180f43": ["Ningún ajuste coincide con «", ["query"], "»."],
   "3a062e698b951ddc": "Proyecto no disponible",
-  "ee4d104c54e60bd3": "Agentes",
   "6eefc4a4a2fea182": "Código",
   "3da73251e71a30f9": "Archivados",
   "e0aa6fd386bfdbbc": "Un hilo nuevo en cada ejecución",
@@ -9995,6 +10079,7 @@
   "10f5f1cd2604f6b7": "Prueba",
   "0b1a5063ffd91314": "Valores separados por comas",
   "3bcdb4aa83c99ebf": "Valor",
+  "0bb229440fb631b5": "Nueva tarea",
   "ef53234e7822c472": "Conecta un entorno para ver y crear tareas programadas.",
   "88811154ed734369": "Ningún entorno coincide con estos filtros. Cambia el filtro de arriba.",
   "a4a6198c6841fb28": "Guardando tarea",
@@ -10230,6 +10315,8 @@
   "8fad9df87dfc16db": "Buscar modelos o idiomas",
   "840f960ceb691cbb": "Cerrar modelos de transcripción",
   "0a70d902051d79b2": "Borrar búsqueda de modelos",
+  "45ec8af7ad5160ba": "No se pudieron cargar los modelos de transcripción",
+  "7ee572efc5170f66": [["environment"], " no devolvió su lista de modelos."],
   "e72fc91d7b66d8a9": "Ningún modelo coincide",
   "855412abbed9880e": "No hay modelos de transcripción",
   "bdd86981622f76e5": "Prueba con otro nombre o idioma.",
@@ -10299,6 +10386,8 @@
   "6274c9c302ffafc6": "Barra lateral",
   "ccc1e5c173b087a2": "Barra lateral simple (agrupar por proyecto)",
   "305873990baf4738": "Agrupa los hilos de la barra lateral en carpetas de proyecto. Los hilos fijados quedan arriba, y Pospuestos y Resueltos quedan debajo de las carpetas.",
+  "2f50aa20dc2b1bf0": "Grupos de hilos",
+  "af6b4f3907152a1f": "Mantén juntos en la lista de hilos los hilos relacionados de una máquina, con hilos de otros proyectos y máquinas. Sus agentes pueden leer y cambiar los grupos. Actívalo en cada máquina. Crea y edita los grupos en la web o en el escritorio.",
   "1c1929d5704758d3": "Entornos vinculados",
   "c7bf5f50c9f01bd4": "Permite que los agentes de una máquina trabajen en tus otras máquinas, y los de ellas en esta. Actívalo en cada máquina. Mientras esté desactivado, no se inicia nada nuevo a través de un vínculo; las tareas en curso terminan.",
   "eaa192350a5a77de": "Checkout rápido de worktrees",
@@ -10354,12 +10443,12 @@
     },
     " ",
     {
+      "t": "Text",
+      "i": 2,
       "c": {
         "i": 3,
         "v": "v"
-      },
-      "i": 2,
-      "t": "Text"
+      }
     },
     " ",
     "(",
@@ -10501,6 +10590,14 @@
   "b7fb5519c4fee282": "remoto",
   "3a28b491787504ad": "icono de la aplicación",
   "baffe8c674fcd8e8": "oro amatista diamante piña",
+  "1eeeba74738311e6": "mostrar uso consumido",
+  "c574c9ec59fa6145": "límites de uso",
+  "772245fdd12318ab": "barras de uso",
+  "71c594e13438765f": "dirección de barra",
+  "24c14f913d529100": "usado",
+  "5850f79d2878dffd": "restante",
+  "60c30249e2f08911": "cuota",
+  "d3763974939986f2": "porcentaje",
   "188778c40233720d": "tema",
   "43d902dbe42420e5": "modo oscuro",
   "5f26aef235acd5f7": "modo claro",
@@ -10555,6 +10652,9 @@
   "5e1c8b8b6c8dc95c": "micrófono preferido",
   "344f18b7e0c9de55": "orden de micrófonos",
   "854d61dc6458ad00": "bluetooth",
+  "4caa6ffee1092bb4": "leer en voz alta",
+  "546215171deda60b": "texto a voz",
+  "2146c98fa97a90de": "proveedor de voz",
   "e3e59889b55da4b1": "automatizaciones",
   "d1b6ae22b856c2b1": "programación",
   "2a2660f4ff5ab85f": "recurrente",
@@ -10584,7 +10684,6 @@
   "9ee8326c8132871d": "resolver automáticamente",
   "04999b7c7a17727c": "resolver",
   "fdd539ba2fe4dd04": "posponer",
-  "c574c9ec59fa6145": "límites de uso",
   "0fd8b9a4441ca901": "reanudación automática",
   "4fa5f8de74277060": "comportamiento de los hilos",
   "4089d455429d86eb": "seguimientos",
@@ -10984,6 +11083,7 @@
   "247271111f0b1553": ["Iniciar sesión en ", ["server"]],
   "22061afc7cad5f74": "Dirección de la página que abrió tu navegador",
   "08ace06c89b1257e": "Terminar de iniciar sesión",
+  "702686f194689cec": "No volver a preguntar",
   "8aecbd38f1facf71": "Aprueba el acceso en tu navegador. Después abrirá una página que puede no cargar: copia la dirección de esa página y pégala aquí.",
   "84b2622c626d0b01": "Trabajo del subagente",
   "91d4bb5c268624f3": "Actualizar",
@@ -11120,18 +11220,20 @@
   "fab1b6c87b210073": "Descartar sin responder",
   "4a498d0b15b91d52": "Se necesita una respuesta del usuario",
   "c13b0dcd28ab3056": {
+    "t": "Plural",
+    "i": 1,
     "d": {
       "b": {
         "one": {
+          "t": "C2",
+          "i": 2,
           "c": [
             {
               "i": 3,
               "v": "v"
             },
             " pregunta"
-          ],
-          "i": 2,
-          "t": "C2"
+          ]
         },
         "other": [
           {
@@ -11142,9 +11244,7 @@
         ]
       },
       "t": "p"
-    },
-    "i": 1,
-    "t": "Plural"
+    }
   },
   "a5ab121035166e53": "Completa las respuestas pendientes",
   "545e67cafc32dc6b": "Esta conexión no puede enviar respuestas.",
@@ -11216,7 +11316,7 @@
   "721cb639ea5ceb9c": "Agente gestionado por el proveedor. Su trabajo aparece en la transcripción.",
   "80c7d5ba3fa1bc47": "Abre el hilo de este agente",
   "1d6d80b2f96bbc4e": ["Abre una vista de solo lectura del hilo de este agente en ", ["label"]],
-  "4c0433f2ec281a32": "No hay agentes en este turno.",
+  "2a61b633ec5035a5": "Aún no hay agentes",
   "f633934087f0e639": "Fijados",
   "ea787f86d6102a07": "Activos",
   "0cf13c0cce4c25bc": "Pospuestos",
@@ -11703,7 +11803,6 @@
     ]
   ],
   "ad759f5617a56aad": "Su hilo aún no está disponible",
-  "2a61b633ec5035a5": "Aún no hay agentes",
   "16b4c53c12aac779": "Elegir carpeta",
   "73ec94623d406aa9": "Continuar sin proyecto",
   "82bae19370780d87": "Volver a comprobar",
@@ -12165,6 +12264,18 @@
   "552e139c0166cffe": "Al ritmo",
   "e9a32d3bc6c4b17d": "Por debajo del ritmo",
   "b6ce3d3b43671157": "Cuenta",
+  "38d68ba0b865e92e": ["Segmento ", ["index"], ", ", ["account"], ", ", ["used"], " % usado"],
+  "97ae0f5d60afd341": [
+    "Segmento ",
+    ["index"],
+    ", ",
+    ["account"],
+    ", ",
+    ["used"],
+    " % usado, queda un ",
+    ["timeLeft"],
+    "% de la ventana"
+  ],
   "ab1e5c251a7e98be": [
     "Segmento ",
     ["index"],
@@ -12186,6 +12297,52 @@
     "% de la ventana"
   ],
   "94cdb67e3a37baf6": "Mostrar detalles de la cuenta",
+  "9bf9b364249a5911": [
+    "Segmento ",
+    ["index"],
+    ", ",
+    ["account"],
+    ", ",
+    ["used"],
+    " % usado, ",
+    ["resetsIn"],
+    ", ",
+    [
+      "credits",
+      "plural",
+      {
+        "one": [["credits"], " crédito de restablecimiento acumulado"],
+        "other": [["credits"], " créditos de restablecimiento acumulados"]
+      }
+    ]
+  ],
+  "de9f2cc636afcbcc": [
+    "Segmento ",
+    ["index"],
+    ", ",
+    ["account"],
+    ", ",
+    ["used"],
+    " % usado, ",
+    ["resetsIn"]
+  ],
+  "e5335fa1b7001d1d": [
+    "Segmento ",
+    ["index"],
+    ", ",
+    ["account"],
+    ", ",
+    ["used"],
+    " % usado, ",
+    [
+      "credits",
+      "plural",
+      {
+        "one": [["credits"], " crédito de restablecimiento acumulado"],
+        "other": [["credits"], " créditos de restablecimiento acumulados"]
+      }
+    ]
+  ],
   "4dc2eff55b627972": [
     "Segmento ",
     ["index"],
@@ -12234,24 +12391,40 @@
   ],
   "748868c96e771b99": "Selecciona un entorno para ver los límites.",
   "51aa0219340d940c": "Ningún proveedor de los entornos seleccionados informa de límites de suscripción.",
+  "0f31682a17c49180": [["used"], "% usado"],
   "1d27750e85c2b8dc": "Cuenta",
   "d0fa717d49d42313": "Ocultar el correo de la cuenta",
   "9028c87074e02483": "Mostrar el correo de la cuenta",
   "fb2fe827fc0ce688": "Sesión iniciada",
   "689e6589f69aad05": "Origen",
+  "5b846858b8f65524": [
+    {
+      "t": "Text",
+      "i": 1,
+      "c": [
+        {
+          "i": 2,
+          "v": "v"
+        },
+        "%"
+      ]
+    },
+    " ",
+    "usado"
+  ],
   "15e5138588b1ae1d": [
     "Queda un",
     " ",
     {
+      "t": "Text",
+      "i": 1,
       "c": [
         {
           "i": 2,
           "v": "v"
         },
         " %"
-      ],
-      "i": 1,
-      "t": "Text"
+      ]
     }
   ],
   "ef6f24ec951d5f6b": [
@@ -12262,6 +12435,13 @@
     " no pudo actualizar los límites. Se muestran los últimos valores conocidos."
   ],
   "726ece0c7139ce8a": "Esta cuenta ya no informa de límites en los entornos seleccionados.",
+  "e888395725d21116": [
+    {
+      "i": 1,
+      "v": "v"
+    },
+    "% usado"
+  ],
   "3ef5c308620f2dd2": [
     "Queda un ",
     {
@@ -12277,6 +12457,14 @@
       "i": 1,
       "v": "v"
     }
+  ],
+  "e38451cf750023a4": [
+    "Ritmo uniforme: debería haberse usado un ",
+    {
+      "i": 1,
+      "v": "v"
+    },
+    "% a estas alturas"
   ],
   "d0c561575b60fb4c": [
     "Ritmo uniforme: debería quedar un ",
