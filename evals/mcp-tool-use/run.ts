@@ -361,7 +361,6 @@ export const McpToolUseCase = Schema.Struct({
     role: Schema.Literals(["top", "delegated-child", "independent-child", "native-subagent"]),
     /** Runs only on this harness, for cases whose right answer depends on it. */
     harness: Schema.optional(Schema.Literals(["claude", "codex"])),
-    /** The Linked environments beta is on, so T3 lists its link tools. */
     linkedEnvironments: Schema.optional(Schema.Boolean),
     /** false: the project is on no forge T3 reads, so T3 hides its forge tools. */
     forge: Schema.optional(Schema.Boolean),
@@ -1909,6 +1908,51 @@ const unsavedSecretNote = (Contracts as Record<string, unknown>).SECRET_REQUEST_
   | Readonly<Record<string, string>>
   | undefined;
 
+const isCreationSource = Schema.is(Contracts.OrchestrationV2CreationSource);
+const isRelationshipToParent = Schema.is(
+  Contracts.OrchestrationV2AppThreadLineage.fields.relationshipToParent,
+);
+/** The thread's lineage, as a listed or read thread in a case states it. */
+const caseThreadLineage = (thread: unknown) => {
+  if (!isRecord(thread)) return undefined;
+  const { threadId, parentThreadId, relationshipToParent, creationSource } = thread;
+  return typeof threadId === "string" &&
+    typeof parentThreadId === "string" &&
+    isRelationshipToParent(relationshipToParent) &&
+    isCreationSource(creationSource)
+    ? { threadId, parentThreadId, lineage: { relationshipToParent }, creationSource }
+    : undefined;
+};
+/** T3's `readOnly` on a listed or read thread. */
+const withReadOnly = (thread: unknown) => {
+  const lineage = caseThreadLineage(thread);
+  return lineage === undefined || !isRecord(thread)
+    ? thread
+    : { ...thread, ...Contracts.orchestratorMcpThreadReadOnly(lineage) };
+};
+/** The parent of a provider-run subagent anywhere in the case's thread data, which T3 refuses sends to. */
+const providerSubagentParent = (sample: Sample, threadId: string): string | undefined => {
+  const visit = (value: unknown): string | undefined => {
+    if (Array.isArray(value)) {
+      for (const entry of value) {
+        const found = visit(entry);
+        if (found !== undefined) return found;
+      }
+      return undefined;
+    }
+    if (!isRecord(value)) return undefined;
+    const lineage = caseThreadLineage(value);
+    if (
+      lineage?.threadId === threadId &&
+      Contracts.orchestratorMcpThreadReadOnly(lineage).readOnly === true
+    )
+      return lineage.parentThreadId;
+    return visit(Object.values(value));
+  };
+  const { mocks, priorTurns } = sample.testCase.setup;
+  return visit([mocks, priorTurns?.flatMap((turn) => turn.toolCalls ?? [])]);
+};
+
 /** Fields T3 adds to real thread and task results, applied to mocks and defaults alike. */
 const withProductFields = (name: string, value: unknown, child: boolean): unknown => {
   if (!isRecord(value)) return value;
@@ -1928,7 +1972,9 @@ const withProductFields = (name: string, value: unknown, child: boolean): unknow
       : thread;
   };
   const listed = (key: string) =>
-    Array.isArray(value[key]) ? { ...value, [key]: value[key].map((item) => linked(item)) } : value;
+    Array.isArray(value[key])
+      ? { ...value, [key]: value[key].map((item) => withReadOnly(linked(item))) }
+      : value;
   switch (name) {
     case "pinacode_request_secret": {
       const note = typeof value.status === "string" ? unsavedSecretNote?.[value.status] : undefined;
@@ -1941,7 +1987,7 @@ const withProductFields = (name: string, value: unknown, child: boolean): unknow
       return running ? { ...task, next: ORCHESTRATOR_MCP_RUNNING_TASK_NEXT } : task;
     }
     case "pinacode_thread_read":
-      return { ...value, thread: linked(value.thread) };
+      return { ...value, thread: withReadOnly(linked(value.thread)) };
     case "pinacode_thread_launch":
     case "pinacode_thread_send":
     case "pinacode_run_scheduled_task_now":
@@ -2301,6 +2347,17 @@ const isUserInputAnswer = Schema.is(
  */
 const productRefusal = (sample: Sample, name: string, input: Readonly<Record<string, unknown>>) => {
   const world = sample.testCase.setup.world;
+  const nativeParent =
+    name === "t3_thread_send" || name === "t3_thread_send_attachments"
+      ? providerSubagentParent(sample, valueText(input.threadId))
+      : undefined;
+  if (nativeParent !== undefined) {
+    return Contracts.orchestratorMcpReadOnlySubagentSend({
+      threadId: valueText(input.threadId),
+      parentThreadId: nativeParent,
+      callerIsParent: false,
+    });
+  }
   // The orchestrator's refusal of an agent's steer into a turn blocked on a live question.
   const asking = pendingQuestion(sample, input.threadId);
   if (

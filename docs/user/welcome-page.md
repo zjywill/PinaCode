@@ -5,6 +5,7 @@ workspaces skip it. It shows what PinaCode found on the computer you are using,
 on one page: your agents, projects from your Claude Code, Codex, and Pi history,
 and the phone app. Only an agent is needed to start chatting.
 
+- On a fresh desktop install, it first offers an optional sign-in to T3 Connect. Signing in opens T3 Connect setup, where you choose what to share. **Skip for now** goes straight to agent setup, and you can sign in later from the bottom of the Settings sidebar.
 - Reopen it anytime from **Settings → About → Welcome page → Open**.
 - To import more projects later, open **Settings → Projects → Import projects and their threads**. It scans the environment shown there and opens the full project list; pick another environment in Settings to import from it.
   Direct links, such as Settings, open normally before setup is done.
