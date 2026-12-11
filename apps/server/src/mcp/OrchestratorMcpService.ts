@@ -4213,6 +4213,7 @@ const make = Effect.gen(function* () {
         ...(result.run.delegatedTaskId === undefined ? {} : { taskId: result.run.delegatedTaskId }),
         status: result.run.status,
         delivery: result.delivery,
+        ...(result.read === undefined ? {} : { read: result.read }),
       } satisfies OrchestratorMcpThreadSendResult;
       // A thread in another project has no parent here; the caller's task follows it.
       return !reportBack || parent === undefined || target.thread.id === parent.thread.id

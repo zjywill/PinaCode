@@ -112,6 +112,9 @@ An archived thread refuses messages, so a task that posts into one stays on and 
 each run until you unarchive the thread or pick another destination. To set a task's thread
 aside without breaking it, settle the thread; see [Settle or archive](thread-sidebar.md#settle-or-archive).
 
+A **Gate script** can check whether a timed task needs to run. The task starts only
+when the script exits with status zero. **Run now** and webhook deliveries skip the script.
+
 You can edit, pause, resume, run immediately, or delete a task from the list.
 Webhook tasks only run when their URL is called, so they can't be run
 immediately.
