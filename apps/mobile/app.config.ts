@@ -258,7 +258,7 @@ const config: ExpoConfig = {
     },
   },
   android: {
-    versionCode: 16,
+    versionCode: 17,
     icon: variant.assets.androidIcon,
     package: variant.androidPackage,
     adaptiveIcon: {
