@@ -1,4 +1,5 @@
-// @effect-diagnostics nodeBuiltinImport:off globalTimers:off globalDate:off globalRandom:off globalConsole:off effectFnOpportunity:off -- a standalone recorder talks to a daemon, the filesystem and an HTTP fixture directly; Effect services buy nothing at this boundary.
+import * as NodeCrypto from "@effect/platform-node/NodeCrypto";
+// oxlint-disable effecttsgo/node-builtin-import, effecttsgo/global-timers, effecttsgo/global-date, effecttsgo/global-random, effecttsgo/global-console, effecttsgo/effect-fn-opportunity -- a standalone recorder talks to a daemon, the filesystem and an HTTP fixture directly; Effect services buy nothing at this boundary.
 // Records a Dim App Server transcript from a local, zero-cost daemon.
 //
 // Usage: node scripts/record-dim-replay-fixture.ts --scenario simple
@@ -353,7 +354,7 @@ async function main() {
             Layer.mergeAll(
               TestProviderHost.layer().pipe(Layer.provide(NodeServices.layer)),
               NodeServices.layer,
-              IdAllocator.layer,
+              IdAllocator.layer.pipe(Layer.provide(NodeCrypto.layerSecureRandom)),
             ),
           ),
         ),
@@ -370,7 +371,10 @@ async function main() {
             driver: DIM_PROVIDER,
             modelSelection: variant!.modelSelection,
             ...(variant!.runtimeMode === undefined ? {} : { runtimeMode: variant!.runtimeMode }),
-          }).pipe(Effect.provide(IdAllocator.layer), provideDeterministicTestRuntime);
+          }).pipe(
+            Effect.provide(IdAllocator.layer.pipe(Layer.provide(NodeCrypto.layerSecureRandom))),
+            provideDeterministicTestRuntime,
+          );
           yield* runOrchestratorV2ProviderReplayScenario(
             {
               name: `${fixture!.name}/dim`,

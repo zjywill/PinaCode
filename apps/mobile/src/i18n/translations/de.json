@@ -55,6 +55,11 @@
     ["organization"],
     " erlaubt keine Worktree-Layout-Befehle von Projekten."
   ],
+  "7f077a6f7a5a8548": [
+    "Kontext vorbereiten, während der Agent mit ",
+    ["providers"],
+    " arbeitet. In Codex-Tests sanken Pausen von 7–8 Sekunden auf etwa 20 ms. Codex benötigt Remote-Kompaktierung v2 und übernimmt Änderungen im nächsten Zug."
+  ],
   "5d32a2f2dc3fa825": "Standard verwenden",
   "9166fb07e13f1ba7": "Wenn du zurückkommst",
   "6df173423afc9e8e": "Bevor der Cache abläuft (Beta)",
@@ -3698,8 +3703,9 @@
   "be0b1613de92e6ea": [["count"], " Min."],
   "2623428ac6566efa": [["count"], " Std."],
   "0494da6b334ce1dc": [["count"], " T."],
+  "41c31c6ea26aba37": "Organisieren",
+  "cdba86ce40c29852": "Übergeben",
   "99176868269d7231": "Mehr",
-  "d45dc451f6f567a2": "Anordnen",
   "768276567a03861e": "Erledigen",
   "9d8419ae066f8832": "Neu anordnen",
   "a0e3354bdf2fe7d5": "Anheften",
@@ -3946,6 +3952,7 @@
   "66b784f787acf8c1": "Es läuft bereits eine andere Sprachaufnahme.",
   "8863b8ff85b21afd": "Die Sprachtranskription ist nicht verfügbar.",
   "2f7255bb3a8f19cc": "Für die Spracheingabe ist Mikrofonzugriff erforderlich.",
+  "a5f87c8cf33a6fcb": "Kein Mikrofon gefunden.",
   "9f7fb2408b2b8d4c": "Die Sprachaufnahme konnte nicht gestartet werden.",
   "1772cf06f647b1bf": "Die Sprachaufnahme wurde unterbrochen.",
   "5b8c82da953a2290": "Die Spracheingabe wurde beendet, als die App in den Hintergrund wechselte.",
@@ -7728,9 +7735,7 @@
   "01d4c303ea0528cd": "Losgelöster Thread",
   "c9d86f68f5e2e61f": "Rückgängig",
   "f046283284b14165": "Öffnet die Umgebungseinstellungen",
-  "c690eb4cecfe1ee0": "Threads aus allen Umgebungen anzeigen",
   "e5680bbaf9f83c44": "Projekt",
-  "95777969dc4e701b": "Threads aus allen Projekten anzeigen",
   "a71dbfe78544267d": [["title"], " löschen"],
   "3f60320bf9dc8087": "Löschen",
   "c9490daa2b447b64": "Entwurf verwerfen?",
@@ -8051,6 +8056,7 @@
   "a02c7f95c854e2ce": "Dieser Tracker kann nicht gelesen werden.",
   "72676bb6ee0259c2": "Status",
   "b41dac24853bef0c": "Beteiligung",
+  "5ca269bd41ae5dd4": "Projekt",
   "352b007b8041ec80": "Labels…",
   "57d8ca854c22553f": ["Labels (", ["count"], ")…"],
   "94cfaf9b5d917194": "Zugewiesene Person…",
@@ -8060,6 +8066,7 @@
   "5e187b57c02408b8": "Mir zugewiesene Issues",
   "4414a8cc89aee2a4": "Nach Status filtern",
   "f2fd6e03515d9abc": "Nach Beteiligung filtern",
+  "675ace56292fd9f2": "Nach Projekt filtern",
   "7a821793d52b4864": ["Labels ", ["count"]],
   "4ca6604763ab9ec4": "Zugewiesene Person",
   "259ecde6f0782070": "Issues sortieren",
@@ -8074,7 +8081,7 @@
   "a20baba0c6f9c47f": "Umgebung verbinden",
   "ae0851d12d2bdf5d": "Issues aus den Projekten deiner Umgebungen erscheinen hier.",
   "d499607681259951": "Verbinde dich erneut, um Issues zu laden.",
-  "ec5aab77ebadd86f": "Aktualisiere den Pina Code-Code-Server der Umgebung, um Issues zu durchsuchen.",
+  "0964d620218cc37b": "Update the environment's PinaCode server to browse issues.",
   "6302509a41c43566": "Füge in den Einstellungen eine Umgebung hinzu, um ihre Issues zu durchsuchen.",
   "fc6d5dcb13f10325": "Dieses Gerät darf die Versionskontrolle in dieser Umgebung nicht ändern.",
   "e3637d4c1e914b96": "Verbinde dich erneut, um Änderungen vorzunehmen.",
@@ -8496,7 +8503,6 @@
   "a64c7bd52cb72534": "Entwürfe",
   "b5d62a74089a2228": "Reviews",
   "14a6a3829120a098": "Checks",
-  "5ca269bd41ae5dd4": "Projekt",
   "e81ec06986c421be": "Labels suchen…",
   "b6d5f10b268ac6b6": "Alle Labels",
   "3bd77b55e2b9019f": "Autoren suchen…",
@@ -8562,6 +8568,23 @@
   "a47b852425d1385a": "Gemergt",
   "bcdbd67c1aa33eca": "Geschlossen",
   "5fff69737b24d87d": "Entwurf",
+  "1957ad8996a70911": [
+    "In Warteschlange (#",
+    ["position"],
+    ", ",
+    [
+      "state",
+      "select",
+      {
+        "locked": "gesperrt",
+        "mergeable": "bereit zum Mergen",
+        "other": "wartet auf Prüfungen",
+        "queued": "wartet",
+        "unmergeable": "Merge nicht möglich"
+      }
+    ],
+    ")"
+  ],
   "bcd1d2e96d012db8": "Löse Konflikte, um zu mergen",
   "3a7df0ca9bdb9d71": [
     "Auto-Merge ausstehend (",
@@ -8580,6 +8603,8 @@
   ],
   "4ab721c333742f36": "Auto-Merge ausstehend",
   "67fec35412208cff": "Stack wird geprüft…",
+  "c868b348e6b2f4b0": "Aus Warteschlange entfernen",
+  "817b8840be530998": "Auto-Merge deaktivieren",
   "1979bbf40d54e473": [
     [
       "term",
@@ -8614,6 +8639,7 @@
     ]
   ],
   "bea462493b01cdc4": "Auto-Merge aktivieren?",
+  "a8edc9a3b31cf829": "Aus Warteschlange entfernen?",
   "9fa1f2b28f48c18f": "Auto-Merge deaktivieren?",
   "1f0bc13704e0a537": [
     ["layers"],
@@ -8701,7 +8727,6 @@
     " mergen."
   ],
   "407cf5c07f44ac11": "Auto-Merge aktivieren",
-  "817b8840be530998": "Auto-Merge deaktivieren",
   "cb1660ea32c16e1b": "Wird ausgeführt…",
   "1dd41005f49e42f4": "Erneut verbinden zum Mergen",
   "1aa5cbd1d8ce8285": "Merge-Optionen",
@@ -10150,7 +10175,6 @@
   "5e40373706a2f8cd": "Ausführungen teilen sich einen Thread, jeweils in einer neuen Sitzung ohne den Kontext früherer Ausführungen. Beim Löschen des Threads wird auch diese Aufgabe gelöscht.",
   "77a5ed2fca169850": "Ausführungen gehen an",
   "cdb305d7c5065a39": "Thread",
-  "9d1b5fc49478c312": "Wird bei der ersten Ausführung gestartet",
   "d4b2f7ee5a355f8b": "Arbeitsbereich",
   "a7b5526677a20ae6": "Ausführen in",
   "688481c7d3782a33": "Neuer Worktree",
@@ -10429,6 +10453,7 @@
   "c7bf5f50c9f01bd4": "Lass Agenten auf einem Rechner auf deinen anderen Rechnern arbeiten und deren Agenten auf ihm. Schalte es für jeden Rechner ein. Solange es aus ist, startet nichts Neues über eine Verknüpfung; laufende Aufgaben werden beendet.",
   "eaa192350a5a77de": "Schneller Worktree-Checkout",
   "b24d0667a26061a1": "Auf einem Mac neue Worktrees aus einem im Pina Code-Home-Ordner zwischengespeicherten Checkout klonen, statt jede Datei zu schreiben. Verwendet den normalen Git-Checkout, wenn das nicht geht. Beim Ausschalten wird der Cache gelöscht.",
+  "bfe8496c33b2169d": "Komprimierung im Hintergrund",
   "053874d81eaeaa89": "Nutzungslimits",
   "0b9bf3c26e587da8": "Nach Nutzungslimits fortsetzen",
   "537b13fd9a0e132a": "Threads automatisch fortsetzen, wenn ihre Nutzungslimits zurückgesetzt werden. Du kannst das automatische Fortsetzen in jedem Thread abbrechen.",
@@ -10513,6 +10538,7 @@
   "fc230b458d2e6847": ["Kein ", ["channel"], "-Release gefunden."],
   "fd5639b545281ae6": "Es konnte nicht nach Updates gesucht werden.",
   "caa740edef55246a": "Zeitüberschreitung bei der Suche nach Updates. Versuch es erneut.",
+  "9d1b5fc49478c312": "Wird bei der ersten Ausführung gestartet",
   "8ff45796457632f4": ["Thread ", ["id"]],
   "652b56316179c8ac": "Jede Woche",
   "dfa48ee9d2d04b19": [
@@ -10759,6 +10785,8 @@
   "a9030c9eba6d00fd": "rechner verknüpfen",
   "ff10e831e3611536": "schneller worktree-checkout",
   "1760c55a7a195c2c": "klon-cache",
+  "356b52cd742988fa": "komprimierung im hintergrund",
+  "fcac476519a8afec": "agent feedback",
   "d4f8c09b90b099fd": "updates",
   "d35062d3bf8aee3b": "anbieter-updates",
   "231fe0fdc5cf87a1": "neustart",

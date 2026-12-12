@@ -1,4 +1,7 @@
-import { managedCapabilityDenial } from "@t3tools/client-runtime/contract-labels";
+import {
+  backgroundCompactionDescription,
+  managedCapabilityDenial,
+} from "@t3tools/client-runtime/contract-labels";
 import { Link } from "@tanstack/react-router";
 import {
   DEFAULT_WORKFLOW_SKIPPED_RUNS_KEPT,
@@ -39,6 +42,7 @@ export function LabsSettingsPanel() {
         <LinkedEnvironmentsRow />
         <WorkflowsRow />
         <WorkflowSkippedRunsRow />
+        <BackgroundCompactionRow />
         <McpGatewayRow />
         <SimlockHostsRow />
         <FastWorktreeCheckoutRow />
@@ -260,6 +264,32 @@ function WorkflowSkippedRunsRow() {
             </NumberFieldGroup>
           </NumberField>
         </div>
+      }
+    />
+  );
+}
+
+function BackgroundCompactionRow() {
+  const searchableSetting = useSearchableSetting();
+  const settings = useScopedSettings();
+  const updateSettings = useUpdateScopedSettings();
+  const gt = useGT();
+  const m = useMessages();
+  return (
+    <SettingsRow
+      serverScoped
+      {...searchableSetting("background-compaction-beta")}
+      settingKeys={["backgroundCompactionEnabled"]}
+      description={m(backgroundCompactionDescription)}
+      control={
+        <ScopedSwitch
+          settingKeys={["backgroundCompactionEnabled"]}
+          checked={settings.backgroundCompactionEnabled}
+          onCheckedChange={(checked) =>
+            updateSettings({ backgroundCompactionEnabled: Boolean(checked) })
+          }
+          aria-label={gt`Background compaction`}
+        />
       }
     />
   );

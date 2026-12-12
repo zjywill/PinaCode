@@ -310,6 +310,7 @@ const make = Effect.gen(function* () {
       const parent = yield* threads.getThreadRecords(scope.thread.threadId, ["runs"]).pipe(
         Effect.mapError(
           () =>
+            // oxlint-disable-next-line t3code/require-error-cause -- MCP wire failure with no cause field; any failed read is reported as thread not found
             new OrchestratorMcpFailure({
               code: "thread_not_found",
               message: "The calling thread was not found.",
@@ -847,6 +848,9 @@ const make = Effect.gen(function* () {
   const shellHere = (threadId: ThreadId) =>
     threads.getThreadShell(threadId).pipe(
       Effect.map((shell) => (shell === null || shell.deletedAt !== null ? null : shell)),
+      Effect.tapError((cause) =>
+        Effect.logWarning("Unable to read delegated thread", { threadId, cause }),
+      ),
       Effect.mapError(
         () =>
           new OrchestratorMcpFailure({

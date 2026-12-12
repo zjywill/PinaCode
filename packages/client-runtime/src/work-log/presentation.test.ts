@@ -6,6 +6,7 @@ import * as DateTime from "effect/DateTime";
 import { mFallback, type M } from "gt-i18n";
 
 import {
+  liveThoughtLine,
   notificationSummary,
   resolveViewedImageAsset,
   resolveWorkEntryToolPresentation,

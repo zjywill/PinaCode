@@ -1,8 +1,16 @@
 import type { ProviderInteractionMode } from "@t3tools/contracts";
 import type { McpToolExposureMode } from "./mcpSession.ts";
 
+// In the evals only an OpenAI model (GPT-6 Luna) edited files when asked to restyle PinaCode, so
+// only Codex carries this line.
+const THEME_ROUTING = `- A user who asks by name to restyle PinaCode itself means the app they run: \`pinacode_theme_read\`, then \`pinacode_theme_set\`. One who says they are working on PinaCode's source, or on a project's own styles, wants a file edit.
+`;
+
 // Codex truncates entries over 4,000 bytes; keep each section self-contained and below that limit.
-export const t3CodeOrchestrationSections = (nativeSubagents = true): ReadonlyArray<string> => [
+export const t3CodeOrchestrationSections = (
+  nativeSubagents = true,
+  { themeRouting = false }: { readonly themeRouting?: boolean } = {},
+): ReadonlyArray<string> => [
   `## PinaCode orchestration
 
 Ordinary coding tasks need no PinaCode tools.
@@ -30,7 +38,7 @@ Launch one session per issue with a concrete brief and acceptance checks. Comple
 - In your reply, mention a thread by its \`link\`, verbatim, never a plain title or bare id.
 - A login, token, PIN, pairing code or sudo password only the user can give: call \`pinacode_request_secret\`, not a chat ask or a handoff. Not for access you have. Sudo: if \`sudo -n <cmd>\` needs a password, use \`delivery: "file"\` and run \`sudo -S -p '' <cmd> < "$file"\`; the password takes stdin, so give other input as a file argument. Asked only to schedule: \`pinacode_schedule_task\` without running its prompt.
 - To continue this thread on another machine, use \`pinacode_thread_handoff\`. To change agent MCP servers, use \`pinacode_mcp_server_update\`.
-- PinaCode tools may load late. Try the name once before you call it absent.`,
+${themeRouting ? THEME_ROUTING : ""}- PinaCode tools may load late. Try the name once before you call it absent.`,
   `### Visuals and preview
 
 - Answer data with a trend or comparison with a chart and show any visual the user asks for here: pass an HTML file path or inline HTML to \`pinacode_html_preview\`, then \`pinacode_html_render\`. A screenshot on disk or a text description doesn't show it. Never start a server for it. Page tools write only on user request. Never use them to show results. Asked for an image to post, send or use elsewhere: a \`.png\` file and its path, never \`pinacode_html_render\`.
@@ -129,7 +137,7 @@ export function t3AcpPromptWithInstructions(input: {
         ]
       : []),
   ];
-  return `<t3_code_instructions>\n${instructions.join("\n\n")}\n</t3_code_instructions>\n\n<user_request>\n${input.prompt}\n</user_request>`;
+  return `<pinacode_code_instructions>\n${instructions.join("\n\n")}\n</pinacode_code_instructions>\n\n<user_request>\n${input.prompt}\n</user_request>`;
 }
 
 const orchestrationInstructions = (hasDeviceTools: boolean, hasBrowserTools: boolean) =>
@@ -138,7 +146,7 @@ const orchestrationInstructions = (hasDeviceTools: boolean, hasBrowserTools: boo
   (hasDeviceTools ? `\n${T3_CODE_DEVICE_TOOL_INSTRUCTIONS}\n` : "");
 
 function prependT3OrchestrationInstructions(prompt: string, instructions: string): string {
-  return `<t3_code_orchestration_instructions>${instructions.trim()}</t3_code_orchestration_instructions>\n\n<user_request>\n${prompt}\n</user_request>`;
+  return `<pinacode_code_orchestration_instructions>${instructions.trim()}</pinacode_code_orchestration_instructions>\n\n<user_request>\n${prompt}\n</user_request>`;
 }
 
 /** For providers whose instructions ride on the prompt, so a compacted conversation loses them. */

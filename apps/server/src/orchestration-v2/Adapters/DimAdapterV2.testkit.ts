@@ -1,3 +1,4 @@
+import * as NodeCrypto from "@effect/platform-node/NodeCrypto";
 import * as NodeServices from "@effect/platform-node/NodeServices";
 import { ProviderInstanceId, type ProviderReplayTranscript } from "@t3tools/contracts";
 import * as Effect from "effect/Effect";
@@ -58,7 +59,7 @@ export const DimOrchestratorReplayHarness: OrchestratorV2ProviderReplayHarness<
         Layer.mergeAll(
           TestProviderHost.layer().pipe(Layer.provide(NodeServices.layer)),
           NodeServices.layer,
-          IdAllocator.layer,
+          IdAllocator.layer.pipe(Layer.provide(NodeCrypto.layerSecureRandom)),
         ),
       ),
     ),

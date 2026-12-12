@@ -55,6 +55,11 @@
     ["organization"],
     " nie pozwala na polecenia układu worktree projektów."
   ],
+  "7f077a6f7a5a8548": [
+    "Przygotowuj kontekst, gdy agent pracuje z ",
+    ["providers"],
+    ". W testach Codex przerwy skróciły się z 7–8 sekund do około 20 ms. Codex wymaga zdalnej kompakcji v2 i stosuje zmiany od następnej tury."
+  ],
   "5d32a2f2dc3fa825": "Użyj domyślnych",
   "9166fb07e13f1ba7": "Gdy wrócisz",
   "6df173423afc9e8e": "Zanim wygaśnie cache (beta)",
@@ -4269,8 +4274,9 @@
   "be0b1613de92e6ea": [["count"], " min"],
   "2623428ac6566efa": [["count"], " godz."],
   "0494da6b334ce1dc": [["count"], " dni"],
+  "41c31c6ea26aba37": "Organizuj",
+  "cdba86ce40c29852": "Przekaż",
   "99176868269d7231": "Więcej",
-  "d45dc451f6f567a2": "Uporządkuj",
   "768276567a03861e": "Dokończ",
   "9d8419ae066f8832": "Zmień kolejność",
   "a0e3354bdf2fe7d5": "Przypnij",
@@ -4529,6 +4535,7 @@
   "66b784f787acf8c1": "Inne nagranie głosowe jest już aktywne.",
   "8863b8ff85b21afd": "Transkrypcja głosowa jest niedostępna.",
   "2f7255bb3a8f19cc": "Do wprowadzania głosowego wymagany jest dostęp do mikrofonu.",
+  "a5f87c8cf33a6fcb": "Nie znaleziono mikrofonu.",
   "9f7fb2408b2b8d4c": "Nie udało się rozpocząć nagrywania głosu.",
   "1772cf06f647b1bf": "Nagrywanie głosu zostało przerwane.",
   "5b8c82da953a2290": "Wprowadzanie głosowe zatrzymało się, gdy aplikacja przeszła w tło.",
@@ -8580,9 +8587,7 @@
   "01d4c303ea0528cd": "Wątek odpięty",
   "c9d86f68f5e2e61f": "Cofnij",
   "f046283284b14165": "Otwiera ustawienia środowiska",
-  "c690eb4cecfe1ee0": "Pokazuj wątki z każdego środowiska",
   "e5680bbaf9f83c44": "Projekt",
-  "95777969dc4e701b": "Pokazuj wątki z każdego projektu",
   "a71dbfe78544267d": ["Usuń ", ["title"]],
   "3f60320bf9dc8087": "Usuń",
   "c9490daa2b447b64": "Odrzucić szkic?",
@@ -8931,6 +8936,7 @@
   "a02c7f95c854e2ce": "Nie można odczytać tego trackera.",
   "72676bb6ee0259c2": "Stan",
   "b41dac24853bef0c": "Udział",
+  "5ca269bd41ae5dd4": "Projekt",
   "352b007b8041ec80": "Etykiety…",
   "57d8ca854c22553f": ["Etykiety (", ["count"], ")…"],
   "94cfaf9b5d917194": "Przydzielony…",
@@ -8940,6 +8946,7 @@
   "5e187b57c02408b8": "Zgłoszenia przydzielone do mnie",
   "4414a8cc89aee2a4": "Filtruj według stanu",
   "f2fd6e03515d9abc": "Filtruj według udziału",
+  "675ace56292fd9f2": "Filtruj według projektu",
   "7a821793d52b4864": ["Etykiety ", ["count"]],
   "4ca6604763ab9ec4": "Przydzielony",
   "259ecde6f0782070": "Sortuj zgłoszenia",
@@ -8954,7 +8961,7 @@
   "a20baba0c6f9c47f": "Połącz środowisko",
   "ae0851d12d2bdf5d": "Zgłoszenia z projektów Twoich środowisk pojawiają się tutaj.",
   "d499607681259951": "Połącz ponownie, aby wczytać zgłoszenia.",
-  "ec5aab77ebadd86f": "Zaktualizuj serwer Pina Code środowiska, aby przeglądać zgłoszenia.",
+  "0964d620218cc37b": "Update the environment's PinaCode server to browse issues.",
   "6302509a41c43566": "Dodaj środowisko w Ustawieniach, aby przeglądać jego zgłoszenia.",
   "fc6d5dcb13f10325": "To urządzenie nie może zmieniać kontroli wersji na tym środowisku.",
   "e3637d4c1e914b96": "Połącz ponownie, aby wprowadzić zmiany.",
@@ -9402,7 +9409,6 @@
   "a64c7bd52cb72534": "Szkice",
   "b5d62a74089a2228": "Przeglądy",
   "14a6a3829120a098": "Kontrole",
-  "5ca269bd41ae5dd4": "Projekt",
   "e81ec06986c421be": "Szukaj etykiet…",
   "b6d5f10b268ac6b6": "Wszystkie etykiety",
   "3bd77b55e2b9019f": "Szukaj autorów…",
@@ -9472,6 +9478,23 @@
   "a47b852425d1385a": "Scalone",
   "bcdbd67c1aa33eca": "Zamknięte",
   "5fff69737b24d87d": "Szkic",
+  "1957ad8996a70911": [
+    "W kolejce (#",
+    ["position"],
+    ", ",
+    [
+      "state",
+      "select",
+      {
+        "locked": "zablokowano",
+        "mergeable": "gotowe do scalenia",
+        "other": "oczekiwanie na testy",
+        "queued": "oczekiwanie",
+        "unmergeable": "nie można scalić"
+      }
+    ],
+    ")"
+  ],
   "bcd1d2e96d012db8": "Rozwiąż konflikty, aby scalić",
   "3a7df0ca9bdb9d71": [
     "Automatyczne scalanie oczekuje (",
@@ -9490,6 +9513,8 @@
   ],
   "4ab721c333742f36": "Automatyczne scalanie oczekuje",
   "67fec35412208cff": "Sprawdzanie stosu…",
+  "c868b348e6b2f4b0": "Usuń z kolejki",
+  "817b8840be530998": "Wyłącz automatyczne scalanie",
   "1979bbf40d54e473": [
     "W ",
     [
@@ -9530,6 +9555,7 @@
     "?"
   ],
   "bea462493b01cdc4": "Włączyć automatyczne scalanie?",
+  "a8edc9a3b31cf829": "Usuń z kolejki?",
   "9fa1f2b28f48c18f": "Wyłączyć automatyczne scalanie?",
   "1f0bc13704e0a537": [
     "Scal ",
@@ -9621,7 +9647,6 @@
     "."
   ],
   "407cf5c07f44ac11": "Włącz automatyczne scalanie",
-  "817b8840be530998": "Wyłącz automatyczne scalanie",
   "cb1660ea32c16e1b": "Pracuje…",
   "1dd41005f49e42f4": "Połącz ponownie, aby scalić",
   "1aa5cbd1d8ce8285": "Opcje scalania",
@@ -11142,7 +11167,6 @@
   "5e40373706a2f8cd": "Uruchomienia współdzielą jeden wątek, każde w świeżej sesji bez kontekstu wcześniejszych uruchomień. Usunięcie go usuwa też to zadanie.",
   "77a5ed2fca169850": "Uruchomienia trafiają do",
   "cdb305d7c5065a39": "Wątek",
-  "9d1b5fc49478c312": "Rozpoczęty przez pierwsze uruchomienie",
   "d4b2f7ee5a355f8b": "Obszar roboczy",
   "a7b5526677a20ae6": "Uruchom w",
   "688481c7d3782a33": "Nowy worktree",
@@ -11418,6 +11442,7 @@
   "c7bf5f50c9f01bd4": "Pozwól agentom na maszynie pracować na Twoich innych maszynach, a ich agentom na niej. Włącz to dla każdej maszyny. Gdy wyłączone, nic nowego nie startuje przez łącze; działające zadania się kończą.",
   "eaa192350a5a77de": "Szybki checkout worktree",
   "b24d0667a26061a1": "On a Mac, clone new worktrees from a checkout cached in the Pina Code home folder instead of writing every file. Uses Git’s normal checkout when it can’t. Turning it off deletes the cache.",
+  "bfe8496c33b2169d": "Kompaktowanie w tle",
   "053874d81eaeaa89": "Limity użycia",
   "0b9bf3c26e587da8": "Wznawiaj po limitach użycia",
   "537b13fd9a0e132a": "Automatycznie wznawiaj wątki, gdy ich limity użycia się resetują. Możesz anulować automatyczne wznawianie w każdym wątku.",
@@ -11497,6 +11522,7 @@
   "fc230b458d2e6847": ["Nie znaleziono wydania ", ["channel"], "."],
   "fd5639b545281ae6": "Nie udało się sprawdzić aktualizacji.",
   "caa740edef55246a": "Sprawdzanie aktualizacji przekroczyło czas. Spróbuj ponownie.",
+  "9d1b5fc49478c312": "Rozpoczęty przez pierwsze uruchomienie",
   "8ff45796457632f4": ["Wątek ", ["id"]],
   "652b56316179c8ac": "Co tydzień",
   "dfa48ee9d2d04b19": [
@@ -11757,6 +11783,8 @@
   "a9030c9eba6d00fd": "połącz maszynę",
   "ff10e831e3611536": "szybki checkout worktree",
   "1760c55a7a195c2c": "pamięć podręczna klonów",
+  "356b52cd742988fa": "kompaktowanie w tle",
+  "fcac476519a8afec": "agent feedback",
   "d4f8c09b90b099fd": "aktualizacje",
   "d35062d3bf8aee3b": "aktualizacje dostawców",
   "231fe0fdc5cf87a1": "ponowne uruchomienie",

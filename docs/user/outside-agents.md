@@ -148,14 +148,15 @@ plain `http`.
 
 ## Scripts on the host
 
-On the machine that runs the environment, `t3 thread` uses the same tools
+On the machine that runs the environment, `pinacode thread` uses the same tools
 without a sign-in:
 
 ```sh
-id=$(t3 thread start . "Find why the tests are slow")
-t3 thread send "$id" "Now fix it" --wait
-t3 thread show "$id"
-t3 thread list
+id=$(pinacode thread start . "Find why the tests are slow")
+pinacode thread send "$id" "Now fix it" --wait
+pinacode thread show "$id"
+pinacode thread configure "$id"
+pinacode thread list
 ```
 
 `.` means the project that contains the current folder, or a git worktree of
@@ -166,7 +167,7 @@ pass `--worktree <base-branch>`. Its title is the message's first line, or
 started in the app are. `send` never interrupts: a busy thread gets the message
 as its next turn. Pass `-` as the message to read it from stdin.
 
-To choose the model, pass `--provider <instance-id> --model <slug>`. Add
+To change an existing thread’s model, use `pinacode thread configure "$id"` with the same model flags as `start`. To choose the model, pass `--provider <instance-id> --model <slug>`. Add
 `--option id=value` for each model option. For reasoning effort, Codex uses
 `--option reasoningEffort=high`, while Claude uses `--option effort=high`.
 Option ids and allowed values depend on the provider and model; use those

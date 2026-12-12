@@ -8,6 +8,7 @@ import * as ConfigProvider from "effect/ConfigProvider";
 import * as Effect from "effect/Effect";
 import * as FileSystem from "effect/FileSystem";
 import * as Layer from "effect/Layer";
+import * as FetchHttpClient from "effect/http/FetchHttpClient";
 import * as Option from "effect/Option";
 import * as Queue from "effect/Queue";
 import * as Terminal from "effect/Terminal";
@@ -137,7 +138,9 @@ const answering = (text: string) =>
     display: () => Effect.void,
   });
 
-it.layer(Layer.mergeAll(NodeServices.layer, NodeCrypto.layer, NetService.layer))("t3 up", (it) => {
+it.layer(
+  Layer.mergeAll(NodeServices.layer, NodeCrypto.layer, NetService.layer, FetchHttpClient.layer),
+)("t3 up", (it) => {
   afterEach(() => vi.restoreAllMocks());
 
   it.effect.each<{
@@ -294,18 +297,22 @@ it.layer(Layer.mergeAll(NodeServices.layer, NodeCrypto.layer, NetService.layer))
       );
 
       if (input.answer !== undefined) yield* asTerminal;
-      const run = input.reportStatus
-        ? Command.runWith(statusCommand, { version: packageJson.version })
-        : Command.runWith(upCommand, { version: packageJson.version });
-      const { exit, lines } = yield* run(["--base-dir", baseDir, ...input.args]).pipe(
+      const args = ["--base-dir", baseDir, ...input.args];
+      const run = Effect.gen(function* () {
+        if (input.reportStatus)
+          return yield* Command.runWith(statusCommand, { version: packageJson.version })(args);
+        return yield* Command.runWith(upCommand, { version: packageJson.version })(args);
+      });
+      const { exit, lines } = yield* run.pipe(
         Effect.provideService(HostProcess.Environment, {}),
         input.answer === undefined
           ? (effect) => effect
           : Effect.provideService(Terminal.Terminal, answering(input.answer)),
         Effect.exit,
-        Effect.flatMap((exit) =>
-          Effect.map(TestConsole.logLines, (lines) => ({ exit, lines: lines.map(String) })),
-        ),
+        Effect.zipWith(TestConsole.logLines, (exit, lines) => ({
+          exit,
+          lines: lines.map(String),
+        })),
         Effect.provide(
           Layer.mergeAll(
             ConfigProvider.layer(ConfigProvider.fromEnv({ env: {} })),

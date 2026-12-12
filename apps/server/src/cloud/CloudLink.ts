@@ -137,6 +137,7 @@ const RELAY_CONFIG_FIELD_MESSAGES = {
 export class CloudLinkRelayConfigInvalidError extends Schema.TaggedError<CloudLinkRelayConfigInvalidError>()(
   "CloudLinkRelayConfigInvalidError",
   {
+    cause: Schema.optional(Schema.Defect()),
     field: Schema.Literals([
       "relayUrl",
       "relayIssuer",
@@ -335,7 +336,9 @@ function validateCloudMintPublicKey(
 ): Effect.Effect<void, CloudLinkRelayConfigInvalidError> {
   return Jwk.importSpki(publicKey.replace(/\\n/g, "\n"), "EdDSA").pipe(
     Effect.asVoid,
-    Effect.mapError(() => new CloudLinkRelayConfigInvalidError({ field: "cloudMintPublicKey" })),
+    Effect.mapError(
+      (cause) => new CloudLinkRelayConfigInvalidError({ field: "cloudMintPublicKey", cause }),
+    ),
   );
 }
 
@@ -686,6 +689,7 @@ const make = Effect.gen(function* () {
     const activate = activateManagedTunnel(input);
     return retryRuntimeFailures
       ? activate.pipe(
+          // oxlint-disable-next-line t3code/no-unbounded-retry -- startup retries only while the tunnel runtime can recover.
           Effect.retry({
             while: (error) =>
               error._tag === "CloudLinkEndpointUnavailableError" &&
@@ -1359,7 +1363,9 @@ const make = Effect.gen(function* () {
         return yield* new CloudLinkNotLinkedError({});
       }
       const environmentId = yield* environment.getEnvironmentId;
-      const client = yield* makeRelayEnvironmentClient(connection);
+      const client = yield* makeRelayEnvironmentClient(connection).pipe(
+        Effect.provideService(HttpClient.HttpClient, httpClient),
+      );
       yield* client.server
         .updateLinkPreferences({
           params: { environmentId },

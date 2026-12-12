@@ -18,19 +18,20 @@ See [Install PinaCode](./install.md#command-line) to set up the command.
 
 ## Background service and updates
 
-| Command                                   | Description                                                                                                                                         |
-| ----------------------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------- |
-| `pinacode service`                        | Manage the background service (`install`, `status`, `restart`, `uninstall`, `protect [--undo]`). See [Background service](./background-service.md). |
-| `pinacode update [version]`               | Update `pinacode` and the service (`--channel nightly`, `--allow-downgrade`, `--yes`).                                                              |
-| `pinacode install` / `pinacode uninstall` | Install or remove the `pinacode` launcher and background service (keeps `~/.pinacode/userdata`).                                                    |
+| Command                     | Description                                                                                                                                         |
+| --------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `pinacode service`          | Manage the background service (`install`, `status`, `restart`, `uninstall`, `protect [--undo]`). See [Background service](./background-service.md). |
+| `pinacode update [version]` | Update `pinacode` and the service (`--channel nightly`, `--allow-downgrade`, `--yes`).                                                              |
+| `pinacode install`          | Install this version as the `pinacode` command. To install the background service, run `pinacode service install`.                                  |
+| `pinacode uninstall`        | Remove the launcher, background service, and downloaded versions (keeps `~/.pinacode/userdata` and `service.env`).                                  |
 
 ## Threads, projects, and workflows
 
-| Command             | Description                                                                                                                                                                                                |
-| ------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| `pinacode thread`   | Script threads on the host (`start`, `send`, `show`, `list`; supports `--wait`, `--json`, `--worktree`, `--provider`, `--model`, `--option`). See [Host scripts](./outside-agents.md#scripts-on-the-host). |
-| `pinacode project`  | Manage projects on the host (e.g. `pinacode project add <path> --track <folder>`).                                                                                                                         |
-| `pinacode workflow` | Start and steer durable workflows (`start`, `list`, `show`, `resume`, `cancel`, `questions`, `signal`, `withdraw`, `hooks`, `store`). See [Workflows](./workflows.md).                                     |
+| Command             | Description                                                                                                                                                                                                             |
+| ------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `pinacode thread`   | Script threads on the host (`start`, `send`, `show`, `configure`, `list`; supports `--wait`, `--json`, `--worktree`, `--provider`, `--model`, `--option`). See [Host scripts](./outside-agents.md#scripts-on-the-host). |
+| `pinacode project`  | Manage projects on the host (e.g. `pinacode project add <path> --track <folder>`).                                                                                                                                      |
+| `pinacode workflow` | Start and steer durable workflows (`start`, `list`, `show`, `resume`, `cancel`, `questions`, `signal`, `withdraw`, `hooks`, `store`). See [Workflows](./workflows.md).                                                  |
 
 ## Environments, auth, themes, and policy
 

@@ -1,3 +1,4 @@
+import { FetchHttpClient } from "effect/http";
 import { PULL_REQUEST_WATCH_WAKE_LIMIT } from "./pullRequestWatch.ts";
 import * as ServerEnvironment from "../environment/ServerEnvironment.ts";
 import * as PeerLinks from "../peer/PeerLinks.ts";
@@ -123,7 +124,7 @@ const layerPlatformTest = Layer.mergeAll(
   Layer.mock(ProjectSetupScriptRunner.ProjectSetupScriptRunner)({
     runForThread: () => Effect.succeed({ status: "no-script" }),
   }),
-  Layer.mergeAll(NodeServices.layer, NodeCrypto.layer),
+  Layer.mergeAll(NodeServices.layer, NodeCrypto.layer, FetchHttpClient.layer),
   Layer.mock(SourceControlProviderRegistry.SourceControlProviderRegistry)({
     resolveLink: () => Effect.die("unused title link"),
   }),
@@ -1820,7 +1821,9 @@ it.layer(layerTest)("OrchestrationV2LayerLive", (it) => {
             ["provider-thread.rollback"],
           );
           const path = yield* Path.Path.pipe(
-            Effect.provide(Layer.mergeAll(NodeServices.layer, NodeCrypto.layer)),
+            Effect.provide(
+              Layer.mergeAll(NodeServices.layer, NodeCrypto.layer, FetchHttpClient.layer),
+            ),
           );
           yield* orchestrator.dispatch({
             type: "thread.create",
@@ -12279,7 +12282,7 @@ const layerScratchPromotionTest = ThreadWorkspaceService.layer.pipe(
       namedProjectsRoot: "/projects",
     }),
   ),
-  Layer.provide(Layer.mergeAll(NodeServices.layer, NodeCrypto.layer)),
+  Layer.provide(Layer.mergeAll(NodeServices.layer, NodeCrypto.layer, FetchHttpClient.layer)),
   Layer.provideMerge(layerProjectDeletionTest),
 );
 

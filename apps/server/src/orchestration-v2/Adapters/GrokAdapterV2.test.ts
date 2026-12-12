@@ -268,7 +268,7 @@ describe("Grok launch permission mode", () => {
   const layerTest = Layer.mergeAll(
     NodeServices.layer,
     NodeCrypto.layer,
-    IdAllocator.layer,
+    IdAllocator.layer.pipe(Layer.provide(NodeCrypto.layerSecureRandom)),
     McpProviderSessions.layer,
     layerHost,
   );
@@ -405,7 +405,7 @@ describe("Grok native questions", () => {
   const layerTest = Layer.mergeAll(
     NodeServices.layer,
     NodeCrypto.layer,
-    IdAllocator.layer,
+    IdAllocator.layer.pipe(Layer.provide(NodeCrypto.layerSecureRandom)),
     McpProviderSessions.layer,
     layerHost,
   );
