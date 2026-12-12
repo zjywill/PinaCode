@@ -1,3 +1,4 @@
+import { isAtomCommandInterrupted } from "@t3tools/client-runtime/state/runtime";
 import { RefreshIcon } from "~/components/ui/refresh-icon";
 import { serverEnvironment } from "../../state/server";
 import { useEnvironmentScope } from "../../state/session";
@@ -768,7 +769,7 @@ interface ProjectOverrideControl {
   readonly onReset: () => void;
 }
 
-function DimModelRefreshButton({
+function ProviderModelRefreshButton({
   environmentId,
   instanceId,
 }: {
@@ -794,10 +795,13 @@ function DimModelRefreshButton({
           disabled={!canRefresh || refreshing}
           onClick={async () => {
             setRefreshing(true);
-            try {
-              await refresh({ environmentId, input: { instanceId, refreshModels: true } });
-            } finally {
-              setRefreshing(false);
+            const result = await refresh({
+              environmentId,
+              input: { instanceId, refreshModels: true },
+            });
+            setRefreshing(false);
+            if (result._tag === "Failure" && !isAtomCommandInterrupted(result)) {
+              toastManager.add({ type: "error", title: gt`Refresh failed.` });
             }
           }}
         >
@@ -1368,13 +1372,6 @@ export function ProviderInstanceCard({
         </Badge>
       ) : null}
       {versionCodeNode}
-      {driverKind === "dim" && environmentId && enabled && liveProvider?.installed ? (
-        <DimModelRefreshButton
-          key={instanceId}
-          environmentId={environmentId}
-          instanceId={instanceId}
-        />
-      ) : null}
       {versionAdvisoryNode}
       <span
         inert={readOnly}
@@ -1624,7 +1621,19 @@ export function ProviderInstanceCard({
       ) : null}
 
       {driverOption !== undefined ? (
-        <SettingsSection title={gt`Models`}>
+        <SettingsSection
+          title={gt`Models`}
+          aria-label={gt`Models`}
+          titleAction={
+            environmentId && enabled && liveProvider?.installed ? (
+              <ProviderModelRefreshButton
+                key={instanceId}
+                environmentId={environmentId}
+                instanceId={instanceId}
+              />
+            ) : null
+          }
+        >
           <div className="px-3 py-3 sm:px-4">
             <p className="mb-3 text-xs text-muted-foreground">
               <T>
