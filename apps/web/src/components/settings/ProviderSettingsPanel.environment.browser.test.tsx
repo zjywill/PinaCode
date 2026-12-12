@@ -285,6 +285,23 @@ describe("EnvironmentProviderSettings routing", () => {
     );
   });
 
+  it("refreshes only the selected Dim instance on the remote environment", async () => {
+    await setup();
+    const instanceId = ProviderInstanceId.make("dim_work");
+    const driver = ProviderDriverKind.make("dim");
+    state.settings = {
+      ...DEFAULT_UNIFIED_SETTINGS,
+      providerInstances: { [instanceId]: { driver, enabled: true, config: {} } },
+    };
+    await setProviders([{ ...provider(), instanceId, driver }]);
+    await using _screen = await render(panel({ targetInstanceId: instanceId }));
+    await userEvent.click(page.getByRole("button", { name: "Refresh models" }));
+    expect(state.refresh).toHaveBeenCalledExactlyOnceWith({
+      environmentId,
+      input: { instanceId, refreshModels: true },
+    });
+  });
+
   it("installs a missing Dim on the selected environment", async () => {
     await setup();
     const instanceId = ProviderInstanceId.make("dim");

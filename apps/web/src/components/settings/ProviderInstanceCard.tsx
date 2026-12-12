@@ -1,3 +1,7 @@
+import { RefreshIcon } from "~/components/ui/refresh-icon";
+import { serverEnvironment } from "../../state/server";
+import { useEnvironmentScope } from "../../state/session";
+import { useAtomCommand } from "../../state/use-atom-command";
 import { Spinner } from "~/components/ui/spinner";
 
 import {
@@ -19,6 +23,7 @@ import * as Result from "effect/Result";
 import { Fragment, useState, type ReactElement, type ReactNode } from "react";
 import { T, useGT, useMessages, Var } from "gt-react";
 import {
+  AuthOrchestrationReadScope,
   isProviderDriverKind,
   resolveProviderInstanceEnabled,
   type ProviderInstanceConfig,
@@ -763,6 +768,46 @@ interface ProjectOverrideControl {
   readonly onReset: () => void;
 }
 
+function DimModelRefreshButton({
+  environmentId,
+  instanceId,
+}: {
+  readonly environmentId: EnvironmentId;
+  readonly instanceId: ProviderInstanceId;
+}) {
+  const gt = useGT();
+  const canRefresh = useEnvironmentScope(environmentId, AuthOrchestrationReadScope);
+  const refresh = useAtomCommand(serverEnvironment.refreshProviders);
+  const [refreshing, setRefreshing] = useState(false);
+  const label = gt`Refresh models`;
+
+  return (
+    <SharedTooltipTrigger
+      label={label}
+      render={
+        <Button
+          type="button"
+          size="icon-xs"
+          variant="ghost-muted"
+          aria-label={label}
+          aria-busy={refreshing}
+          disabled={!canRefresh || refreshing}
+          onClick={async () => {
+            setRefreshing(true);
+            try {
+              await refresh({ environmentId, input: { instanceId, refreshModels: true } });
+            } finally {
+              setRefreshing(false);
+            }
+          }}
+        >
+          <RefreshIcon refreshing={refreshing} />
+        </Button>
+      }
+    />
+  );
+}
+
 interface ProviderInstanceCardProps {
   readonly instanceId: ProviderInstanceId;
   readonly instance: ProviderInstanceConfig;
@@ -1323,6 +1368,13 @@ export function ProviderInstanceCard({
         </Badge>
       ) : null}
       {versionCodeNode}
+      {driverKind === "dim" && environmentId && enabled && liveProvider?.installed ? (
+        <DimModelRefreshButton
+          key={instanceId}
+          environmentId={environmentId}
+          instanceId={instanceId}
+        />
+      ) : null}
       {versionAdvisoryNode}
       <span
         inert={readOnly}

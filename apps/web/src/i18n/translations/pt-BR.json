@@ -18163,6 +18163,7 @@
   "9dcb0815e0651796": "Conta do Cursor",
   "5c1087e4c251fd0e": "Usando CURSOR_API_KEY. Remova-a do ambiente deste provedor para entrar pelo navegador.",
   "8692642720160391": ["Redefinir as configurações do provedor ", ["provider"], " para o padrão"],
+  "480f20e643e73358": "Atualizar modelos",
   "5f4280344b1853ea": "Atualizar status do provedor",
   "2aa206bd0360e04e": ["Configuração do ", ["name"]],
   "adee23dfba3ea5b5": "Dispositivo que executa este provedor.",
