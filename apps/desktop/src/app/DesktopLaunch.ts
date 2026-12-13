@@ -42,7 +42,7 @@ export const make = Effect.gen(function* () {
   const userDataPath = yield* DesktopUserData.resolveUserDataPath(environment);
   yield* electronApp.setPath("userData", userDataPath);
 
-  if (!(yield* electronApp.requestSingleInstanceLock)) {
+  if (!(yield* electronApp.requestSingleInstanceLock({}))) {
     yield* electronApp.quit;
     return yield* Effect.interrupt;
   }
@@ -147,6 +147,7 @@ export const make = Effect.gen(function* () {
         void runPromise(webLinks.receive(NodeURL.pathToFileURL(path).href));
       });
       handleSecondInstance = (argv) => {
+        if (argv?.includes("--pinacode-dev-supervised")) return;
         if (
           argv?.some(
             (value) =>

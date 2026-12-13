@@ -20,25 +20,21 @@
     ["percent"],
     "%). Pina Code uruchomi się ponownie po zakończeniu pobierania."
   ],
-  "bf2b26aeee1552f1": [
-    "Wersja ",
-    ["version"],
-    " działała poprawnie na tym komputerze. Pobierz ją i zainstaluj, aby przywrócić starszą wersję."
-  ],
-  "518893f91e445430": ["Pobierz wersję ", ["version"]],
-  "60372d4553a730fd": "Inną wersję znajdziesz na stronie wydań.",
+  "542df728e6d87def": "Sprawdź dostępne aktualizacje na stronie wydań.",
   "c53bda742e62e95f": "Otwórz stronę wydań",
   "0dc2db2465789748": "Zarządzana zasada Twojej organizacji zablokowała uruchomienie Pina Code. Przekaż poniższe szczegóły administratorowi IT.",
-  "ddfb253107f47ef7": "Nie udało się uruchomić Pina Code",
-  "2a1bb6d6e945a5e9": "Skopiuj szczegóły",
-  "36376190a4b2e0fa": "Zakończ",
-  "8ac85f6f6b935f15": "Serwer nie zwrócił żadnych komunikatów.",
+  "4b99117c06a10209": ["Wersja ", ["version"], ". Dzienniki: ", ["logDir"]],
   "03c0ab396d308e8f": [
     "Wersja ",
     ["version"],
     ". Pina Code spróbuje ponownie w tle. Dzienniki: ",
     ["logDir"]
   ],
+  "ddfb253107f47ef7": "Nie udało się uruchomić Pina Code",
+  "2a1bb6d6e945a5e9": "Skopiuj szczegóły",
+  "36376190a4b2e0fa": "Zakończ",
+  "8ac85f6f6b935f15": "Serwer nie zwrócił żadnych komunikatów.",
+  "3e6b26269ca05973": "Ta wersja Pina Code nie obsługuje historii migracji bazy danych. Użyj wersji, która ostatnio zapisała dane w tej bazie, lub zainstaluj zgodną aktualizację.",
   "4f12f349194f1c68": "Backend WSL nadal jest niedostępny",
   "5b627d3cbe90d01d": "Przy tym uruchomieniu Pina Code użyje backendu Windows i spróbuje ponownie z WSL przy następnym starcie aplikacji.",
   "1d2cdba7f33a334f": "Nie udało się uruchomić backendu WSL",

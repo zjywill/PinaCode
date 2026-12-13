@@ -362,7 +362,9 @@ describe("pull request toolkit handlers", () => {
         },
       });
       const result = yield* harness.call("pinacode_link_pull_request", {
-        url: "https://github.com/t3tools/t3code/pull/124",
+        url,
+        repository: "team/project",
+        number: 123456,
       });
       expect(result).toEqual({
         host,
@@ -370,6 +372,7 @@ describe("pull request toolkit handlers", () => {
         number: 123456,
         url,
         alreadyLinked: false,
+        next: expect.stringContaining("PR <full URL>"),
       });
       expect(yield* Ref.get(harness.commands)).toMatchObject([
         { type: "thread.pull-request.link", host, repository: "team/project", url },
@@ -765,12 +768,32 @@ describe("source control tools", () => {
   it.effect("reads the thread's branch PR compactly, adding only the sections asked", () =>
     Effect.gen(function* () {
       const asked: Array<PullRequestRef> = [];
+      const edited = {
+        id: "edited",
+        author: null,
+        body: "Review completed",
+        createdAt: "2026-11-01T00:00:00Z",
+        editedAt: "2026-11-01T00:03:00Z",
+        url: null,
+      };
       let reviewThreadsTruncated = false;
       const harness = yield* makeHarness({
         thread: branchThread,
         pullRequests: {
           detail: (ref) => Effect.sync(() => asked.push(ref)).pipe(Effect.as(detail)),
-          activity: () => Effect.sync(() => ({ ...activity, reviewThreadsTruncated })),
+          activity: () =>
+            Effect.sync(() => ({
+              ...activity,
+              comments: [
+                { ...edited, kind: "issue-comment" as const, path: null, reviewState: null },
+              ],
+              commentCount: 1,
+              reviewThreads: activity.reviewThreads.map((thread) => ({
+                ...thread,
+                comments: [edited],
+              })),
+              reviewThreadsTruncated,
+            })),
         },
       });
       const compact = yield* harness.call("pinacode_pull_request_read", {});
@@ -810,6 +833,9 @@ describe("source control tools", () => {
         include: ["comments"],
       });
       expect(commentsOnly.conversation?.truncated).toBe(false);
+      const timestamps = { createdAt: edited.createdAt, editedAt: edited.editedAt };
+      expect(commentsOnly.conversation?.comments?.[0]).toMatchObject(timestamps);
+      expect(result.conversation?.reviewThreads?.[0]?.comments[0]).toMatchObject(timestamps);
       const threadsOnly = yield* harness.call("pinacode_pull_request_read", {
         include: ["threads"],
       });

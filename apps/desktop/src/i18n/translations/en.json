@@ -20,25 +20,21 @@
     ["percent"],
     "%). Pina Code restarts when the download is done."
   ],
-  "bf2b26aeee1552f1": [
-    "Version ",
-    ["version"],
-    " started correctly on this computer. Download it and install it to go back."
-  ],
-  "518893f91e445430": ["Download ", ["version"]],
-  "60372d4553a730fd": "Get a different version from the releases page.",
+  "542df728e6d87def": "Check the releases page for updates.",
   "c53bda742e62e95f": "Open releases",
   "0dc2db2465789748": "Your organization's managed policy stopped Pina Code from starting. Send the details below to your IT administrator.",
-  "ddfb253107f47ef7": "Pina Code could not start",
-  "2a1bb6d6e945a5e9": "Copy details",
-  "36376190a4b2e0fa": "Quit",
-  "8ac85f6f6b935f15": "The server wrote no output.",
+  "4b99117c06a10209": ["Version ", ["version"], ". Logs: ", ["logDir"]],
   "03c0ab396d308e8f": [
     "Version ",
     ["version"],
     ". Pina Code tries again in the background. Logs: ",
     ["logDir"]
   ],
+  "ddfb253107f47ef7": "Pina Code could not start",
+  "2a1bb6d6e945a5e9": "Copy details",
+  "36376190a4b2e0fa": "Quit",
+  "8ac85f6f6b935f15": "The server wrote no output.",
+  "3e6b26269ca05973": "This version of Pina Code does not support the database’s migration history. Use the build that last wrote to the database or install a compatible update.",
   "4f12f349194f1c68": "WSL backend is still unavailable",
   "5b627d3cbe90d01d": "Pina Code will use the Windows backend for this launch and retry WSL the next time the app starts.",
   "1d2cdba7f33a334f": "WSL backend couldn't start",

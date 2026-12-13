@@ -1,5 +1,5 @@
 #!/usr/bin/env node
-// @effect-diagnostics nodeBuiltinImport:off
+// oxlint-disable effecttsgo/node-builtin-import -- The replay harness needs Node VM, compression and child process APIs.
 /**
  * Replays small fake threads on a Claude or Codex model to check T3's MCP tool use. A trimmed
  * harness capture supplies the prompt and native tools; a cheap model plays the shell. See
@@ -26,6 +26,7 @@ import {
 import * as Cause from "effect/Cause";
 import * as Context from "effect/Context";
 import * as Config from "effect/Config";
+import * as Redacted from "effect/Redacted";
 import * as Effect from "effect/Effect";
 import * as FileSystem from "effect/FileSystem";
 import * as Layer from "effect/Layer";
@@ -106,7 +107,9 @@ import {
 const MODELS = {
   "claude-sonnet-5-5": "Sonnet 5.5",
   "claude-opus-5-5": "Opus 5.5",
+  "claude-haiku-5-5": "Haiku 5.5",
   "gpt-6.1-sol": "GPT-6.1 Sol",
+  "gpt-6.3-astra": "GPT-6.3 Astra",
   "gpt-6.2-astra": "GPT-6.2 Astra",
   "gpt-6-astra": "GPT-6 Astra",
   "gpt-6-luna": "GPT-6 Luna",
@@ -3530,7 +3533,7 @@ const main = Effect.gen(function* () {
   for (const testCase of selected) {
     const key = baseKey(testCase);
     if (bases.has(key)) continue;
-    const [role = "top", device, browser, links, forge, pina] = key.split(":") as [
+    const [role, device, browser, links, forge, pina] = key.split(":") as [
       McpToolUseCase["setup"]["role"],
       string,
       string,
@@ -3565,7 +3568,9 @@ const main = Effect.gen(function* () {
     }
     return;
   }
-  const apiKey = yield* Config.String("ANTHROPIC_API_KEY").pipe(Config.withDefault(""));
+  const apiKey = Redacted.value(
+    yield* Config.Redacted("ANTHROPIC_API_KEY").pipe(Config.withDefault(Redacted.make(""))),
+  );
   const out = flags.out;
   if ((!apiKey && !codex) || out === undefined) {
     const message =

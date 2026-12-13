@@ -37,8 +37,6 @@ export function ThreadHeader(props: {
   readonly onOpenFilesInspector: () => void;
   readonly actions?: ReadonlyArray<AppBarAction> | undefined;
   readonly threadTools?: "menu" | "hidden";
-  readonly hasSubagents?: boolean;
-  readonly onOpenAgentsInspector?: () => void;
 }) {
   const gt = useGT();
   const m = useMessages();
@@ -98,16 +96,6 @@ export function ThreadHeader(props: {
         ]
       : workspaceMenus;
   const actions = [...(props.actions ?? [])];
-  const agentsVisible = props.inspectorMode === "agents" && panes.auxiliaryPaneVisible;
-  if (props.hasSubagents && props.onOpenAgentsInspector) {
-    actions.push({
-      accessibilityLabel: gt`Agents`,
-      icon: "person.2",
-      selected: agentsVisible,
-      separateBackground: false,
-      onPress: agentsVisible ? toggleAuxiliaryPane : props.onOpenAgentsInspector,
-    });
-  }
   if (filesAction && !groupTools) actions.push(filesAction);
   if (
     props.threadTools !== "hidden" &&
