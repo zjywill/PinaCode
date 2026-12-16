@@ -18,7 +18,7 @@ const APP_BUNDLE_ID = isDevelopment
   ? `app.pinacode.client.dev.${devBundleIdSuffix || "local"}`
   : "app.pinacode.client";
 const APP_PROTOCOL_SCHEMES = isDevelopment ? ["pinacode-dev"] : ["pinacode"];
-const LAUNCHER_VERSION = 20;
+const LAUNCHER_VERSION = 21;
 const developmentMacIconPngPath = NodePath.join(
   repoRoot,
   "assets/pinacode/alternates/dock/Default.png",
@@ -266,8 +266,10 @@ function resolveMacBundleInfoPlistStrings(executableName) {
     CFBundleExecutable: executableName,
     CFBundleIconFile: "icon.icns",
     NSScreenCaptureUsageDescription:
-      "PinaCode captures the active window when you use the snapshot shortcut.",
-    NSDocumentsFolderUsageDescription: "PinaCode reads project files you open in the desktop app.",
+      "Pina Code uses screen access for window snapshots and to start chat minimap audio sync. Sync stops video immediately.",
+    NSAudioCaptureUsageDescription:
+      "The chat minimap reacts to system audio, including calls and alerts. Audio stays on this Mac and is never saved.",
+    NSDocumentsFolderUsageDescription: "Pina Code reads project files you open in the desktop app.",
   };
 }
 

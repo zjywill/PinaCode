@@ -100,6 +100,7 @@ describe("DesktopPreReadyPlatform", () => {
     });
     writeFileSyncMock.mockImplementation((path: string, contents: string | Buffer) => {
       if (path === "/xdg/applications/app.pinacode.Client.desktop") desktopEntry = String(contents);
+      if (path === "/xdg/app.pinacode.Client/open-url") handler = String(contents);
       if (path === iconPath) iconInstalled = Buffer.compare(Buffer.from(contents), iconBytes) === 0;
     });
 
@@ -118,15 +119,18 @@ describe("DesktopPreReadyPlatform", () => {
               DesktopConfig.layerTest({
                 XDG_DATA_HOME: "/xdg",
                 APPIMAGE: "/Applications/current.AppImage",
+                PINACODE_HOME: " /home/alice/.t3-desktop ",
               }),
             ),
           ),
         );
         const identity = yield* Effect.promise(() => portalIdentity);
         assert.equal(identity.desktopName, "app.pinacode.Client.desktop");
-        assert.include(identity.desktopEntry ?? "", "Exec=/Applications/current.AppImage %U");
+        assert.include(identity.desktopEntry ?? "", "Exec=/xdg/app.pinacode.Client/open-url %U");
+        assert.include(identity.handler ?? "", "app='/Applications/current.AppImage'");
+        assert.include(identity.handler ?? "", "PINACODE_HOME='/home/alice/.t3-desktop'");
         assert.include(identity.desktopEntry ?? "", "Name=Pina Code (Beta)");
-        assert.include(identity.desktopEntry ?? "", "MimeType=x-scheme-handler/t3code;");
+        assert.include(identity.desktopEntry ?? "", "MimeType=x-scheme-handler/pinacode;");
         assert.include(
           identity.desktopEntry ?? "",
           "Icon=/xdg/icons/app.pinacode.Client.desktop.png",
@@ -174,7 +178,7 @@ describe("DesktopPreReadyPlatform", () => {
               : [],
           );
           assert.include(
-            files.get("/xdg/com.t3tools.T3Code/open-url"),
+            files.get("/xdg/app.pinacode.Client/open-url"),
             "app='/Applications/T3-Code-x86_64.AppImage'",
           );
         }),

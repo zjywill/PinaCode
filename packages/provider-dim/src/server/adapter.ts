@@ -1,4 +1,3 @@
-// @effect-diagnostics effectFnOpportunity:off -- session-local helpers close over one connection; a span per helper would repeat per session.
 import type {
   MessageId,
   ModelSelection,
@@ -209,7 +208,7 @@ interface ToolItemState {
 }
 
 interface ActiveDimTurn {
-  readonly turnInput: ProviderAdapter.ProviderAdapterV2TurnInput;
+  readonly turnInput: ProviderAdapter.ProviderAdapterTurnInput;
   providerTurn: OrchestrationV2ProviderTurn;
   dimTurnId: string | null;
   readonly startedAt: DateTime.Utc;
@@ -279,7 +278,7 @@ const protocolError = (detail: string) =>
 type DimPermissionPreset = "read-only" | "workspace-write" | "full-access";
 
 function dimPreset(
-  policy: Pick<ProviderAdapter.ProviderAdapterV2RuntimePolicy, "runtimeMode" | "maxRuntimeMode">,
+  policy: Pick<ProviderAdapter.ProviderAdapterRuntimePolicy, "runtimeMode" | "maxRuntimeMode">,
   selection: ModelSelection,
 ): DimPermissionPreset {
   const ceiling = policy.maxRuntimeMode;
@@ -398,7 +397,7 @@ export const makeDimAdapterV2 = Effect.fn("DimAdapter.make")(function* (
       return Effect.succeed(turnScopedSelectionTransition());
     }),
     openSession: Effect.fn("DimAdapter.openSession")(function* (
-      input: ProviderAdapter.ProviderAdapterV2OpenSessionInput,
+      input: ProviderAdapter.ProviderAdapterOpenSessionInput,
     ) {
       const scope = yield* Effect.scope;
       const connection = yield* options.connections
@@ -414,10 +413,10 @@ export const makeDimAdapterV2 = Effect.fn("DimAdapter.make")(function* (
           ),
         );
       const events = yield* Queue.unbounded<
-        ProviderAdapter.ProviderAdapterV2Event,
-        ProviderAdapter.ProviderAdapterV2Error | Cause.Done
+        ProviderAdapter.ProviderAdapterEvent,
+        ProviderAdapter.ProviderAdapterError | Cause.Done
       >();
-      const emit = (event: ProviderAdapter.ProviderAdapterV2Event) =>
+      const emit = (event: ProviderAdapter.ProviderAdapterEvent) =>
         Queue.offer(events, event).pipe(Effect.asVoid);
       const createdAt = yield* DateTime.now;
       let sessionEntity: OrchestrationV2ProviderSession = {
@@ -1949,7 +1948,7 @@ export const makeDimAdapterV2 = Effect.fn("DimAdapter.make")(function* (
       };
 
       const registerThread = Effect.fn("DimAdapter.registerThread")(function* (
-        threadInput: ProviderAdapter.ProviderAdapterV2EnsureThreadInput,
+        threadInput: ProviderAdapter.ProviderAdapterEnsureThreadInput,
       ) {
         if (activeTurn !== null) {
           return yield* protocolError("Cannot register a Dim thread while a turn is active");
@@ -2103,8 +2102,8 @@ export const makeDimAdapterV2 = Effect.fn("DimAdapter.make")(function* (
       });
 
       const ensureThread = (
-        threadInput: ProviderAdapter.ProviderAdapterV2EnsureThreadInput,
-      ): Effect.Effect<OrchestrationV2ProviderThread, ProviderAdapter.ProviderAdapterV2Error> =>
+        threadInput: ProviderAdapter.ProviderAdapterEnsureThreadInput,
+      ): Effect.Effect<OrchestrationV2ProviderThread, ProviderAdapter.ProviderAdapterError> =>
         registerThread(threadInput).pipe(
           Effect.mapError((cause) =>
             isProviderAdapterProtocolError(cause)
@@ -2118,11 +2117,11 @@ export const makeDimAdapterV2 = Effect.fn("DimAdapter.make")(function* (
         );
 
       const installTurn: (
-        turnInput: ProviderAdapter.ProviderAdapterV2TurnInput,
+        turnInput: ProviderAdapter.ProviderAdapterTurnInput,
         session: ThreadState,
         compact: boolean,
       ) => Effect.Effect<ActiveDimTurn> = Effect.fn("DimAdapter.installTurn")(function* (
-        turnInput: ProviderAdapter.ProviderAdapterV2TurnInput,
+        turnInput: ProviderAdapter.ProviderAdapterTurnInput,
         session: ThreadState,
         compact: boolean,
       ) {
@@ -2216,7 +2215,7 @@ export const makeDimAdapterV2 = Effect.fn("DimAdapter.make")(function* (
         return collected;
       });
 
-      const runtime: ProviderAdapter.ProviderAdapterV2SessionRuntime = {
+      const runtime: ProviderAdapter.ProviderAdapterSessionRuntime = {
         instanceId: options.instanceId,
         driver: DIM_PROVIDER,
         providerSessionId: input.providerSessionId,
@@ -2272,7 +2271,7 @@ export const makeDimAdapterV2 = Effect.fn("DimAdapter.make")(function* (
             ),
           ),
         compactThread: Effect.fn("DimAdapter.compactThread")(function* (
-          turnInput: ProviderAdapter.ProviderAdapterV2TurnInput,
+          turnInput: ProviderAdapter.ProviderAdapterTurnInput,
         ) {
           const session = threadState;
           if (session === null) {
@@ -2309,7 +2308,7 @@ export const makeDimAdapterV2 = Effect.fn("DimAdapter.make")(function* (
           yield* finalizeTurn({ status: "completed", reason: null });
         }),
         startTurn: Effect.fn("DimAdapter.startTurn")(function* (
-          turnInput: ProviderAdapter.ProviderAdapterV2TurnInput,
+          turnInput: ProviderAdapter.ProviderAdapterTurnInput,
         ) {
           const session = threadState;
           if (session === null) {
@@ -2386,7 +2385,7 @@ export const makeDimAdapterV2 = Effect.fn("DimAdapter.make")(function* (
           }
         }),
         steerTurn: Effect.fn("DimAdapter.steerTurn")(function* (
-          steerInput: ProviderAdapter.ProviderAdapterV2SteerInput,
+          steerInput: ProviderAdapter.ProviderAdapterSteerInput,
         ) {
           const turn = activeTurn;
           const session = threadState;
@@ -2454,7 +2453,7 @@ export const makeDimAdapterV2 = Effect.fn("DimAdapter.make")(function* (
             );
         }),
         interruptTurn: Effect.fn("DimAdapter.interruptTurn")(function* (
-          interruptInput: ProviderAdapter.ProviderAdapterV2InterruptInput,
+          interruptInput: ProviderAdapter.ProviderAdapterInterruptInput,
         ) {
           const turn = activeTurn;
           if (turn === null || turn.providerTurn.id !== interruptInput.providerTurnId) {
@@ -2467,7 +2466,7 @@ export const makeDimAdapterV2 = Effect.fn("DimAdapter.make")(function* (
           yield* sendStop(turn, "User requested stop");
         }),
         respondToRuntimeRequest: Effect.fn("DimAdapter.respondToRuntimeRequest")(function* (
-          requestInput: ProviderAdapter.ProviderAdapterV2RuntimeRequestResponseInput,
+          requestInput: ProviderAdapter.ProviderAdapterRuntimeRequestResponseInput,
         ) {
           const question = pendingQuestions.get(String(requestInput.requestId));
           if (question !== undefined) {
@@ -2567,7 +2566,7 @@ export const makeDimAdapterV2 = Effect.fn("DimAdapter.make")(function* (
           threadState = null;
         }),
         readThreadSnapshot: Effect.fn("DimAdapter.readThreadSnapshot")(function* (
-          snapshotInput: ProviderAdapter.ProviderAdapterV2ReadThreadSnapshotInput,
+          snapshotInput: ProviderAdapter.ProviderAdapterReadThreadSnapshotInput,
         ) {
           const session = threadState;
           const wanted = snapshotInput.providerThread.nativeThreadRef?.nativeId;
@@ -2647,7 +2646,7 @@ export const makeDimAdapterV2 = Effect.fn("DimAdapter.make")(function* (
             .pipe(Effect.ignore);
         }),
         rollbackThread: Effect.fn("DimAdapter.rollbackThread")(function* (
-          rollbackInput: ProviderAdapter.ProviderAdapterV2RollbackThreadInput,
+          rollbackInput: ProviderAdapter.ProviderAdapterRollbackThreadInput,
         ) {
           return yield* new ProviderAdapter.ProviderAdapterRollbackThreadError({
             driver: DIM_PROVIDER,
@@ -2656,7 +2655,7 @@ export const makeDimAdapterV2 = Effect.fn("DimAdapter.make")(function* (
           });
         }),
         forkThread: Effect.fn("DimAdapter.forkThread")(
-          function* (forkInput: ProviderAdapter.ProviderAdapterV2ForkThreadInput) {
+          function* (forkInput: ProviderAdapter.ProviderAdapterForkThreadInput) {
             if (activeTurn !== null) {
               return yield* protocolError("Cannot fork while a Dim turn is active");
             }
@@ -2787,5 +2786,5 @@ export const makeDimAdapterV2 = Effect.fn("DimAdapter.make")(function* (
 
       return runtime;
     }),
-  } satisfies ProviderAdapter.ProviderAdapterV2["Service"];
+  } satisfies ProviderAdapter.ProviderAdapter["Service"];
 });

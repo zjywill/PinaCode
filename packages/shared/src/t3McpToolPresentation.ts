@@ -57,6 +57,9 @@ export type T3McpToolSummaryAction =
   | "environment-update"
   | "theme-read"
   | "theme-set"
+  | "widget-set"
+  | "widget-list"
+  | "widget-delete"
   | "mcp-server-list"
   | "mcp-server-update"
   | "mcp-server-remove"
@@ -92,7 +95,8 @@ export type T3McpToolSummaryAction =
   | "device"
   | "html-preview"
   | "html-render"
-  | "send-to-user";
+  | "send-to-user"
+  | "tool-search";
 
 export interface T3McpToolDefinition {
   readonly displayName: string;
@@ -130,7 +134,7 @@ const PULL_REQUEST_SEARCH = tool(
   "pull-request",
 );
 
-const T3_MCP_TOOLS: Readonly<Record<string, T3McpToolDefinition>> = {
+const T3_MCP_TOOL_DEFINITIONS = {
   pinacode_link_pull_request: tool(
     ["Link", "Linking", "Linked", "a pull request"],
     "link-pr",
@@ -270,6 +274,17 @@ const T3_MCP_TOOLS: Readonly<Record<string, T3McpToolDefinition>> = {
   ),
   pinacode_thread_list: tool(["List", "Listing", "Listed", "PinaCode threads"], "thread-list"),
   pinacode_thread_read: tool(["Read", "Reading", "Read", "a PinaCode thread"], "thread-read"),
+  pinacode_pr_workflow: tool(
+    ["Manage", "Managing", "Managed", "a PR workflow"],
+    "read-pr",
+    "pull-request",
+  ),
+  pinacode_pull_request_checks: tool(
+    ["Check", "Checking", "Checked", "pull request checks"],
+    "read-pr",
+    "pull-request",
+  ),
+  pinacode_pina_send: tool(["Send", "Sending", "Sent", "to Pina"], "thread-send"),
   pinacode_thread_send: tool(["Send", "Sending", "Sent", "to a PinaCode thread"], "thread-send"),
   pinacode_thread_wait: tool(["Wait", "Waiting", "Waited", "for a PinaCode thread"], "thread-wait"),
   pinacode_workflow_stop: tool(
@@ -282,6 +297,10 @@ const T3_MCP_TOOLS: Readonly<Record<string, T3McpToolDefinition>> = {
   ),
   pinacode_thread_interrupt: tool(
     ["Interrupt", "Interrupting", "Requested an interrupt of", "a PinaCode thread"],
+    "thread-interrupt",
+  ),
+  pinacode_thread_force_stop: tool(
+    ["Interrupt", "Interrupting", "Requested an interrupt of", "a T3 thread"],
     "thread-interrupt",
   ),
   pinacode_worktree_handoff: tool(
@@ -460,6 +479,10 @@ const T3_MCP_TOOLS: Readonly<Record<string, T3McpToolDefinition>> = {
     ["Merge", "Merging", "Requested a merge of", "thread context"],
     "thread-merge",
   ),
+  pinacode_thread_launch: tool(
+    ["Launch", "Launching", "Launched", "a project thread"],
+    "thread-create",
+  ),
   pinacode_thread_search: tool(
     ["Search", "Searching", "Searched", "thread content"],
     "thread-search",
@@ -472,8 +495,12 @@ const T3_MCP_TOOLS: Readonly<Record<string, T3McpToolDefinition>> = {
     ["Organize", "Organizing", "Organized", "a thread"],
     "thread-organize",
   ),
+  pinacode_thread_group: tool(
+    ["Organize", "Organizing", "Organized", "a thread"],
+    "thread-organize",
+  ),
   pinacode_thread_update: tool(
-    ["Update", "Updating", "Updated", "PinaCode thread metadata"],
+    ["Update", "Updating", "Updated", "T3 thread metadata"],
     "thread-update",
   ),
   pinacode_worktree_list: tool(
@@ -512,9 +539,16 @@ const T3_MCP_TOOLS: Readonly<Record<string, T3McpToolDefinition>> = {
   ),
   pinacode_theme_read: tool(["Read", "Reading", "Read", "themes"], "theme-read"),
   pinacode_theme_set: tool(["Set", "Setting", "Set", "the theme"], "theme-set"),
-  pinacode_thread_launch: tool(
-    ["Launch", "Launching", "Launched", "a project thread"],
-    "thread-create",
+  pinacode_widget_set: tool(["Set", "Setting", "Set", "a Home Screen widget"], "widget-set"),
+  pinacode_widget_list: tool(["List", "Listing", "Listed", "Home Screen widgets"], "widget-list"),
+  pinacode_widget_delete: tool(
+    ["Delete", "Deleting", "Deleted", "a Home Screen widget"],
+    "widget-delete",
+  ),
+  pinacode_mcp_servers_read: tool(["List", "Listing", "Listed", "MCP servers"], "mcp-server-list"),
+  pinacode_mcp_server_update: tool(
+    ["Set up", "Setting up", "Set up", "an MCP server"],
+    "mcp-server-update",
   ),
   pinacode_thread_import: tool(
     ["Import", "Importing", "Imported", "a thread from another environment"],
@@ -528,6 +562,10 @@ const T3_MCP_TOOLS: Readonly<Record<string, T3McpToolDefinition>> = {
   ),
   pinacode_project_update: tool(["Update", "Updating", "Updated", "a project"], "project-update"),
   pinacode_project_delete: tool(["Delete", "Deleting", "Deleted", "a project"], "project-delete"),
+  pinacode_project_ensure_repository: tool(
+    ["Prepare", "Preparing", "Prepared", "a repository"],
+    "project-create",
+  ),
   pinacode_project_clone: tool(["Clone", "Cloning", "Cloned", "a repository"], "project-clone"),
   pinacode_attachment_prepare_upload: tool(
     ["Prepare", "Preparing", "Prepared", "an attachment upload"],
@@ -547,7 +585,14 @@ const T3_MCP_TOOLS: Readonly<Record<string, T3McpToolDefinition>> = {
   ),
   pinacode_html_render: tool(["Render", "Rendering", "Rendered", "an HTML page"], "html-render"),
   pinacode_send_to_user: tool(["Send", "Sending", "Sent", "a message"], "send-to-user"),
-};
+
+  pinacode_tool_search: tool(["Search", "Searching", "Searched", "PinaCode tools"], "tool-search"),
+} satisfies Record<string, T3McpToolDefinition>;
+
+/** Every T3 MCP tool with row and summary copy; the server type-checks its toolkits against it. */
+export type T3McpToolId = keyof typeof T3_MCP_TOOL_DEFINITIONS;
+
+const T3_MCP_TOOLS: Readonly<Record<string, T3McpToolDefinition>> = T3_MCP_TOOL_DEFINITIONS;
 
 export const T3_MCP_TOOL_NAMES: ReadonlySet<string> = new Set(Object.keys(T3_MCP_TOOLS));
 
@@ -603,6 +648,10 @@ function parseT3McpToolName(value: string): string | null {
     if (label.endsWith(`_${tool}`) && tool.length > (longest?.length ?? 0)) longest = tool;
   }
   return longest;
+}
+
+export function isT3McpServerName(server: string): boolean {
+  return T3_MCP_SERVER_ALIASES.has(server.toLowerCase());
 }
 
 export function resolveT3McpToolId(toolName: string | null | undefined): string | null {

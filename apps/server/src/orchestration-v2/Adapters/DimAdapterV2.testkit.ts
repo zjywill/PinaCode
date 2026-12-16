@@ -16,7 +16,7 @@ import {
 import * as TestProviderHost from "@t3tools/provider-testing/TestProviderHost";
 
 import * as ProviderAdapterRegistry from "../ProviderAdapterRegistry.ts";
-import type { OrchestratorV2ProviderReplayHarness } from "../testkit/ProviderReplayHarness.ts";
+import type { OrchestratorV2ProviderReplayHarness } from "../../../testkit/ProviderReplayHarness.ts";
 
 class DimReplayTranscriptDecodeError extends Schema.TaggedError<DimReplayTranscriptDecodeError>()(
   "DimReplayTranscriptDecodeError",

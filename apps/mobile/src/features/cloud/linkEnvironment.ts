@@ -19,7 +19,7 @@ import { makeEnvironmentHttpApiClient } from "@t3tools/client-runtime/rpc";
 
 import { msg } from "gt-react-native";
 
-import { m } from "../../i18n/messages";
+import { mSource as m } from "gt-react-native";
 import type { SavedRemoteConnection } from "../../lib/connection";
 import * as MobileStorage from "../../persistence/mobile-storage";
 import { resolveCloudPublicConfig } from "./publicConfig";

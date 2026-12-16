@@ -19,7 +19,7 @@ import * as RelayEnvironmentDiscovery from "../relay/discovery.ts";
 import * as RemoteEnvironmentAuthorization from "../authorization/service.ts";
 import * as RpcSession from "../rpc/session.ts";
 
-export const watchDiscoveredCompatibility = Effect.fn("connection.watchDiscoveredCompatibility")(
+const watchDiscoveredCompatibility = Effect.fn("connection.watchDiscoveredCompatibility")(
   function* () {
     const registry = yield* EnvironmentRegistry.EnvironmentRegistry;
     const discovery = yield* RelayEnvironmentDiscovery.RelayEnvironmentDiscovery;
@@ -73,11 +73,11 @@ export const watchDiscoveredCompatibility = Effect.fn("connection.watchDiscovere
 );
 
 /**
- * Saves every compatible environment the Pina Connect account lists, so a signed-in client
+ * Saves every compatible environment the PinaCode Connect account lists, so a signed-in client
  * connects to all of them. A listing saves only in the relay generation it started in, so a
  * listing still in memory does not undo the sign-out cleanup.
  */
-export const adoptDiscoveredEnvironments = Effect.fn("connection.adoptDiscoveredEnvironments")(
+const adoptDiscoveredEnvironments = Effect.fn("connection.adoptDiscoveredEnvironments")(
   function* () {
     const registry = yield* EnvironmentRegistry.EnvironmentRegistry;
     const discovery = yield* RelayEnvironmentDiscovery.RelayEnvironmentDiscovery;

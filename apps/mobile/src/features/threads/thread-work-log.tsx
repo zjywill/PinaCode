@@ -72,7 +72,7 @@ import {
   withVisibleControlCharacters,
 } from "@t3tools/client-runtime/work-log/command-label";
 
-import { AppText as Text } from "../../components/ui/AppText";
+import { AppText as Text, type AppTextProps } from "../../components/ui/AppText";
 import { T3_CODE_BRAND_MARK_SOURCE } from "../../components/brandAssets";
 import { BrowserAppIcon } from "./BrowserAppIcon";
 import { useAppActive, useReduceMotionEnabled } from "../../lib/appState";
@@ -122,7 +122,7 @@ import Animated, {
 import { useAssetUrl } from "../../state/assets";
 import { PullRequestGlyph } from "../pull-requests/pullRequestGlyphs";
 import { useOpenLinkedThread, useOpenLinkedThreadRead } from "./useOpenLinkedThread";
-import { useThreadShell } from "../../state/entities";
+import { environmentThreadShells } from "../../state/threads";
 import { environmentPresentations } from "../../state/presentation";
 import { orchestrationEnvironment } from "../../state/orchestration";
 import { useEnvironmentQuery } from "../../state/query";
@@ -488,6 +488,11 @@ export function collapsedWorkLogHeight(
   );
 }
 
+export type RenderReasoning = (
+  text: string,
+  options?: { readonly sourceId?: MessageId; readonly copyThought?: boolean },
+) => ReactNode;
+
 interface ThreadWorkLogProps {
   readonly continuesWorkLog?: boolean | undefined;
   readonly activities: ReadonlyArray<ThreadFeedActivity>;
@@ -505,7 +510,7 @@ interface ThreadWorkLogProps {
   /** `groupId` is the group a lone call stands in for; it opens and closes with the row. */
   readonly onToggleRow: (rowId: string, anchorKey: string, groupId?: string) => void;
   readonly renderImage: MarkdownImageRenderer;
-  readonly renderReasoning: (text: string, sourceId?: MessageId) => ReactNode;
+  readonly renderReasoning: RenderReasoning;
   readonly onPressPreview: (source: FilePreviewSource) => void;
 }
 
@@ -554,7 +559,9 @@ export function ThreadWorkLog(props: ThreadWorkLogProps) {
         environmentId={props.environmentId}
         workspaceRoot={props.workspaceRoot}
         markdown={plan.markdown}
-        renderMarkdown={(text) => props.renderReasoning(text, MessageId.make(plan.id))}
+        renderMarkdown={(text) =>
+          props.renderReasoning(text, { sourceId: MessageId.make(plan.id) })
+        }
       />
     );
   }
@@ -597,7 +604,7 @@ export function ThreadWorkLog(props: ThreadWorkLogProps) {
 function ThreadReasoningGroupEntry(props: {
   readonly row: ThreadFeedActivity;
   readonly environmentId: EnvironmentId;
-  readonly renderReasoning: (text: string) => ReactNode;
+  readonly renderReasoning: RenderReasoning;
 }) {
   const gt = useGT();
   const fetchedDetail = useTurnItemDetail(
@@ -619,7 +626,7 @@ function ThreadReasoningGroupEntry(props: {
           : gt`Loading output…`;
   return (
     <View>
-      {text ? props.renderReasoning(text) : null}
+      {text ? props.renderReasoning(text, { copyThought: status === null }) : null}
       {status ? (
         <Text className="mt-1 font-mono text-2xs leading-normal text-foreground-muted">
           {status}
@@ -633,7 +640,7 @@ function ThreadReasoningGroup(props: {
   readonly activities: ReadonlyArray<ThreadFeedActivity>;
   readonly environmentId: EnvironmentId;
   readonly edgeFadeColor: string;
-  readonly renderReasoning: (text: string) => ReactNode;
+  readonly renderReasoning: RenderReasoning;
 }) {
   const scrollOffset = useSharedValue(0);
   const contentHeight = useSharedValue(0);
@@ -907,10 +914,11 @@ function ToolCodeText({
   return <HighlightedCodeText code={code} lines={lines} />;
 }
 
-function CommandCodeText({
+export function CommandCodeText({
   command,
   theme,
-}: {
+  ...textProps
+}: Pick<AppTextProps, "numberOfLines" | "onTextLayout"> & {
   readonly command: string;
   readonly theme: "light" | "dark";
 }) {
@@ -919,13 +927,14 @@ function CommandCodeText({
     () => highlightCommand(code, commandHighlightLanguage(code), theme),
     [code, theme],
   );
-  return <HighlightedCodeText code={code} lines={lines} />;
+  return <HighlightedCodeText code={code} lines={lines} {...textProps} />;
 }
 
 function HighlightedCodeText({
   code,
   lines,
-}: {
+  ...textProps
+}: Pick<AppTextProps, "numberOfLines" | "onTextLayout"> & {
   readonly code: string;
   readonly lines: HighlightedLines | null;
 }) {
@@ -944,7 +953,7 @@ function HighlightedCodeText({
     ];
   });
   return (
-    <Text selectable className="font-mono text-2xs leading-normal text-foreground">
+    <Text selectable className="font-mono text-2xs leading-normal text-foreground" {...textProps}>
       {highlighted ?? code}
     </Text>
   );
@@ -953,7 +962,9 @@ function HighlightedCodeText({
 // Rows that aren't sign-in notices read this, so every row reads an atom.
 const NOT_SIGNED_IN = Atom.make(false);
 const NO_SETTINGS = Atom.make<ServerSettings | null>(null);
-const NO_TARGET_ENVIRONMENT = Atom.make(null);
+const NO_TARGET = Atom.make(null);
+const selectShellTitle = (shell: { readonly title: string } | null) =>
+  shell === null ? null : shell.title.trim();
 
 function ThreadReadWorkLogLink(props: {
   readonly target: ScopedThreadRef;
@@ -1024,15 +1035,16 @@ const ThreadWorkLogRow = function ThreadWorkLogRow(
   const readRef = readTarget?.ref ?? null;
   const remoteRead = readRef !== null && readRef.environmentId !== props.environmentId;
   const targetConnectionPhase = useAtomValue(
-    remoteRead
-      ? environmentPresentations.presentationAtom(readRef.environmentId)
-      : NO_TARGET_ENVIRONMENT,
+    remoteRead ? environmentPresentations.presentationAtom(readRef.environmentId) : NO_TARGET,
     (environment) => environment?.connection.phase ?? null,
   );
   const targetConnected = targetConnectionPhase === "connected";
-  const readShell = useThreadShell(readRef);
+  const readShellTitle = useAtomValue(
+    readRef === null ? NO_TARGET : environmentThreadShells.quietThreadShellAtom(readRef),
+    selectShellTitle,
+  );
   const readTitleLookup = useEnvironmentQuery(
-    readRef && readShell === null && (!remoteRead || targetConnected)
+    readRef && readShellTitle === null && (!remoteRead || targetConnected)
       ? orchestrationEnvironment.threadTitles({
           environmentId: readRef.environmentId,
           input: { threadIds: [readRef.threadId] },
@@ -1041,7 +1053,7 @@ const ThreadWorkLogRow = function ThreadWorkLogRow(
   );
   const lookedUpTitle = readRef ? readTitleLookup.data?.[readRef.threadId] : undefined;
   const readTitle =
-    readShell?.title.trim() ||
+    readShellTitle ||
     (typeof lookedUpTitle === "string" ? lookedUpTitle.trim() : "") ||
     readTarget?.title;
 

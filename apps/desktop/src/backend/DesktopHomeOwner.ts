@@ -220,14 +220,26 @@ export const awaitHomeAvailable = Effect.fn("DesktopHomeOwner.awaitHomeAvailable
   return true;
 });
 
-export const homeOwnedMessage = (owner: Option.Option<HomeOwner>): string =>
-  Option.match(owner, {
-    onNone: () =>
-      m(
+/**
+ * For a home whose owner is unknown. `baseDir` is the Pina Code home itself (not its `userdata`), or null
+ * when the backend's home is not known here, as for a WSL distro without an absolute PINACODE_HOME.
+ */
+export const unknownHomeOwnerMessage = (baseDir: string | null): string =>
+  baseDir === null
+    ? m(
         msg(
           "Another Pina Code server, such as the background service, is using this data directory, or an older background service is set up for it. Stop that server or try `pinacode update`. If the older launcher cannot update, run `pinacode service uninstall` and optionally reinstall with `pinacode service install` from a current CLI. Use `npx pinacode@latest` if `pinacode` is missing or outdated, and pass `--base-dir` with the service's Pina Code home to each command. Then reopen Pina Code. You can also set a separate PINACODE_HOME and pair with the running server.",
         ),
-      ),
+      )
+    : m(
+        msg`Another Pina Code server, such as the background service, is using this data directory, or an older background service is set up for it. Stop that server or try \`pinacode update\`. If the older launcher cannot update, run \`pinacode service uninstall\` and optionally reinstall with \`pinacode service install\` from a current CLI. Use \`npx pinacode@latest\` if \`pinacode\` is missing or outdated, and pass \`${{ flag: `--base-dir "${baseDir}"` }}\` to each command. Then reopen Pina Code. You can also set a separate PINACODE_HOME and pair with the running server.`,
+      );
+
+/** `baseDir` is the Pina Code home itself, not its `userdata` state directory. */
+export const homeOwnedMessage = (owner: Option.Option<HomeOwner>, baseDir: string): string => {
+  const uninstallCommand = `pinacode service uninstall --base-dir "${baseDir}"`;
+  return Option.match(owner, {
+    onNone: () => unknownHomeOwnerMessage(baseDir),
     onSome: (owner) => {
       const { pid, port, version } = {
         pid: String(owner.pid),
@@ -237,10 +249,10 @@ export const homeOwnedMessage = (owner: Option.Option<HomeOwner>): string =>
       if (owner.serviceManaged) {
         return owner.serverVersion
           ? m(
-              msg`The Pina Code background service is using this Pina Code home (PID ${{ pid }}, port ${{ port }}, version ${{ version }}). Stop it with \`pinacode service uninstall\`, passing \`--base-dir\` with this Pina Code home, and reopen Pina Code. You can also set a separate PINACODE_HOME and pair with the running server.`,
+              msg`The Pina Code background service is using this Pina Code home (PID ${{ pid: pid }}, port ${{ port: port }}, version ${{ version: version }}). Stop it with \`${{ command: uninstallCommand }}\` and reopen Pina Code. You can also set a separate PINACODE_HOME and pair with the running server.`,
             )
           : m(
-              msg`The Pina Code background service is using this Pina Code home (PID ${{ pid }}, port ${{ port }}). Stop it with \`pinacode service uninstall\`, passing \`--base-dir\` with this Pina Code home, and reopen Pina Code. You can also set a separate PINACODE_HOME and pair with the running server.`,
+              msg`The Pina Code background service is using this Pina Code home (PID ${{ pid: pid }}, port ${{ port: port }}). Stop it with \`${{ command: uninstallCommand }}\` and reopen Pina Code. You can also set a separate PINACODE_HOME and pair with the running server.`,
             );
       }
       return owner.serverVersion
@@ -252,3 +264,4 @@ export const homeOwnedMessage = (owner: Option.Option<HomeOwner>): string =>
           );
     },
   });
+};

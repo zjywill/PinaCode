@@ -44,7 +44,7 @@ const PROVIDER_SESSION_ID = ProviderSessionId.make("provider-session-adapter");
 const WORKSPACE = "/tmp/dim-adapter-workspace";
 const SESSION_ID = "dim-session-1";
 
-type Event = ProviderAdapter.ProviderAdapterV2Event;
+type Event = ProviderAdapter.ProviderAdapterEvent;
 type RuntimeMode = "full-access" | "auto-accept-edits" | "approval-required";
 
 const layers = Layer.mergeAll(
@@ -405,7 +405,7 @@ const openHarness = (input?: {
     return { fake, runtime, events, waitFor };
   });
 
-const ensureThread = (runtime: ProviderAdapter.ProviderAdapterV2SessionRuntime) =>
+const ensureThread = (runtime: ProviderAdapter.ProviderAdapterSessionRuntime) =>
   runtime.ensureThread({
     threadId: THREAD_ID,
     modelSelection: modelSelection(),
@@ -419,7 +419,7 @@ const turnInput = (
     readonly runtimeMode?: RuntimeMode;
     readonly modelSelection?: ModelSelection;
   },
-): ProviderAdapter.ProviderAdapterV2TurnInput => ({
+): ProviderAdapter.ProviderAdapterTurnInput => ({
   appThread: { id: THREAD_ID } as OrchestrationV2AppThread,
   threadId: THREAD_ID,
   runId: RunId.make("run-1"),
@@ -515,7 +515,7 @@ describe("DimAdapter turn ownership", () => {
 describe("DimAdapter context usage", () => {
   const completeTurn = (harness: {
     readonly fake: FakeDim;
-    readonly runtime: ProviderAdapter.ProviderAdapterV2SessionRuntime;
+    readonly runtime: ProviderAdapter.ProviderAdapterSessionRuntime;
     readonly events: Ref.Ref<ReadonlyArray<Event>>;
     readonly waitFor: (predicate: (event: Event) => boolean) => Effect.Effect<Event>;
   }) =>
@@ -852,7 +852,7 @@ describe("DimAdapter questions", () => {
   const askQuestion = (
     harness: {
       readonly fake: FakeDim;
-      readonly runtime: ProviderAdapter.ProviderAdapterV2SessionRuntime;
+      readonly runtime: ProviderAdapter.ProviderAdapterSessionRuntime;
     },
     input: ReturnType<typeof askUserInput>,
   ) =>

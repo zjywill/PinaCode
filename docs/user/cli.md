@@ -44,9 +44,11 @@ See [Install PinaCode](./install.md#command-line) to set up the command.
 
 ## Diagnostics and maintenance
 
-| Command                  | Description                                                                                              |
-| ------------------------ | -------------------------------------------------------------------------------------------------------- |
-| `pinacode doctor`        | Inspect database size and reclaim disk space (`--dry-run`, `--fix`).                                     |
-| `pinacode browser setup` | One-time Linux host setup (AppArmor sandbox profile, libraries, fonts) for the headless preview browser. |
-| `pinacode trace summary` | Summarize local server trace latency and errors (`--since 30m`, `--limit 50`).                           |
-| `pinacode triage`        | Launch Claude Code, Codex, or Antigravity in your terminal with the T3 triage playbook.                  |
+| Command                  | Description                                                                                                |
+| ------------------------ | ---------------------------------------------------------------------------------------------------------- |
+| `pinacode doctor`        | Inspect database size and reclaim disk space (`--dry-run`, `--fix`); names a settings file it cannot read. |
+| `pinacode browser setup` | One-time Linux host setup (AppArmor sandbox profile, libraries, fonts) for the headless preview browser.   |
+| `pinacode browser open`  | Open a URL in the thread's built-in browser or the default browser; Linux terminals use it as `BROWSER`.   |
+| `pinacode trace summary` | Summarize local server trace latency and errors (`--since 30m`, `--limit 50`).                             |
+| `pinacode triage`        | Launch Claude Code, Codex, or Antigravity in your terminal with the T3 triage playbook.                    |
+| `pinacode feedback`      | Send or inspect agent feedback reports (`list [--json]`, `--kind`, `--subject`, `--expected`, `--actual`). |

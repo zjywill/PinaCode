@@ -26,7 +26,7 @@ import {
   isAtomCommandInterrupted,
   squashAtomCommandFailure,
 } from "@t3tools/client-runtime/state/runtime";
-import { m } from "../i18n/messages";
+import { useMessages } from "gt-react";
 import { toastManager } from "../components/ui/toast";
 
 export function useOpenPina(
@@ -47,6 +47,7 @@ export function useOpenPina(
     configs,
     permitted,
   });
+  const m = useMessages();
   const canOperate = useAtomValue(threadEnvironment.openPina.permissionAtom(environmentId));
   const ensure = useAtomCommand(threadEnvironment.openPina, { reportFailure: false });
   const navigate = useNavigate();

@@ -30,17 +30,17 @@ import { IconButton } from "../../components/ui/IconButton";
 import { Menu } from "../../components/ui/Menu";
 import { SymbolView } from "../../components/ui/AppSymbol";
 import * as Dialog from "../../components/ui/Dialog";
-import { m } from "../../i18n/messages";
+import { mSource as m } from "gt-react-native";
 import { useEnvironmentServerConfig, useServerConfigs } from "../../state/entities";
 import { threadEnvironment } from "../../state/threads";
 import { useAtomCommand } from "../../state/use-atom-command";
 import { clearLegacyPinaSource } from "../../state/use-composer-drafts";
 import { useSelectWorkspaceDetail } from "../layout/workspace/useSelectWorkspaceDetail";
 import {
-  resolveThreadListV2RowStatus,
-  resolveThreadListV2WokeAt,
+  resolveThreadListRowStatus,
+  resolveThreadListWokeAt,
   threadHasUnseenCompletion,
-} from "./threadListV2";
+} from "./threadList";
 
 import { STATUS_LABEL_BY_STATUS, DONE_STATUS_LABEL } from "./threadStatusLabels";
 
@@ -134,8 +134,8 @@ export function usePinaRow(props: {
     ? current
     : props.conversations.find((conversation) => !isNamedPinaConversation(conversation.id));
   const title = current?.title ?? PINA_ASSISTANT_NAME;
-  const status = thread ? resolveThreadListV2RowStatus(thread) : "ready";
-  const woke = thread && !selected && resolveThreadListV2WokeAt(thread, { now: props.now });
+  const status = thread ? resolveThreadListRowStatus(thread) : "ready";
+  const woke = thread && !selected && resolveThreadListWokeAt(thread, { now: props.now });
   const statusIcon =
     STATUS_LABEL_BY_STATUS[status] ??
     (woke

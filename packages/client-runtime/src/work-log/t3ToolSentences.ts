@@ -1991,4 +1991,21 @@ const T3_TOOL_SENTENCES: ReadonlyMap<string, T3ToolSentence> = new Map<string, T
         )}`,
     },
   ],
+  [
+    "Search\nSearching\nSearched\nPinaCode tools",
+    {
+      detail: ({ status }: { status: string }) =>
+        msg`${select(
+          { status },
+          {
+            inProgress: "Searching PinaCode tools",
+            completed: "Searched PinaCode tools",
+            failed: "Failed to search PinaCode tools",
+            declined: "Declined to search PinaCode tools",
+            stopped: "Stopped searching PinaCode tools",
+            other: "Searching PinaCode tools",
+          },
+        )}`,
+    },
+  ],
 ]);

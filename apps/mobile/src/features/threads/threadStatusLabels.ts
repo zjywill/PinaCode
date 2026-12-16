@@ -1,6 +1,6 @@
 import type { AppSymbolName } from "../../components/ui/AppSymbol";
 import { msg, type Msg } from "gt-react-native";
-import type { ThreadListV2Status } from "./threadListV2";
+import type { ThreadListStatus } from "./threadList";
 
 export interface StatusLabel {
   // Null when the icon and timer carry the status on their own.
@@ -9,7 +9,7 @@ export interface StatusLabel {
   readonly className: string;
   readonly iconTintClassName: string;
 }
-export const STATUS_LABEL_BY_STATUS: Partial<Record<ThreadListV2Status, StatusLabel>> = {
+export const STATUS_LABEL_BY_STATUS: Partial<Record<ThreadListStatus, StatusLabel>> = {
   approval: {
     label: msg({ context: "thread status, waiting for approval" })`Approval`,
     icon: "exclamationmark.shield",

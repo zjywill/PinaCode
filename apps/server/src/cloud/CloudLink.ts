@@ -504,7 +504,9 @@ export class CloudLink extends Context.Service<
   }
 >()("pinacode/cloud/CloudLink") {}
 
-const make = Effect.gen(function* () {
+const make = Effect.fn("CloudLink.make")(function* (_options?: {
+  readonly requestAwarenessCatchUp?: () => Effect.Effect<void>;
+}) {
   const secrets = yield* ServerSecretStore.ServerSecretStore;
   const environment = yield* ServerEnvironment.ServerEnvironment;
   const endpointRuntime = yield* ManagedEndpointRuntime.CloudManagedEndpointRuntime;
@@ -1675,4 +1677,7 @@ const make = Effect.gen(function* () {
   });
 });
 
-export const layer = Layer.effect(CloudLink, make);
+export const layer = Layer.effect(CloudLink, make({}));
+export const layerWithAwarenessCatchUp = (
+  requestAwarenessCatchUp: () => Effect.Effect<void> = () => Effect.void,
+) => Layer.effect(CloudLink, make({ requestAwarenessCatchUp }));
