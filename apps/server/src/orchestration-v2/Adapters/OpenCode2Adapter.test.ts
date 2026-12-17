@@ -112,8 +112,8 @@ const ev = (
 });
 
 const mcpRules = [
-  rule("t3-code-*", "*", "deny"),
-  rule("t3-code-c26f2f1fb6fbbcc2_*", "*", "allow"),
+  rule("pinacode-*", "*", "deny"),
+  rule("pinacode-c26f2f1fb6fbbcc_*", "*", "allow"),
   rule("t3u-*", "*", "deny"),
 ];
 const t3Rules = [rule("*", "*", "allow"), ...mcpRules];
@@ -369,7 +369,7 @@ const withInstructions = (
         ...entries.slice(0, at),
         ...req("session.instructions.entry.put", {
           sessionID: SESSION,
-          key: "t3-code",
+          key: "pinacode",
           value: "<any>",
         }),
         ...entries.slice(at),
@@ -2551,48 +2551,50 @@ it.layer(testLayer)("OpenCode2 adapter", (it) => {
       }),
   );
 
-  it.effect.each(["pinacode_html_preview", "mcp__acme__edit_document"])(
-    "keeps MCP %s as a dynamic tool through its lifecycle",
-    (toolName) =>
-      Effect.gen(function* () {
-        const name = toolName.startsWith("mcp__") ? toolName : `t3-code-web_${toolName}`;
-        const input = { html: "<p>Preview</p>" };
-        const { harness, thread } = yield* openResumed([
-          ...promptSeq(),
-          ...toolOk(
-            "call-wait",
-            name,
-            input,
-            [
-              { type: "text", text: "Reviewed" },
-              { type: "file", uri: "data:image/png;base64,iVBORw0KGgo=", mime: "image/png" },
-            ],
-            {},
-            true,
-          ),
-          execOk(),
-        ]);
-        yield* thread.turn("hi");
-        const items = harness
-          .eventsOf("turn_item.updated")
-          .flatMap((e) =>
-            e.turnItem.nativeItemRef?.nativeId?.endsWith("call-wait") ? [e.turnItem] : [],
-          );
-        assert.deepEqual(
-          items.map((i) => [i.type, i.status]),
+  it.effect.each([
+    "pinacode_html_preview",
+    "mcp__acme__edit_document",
+    "t3u-1a2b3c4d-github_search_issues",
+  ])("keeps MCP %s as a dynamic tool through its lifecycle", (toolName) =>
+    Effect.gen(function* () {
+      const name = toolName === "pinacode_html_preview" ? `pinacode-web_${toolName}` : toolName;
+      const input = { html: "<p>Preview</p>" };
+      const { harness, thread } = yield* openResumed([
+        ...promptSeq(),
+        ...toolOk(
+          "call-wait",
+          name,
+          input,
           [
-            ["dynamic_tool", "running"],
-            ["dynamic_tool", "running"],
-            ["dynamic_tool", "completed"],
+            { type: "text", text: "Reviewed" },
+            { type: "file", uri: "data:image/png;base64,iVBORw0KGgo=", mime: "image/png" },
           ],
+          {},
+          true,
+        ),
+        execOk(),
+      ]);
+      yield* thread.turn("hi");
+      const items = harness
+        .eventsOf("turn_item.updated")
+        .flatMap((e) =>
+          e.turnItem.nativeItemRef?.nativeId?.endsWith("call-wait") ? [e.turnItem] : [],
         );
-        const last = items.at(-1);
-        assert.equal(last?.type === "dynamic_tool" ? last.toolName : null, name);
-        assert.deepEqual(last?.type === "dynamic_tool" ? last.input : null, input);
-        assert.deepEqual(toolOutputImages(last?.type === "dynamic_tool" ? last.output : null), [
-          { mimeType: "image/png", data: "iVBORw0KGgo=" },
-        ]);
-      }),
+      assert.deepEqual(
+        items.map((i) => [i.type, i.status]),
+        [
+          ["dynamic_tool", "running"],
+          ["dynamic_tool", "running"],
+          ["dynamic_tool", "completed"],
+        ],
+      );
+      const last = items.at(-1);
+      assert.equal(last?.type === "dynamic_tool" ? last.toolName : null, name);
+      assert.deepEqual(last?.type === "dynamic_tool" ? last.input : null, input);
+      assert.deepEqual(toolOutputImages(last?.type === "dynamic_tool" ? last.output : null), [
+        { mimeType: "image/png", data: "iVBORw0KGgo=" },
+      ]);
+    }),
   );
 
   it.effect.each(["completed", "error", "cancelled"] as const)(
@@ -2691,7 +2693,7 @@ it.layer(testLayer)("OpenCode2 adapter", (it) => {
       Effect.gen(function* () {
         const mcp = yield* McpProviderSessions.McpProviderSessions;
         yield* Effect.addFinalizer(() => mcp.clear(threadId));
-        const server = "t3-code-c26f2f1fb6fbbcc2";
+        const server = "pinacode-c26f2f1fb6fbbcc";
         const pages = [
           { html: "<p>orbits</p>", title: "Orbits", height: 480 },
           { html: "<p>scale</p>", title: "Scale", height: 1490 },
@@ -2773,7 +2775,7 @@ it.layer(testLayer)("OpenCode2 adapter", (it) => {
                 tc("search", { query: "html" }),
                 tc(`${server}.pinacode_html_preview`, { html: pages[0]!.html, width: 728 }),
                 tc(`${server}.pinacode_html_render`, pages[0]!),
-                tc("t3-code-thread_other.pinacode_html_render", pages[1]!),
+                tc("pinacode-thread_other.pinacode_html_render", pages[1]!),
                 tc(`${server}.pinacode_html_render`, pages[1]!),
               ],
               truncated: false,
@@ -2913,7 +2915,7 @@ it.layer(testLayer)("OpenCode2 adapter", (it) => {
         const mcp = yield* McpProviderSessions.McpProviderSessions;
         yield* Effect.addFinalizer(() => mcp.clear(threadId));
         yield* setMcpSession(mcp);
-        const server = "t3-code-c26f2f1fb6fbbcc2";
+        const server = "pinacode-c26f2f1fb6fbbcc";
         const addT3 = out("mcp.add", {
           server,
           "location[directory]": WORK,
@@ -2935,7 +2937,7 @@ it.layer(testLayer)("OpenCode2 adapter", (it) => {
             reply("mcp.add", { status: 500, body: { message: "MCP unavailable" } }),
             ...req("session.instructions.entry.put", {
               sessionID: SESSION,
-              key: "t3-code",
+              key: "pinacode",
               value: buildRuntimeInstructions({ harness: "OpenCode", model: bigPickle.model }),
             }),
             ...promptSeq(),
@@ -2960,11 +2962,11 @@ it.layer(testLayer)("OpenCode2 adapter", (it) => {
         ];
         const names = yield* Effect.forEach(ids, t3McpServerName);
         for (const name of names) {
-          assert.match(name, /^t3-code-[0-9a-f]{16}$/);
+          assert.match(name, /^pinacode-[0-9a-f]{15}$/);
           for (const tool of T3_MCP_TOOL_NAMES) assert.isAtMost(`${name}_${tool}`.length, 64);
         }
         assert.equal(new Set(names).size, ids.length);
-        assert.equal(names[0], "t3-code-63abb5df2b188bdd");
+        assert.equal(names[0], "pinacode-63abb5df2b188bd");
         assert.equal(yield* t3McpServerName(threadId), server);
       }),
   );
@@ -3018,7 +3020,7 @@ it.layer(testLayer)("OpenCode2 adapter", (it) => {
           ...addMcp("docs_wiki"),
           ...req("session.instructions.entry.put", {
             sessionID: SESSION,
-            key: "t3-code",
+            key: "pinacode",
             value: "<any>",
           }),
           ...promptSeq(),
@@ -3093,7 +3095,7 @@ it.layer(testLayer)("OpenCode2 adapter", (it) => {
             ),
             ...req("session.instructions.entry.put", {
               sessionID: SESSION,
-              key: "t3-code",
+              key: "pinacode",
               value: "<any>",
             }),
             ...promptSeq(),
@@ -3780,7 +3782,7 @@ it.layer(testLayer)("OpenCode2 adapter", (it) => {
         ...promptSeq("<any>", "msg_recorded_turn_a", SESSION),
         ...req("session.instructions.entry.put", {
           sessionID: OTHER,
-          key: "t3-code",
+          key: "pinacode",
           value: "<any>",
         }),
         ...promptSeq("<any>", "msg_recorded_turn_b", OTHER),
@@ -3821,8 +3823,8 @@ it.layer(testLayer)("OpenCode2 adapter", (it) => {
             sessionID: FORK,
             permissions: [
               rule("*", "*", "allow"),
-              rule("t3-code-*", "*", "deny"),
-              rule("t3-code-7c81f4ba96860743_*", "*", "allow"),
+              rule("pinacode-*", "*", "deny"),
+              rule("pinacode-7c81f4ba9686074_*", "*", "allow"),
               rule("t3u-*", "*", "deny"),
             ],
           }),

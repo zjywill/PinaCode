@@ -1353,7 +1353,7 @@ describe("extractMcpToolCallIdentity", () => {
       status: "pending",
       rawInput: {
         arguments: { height: 109, title: "Counter Demo 2", path: "/tmp/demo2.html" },
-        name: "html_render",
+        name: "pinacode_html_render",
       },
       _meta: {
         fx: {
@@ -1400,13 +1400,62 @@ describe("extractMcpToolCallIdentity", () => {
       status: "in_progress",
     });
 
-    expect(
-      extractMcpToolCallIdentity(toolCall, {
-        embeddedTerminalCommands: [
-          '/usr/bin/node /srv/t3/bin.ts acp-mcp-call pinacode_delegate_task {"task":"x"}',
-        ],
-      }),
-    ).toEqual({ server: "pinacode", tool: "pinacode_delegate_task", input: { task: "x" } });
+    const call = '"$T3_ACP_MCP_NODE" acp-mcp-call';
+    const page = { path: "/tmp/p.html" };
+    const render = { server: "pinacode", tool: "pinacode_html_render" };
+    const rows: ReadonlyArray<readonly [string, unknown]> = [
+      [
+        '/usr/bin/node /srv/t3/bin.ts acp-mcp-call pinacode_delegate_task {"task":"x"}',
+        { server: "pinacode", tool: "pinacode_delegate_task", input: { task: "x" } },
+      ],
+      [
+        `${call} pinacode_html_render - <<'EOF'\n{"path":"/tmp/p.html"}\nEOF`,
+        { ...render, input: page },
+      ],
+      [
+        `cd /tmp\n${call} pinacode_html_render - <<'EOF'\n{"path":"/tmp/p.html"}\nEOF`,
+        { ...render, input: page },
+      ],
+      [
+        `set -e\n${call} pinacode_html_render '{\n  "path": "/tmp/p.html"\n}'`,
+        { ...render, input: page },
+      ],
+      [
+        `${call} pinacode_html_render '{"path":"/tmp/p.html"}'\n\n[Command truncated]`,
+        { ...render, input: page },
+      ],
+      [
+        `${call} pinacode_html_render '{\n"path":"/tmp/p.html","title":"acp-mcp-call pinacode_orchestrator_capabilities"}'`,
+        { ...render, input: { ...page, title: "acp-mcp-call pinacode_orchestrator_capabilities" } },
+      ],
+      [
+        `${call} pinacode_orchestrator_capabilities '{}'\n${call} pinacode_html_render '{}'`,
+        { server: "pinacode", tool: "pinacode_orchestrator_capabilities", input: {} },
+      ],
+      [
+        `cat > p.html <<'END-HTML'\n<p>hi</p>\nEND-HTML\n${call} pinacode_html_render '{"path":"p.html"}'`,
+        { ...render, input: { path: "p.html" } },
+      ],
+      [
+        `grep -n '<<EOF' run.sh\n${call} pinacode_html_render '{"path":"/tmp/p.html"}'`,
+        { ...render, input: page },
+      ],
+      ['grep -c "acp-mcp-call" notes.txt', undefined],
+      ['grep -n "acp-mcp-call pinacode_html_render" README.md', undefined],
+      [
+        `cat <<\\EOF\ndata\nEOF\n${call} pinacode_html_render '{"path":"/tmp/p.html"}'`,
+        { ...render, input: page },
+      ],
+      ["cat <<'EOF' > run.sh\nacp-mcp-call pinacode_html_render\nEOF", undefined],
+      ["# acp-mcp-call pinacode_html_render later\nls", undefined],
+      [`${call} memory_retain '{}'`, undefined],
+    ];
+    for (const [command, expected] of rows) {
+      expect(
+        extractMcpToolCallIdentity(toolCall, { embeddedTerminalCommands: [command] }),
+        command,
+      ).toEqual(expected);
+    }
   });
 
   it("recovers T3 identity from pi-acp title-only fallback execs", () => {
