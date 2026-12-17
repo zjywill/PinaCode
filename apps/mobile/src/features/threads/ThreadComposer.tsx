@@ -51,10 +51,13 @@ import {
   composerAttachmentUploadsAtom,
 } from "../../state/composer-attachment-uploads";
 import Animated, {
+  type AnimatedRef,
   FadeIn,
   FadeOut,
-  type LayoutAnimationFunction,
   ReduceMotion,
+  type SharedValue,
+  useAnimatedReaction,
+  type LayoutAnimationFunction,
   withTiming,
 } from "react-native-reanimated";
 import { useUniwindTheme } from "../../lib/useUniwindTheme";
@@ -167,6 +170,9 @@ export interface ThreadComposerProps {
   readonly contentMaxWidth?: number;
   readonly draftControls?: ReactNode;
   readonly bottomInset?: number;
+  /** The editor row, and its height on the UI thread, which leads the row's layout while it animates. */
+  readonly rowRef?: AnimatedRef<Animated.View>;
+  readonly rowHeight?: SharedValue<number>;
   readonly connectionState: RemoteClientConnectionState;
   readonly environmentLabel: string | null;
   readonly selectedThread: EnvironmentThreadShell;
@@ -313,6 +319,7 @@ export const ThreadComposer = function ThreadComposer(props: ThreadComposerProps
   const bodyText = useComposerTextRole();
   const fallbackInputRef = useRef<ComposerEditorHandle>(null);
   const inputRef = props.editorRef ?? fallbackInputRef;
+  const { rowRef, rowHeight } = props;
   const acceptedSuggestionRef = useRef<string | null>(null);
   const [isFocused, setIsFocused] = useState(false);
   const settingsRoutePresentedRef = useRef(false);
@@ -475,7 +482,7 @@ export const ThreadComposer = function ThreadComposer(props: ThreadComposerProps
     draftMessage: draftMessage,
     ownerKey: composerDraftKey,
     environmentId: props.environmentId,
-    threadShells: useVisibleThreadShells(),
+    threadShells: useVisibleThreadShells(draftMessage.includes("@")),
     environments: offersLinkedEnvironments(props.serverConfig)
       ? mentionableEnvironments
       : NO_MACHINES,
@@ -623,6 +630,10 @@ export const ThreadComposer = function ThreadComposer(props: ThreadComposerProps
     bodyText,
     draftMessage.length > 0 || offeredPromptSuggestion !== null,
     Platform.OS === "ios" && isFocused,
+  );
+  useAnimatedReaction(
+    () => compactEditor.rowHeight.get(),
+    (height) => rowHeight?.set(height),
   );
   const nativePasteSubmit = useSubmitAfterNativeImages({
     draftKey: composerDraftKey,
@@ -1045,6 +1056,7 @@ export const ThreadComposer = function ThreadComposer(props: ThreadComposerProps
                 onPickFiles={props.onPickDraftFiles}
               />
               <Animated.View
+                ref={rowRef}
                 className="min-w-0 flex-1"
                 onLayout={compactEditor.onEditorLayout}
                 style={[

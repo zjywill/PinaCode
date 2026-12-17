@@ -138,22 +138,11 @@ with its default.
 
 A few settings need care:
 
-- A default cannot add an entry, such as a provider instance, because users could never remove it.
-  Lock the entry instead, or set provider fields with [`providers.instances`](#providers).
-- A setting that can be empty, such as `defaultModelSelection`, is managed as a whole. You cannot
-  manage one field inside it.
-- `defaultRuntimeMode` cannot be broader than [`maxRuntimeMode`](#permission-modes).
-- `worktreeCleanup`, which projects can also set, overrides the `worktree` rules in
-  `storageCleanup`. Lock it along with those rules; T3 Code refuses a policy that locks only the
-  rules.
-- `observability` cannot be managed. Its OTLP endpoints come from each user's environment
-  variables, settings file and desktop startup input, which a policy cannot override.
-- Manage `idleCompaction`, not the older `compactIdleThreads`. A Claude instance's own idle
-  compaction choice still wins over `idleCompaction`.
-- A provider instance's fields override each other, so lock `providerInstances.<id>` as a whole,
-  or pin single fields with [`providers.instances`](#providers). T3 Code refuses a lock on one
-  field inside an instance. A whole-instance lock covers only that instance; to cover every
-  instance of a provider, use `providers.instances`.
+- Lock `worktreeCleanup` together with `storageCleanup` worktree rules.
+- `observability` (OTLP endpoints) cannot be managed by policy.
+- Manage `idleCompaction` (not legacy `compactIdleThreads`).
+- Lock `providerInstances.<id>` as a whole, or pin per-driver fields under [`limits.providers.instances`](#providers).
+- A locked object also locks the fields you leave out, at their defaults. This includes fields a later version adds.
 
 ## Limits
 

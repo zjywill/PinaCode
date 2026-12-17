@@ -55,11 +55,12 @@ import { scopedProjectKey, scopedThreadKey } from "../../lib/scopedEntities";
 import { useNativeLayoutMetrics } from "../../native/native-layout-metrics";
 import { T3KeyboardCommands } from "../../native/T3KeyboardCommands";
 import {
+  readThreadShell,
+  usePaletteThreadShells,
   useProjects,
-  useServerConfigs,
-  useThreadShell,
-  useVisibleThreadShells,
+  useQuietThreadShell,
 } from "../../state/entities";
+import { environmentPresentations } from "../../state/presentation";
 import { mobilePreferencesAtom, saveMobilePreferences } from "../../state/preferences";
 import { useThreadSearch } from "../../state/queries";
 import { requestThreadMessageJump } from "../threads/threadMessageJump";
@@ -78,8 +79,7 @@ import { ThreadSearchMatchExcerpt } from "../threads/thread-search-match";
 import { useOpenPina, usePinaEnvironment } from "../threads/usePinaRow";
 import { pickTriageEnvironment } from "../triage/triageTarget";
 import { useStartTriage } from "../triage/useStartTriage";
-import { useNewTaskFlow } from "../threads/new-task-flow-provider";
-import { useActiveNewTask } from "../../state/active-new-task";
+import { useActiveNewTaskEnvironmentId } from "../../state/active-new-task";
 import {
   filterCommandPaletteItems,
   nextPaletteIndex,
@@ -260,9 +260,9 @@ export function CommandPalette(props: {
   const runCommand = props.onCommand;
   const projects = useProjects();
   const sidebarOrderedProjects = useProjectsInSidebarOrder(projects);
-  const threads = useVisibleThreadShells();
+  const threads = usePaletteThreadShells();
   const activeThreadRef = parseActiveThreadPath(props.pathname);
-  const activeThread = useThreadShell(activeThreadRef);
+  const activeThread = useQuietThreadShell(activeThreadRef);
   const visitThread = useAtomCommand(threadEnvironment.visit, { reportFailure: false });
   const savePreferences = useAtomCommand(saveMobilePreferences);
   const boringSidebarEnabled = useAtomValue(mobilePreferencesAtom, (prefs) =>
@@ -311,12 +311,10 @@ export function CommandPalette(props: {
     query.startsWith(">") ? "" : query,
     environmentLabels === undefined ? {} : { environmentLabels },
   );
-  const serverConfigs = useServerConfigs();
+  // Without providers, so a provider status push leaves the palette alone.
+  const serverConfigs = useAtomValue(environmentPresentations.serverConfigsAtom);
   const startTriage = useStartTriage();
-  const newTaskFlow = useNewTaskFlow();
-  const activeDraft = useActiveNewTask();
-  const draftEnvironmentId =
-    activeDraft === null ? null : (newTaskFlow.selectedProject?.environmentId ?? null);
+  const draftEnvironmentId = useActiveNewTaskEnvironmentId();
   const triageEnvironmentId = pickTriageEnvironment({
     // The route names the machine even before the thread shell loads.
     onScreen: activeThreadRef?.environmentId ?? draftEnvironmentId,
@@ -325,7 +323,7 @@ export function CommandPalette(props: {
       serverConfigs.get(environmentId)?.environment.capabilities.triage === true,
   });
   const pinaEnvironmentId = usePinaEnvironment(
-    activeThreadRef?.environmentId ?? (activeDraft && newTaskFlow.selectedEnvironmentId),
+    activeThreadRef?.environmentId ?? draftEnvironmentId,
   );
   const pina = useOpenPina(pinaEnvironmentId, activeThreadRef);
   const canTriage =
@@ -693,7 +691,10 @@ export function CommandPalette(props: {
         environmentId: thread.environmentId,
         input: {
           threadId: thread.id,
-          visitedAt: thread.updatedAt,
+          // The palette's rows hold `updatedAt` through streaming ticks.
+          visitedAt:
+            readThreadShell({ environmentId: thread.environmentId, threadId: thread.id })
+              ?.updatedAt ?? thread.updatedAt,
           opened: true,
           searchQuery: pickedQuery(query),
         },

@@ -82,6 +82,8 @@ const changeRequestsMergedByTool = (
 
 /** Checks take minutes; faster sweeps waste the account's shared host quota. */
 const SWEEP_MINUTES = 2;
+/** A push can target another branch, so an unchanged head cannot hold the thread forever. */
+const PUSH_GRACE_MS = 30_000;
 const READ_FAILURE_LIMIT = 8;
 const CURSOR_FAILURE_LIMIT = 3;
 /** Group reads in flight at once, inside the host's own request limit. */
@@ -252,9 +254,11 @@ function planRead(
   };
 }
 
-// Lets the orchestrator tell that a push cleared the answer while this read was in flight.
-const checksPendingBeforeOf = ({ watch }: WatchTarget) =>
-  watch.checksPending === undefined ? {} : { checksPendingBefore: watch.checksPending };
+// A push can supersede a read even when the previous push already cleared the checks.
+const checksBeforeOf = ({ watch }: WatchTarget) => ({
+  ...(watch.checksPending !== undefined && { checksPendingBefore: watch.checksPending }),
+  ...(watch.pushedAt !== undefined && { pushedAtBefore: watch.pushedAt }),
+});
 
 function watchesEqual(left: ThreadPullRequestWatch, right: ThreadPullRequestWatch): boolean {
   return (
@@ -292,7 +296,13 @@ export class PullRequestWatchSource extends Context.Service<
   PullRequestWatchSource,
   Pick<
     PullRequestService.PullRequestService["Service"],
-    "detail" | "activity" | "threadComments" | "watchFingerprint" | "invalidate" | "changes"
+    | "detail"
+    | "activity"
+    | "threadComments"
+    | "watchFingerprint"
+    | "invalidate"
+    | "changes"
+    | "withSharedProjectReads"
   >
 >()("pinacode/orchestration-v2/PullRequestWatchReactor/PullRequestWatchSource") {}
 
@@ -406,7 +416,7 @@ export const makeWithSource = Effect.fn("PullRequestWatchReactor.makeWithSource"
       ...identityOf(target.link),
       startedAt: target.watch.startedAt,
       watch: next,
-      ...checksPendingBeforeOf(target),
+      ...checksBeforeOf(target),
       ...(endedWatch === undefined ? {} : { endedWatch }),
       ...(endReason === undefined ? {} : { endReason }),
       ...(wake === undefined
@@ -572,14 +582,14 @@ export const makeWithSource = Effect.fn("PullRequestWatchReactor.makeWithSource"
       ...identityOf(first.target.link),
       startedAt: first.target.watch.startedAt,
       watch: first.next,
-      ...checksPendingBeforeOf(first.target),
+      ...checksBeforeOf(first.target),
       ...(first.endedWatch === undefined ? {} : { endedWatch: first.endedWatch }),
       ...((first.reason === "closed" || first.reason === "merged") && { endReason: first.reason }),
       others: rest.map((item) => ({
         ...identityOf(item.target.link),
         startedAt: item.target.watch.startedAt,
         watch: item.next,
-        ...checksPendingBeforeOf(item.target),
+        ...checksBeforeOf(item.target),
         ...(item.endedWatch === undefined ? {} : { endedWatch: item.endedWatch }),
         ...((item.reason === "closed" || item.reason === "merged") && { endReason: item.reason }),
         ...(item.wake.includesRemarks === true ? { includesRemarks: true } : {}),
@@ -903,6 +913,15 @@ export const makeWithSource = Effect.fn("PullRequestWatchReactor.makeWithSource"
         }
       }
     }
+    // A fresh host read can still show the commit before the push. Leave those watches
+    // unread so the next pass also fetches any remarks they missed.
+    const targets = group.targets.filter(
+      ({ watch }) =>
+        watch.pushedAt === undefined ||
+        watch.headSha === null ||
+        (detail.headSha !== undefined && detail.headSha !== watch.headSha) ||
+        now - Date.parse(watch.pushedAt) >= PUSH_GRACE_MS,
+    );
     lastReads.set(group.key, {
       ...(pending && { pending }),
       ...(deferredThrough !== undefined && { deferredThrough }),
@@ -917,7 +936,7 @@ export const makeWithSource = Effect.fn("PullRequestWatchReactor.makeWithSource"
       remarksComplete: plan.activity
         ? remarks !== null && !reread
         : (last?.remarksComplete ?? false),
-      watches: new Set(group.targets.map(watchKey)),
+      watches: new Set(targets.map(watchKey)),
       status: fingerprint?.status ?? null,
       remarks: fingerprint?.remarks ?? null,
     });
@@ -925,7 +944,7 @@ export const makeWithSource = Effect.fn("PullRequestWatchReactor.makeWithSource"
       page !== undefined
         ? pullRequestConversationThreads(page).filter((thread) => !thread.isResolved).length
         : undefined;
-    yield* eachTarget(group, (target) => {
+    yield* eachTarget({ ...group, targets }, (target) => {
       const report = evaluatePullRequestWatch(
         target.watch,
         {
@@ -1092,10 +1111,12 @@ export const makeWithSource = Effect.fn("PullRequestWatchReactor.makeWithSource"
     yield* sendHeld;
   }, passes.withPermit);
 
-  const sweep = pass(undefined).pipe(
+  const sweepPass = pass(undefined).pipe(
     Effect.catchCause(logFailure("pull request watch sweep failed", {})),
     Effect.withSpan("PullRequestWatchReactor.sweep"),
   );
+  // Each watched pull request resolves its project, so one sweep reads the project list once.
+  const sweep = pullRequests.withSharedProjectReads(sweepPass);
 
   const pullRequestOf = (group: WatchGroup) => threadPullRequestKeyOf(group.targets[0]!.link);
 
@@ -1201,9 +1222,14 @@ export const makeWithSource = Effect.fn("PullRequestWatchReactor.makeWithSource"
         discard: true,
       });
       for (const [pullRequest, group] of wanted) {
+        if (yield* FiberMap.has(feeds, pullRequest)) continue;
         // An ended feed restarts here, so a host that refused it is asked again each sweep.
-        yield* FiberMap.run(feeds, pullRequest, { onlyIfMissing: true })(
-          pullRequests.changes(referenceOf(group)).pipe(
+        const feed = yield* pullRequests.changes(referenceOf(group));
+        yield* FiberMap.run(
+          feeds,
+          pullRequest,
+        )(
+          feed.pipe(
             // A review sends an event per comment; those landing during a read make one more.
             Stream.buffer({ capacity: 1, strategy: "sliding" }),
             Stream.runForEach(() => readOnChange(pullRequest)),
@@ -1228,11 +1254,10 @@ export const makeWithSource = Effect.fn("PullRequestWatchReactor.makeWithSource"
       }).pipe(Effect.catchCause(logFailure("pull request watch event stream failed", {}))),
     );
     yield* forkParked(
-      sweep.pipe(
-        Effect.andThen(follow),
-        Effect.repeat(Schedule.spaced(`${SWEEP_MINUTES} minutes`)),
-        Effect.asVoid,
-      ),
+      // Feeds resolve their projects inside the sweep's shared reads, before they fork.
+      pullRequests
+        .withSharedProjectReads(Effect.andThen(sweepPass, follow))
+        .pipe(Effect.repeat(Schedule.spaced(`${SWEEP_MINUTES} minutes`)), Effect.asVoid),
     );
   });
 

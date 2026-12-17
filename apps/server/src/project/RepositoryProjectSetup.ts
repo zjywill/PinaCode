@@ -141,7 +141,13 @@ const make = Effect.gen(function* () {
         }
         if (yield* fs.exists(workspaceRoot).pipe(Effect.mapError(checkoutError))) {
           const realRoot = yield* fs.realPath(workspaceRoot).pipe(Effect.mapError(checkoutError));
-          const identity = yield* identities.resolve(realRoot, { refresh: true });
+          const identity = yield* identities
+            .resolve(realRoot, { refresh: true })
+            .pipe(
+              Effect.mapError(
+                (cause) => new RepositoryProjectSetupError({ stage: "resolve", cause }),
+              ),
+            );
           if (identity?.rootPath !== realRoot || checkoutKey(identity) !== key) {
             return yield* new RepositoryProjectDestinationError();
           }

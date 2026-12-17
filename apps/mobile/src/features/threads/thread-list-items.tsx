@@ -168,6 +168,9 @@ import {
   type SidebarRowToken,
 } from "@t3tools/client-runtime/thread-row-layout";
 
+const STATUS_ICON_SIZE = Platform.OS === "android" ? (13 * 24) / 20 : 13;
+const WOKE_ICON_SIZE = Platform.OS === "android" ? (13 * 24) / 18 : 13;
+/** A row whose environment is checking in, so its content can be out of date. */
 const SYNC_DIMMED_STYLE = { opacity: 0.76 } as const;
 const FADED_CARD_STYLE = { opacity: 0.55 } as const;
 
@@ -242,7 +245,7 @@ export function ThreadRowStatus(props: {
       >
         <SymbolView
           name="alarm.fill"
-          size={13}
+          size={WOKE_ICON_SIZE}
           tintColorClassName={
             selected ? selectedThreadRowColors.iconTintClassName : "accent-adaptive-sky-600-400"
           }
@@ -265,7 +268,7 @@ export function ThreadRowStatus(props: {
     <View className="flex-row items-center gap-1">
       <SymbolView
         name={label.icon}
-        size={13}
+        size={STATUS_ICON_SIZE}
         tintColorClassName={
           selected ? selectedThreadRowColors.iconTintClassName : label.iconTintClassName
         }

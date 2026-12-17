@@ -27,7 +27,7 @@ interface PinaVoiceDependencies {
 }
 
 export function pinaVoiceReply(
-  projection: OrchestrationV2ThreadProjection | undefined,
+  projection: Pick<OrchestrationV2ThreadProjection, "runs" | "messages"> | undefined,
   messageId: MessageId,
 ) {
   const run = projection?.runs.findLast((candidate) => candidate.userMessageId === messageId);

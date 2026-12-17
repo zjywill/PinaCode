@@ -36,7 +36,7 @@ import * as ServerSecretStore from "../auth/ServerSecretStore.ts";
 import * as BootService from "../cloud/bootService.ts";
 import * as CliState from "../cloud/CliState.ts";
 import * as CliTokenManager from "../cloud/CliTokenManager.ts";
-import { formatReachabilityFailure } from "../cloud/ConnectReachability.ts";
+import { formatReachabilityFailure, PUBLICATION_WAIT } from "../cloud/ConnectReachability.ts";
 import { filterRelayResponse } from "../cloud/relayResponse.ts";
 import { CLOUD_LINK_REVOKED, CLOUD_LINKED_USER_ID, RELAY_URL_SECRET } from "../cloud/config.ts";
 import { relayUrlConfig } from "../cloud/publicConfig.ts";
@@ -244,7 +244,8 @@ const runLiveCloudUnlink = Effect.fn("cloud.cli.run_live_unlink")(function* () {
 });
 
 // One check probes the endpoint, the tunnel edge, and Tailscale, each with its own timeout.
-const CLOUD_CLI_REACHABILITY_TIMEOUT = Duration.seconds(30);
+// Room for the server's probes, which run one after another, after its wait for a new address.
+const CLOUD_CLI_REACHABILITY_TIMEOUT = Duration.sum(Duration.seconds(30), PUBLICATION_WAIT);
 const CLOUD_CLI_REACHABILITY_WAIT = Duration.seconds(60);
 const CLOUD_CLI_REACHABILITY_RETRY = Duration.seconds(5);
 
@@ -357,6 +358,7 @@ const unlinkRelayEnvironment = Effect.fn("cloud.cli.unlink_relay_environment")(f
  */
 const reportCloudDisconnectResults = Effect.fn("cloud.cli.report_disconnect_results")(
   function* (input: {
+    readonly baseDir: Option.Option<string>;
     readonly clearAuthorization: boolean;
     readonly liveResult: LiveCloudActionResult;
     readonly relayResult: Exit.Exit<RelayUnlinkResult, unknown>;
@@ -389,7 +391,7 @@ const reportCloudDisconnectResults = Effect.fn("cloud.cli.report_disconnect_resu
       yield* Console.warn(
         input.clearAuthorization
           ? "Could not revoke the relay-side environment record before signing out.\nThe stored CLI authorization was still removed locally."
-          : "Could not revoke the relay-side environment record yet.\nRun `t3 connect unlink` again when the relay is reachable, or deregister it from the T3 Connect page of your T3 account.",
+          : `Could not revoke the relay-side environment record yet.\nRun \`${yield* resolveHostCliHint("connect unlink", input.baseDir)}\` again when the relay is reachable, or deregister it from the T3 Connect page of your T3 account.`,
       );
     } else if (input.relayResult.value.status === "not-authenticated") {
       yield* Console.warn(
@@ -402,6 +404,7 @@ const reportCloudDisconnectResults = Effect.fn("cloud.cli.report_disconnect_resu
 );
 
 export const disconnectCloud = Effect.fn("cloud.cli.disconnect")(function* (options: {
+  readonly baseDir: Option.Option<string>;
   readonly clearAuthorization: boolean;
 }) {
   yield* CliState.setCliDesiredCloudLink(false);
@@ -414,11 +417,7 @@ export const disconnectCloud = Effect.fn("cloud.cli.disconnect")(function* (opti
     yield* tokens.clear;
   }
 
-  yield* reportCloudDisconnectResults({
-    clearAuthorization: options.clearAuthorization,
-    liveResult,
-    relayResult,
-  });
+  yield* reportCloudDisconnectResults({ ...options, liveResult, relayResult });
 
   if (options.clearAuthorization) {
     yield* Console.log(
@@ -690,7 +689,7 @@ const connectUnlinkCommand = Command.make("unlink", {
 }).pipe(
   Command.withDescription("Disable T3 Connect while retaining the stored authorization."),
   Command.withHandler((flags) =>
-    runCloudCommand(flags, disconnectCloud({ clearAuthorization: false })),
+    runCloudCommand(flags, disconnectCloud({ baseDir: flags.baseDir, clearAuthorization: false })),
   ),
 );
 
@@ -699,7 +698,7 @@ const connectLogoutCommand = Command.make("logout", {
 }).pipe(
   Command.withDescription("Disable T3 Connect and clear the stored CLI authorization."),
   Command.withHandler((flags) =>
-    runCloudCommand(flags, disconnectCloud({ clearAuthorization: true })),
+    runCloudCommand(flags, disconnectCloud({ baseDir: flags.baseDir, clearAuthorization: true })),
   ),
 );
 

@@ -40,7 +40,7 @@ export function PinaVoiceThreadHeader({
   readonly connected: boolean;
   readonly needsInput: boolean;
   readonly threadKey: string;
-  readonly projection: OrchestrationV2ThreadProjection | undefined;
+  readonly projection: Pick<OrchestrationV2ThreadProjection, "runs" | "messages"> | undefined;
   readonly onSendVoice: (text: string, signal: AbortSignal) => Promise<MessageId | null>;
   readonly interruptibleRunId: RunId | null;
   readonly onInterruptVoice: () => Promise<unknown> | void;
