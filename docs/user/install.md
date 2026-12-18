@@ -28,13 +28,13 @@ Download PinaCode for macOS from [PinaCode releases](https://github.com/zjywill/
 
 ### The `pinacode` command
 
-The desktop app bundles `pinacode` and sets it up on first launch (manage anytime under **Settings → About → t3 command**). Use **Add to PATH** if needed, then open a new terminal.
+The desktop app bundles `pinacode` and sets it up on first launch (manage anytime under **Settings → About → pinacode command**). Use **Add to PATH** if needed, then open a new terminal.
 
 - **Open a folder in the running desktop app**: Run `pinacode app` (or `pinacode app ../my-project`) from a terminal, or drag folders from your file manager onto the desktop sidebar.
 
 ### Windows Subsystem for Linux
 
-Select a WSL distro in **Settings → Sharing & access** to run agents and projects inside WSL (install provider CLIs inside that distro). PinaCode manages its own server runtime inside WSL automatically.
+Select a WSL distro in **Settings → Sharing & access** to run agents and projects inside WSL (install provider CLIs inside that distro). PinaCode manages its own server runtime inside WSL automatically. With **WSL only** on, the `pinacode` command installs inside that distro, where it uses the same server and data as the app.
 
 ## Mobile app
 
@@ -70,7 +70,7 @@ Open **Settings → Providers** (web or desktop), select the environment, and en
 If a working CLI times out during PinaCode's readiness check, increase its probe deadline (in milliseconds) in the server's environment (or systemd override / `service.env`) and restart:
 
 ```bash
-T3CODE_CODEX_PROBE_TIMEOUT_MS=60000 T3CODE_CLAUDE_PROBE_TIMEOUT_MS=60000 t3 serve
+T3CODE_CODEX_PROBE_TIMEOUT_MS=60000 T3CODE_CLAUDE_PROBE_TIMEOUT_MS=60000 pinacode serve
 ```
 
 | Provider     | Environment variable                   |

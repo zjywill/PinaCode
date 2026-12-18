@@ -11127,7 +11127,6 @@
       }
     ]
   ],
-  "84abaaf04253aea5": "Praca czeka na wolny procesor lub na dysk, więc agenci działają wolno.",
   "74e11fa4858279e7": "Pamięć",
   "1c528b5b00db717f": ["Dostępne: ", ["available"]],
   "2a38ecc77815d9a8": "Agenci ciągle czekają, aż system zwolni pamięć.",
@@ -22025,8 +22024,6 @@
   "20de429f218cecde": [["name"], " jest przeciążona"],
   "cc68f10e6c5a1150": "Agenci ciągle czekają, aż system zwolni pamięć, więc mogą przestać odpowiadać. Zatrzymanie największego agenta pomoże pozostałym.",
   "86bfd4007360f1b2": "Gdy dysk się zapełni, agenci przestaną działać. Usuń niepotrzebne worktree.",
-  "79c1175191d93fb9": "Praca przez większość czasu czeka na wolny procesor, więc agenci i kompilacje działają wolno.",
-  "a6932d527b6e3772": "Praca przez większość czasu czeka na odczyty i zapisy dysku, więc agenci działają wolno.",
   "3bcac46e6636e88c": [
     [
       "count",
@@ -24705,6 +24702,11 @@
     ["path"],
     " runs first in a new terminal. Remove it to use Pina Code's."
   ],
+  "f1eb1b4b693fe95d": [
+    "Uruchamiaj CLI Pina Code jako `pinacode` z dowolnego terminala w WSL (",
+    ["distro"],
+    ")."
+  ],
   "678eb23f6995bf2d": "Run Pina Code's CLI as `pinacode` from any terminal.",
   "42e4d11c381349e0": [
     "Installed at ",
@@ -24927,5 +24929,53 @@
   "167ac2cda7429106": "Pina Code odczytuje te dane z każdego agenta w całym systemie. Wybierz, którym agentom na to pozwolić.",
   "845c5d64893a2cd1": "Odczytuje historię sesji oraz dane logowania, aby zapytać xAI o Twoje kredyty.",
   "da9b01a307fbe7cc": "Pyta Cursor o użycie Twojego konta przy użyciu klucza API podanego w Pina Code.",
-  "35053286654823f8": "PinaCode cannot show limits for ChatGPT connections. View your usage in ChatGPT, or use a Codex CLI subscription login to see limits here."
+  "35053286654823f8": "PinaCode cannot show limits for ChatGPT connections. View your usage in ChatGPT, or use a Codex CLI subscription login to see limits here.",
+  "f375755981ab2e2b": "Przed wysłaniem usuń duplikaty nazw kluczy.",
+  "32137d14e14a2f21": "Przed wysłaniem zabezpiecz lub usuń oczekujące klucze.",
+  "107939c6a1f8b95e": "Ta odpowiedź wymaga wyboru. Po udzieleniu odpowiedzi sprawdź wklejone klucze w wersji roboczej.",
+  "ceb38970ff933095": "Nie udało się zabezpieczyć wszystkich kluczy. Spróbuj ponownie.",
+  "6f4555929091e289": "Zabezpiecz klucz",
+  "c26bcadea290b1d5": ["Zabezpiecz wszystkie (", ["count"], ")"],
+  "e899a947a2091ee6": "Nazwa klucza",
+  "0754bbb9be3c7dbc": "Wklej bez zmian",
+  "9b20df3e21a3d401": "Zmień nazwę",
+  "8cbef9d49220e19b": "Powtórzona nazwa klucza",
+  "8322e484448eb9c1": "Zastąp istniejący",
+  "fe7cbb7c366db384": "Cały klucz pojawi się w wersji roboczej, a po wysłaniu również w historii czatu.",
+  "fca93266dde179b4": "Przed odłożeniem szkicu zabezpiecz lub usuń oczekujące klucze.",
+  "8ee720af9d54a762": "Podgląd niedostępny",
+  "21143872c444ccc5": "Nie udało się wczytać artefaktów",
+  "8a1f9bbe21d7c3c8": "Wstecz",
+  "5eb8c8980296dbfb": "Dalej",
+  "c317fa79a76d4963": "Źródło",
+  "552a619e54d5a384": "Brak artefaktów dla tej wersji",
+  "fbbc0fcfaa7c13a2": "Artefakty",
+  "985671631c3dd1db": [
+    "Zainstalowano w WSL (",
+    ["distro"],
+    ") w ",
+    ["path"],
+    ". Otwórz nowy terminal WSL, aby z niego korzystać."
+  ],
+  "003ca71fff7ba978": [
+    "Zainstalowano w WSL (",
+    ["distro"],
+    ") w ",
+    ["path"],
+    ", ale ten katalog nie jest jeszcze w Twoim PATH. Dodaj jego folder do PATH, aby uruchamiać `pinacode`."
+  ],
+  "5941295d99a5750d": ["Oczekiwanie na operacje dyskowe na ", ["count"], " maszynach"],
+  "761dcc4ab9495a43": "Oczekiwanie na operacje dyskowe",
+  "7a223883fd320bba": ["Oczekiwanie na operacje dyskowe na ", ["name"]],
+  "a2ef71d438eccb33": "Niektóre zadania czekają na wolny procesor.",
+  "17fa2f20e4ca5c3f": "Niektóre zadania czekają na odczyt lub zapis danych na dysku.",
+  "1e8399e4f616e26d": "Operacje dysku",
+  "e8b1eff0331c7115": "Długi czas oczekiwania",
+  "4c87b38125336ea7": "Wydłużony czas oczekiwania",
+  "c626556267b04869": "Nie wysłano podyktowanej wiadomości. Zabezpiecz lub usuń klucze w pierwotnej wersji roboczej i wyślij ponownie.",
+  "1774ab1bf4f8947d": "Wspólna szerokość panelu",
+  "0a29678f5952bd2d": "prawy boczny panel diff zmiany przeglądarka zmiana rozmiaru rozmiar każdy wszystkie wątki",
+  "b782e83d7a9d58a7": "Używaj jednej szerokości prawego panelu w każdym wątku. Po wyłączeniu każdy wątek zachowuje własną szerokość.",
+  "73002d07c97d5cdf": "Przywróć domyślną wspólną szerokość panelu",
+  "7617d40445b3d64c": "Używaj tej samej szerokości prawego panelu w każdym wątku"
 }

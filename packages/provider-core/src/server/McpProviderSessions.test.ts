@@ -109,34 +109,60 @@ describe("McpProviderSessions tool results", () => {
         // Identical inputs with differing outputs stay unclaimed on input-only lookup.
         yield* sessions.recordToolResult(
           threadId,
-          "delegate_task",
+          "pinacode_delegate_task",
           { task: "Audit" },
           { taskId: "task-1" },
         );
         yield* sessions.recordToolResult(
           threadId,
-          "delegate_task",
+          "pinacode_delegate_task",
           { task: "Audit" },
           { taskId: "task-2" },
         );
         assert.strictEqual(
-          yield* sessions.takeToolResult(threadId, "delegate_task", { task: "Audit" }),
+          yield* sessions.takeToolResult(threadId, "pinacode_delegate_task", { task: "Audit" }),
           undefined,
         );
         assert.deepEqual(
           yield* sessions.takeToolResult(
             threadId,
-            "delegate_task",
+            "pinacode_delegate_task",
             { task: "Audit" },
             { taskId: "task-2" },
           ),
           { taskId: "task-2" },
         );
         assert.deepEqual(
-          yield* sessions.takeToolResult(threadId, "delegate_task", { task: "Audit" }),
+          yield* sessions.takeToolResult(threadId, "pinacode_delegate_task", { task: "Audit" }),
           { taskId: "task-1" },
         );
       }).pipe(Effect.provide(McpProviderSessions.layer)),
+  );
+
+  it.effect("the count limit never hands one call its sibling's output", () =>
+    Effect.gen(function* () {
+      const sessions = yield* McpProviderSessions.McpProviderSessions;
+      for (const taskId of ["task-1", "task-2"]) {
+        yield* sessions.recordToolResult(
+          threadId,
+          "pinacode_delegate_task",
+          { task: "Audit" },
+          { taskId },
+        );
+      }
+      for (let i = 2; i < 65; i++) {
+        yield* sessions.recordToolResult(
+          threadId,
+          "send_to_user",
+          { message: `Note ${i}` },
+          { sentMessage: `Note ${i}` },
+        );
+      }
+      assert.strictEqual(
+        yield* sessions.takeToolResult(threadId, "pinacode_delegate_task", { task: "Audit" }),
+        undefined,
+      );
+    }).pipe(Effect.provide(McpProviderSessions.layer)),
   );
 
   it.effect("drops stale-session writes and clears unconsumed results on clearToolResults", () =>

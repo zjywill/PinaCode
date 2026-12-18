@@ -10103,7 +10103,6 @@
       }
     ]
   ],
-  "84abaaf04253aea5": "El trabajo espera una CPU libre o el disco, así que los agentes van lentos.",
   "74e11fa4858279e7": "Memoria",
   "1c528b5b00db717f": [["available"], " disponibles"],
   "2a38ecc77815d9a8": "Los agentes esperan una y otra vez mientras el sistema libera memoria.",
@@ -20431,8 +20430,6 @@
   "20de429f218cecde": [["name"], " está sobrecargado"],
   "cc68f10e6c5a1150": "Los agentes esperan una y otra vez mientras el sistema libera memoria, así que pueden dejar de responder. Detener el agente más grande ayuda al resto.",
   "86bfd4007360f1b2": "Los agentes fallan cuando el disco se llena. Elimina los worktrees que ya no necesites.",
-  "79c1175191d93fb9": "El trabajo espera una CPU libre la mayor parte del tiempo, así que los agentes y las compilaciones van lentos.",
-  "a6932d527b6e3772": "El trabajo espera la mayor parte del tiempo a lecturas y escrituras del disco, así que los agentes van lentos.",
   "3bcac46e6636e88c": [
     [
       "count",
@@ -23022,6 +23019,11 @@
     ["path"],
     " se ejecuta primero en una terminal nueva. Quítalo para usar el de Pina Code."
   ],
+  "f1eb1b4b693fe95d": [
+    "Ejecuta la CLI de Pina Code como `pinacode` desde cualquier terminal en WSL (",
+    ["distro"],
+    ")."
+  ],
   "678eb23f6995bf2d": "Ejecuta la CLI de Pina Code como `pinacode` desde cualquier terminal.",
   "42e4d11c381349e0": [
     "Instalado en ",
@@ -23240,5 +23242,53 @@
   "167ac2cda7429106": "Pina Code lee esto de cada agente en todo el sistema. Elige qué agentes permitir.",
   "845c5d64893a2cd1": "Lee su historial de sesiones y su inicio de sesión para consultar a xAI tus créditos.",
   "da9b01a307fbe7cc": "Consulta a Cursor el uso de tu cuenta con la clave de API que diste a Pina Code.",
-  "35053286654823f8": "PinaCode cannot show limits for ChatGPT connections. View your usage in ChatGPT, or use a Codex CLI subscription login to see limits here."
+  "35053286654823f8": "PinaCode cannot show limits for ChatGPT connections. View your usage in ChatGPT, or use a Codex CLI subscription login to see limits here.",
+  "f375755981ab2e2b": "Resuelve los nombres de clave duplicados antes de enviar.",
+  "32137d14e14a2f21": "Protege o elimina las claves pendientes antes de enviar.",
+  "107939c6a1f8b95e": "Esta respuesta requiere una selección. Revisa las claves pegadas en el borrador después de responder.",
+  "ceb38970ff933095": "No se pudieron proteger todas las claves. Inténtalo de nuevo.",
+  "6f4555929091e289": "Proteger clave",
+  "c26bcadea290b1d5": ["Proteger todas (", ["count"], ")"],
+  "e899a947a2091ee6": "Nombre de la clave",
+  "0754bbb9be3c7dbc": "Pegar tal cual",
+  "9b20df3e21a3d401": "Renombrar",
+  "8cbef9d49220e19b": "Nombre de clave duplicado",
+  "8322e484448eb9c1": "Reemplazar la anterior",
+  "fe7cbb7c366db384": "La clave completa aparecerá en el borrador y, si lo envías, en el historial del chat.",
+  "fca93266dde179b4": "Protege o elimina las claves pendientes antes de guardar el borrador.",
+  "8ee720af9d54a762": "Vista previa no disponible",
+  "21143872c444ccc5": "No se pudieron cargar los artefactos",
+  "8a1f9bbe21d7c3c8": "Anterior",
+  "5eb8c8980296dbfb": "Siguiente",
+  "c317fa79a76d4963": "Código fuente",
+  "552a619e54d5a384": "No hay artefactos para esta revisión",
+  "fbbc0fcfaa7c13a2": "Artefactos",
+  "985671631c3dd1db": [
+    "Instalado en WSL (",
+    ["distro"],
+    ") en ",
+    ["path"],
+    ". Abre una terminal de WSL nueva para usarlo."
+  ],
+  "003ca71fff7ba978": [
+    "Instalado en WSL (",
+    ["distro"],
+    ") en ",
+    ["path"],
+    ", que aún no está en tu PATH. Añade su carpeta a tu PATH para ejecutar `pinacode`."
+  ],
+  "5941295d99a5750d": ["Esperas de E/S de disco en ", ["count"], " equipos"],
+  "761dcc4ab9495a43": "Esperas de E/S de disco",
+  "7a223883fd320bba": ["Esperas de E/S de disco en ", ["name"]],
+  "a2ef71d438eccb33": "Algunas tareas esperan a que se libere una CPU.",
+  "17fa2f20e4ca5c3f": "Algunas tareas esperan a que finalicen las lecturas o escrituras en disco.",
+  "1e8399e4f616e26d": "E/S de disco",
+  "e8b1eff0331c7115": "Espera alta",
+  "4c87b38125336ea7": "Espera moderada",
+  "c626556267b04869": "No se envió el dictado. Guarda de forma segura o elimina las claves del borrador original y vuelve a enviarlo.",
+  "1774ab1bf4f8947d": "Ancho de panel compartido",
+  "0a29678f5952bd2d": "derecho lateral panel diff cambios navegador redimensionar tamaño cada todos hilos",
+  "b782e83d7a9d58a7": "Usa un mismo ancho para el panel derecho en todos los hilos. Si está desactivado, cada hilo conserva su propio ancho.",
+  "73002d07c97d5cdf": "Restablecer el ancho de panel compartido al valor predeterminado",
+  "7617d40445b3d64c": "Usar el mismo ancho del panel derecho en todos los hilos"
 }
