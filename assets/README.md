@@ -1,38 +1,19 @@
 # Brand icons
 
-The three Icon Composer projects are the source of truth for full application icons:
+PinaCode uses one Icon Composer project, `pinacode/pinacode.icon`, for iOS and macOS.
+After editing it, export the default iOS rendition at 1024×1024 (1×, design generation 26)
+to `pinacode/icon.png` with Icon Composer.
 
-- `dev/app-icon.icon`
-- `nightly/app-icon.icon`
-- `prod/app-icon.icon`
+- Run `vp run icons:export` to generate the web, Windows and Android icons and the
+  copies in `apps/web/public`. The Android adaptive icon uses the transparent
+  pineapple layer so launcher masks can crop the background independently.
+- On macOS with Xcode 26 or newer, run `vp run icons:export:macos` to regenerate
+  `pinacode/icon-macos.png` for Electron. It extracts the native ICNS rendition
+  with the Dock inset and shadow. A full-bleed preview looks oversized in the Dock.
 
-Each project uses `text.svg` for the T3 mark and `background.svg` when the background is a vector layer. Additional layers use semantic names that describe their role and placement.
+Use `vp run icons:check` and `vp run icons:check:macos` to verify these exports.
 
-Run `vp run icons:export` from the repository root to regenerate the tracked iOS, Linux, Windows, and web assets. The development web exports are also copied to `apps/web/public` for the browser favicon, web app manifest icons, and splash screen. Run `vp run icons:check` to verify that the generated assets and public copies match their sources without changing files.
-
-Exporting requires Icon Composer 2 or newer on macOS. The script selects the newest compatible exporter from Xcode or a standalone Icon Composer installation and pins design generation 26. Set `ICON_COMPOSER_TOOL` to the full path of `Icon Composer.app/Contents/Executables/ictool` to override automatic discovery.
-
-## macOS exports
-
-The PinaCode macOS sources are `pinacode/pinacode.icon` (Default) and the four
-projects under `pinacode/alternates/`: Amethyst, Diamond, Gold, and Pineapple.
-The desktop bundle uses the default `.icon` directly; switching Dock icons uses
-PNGs in `pinacode/alternates/dock/`.
-
-On a Mac with Xcode 26 or newer, run `vp run icons:export:macos` to regenerate
-those five PNGs, or `vp run icons:check:macos` to check them without writing.
-The script compiles each original `.icon` with Apple's `actool`, requesting all
-standalone icon sizes, then extracts its native 1024px ICNS rendition with
-`iconutil`. It does not resize or composite the result. This retains macOS's
-824px icon body, 100px inset, and native shadow.
-
-Do not use a plain `ictool --platform macOS` preview for the Dock: it is full
-bleed, so `dock.setIcon` displays it larger than other applications. If exporting
-through Icon Composer's UI instead, use **macOS pre-Tahoe**, **Default**,
-**1024pt**, and **1×**. Do not edit the original `.icon` layers to add padding,
-or post-process the generated PNGs.
-
-## Android launcher artwork
+## Legacy T3 artwork
 
 Android masks the central 72dp of a 108dp adaptive canvas, so the Icon Composer exports cannot be
 used directly: their rounded-square silhouette gets framed again and the wordmark is cropped. The

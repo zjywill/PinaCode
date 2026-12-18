@@ -1,16 +1,20 @@
 {
   "fill": {
     "linear-gradient": [
-      "display-p3:0.01573,0.00304,0.00304,1.00000",
-      "extended-srgb:0.00000,0.53333,1.00000,1.00000"
+      "display-p3:0.00000,0.00000,0.00000,1.00000",
+      "display-p3:0.15661,0.36946,0.68935,1.00000"
     ]
   },
   "groups": [
     {
       "layers": [
         {
-          "image-name": "exec-21e040af-6874-477d-af3c-ff3b5cbe9b2c.png",
-          "name": "exec-21e040af-6874-477d-af3c-ff3b5cbe9b2c"
+          "image-name": "download.png",
+          "name": "download",
+          "position": {
+            "scale": 0.9,
+            "translation-in-points": [7.2999999999999545, 33]
+          }
         }
       ],
       "shadow": {

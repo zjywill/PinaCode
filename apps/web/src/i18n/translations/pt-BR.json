@@ -23069,12 +23069,6 @@
   ],
   "0f2bc2b49f7dbaa0": "O processo não é filho do Pina Code Server. Ele pode já ter sido encerrado.",
   "fa162fddb0f96ec7": "Tempo aproximado de CPU ativa do processo raiz do servidor Pina Code e seus descendentes na janela selecionada. Ele só cresce enquanto os processos amostrados usam CPU, e amostras antigas saem conforme a janela avança.",
-  "81056517051450a1": "Ouro",
-  "e8cdcb2709504ae1": "Ametista",
-  "1949c114495c4a8e": "Diamante",
-  "1c80e143803216d3": "Abacaxi de cristal",
-  "b58fe44ce05efff5": "Ícone do Dock",
-  "082ca80c040cbb05": "Escolha o ícone exibido no Dock enquanto o Pina Code estiver em execução.",
   "a577306c344ee6f3": "Removed when you sign out of Pina Connect or switch accounts.",
   "ec2c021ec199c74a": "Pair this address so it keeps working without Pina Connect. The host lists this device under Sharing & access.",
   "1931e997fdaf2008": [

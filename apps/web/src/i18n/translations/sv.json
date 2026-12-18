@@ -22917,12 +22917,6 @@
   ],
   "0f2bc2b49f7dbaa0": "Processen är inte en underprocess till Pina Code-servern. Den kan redan ha avslutats.",
   "fa162fddb0f96ec7": "Ungefärlig aktiv CPU-tid för Pina Code-serverns rotprocess och dess underordnade processer under det valda fönstret. Den växer bara medan de samplade processerna använder CPU, och äldre sampel försvinner när fönstret flyttas.",
-  "81056517051450a1": "Gold",
-  "e8cdcb2709504ae1": "Amethyst",
-  "1949c114495c4a8e": "Diamond",
-  "1c80e143803216d3": "Pineapple crystal",
-  "b58fe44ce05efff5": "Dock icon",
-  "082ca80c040cbb05": "Choose the icon shown in the Dock while Pina Code is running.",
   "a577306c344ee6f3": "Removed when you sign out of Pina Connect or switch accounts.",
   "ec2c021ec199c74a": "Pair this address so it keeps working without Pina Connect. The host lists this device under Sharing & access.",
   "1931e997fdaf2008": [

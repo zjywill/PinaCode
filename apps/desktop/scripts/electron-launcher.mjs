@@ -18,12 +18,8 @@ const APP_BUNDLE_ID = isDevelopment
   ? `app.pinacode.client.dev.${devBundleIdSuffix || "local"}`
   : "app.pinacode.client";
 const APP_PROTOCOL_SCHEMES = isDevelopment ? ["pinacode-dev"] : ["pinacode"];
-const LAUNCHER_VERSION = 22;
-const developmentMacIconPngPath = NodePath.join(
-  repoRoot,
-  "assets/pinacode/alternates/dock/Default.png",
-);
-const productionMacIconPngPath = developmentMacIconPngPath;
+const LAUNCHER_VERSION = 23;
+const macIconPngPath = NodePath.join(repoRoot, "assets/pinacode/icon-macos.png");
 // oxlint-disable-next-line t3code/no-global-process-runtime -- Standalone launcher script has no Effect runtime.
 const hostPlatform = NodeOS.platform();
 
@@ -201,7 +197,7 @@ function registerMacLauncherBundle(appBundlePath) {
 // Bundle-internal paths are macOS paths whatever host builds them.
 function resolveMacLauncherIconPaths(runtimeDir, development = isDevelopment) {
   return {
-    sourceIconPath: development ? developmentMacIconPngPath : productionMacIconPngPath,
+    sourceIconPath: macIconPngPath,
     generatedIconPath: NodePath.posix.join(
       runtimeDir,
       development ? "icon-dev.icns" : "icon-prod.icns",

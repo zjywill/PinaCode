@@ -23,9 +23,6 @@ const SETTINGS_SEARCH_TERMS = {
     "tailscale",
   ],
   SettingsAppearance: [
-    msg({ context: "settings search keyword" })`app icon`,
-    "应用图标",
-    msg({ context: "settings search keyword" })`gold amethyst diamond pineapple`,
     msg({ context: "settings search keyword" })`show usage consumed`,
     msg({ context: "settings search keyword" })`usage limits`,
     msg({ context: "settings search keyword" })`usage bars`,

@@ -23124,12 +23124,6 @@
   ],
   "0f2bc2b49f7dbaa0": "Der Prozess ist kein Unterprozess des Pina Code Servers. Er wurde möglicherweise bereits beendet.",
   "fa162fddb0f96ec7": "Ungefähre aktive CPU-Zeit des Pina Code-Server-Stammprozesses und seiner Unterprozesse im gewählten Zeitraum. Sie wächst nur, solange erfasste Prozesse CPU nutzen, und ältere Messwerte fallen heraus, wenn sich das Zeitfenster verschiebt.",
-  "81056517051450a1": "Gold",
-  "e8cdcb2709504ae1": "Amethyst",
-  "1949c114495c4a8e": "Diamant",
-  "1c80e143803216d3": "Kristallananas",
-  "b58fe44ce05efff5": "Dock-Symbol",
-  "082ca80c040cbb05": "Wähle das Symbol aus, das im Dock angezeigt wird, während Pina Code läuft.",
   "a577306c344ee6f3": "Removed when you sign out of Pina Connect or switch accounts.",
   "ec2c021ec199c74a": "Pair this address so it keeps working without Pina Connect. The host lists this device under Sharing & access.",
   "1931e997fdaf2008": [

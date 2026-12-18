@@ -95,7 +95,3 @@ Delete the image file to remove it.
 ## Mobile fonts
 
 In **Settings → Appearance**, choose the system font or DM Sans for text. For code and the terminal, choose the system monospace font or MesloLGS NF, which includes Nerd Font symbols.
-
-## App icon
-
-Open **Settings → Appearance** and select **App icon** on iPhone, iPad, or Android. On Android, choose **Pineapple** to restore the default yellow and green icon. On iPhone and iPad, choose **Default**. On Mac, select **Dock icon** to change the icon shown while Pina Code is running. Each device keeps its own choice.

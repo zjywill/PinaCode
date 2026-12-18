@@ -36,7 +36,7 @@ const assets = {
   androidIcon: fromRepoRoot("assets/pinacode/android/launcher.png"),
   androidAdaptiveForeground: fromRepoRoot("assets/pinacode/android/foreground.png"),
   androidAdaptiveBackgroundColor: "#000000",
-  androidAdaptiveBackgroundImage: undefined,
+  androidAdaptiveBackgroundImage: fromRepoRoot("assets/pinacode/android/background.png"),
   androidSplashIcon: icon,
 };
 const VARIANT_CONFIG = {
@@ -280,7 +280,6 @@ const config: ExpoConfig = {
     favicon: variant.assets.appIcon,
   },
   plugins: [
-    "./plugins/withAppIcons.cjs",
     ["./plugins/withIosCapabilities.cjs", { personalTeam: isIosPersonalTeamBuild }],
     "expo-asset",
     [

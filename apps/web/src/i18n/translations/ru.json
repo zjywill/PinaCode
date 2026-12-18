@@ -24598,12 +24598,6 @@
   ],
   "0f2bc2b49f7dbaa0": "Процесс не является дочерним для Pina Code Server. Возможно, он уже завершился.",
   "fa162fddb0f96ec7": "Примерное активное время CPU корневого процесса сервера Pina Code и его потомков за выбранный период. Растёт, только пока отслеживаемые процессы используют CPU; старые замеры выпадают по мере сдвига окна.",
-  "81056517051450a1": "Золото",
-  "e8cdcb2709504ae1": "Аметист",
-  "1949c114495c4a8e": "Бриллиант",
-  "1c80e143803216d3": "Хрустальный ананас",
-  "b58fe44ce05efff5": "Значок в Dock",
-  "082ca80c040cbb05": "Выберите значок, который отображается в Dock, пока работает Pina Code.",
   "a577306c344ee6f3": "Removed when you sign out of Pina Connect or switch accounts.",
   "ec2c021ec199c74a": "Pair this address so it keeps working without Pina Connect. The host lists this device under Sharing & access.",
   "1931e997fdaf2008": [

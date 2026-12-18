@@ -22013,12 +22013,6 @@
   ],
   "0f2bc2b49f7dbaa0": "このプロセスは Pina Code Server の子プロセスではありません。すでに終了している可能性があります。",
   "fa162fddb0f96ec7": "選択した期間における Pina Code サーバーのルートプロセスとその子孫の、おおよそのアクティブ CPU 時間です。サンプリングされたプロセスが CPU を使用している間だけ増加し、期間が移動すると古いサンプルは除外されます。",
-  "81056517051450a1": "ゴールド",
-  "e8cdcb2709504ae1": "アメジスト",
-  "1949c114495c4a8e": "ダイヤモンド",
-  "1c80e143803216d3": "パイナップル色のクリスタル",
-  "b58fe44ce05efff5": "Dockアイコン",
-  "082ca80c040cbb05": "Pina Code の実行中に Dock に表示するアイコンを選択します。",
   "a577306c344ee6f3": "Removed when you sign out of Pina Connect or switch accounts.",
   "ec2c021ec199c74a": "Pair this address so it keeps working without Pina Connect. The host lists this device under Sharing & access.",
   "1931e997fdaf2008": [
