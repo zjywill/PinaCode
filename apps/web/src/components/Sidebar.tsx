@@ -123,7 +123,7 @@ import { readLocalApi } from "../localApi";
 import { configuredHostedAppUrl } from "../hostedPairing";
 import { useSidebarPendingFileDropStore } from "../sidebarPendingFileDropStore";
 import { SidebarFolderDrop } from "./sidebar/SidebarFolderDrop";
-import pinaAvatarUrl from "../../../../assets/pinacode/pina-avatar.png";
+import { T3AppIcon } from "./T3AppIcon";
 import {
   isSubfolderOfRepositoryGroup,
   pickableProjectGroups,
@@ -3837,7 +3837,7 @@ export default function Sidebar({ routeReveal }: { routeReveal: SidebarRouteReve
                     void pina.open();
                   }}
                 >
-                  <img src={pinaAvatarUrl} alt="" className="size-8 shrink-0" />
+                  <T3AppIcon className="size-8 shrink-0" />
                   <span className="min-w-0 flex-1 truncate text-base font-semibold text-sidebar-foreground">
                     {pinaThread && pinaThread.id === openPinaId
                       ? pinaThread.title

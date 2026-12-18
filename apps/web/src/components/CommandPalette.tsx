@@ -286,7 +286,7 @@ import {
   scrollCommandPaletteRowIntoView,
 } from "./CommandPaletteResults";
 import { EnvironmentMachineIcon } from "./EnvironmentMachineIcon";
-import pinaAvatarUrl from "../../../../assets/pinacode/pina-avatar.png";
+import { T3AppIcon } from "./T3AppIcon";
 import { Checkbox } from "./ui/checkbox";
 import { ProjectFilePicker } from "./files/ProjectFilePicker";
 import { openLinkPullRequestDialog } from "./pullRequest/LinkPullRequestDialog";
@@ -1664,7 +1664,7 @@ function OpenCommandPaletteDialog(props: {
       value: "action:open-pina",
       title: PINA_ASSISTANT_NAME,
       searchTerms: ["pina", "assistant", "chat"],
-      icon: <img src={pinaAvatarUrl} alt="" className={ITEM_ICON_CLASS} />,
+      icon: <T3AppIcon className={ITEM_ICON_CLASS} />,
       shortcutCommand: "pina.open",
       run: pina.open,
     });
