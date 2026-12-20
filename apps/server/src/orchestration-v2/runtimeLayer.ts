@@ -4,6 +4,7 @@ import {
   layerEventInfrastructure,
   layerEventSink,
   layerStores,
+  layerStoresWithoutProjection,
 } from "./runtimeStores.ts";
 import * as WorktreeBranchSync from "./WorktreeBranchSync.ts";
 import * as GuestShareService from "../guest/GuestShareService.ts";
@@ -72,6 +73,7 @@ import * as TurnItemPositionStore from "./TurnItemPositionStore.ts";
 import * as ScheduledTaskService from "../scheduledTasks/ScheduledTaskService.ts";
 import * as SecretRequests from "../secrets/SecretRequests.ts";
 import * as WorkspaceFolders from "../workspace/WorkspaceFolders.ts";
+import * as AgentSourceControlEnvironment from "../sourceControl/AgentSourceControlEnvironment.ts";
 import * as TaskFolderStore from "../workspace/TaskFolderStore.ts";
 
 export { layerEventInfrastructure, layerEventSink };
@@ -82,6 +84,7 @@ const layerWorkspaceFoldersProvided = WorkspaceFolders.layer.pipe(
 
 const layerRuntimePolicyProvided = RuntimePolicy.layerFromProjectStore.pipe(
   Layer.provide(layerWorkspaceFoldersProvided),
+  Layer.provide(AgentSourceControlEnvironment.layer),
   Layer.provide(ProjectStore.layer),
 );
 
@@ -207,6 +210,7 @@ const layerRunFinalizationServiceProvided = RunFinalizationService.layer.pipe(
   Layer.provide(layerCheckpointCaptureServiceProvided),
 );
 
+// Use the projection reader supplied by production or the replay harness.
 const layerOrchestratorProvided = Orchestrator.layer.pipe(
   Layer.provide(
     Layer.mergeAll(
@@ -224,7 +228,7 @@ const layerOrchestratorProvided = Orchestrator.layer.pipe(
       ProviderSwitchService.layer,
       layerRunExecutionServiceProvided,
       ThreadForkService.layer,
-    ).pipe(Layer.provideMerge(layerStores)),
+    ).pipe(Layer.provideMerge(layerStoresWithoutProjection)),
   ),
 );
 

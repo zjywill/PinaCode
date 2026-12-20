@@ -21,15 +21,16 @@ const layerEventStoreProvided = EventStore.layerFromOrchestrationEventStore.pipe
 export const layerCommandReceiptStoreProvided =
   CommandReceiptStore.layerFromApplicationReceipts.pipe(Layer.provide(layerEventInfrastructure));
 
-export const layerStores = Layer.mergeAll(
+export const layerStoresWithoutProjection = Layer.mergeAll(
   layerEventInfrastructure,
   layerEventStoreProvided,
-  ProjectionStore.layer,
   ProjectStore.layer,
   layerCommandReceiptStoreProvided,
   EffectOutbox.layer,
   TurnItemPositionStore.layer,
 );
+
+export const layerStores = Layer.merge(layerStoresWithoutProjection, ProjectionStore.layer);
 
 export const layerEventSink = EventSink.layerFromStores.pipe(
   Layer.provide(Layer.merge(layerStores, ThreadViewers.layer)),

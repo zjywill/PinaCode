@@ -1,3 +1,4 @@
+import * as RepositoryProjectSetup from "../../../project/RepositoryProjectSetup.ts";
 // oxlint-disable effecttsgo/node-builtin-import -- a directory junction needs no privilege on Windows.
 import * as NodeFSP from "node:fs/promises";
 import * as NodeServices from "@effect/platform-node/NodeServices";
@@ -42,6 +43,7 @@ const environmentId = EnvironmentId.make("environment");
 
 const clientLaunchHarness = (input: {
   readonly runtimeModeCeiling: RuntimeMode;
+  readonly pullRequests?: boolean;
   readonly linked?: boolean;
   readonly defaultRuntimeMode?: RuntimeMode;
   readonly defaultThreadEnvMode?: "local" | "worktree";
@@ -267,7 +269,10 @@ const clientLaunchHarness = (input: {
             }
           : undefined,
       issuedAt: 0,
-      capabilities: new Set(["orchestration" as const]),
+      capabilities: new Set([
+        "orchestration" as const,
+        ...(input.pullRequests ? ["pull-requests" as const] : []),
+      ]),
     }),
     DocumentText.layer.pipe(Layer.provideMerge(NodeServices.layer)),
   );
@@ -275,6 +280,7 @@ const clientLaunchHarness = (input: {
   return Effect.gen(function* () {
     const built = yield* Layer.build(
       McpToolAccess.HandlersLayer.layer(ProjectHandlers.layer).pipe(
+        Layer.provide(RepositoryProjectSetup.layer),
         Layer.provideMerge(layerDependencies),
       ),
     );
@@ -471,6 +477,44 @@ it.effect("a launch steps an inherited mode down to the provider's, and refuses 
 
       const offered = yield* launchPi("approval-required");
       expect(offered.launched[0]?.runtimeMode).toBe("approval-required");
+    }),
+  ),
+);
+
+it.effect("launches a review only with PR access and a recognized URL", () =>
+  Effect.scoped(
+    Effect.gen(function* () {
+      const launched: Array<ThreadLaunch.ThreadLaunchInput> = [];
+      const url = "https://github.com/Acme/App/pull/42";
+      for (const pullRequests of [false, true]) {
+        const { projectId, modelSelection, call } = yield* clientLaunchHarness({
+          runtimeModeCeiling: "full-access",
+          launched,
+          pullRequests,
+        });
+        const launch = (reviewPullRequest: string) =>
+          call("pinacode_thread_launch", {
+            projectId,
+            modelSelection,
+            title: "Review",
+            reviewPullRequest,
+          });
+        if (!pullRequests) {
+          expect((yield* launch(url)).at(-1)?.result).toMatchObject({ code: "capability_denied" });
+          continue;
+        }
+        expect(
+          (yield* launch("https://github.com/Acme/App/issues/42")).at(-1)?.result,
+        ).toMatchObject({ code: "invalid_request" });
+        expect(launched).toHaveLength(0);
+        yield* launch(url);
+        expect(launched[0]?.reviewPullRequest).toEqual({
+          host: "github.com",
+          repository: "acme/app",
+          number: 42,
+          url,
+        });
+      }
     }),
   ),
 );

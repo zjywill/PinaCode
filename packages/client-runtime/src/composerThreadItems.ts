@@ -19,7 +19,7 @@ import { fileBasename } from "@t3tools/shared/path";
 import { scopedProjectKey } from "./environment/scoped.ts";
 import { sortThreads } from "./state/threadSort.ts";
 import type { EnvironmentProject, EnvironmentThreadShell } from "./state/models.ts";
-import { threadSearchSubject, type ThreadSearchShell } from "./state/threadSearch.ts";
+import type { ThreadOpenLedger, ThreadSearchShell } from "./state/threadSearch.ts";
 import { mSource, msg } from "gt-i18n";
 import type { M } from "gt-i18n";
 
@@ -89,6 +89,8 @@ export function matchComposerThreadItems(
     query: string;
     /** Recency is measured against this time. */
     now: number;
+    /** This client's own opens, which rank like the palette's. */
+    threadOpens: ThreadOpenLedger;
   },
   resolve: M = mSource,
 ): ComposerThreadItem[] {
@@ -129,10 +131,15 @@ export function matchComposerThreadItems(
     query.length === 0
       ? sortThreads(candidates, "updated_at")
       : rankSearchItems(candidates, (shell, options) =>
-          scoreThreadSearch(query, threadSearchSubject(shell, projectTitle(shell)), input.now, {
-            ...options,
-            picks: false,
-          }),
+          scoreThreadSearch(
+            query,
+            input.threadOpens.subject(shell, projectTitle(shell)),
+            input.now,
+            {
+              ...options,
+              picks: false,
+            },
+          ),
         ).map(({ item }) => item);
   if (pinaProjects && query) {
     matches.sort(
