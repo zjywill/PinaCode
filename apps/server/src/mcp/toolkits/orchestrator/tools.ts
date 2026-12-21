@@ -248,7 +248,7 @@ const CreateThreadsTool = Tool.make("pinacode_create_threads", {
 
 const ThreadListTool = Tool.make("pinacode_thread_list", {
   description:
-    "Newest first by project or `allProjects`. Page with `cursor`. `clientRequestId` finds your active launch (a miss may be in flight).",
+    "Newest first by project or `allProjects`. `clientRequestId` finds your active launch (a miss may be in flight).",
   parameters: OrchestratorMcpThreadListInput,
   success: OrchestratorMcpThreadListResult,
   failure: OrchestratorMcpFailure,

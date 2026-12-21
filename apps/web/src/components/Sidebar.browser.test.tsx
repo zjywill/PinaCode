@@ -7,13 +7,13 @@ import {
   createRouter,
   RouterProvider,
 } from "@tanstack/react-router";
-import type { EnvironmentServerConfig } from "@t3tools/client-runtime/connection";
 import {
   scopedThreadKey,
   scopeProjectRef,
   scopeThreadRef,
 } from "@t3tools/client-runtime/environment";
 import * as ThreadUndo from "@t3tools/client-runtime/state/thread-undo";
+import { sortSettledThreads } from "@t3tools/client-runtime/state/thread-sort";
 import * as shelfHooks from "../state/olderSettledShelf";
 import type { EnvironmentThreadShell } from "@t3tools/client-runtime/state/shell";
 import {
@@ -49,7 +49,7 @@ import {
   readThreadShell,
   useProjects,
   useQuietThreadShells,
-  useServerConfigs,
+  useServerConfigEnvironmentIds,
 } from "../state/entities";
 import { projectFaviconUrlAtom } from "../state/assets";
 import { useEnvironmentIdentities } from "../state/environments";
@@ -70,6 +70,7 @@ vi.mock(import("../state/olderSettledShelf"), async (original) => {
   return { ...actual, useOlderSettledShelf: vi.fn(actual.useOlderSettledShelf) };
 });
 vi.mock("../state/assets", { spy: true });
+vi.mock("@t3tools/client-runtime/state/thread-sort", { spy: true });
 vi.mock("../state/entities", { spy: true });
 vi.mock("../state/environments", { spy: true });
 vi.mock("../hooks/useHandleNewThread", { spy: true });
@@ -391,6 +392,55 @@ describe("sidebar render isolation", () => {
     expect(jumpLabelsSince(beforeRelease)).toEqual([]);
   });
 
+  it("reuses the sorted Settled shelf while only an active thread changes", async () => {
+    const activeProject = project("active");
+    const active = threadShell(activeProject.id, 0);
+    const settled = Array.from({ length: 40 }, (_, index) => ({
+      ...threadShell(activeProject.id, index + 1),
+      settledOverride: "settled" as const,
+      settledAt: new Date(Date.UTC(2026, 0, 1, 0, index)).toISOString(),
+    }));
+    vi.mocked(useNowMinute).mockReturnValue("2026-01-01T00:00");
+    vi.mocked(useProjects).mockReturnValue([activeProject]);
+    vi.mocked(useQuietThreadShells).mockReturnValue([active, ...settled]);
+    await using _restore = {
+      [Symbol.asyncDispose]: async () => {
+        vi.mocked(useNowMinute).mockReset();
+        vi.mocked(useProjects).mockReset();
+        vi.mocked(useQuietThreadShells).mockReset();
+      },
+    };
+    const ui = () => (
+      <SidebarProvider>
+        <Sidebar routeReveal={{ observedKey: null, pendingKey: null }} />
+      </SidebarProvider>
+    );
+    await using screen = await render(ui());
+    await expect.element(screen.getByText("Thread 0").first()).toBeInTheDocument();
+
+    const sortsBefore = vi.mocked(sortSettledThreads).mock.calls.length;
+    const readsBefore = vi.mocked(useQuietThreadShells).mock.calls.length;
+    for (let tick = 1; tick <= 5; tick += 1) {
+      vi.mocked(useQuietThreadShells).mockReturnValue([
+        { ...active, runningSubagentCount: tick },
+        ...settled,
+      ]);
+      await screen.rerender(ui());
+    }
+    expect(vi.mocked(useQuietThreadShells).mock.calls.length - readsBefore).toBeGreaterThan(4);
+    expect(
+      vi.mocked(sortSettledThreads).mock.calls.length - sortsBefore,
+      "redundant settled sorts while only an active thread changed",
+    ).toBe(0);
+
+    const resettled = { ...settled[0]!, settledAt: "2026-01-02T00:00:00.000Z" };
+    vi.mocked(useQuietThreadShells).mockReturnValue([active, resettled, ...settled.slice(1)]);
+    await screen.rerender(ui());
+    const resorts = vi.mocked(sortSettledThreads).mock.results.slice(sortsBefore);
+    expect(resorts).toHaveLength(1);
+    expect(resorts[0]?.value[0]).toBe(resettled);
+  });
+
   it("virtualizes a large projects menu, isolates thread rows, and defers offscreen and flyby favicons", async () => {
     using stack = new DisposableStack();
     const style = document.createElement("style");
@@ -580,13 +630,8 @@ describe("sidebar render isolation", () => {
     vi.mocked(useProjects).mockReturnValue([activeProject]);
     vi.mocked(useQuietThreadShells).mockReturnValue(threads);
     vi.mocked(useThreadRouteTarget).mockReset();
-    vi.mocked(useServerConfigs).mockReturnValue(
-      new Map([
-        [
-          activeProject.environmentId,
-          { environment: { capabilities: {} } } as unknown as EnvironmentServerConfig,
-        ],
-      ]),
+    vi.mocked(useServerConfigEnvironmentIds).mockReturnValue(
+      new Set([activeProject.environmentId]),
     );
     vi.mocked(readEnvironmentServerConfigLoaded).mockReturnValue(true);
     vi.mocked(useOrchestrationCommand).mockReturnValue(settle);
@@ -599,7 +644,7 @@ describe("sidebar render isolation", () => {
       vi.mocked(useNowMinute).mockReset();
       vi.mocked(useProjects).mockReset();
       vi.mocked(useQuietThreadShells).mockReset();
-      vi.mocked(useServerConfigs).mockReset();
+      vi.mocked(useServerConfigEnvironmentIds).mockReset();
       vi.mocked(readEnvironmentServerConfigLoaded).mockReset();
       vi.mocked(useOrchestrationCommand).mockReset();
       vi.mocked(readThreadShell).mockReset();
@@ -658,6 +703,77 @@ describe("sidebar render isolation", () => {
       input: { threadId: settledThread.id },
     });
     await expect.element(row(2)).toHaveAttribute("aria-current", "page");
+  });
+});
+
+describe("sidebar settle sweep", () => {
+  // regression: #53960 dragging off the Settle button into the chat pane settled every row the cursor's y crossed
+  it("settles nothing when the press is released outside the sidebar", async () => {
+    using stack = new DisposableStack();
+    const previousSettings = getClientSettings();
+    stack.defer(() => __setClientSettingsForTests(previousSettings));
+    __setClientSettingsForTests({ ...DEFAULT_CLIENT_SETTINGS, sidebarWorkingShelfEnabled: false });
+
+    const activeProject = project("active");
+    const threads = ["aa", "ba", "ca", "da"].map((activeOrderKey, index) => ({
+      ...threadShell(activeProject.id, index),
+      activeOrderKey,
+    }));
+    const keys = threads.map((thread) =>
+      scopedThreadKey(scopeThreadRef(thread.environmentId, thread.id)),
+    );
+    stack.defer(() => {
+      for (const key of keys) ThreadUndo.invalidate("settle", key);
+    });
+    const settle = vi.fn().mockResolvedValue(AsyncResult.success(undefined));
+    vi.mocked(useProjects).mockReturnValue([activeProject]);
+    vi.mocked(useQuietThreadShells).mockReturnValue(threads);
+    vi.mocked(useServerConfigEnvironmentIds).mockReturnValue(
+      new Set([activeProject.environmentId]),
+    );
+    vi.mocked(readEnvironmentServerConfigLoaded).mockReturnValue(true);
+    vi.mocked(useOrchestrationCommand).mockReturnValue(settle);
+    stack.defer(() => {
+      vi.mocked(useProjects).mockReset();
+      vi.mocked(useQuietThreadShells).mockReset();
+      vi.mocked(useServerConfigEnvironmentIds).mockReset();
+      vi.mocked(readEnvironmentServerConfigLoaded).mockReset();
+      vi.mocked(useOrchestrationCommand).mockReset();
+    });
+
+    await using screen = await render(
+      <SidebarProvider>
+        <Sidebar routeReveal={{ observedKey: null, pendingKey: null }} />
+      </SidebarProvider>,
+      { router: "/" },
+    );
+    const rowAt = (index: number) =>
+      screen.container.querySelector<HTMLElement>(`[data-sidebar-row="${keys[index]}"]`)!;
+    await expect.element(page.elementLocator(rowAt(3))).toBeInTheDocument();
+    const button = rowAt(0).querySelector<HTMLElement>('button[aria-label="Settle thread"]')!;
+    const start = button.getBoundingClientRect();
+    const outsideX = rowAt(0).getBoundingClientRect().right + 400;
+    const pointer = (type: string, x: number, y: number, buttons: number) =>
+      new PointerEvent(type, {
+        bubbles: true,
+        cancelable: true,
+        isPrimary: true,
+        pointerId: 1,
+        button: 0,
+        buttons,
+        clientX: x,
+        clientY: y,
+      });
+
+    await act(() => {
+      button.dispatchEvent(pointer("pointerdown", start.x + 4, start.y + 4, 1));
+      document.dispatchEvent(pointer("pointermove", outsideX, start.y + 4, 1));
+      const below = rowAt(2).getBoundingClientRect();
+      document.dispatchEvent(pointer("pointermove", outsideX, below.y + 10, 1));
+      document.dispatchEvent(pointer("pointerup", outsideX, below.y + 10, 0));
+    });
+
+    expect(settle).not.toHaveBeenCalled();
   });
 });
 
@@ -955,16 +1071,8 @@ describe("sidebar settled pagination", () => {
     );
     vi.mocked(useProjects).mockReturnValue([activeProject]);
     vi.mocked(useQuietThreadShells).mockReturnValue(threads);
-    vi.mocked(useServerConfigs).mockReturnValue(
-      new Map([
-        [
-          activeProject.environmentId,
-          {
-            scratchWorkspaceRoot: null,
-            shellThreadFamilies: false,
-          } as unknown as EnvironmentServerConfig,
-        ],
-      ]),
+    vi.mocked(useServerConfigEnvironmentIds).mockReturnValue(
+      new Set([activeProject.environmentId]),
     );
     await using screen = await render(
       <SidebarProvider>
@@ -1019,16 +1127,8 @@ describe("sidebar settled pagination", () => {
     );
     vi.mocked(useProjects).mockReturnValue([activeProject]);
     vi.mocked(useQuietThreadShells).mockReturnValue(threads);
-    vi.mocked(useServerConfigs).mockReturnValue(
-      new Map([
-        [
-          activeProject.environmentId,
-          {
-            scratchWorkspaceRoot: null,
-            shellThreadFamilies: false,
-          } as unknown as EnvironmentServerConfig,
-        ],
-      ]),
+    vi.mocked(useServerConfigEnvironmentIds).mockReturnValue(
+      new Set([activeProject.environmentId]),
     );
     await using screen = await render(
       <SidebarProvider>
@@ -1069,7 +1169,7 @@ describe("sidebar settled placement", () => {
         settledAt: "2026-01-01T00:00:00.000Z",
       }),
     ]);
-    vi.mocked(useServerConfigs).mockReturnValue(new Map());
+    vi.mocked(useServerConfigEnvironmentIds).mockReturnValue(new Set());
     await using screen = await render(
       <SidebarProvider>
         <Sidebar routeReveal={{ observedKey: null, pendingKey: null }} />
@@ -1088,6 +1188,46 @@ describe("sidebar settled placement", () => {
           ).length,
       )
       .toBe(1);
+  });
+
+  // regression: #61399 Settled rows drew the project icon after the layout hid it
+  it("hides the project icon on a settled row when the layout hides it", async () => {
+    const previousSettings = getClientSettings();
+    __setClientSettingsForTests({
+      ...DEFAULT_CLIENT_SETTINGS,
+      sidebarRowLayout: { hidden: ["projectIcon"] },
+    });
+    const activeProject = project("active");
+    vi.mocked(useProjects).mockReturnValue([activeProject]);
+    vi.mocked(useQuietThreadShells).mockReturnValue([
+      makeThreadFixture({
+        environmentId: activeProject.environmentId,
+        projectId: activeProject.id,
+        id: ThreadId.make("settled-thread"),
+        title: "Settled thread",
+        settledOverride: "settled",
+        settledAt: "2026-01-01T00:00:00.000Z",
+      }),
+    ]);
+    await using screen = await render(
+      <SidebarProvider>
+        <Sidebar routeReveal={{ observedKey: null, pendingKey: null }} />
+      </SidebarProvider>,
+    );
+    await using _restore = {
+      [Symbol.asyncDispose]: async () => __setClientSettingsForTests(previousSettings),
+    };
+    const shelf = () =>
+      screen.container.querySelector<HTMLElement>('[data-sidebar-row="shelf:settled"]');
+    await expect.poll(shelf).not.toBeNull();
+    if (shelf()!.getAttribute("aria-expanded") === "false") await act(() => shelf()!.click());
+    const settledRow = () =>
+      screen.container.querySelector<HTMLElement>(
+        '[data-sidebar-parent="shelf:settled"][data-sidebar-row]:not([data-sidebar-row="settled:more"])',
+      );
+    await expect.poll(settledRow).not.toBeNull();
+
+    expect(settledRow()!.querySelector('[data-slot="project-monogram"]')).toBeNull();
   });
 });
 
@@ -1416,15 +1556,7 @@ describe("sidebar thread card layout", () => {
     );
     stack.defer(() => vi.mocked(useThreadRunningTerminalIds).mockRestore());
     // A server config is what lets rows show linked pull requests and issues.
-    const serverConfig = {
-      environment: { capabilities: {} },
-    } as unknown as EnvironmentServerConfig;
-    vi.mocked(useServerConfigs).mockReturnValue(
-      new Map([
-        [environmentId, serverConfig],
-        [remoteId, serverConfig],
-      ]),
-    );
+    vi.mocked(useServerConfigEnvironmentIds).mockReturnValue(new Set([environmentId, remoteId]));
     vi.mocked(useProjects).mockReturnValue([shortProject, longProject]);
     vi.mocked(useQuietThreadShells).mockReturnValue(states.map(thread));
     vi.mocked(useThreadRouteTarget).mockReturnValue(null);
@@ -1670,11 +1802,7 @@ describe("sidebar thread group collapse", () => {
       thread("snoozed-1", true),
       thread("snoozed-2", true),
     ]);
-    vi.mocked(useServerConfigs).mockReturnValue(
-      new Map([
-        [proj.environmentId, { environment: { environmentId: proj.environmentId } } as never],
-      ]),
-    );
+    vi.mocked(useServerConfigEnvironmentIds).mockReturnValue(new Set([proj.environmentId]));
     vi.mocked(useThreadRouteTarget).mockReturnValue(null);
     vi.mocked(useHandleNewThread).mockReturnValue({
       activeDraftThread: null,

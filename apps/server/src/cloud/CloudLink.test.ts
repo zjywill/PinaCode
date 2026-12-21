@@ -131,10 +131,7 @@ const withService = <A, E>(
         address: NetAddress.inetAddressFromIpStringUnsafe("127.0.0.1", 3773),
       }),
       Layer.mock(ServerConfig.ServerConfig)({} as ServerConfig.ServerConfig["Service"]),
-      Layer.succeed(
-        HttpClient.HttpClient,
-        HttpClient.make(() => Effect.die("unused")),
-      ),
+      FetchHttpClient.layer,
       NodeServices.layer,
       NodePlatformCrypto.layer,
     );

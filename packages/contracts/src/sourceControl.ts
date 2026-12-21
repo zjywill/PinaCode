@@ -1,5 +1,11 @@
 import * as Schema from "effect/Schema";
-import { GitRefName, PositiveInt, ProjectId, TrimmedNonEmptyString } from "./baseSchemas.ts";
+import {
+  GitRefName,
+  NonBlankString,
+  PositiveInt,
+  ProjectId,
+  TrimmedNonEmptyString,
+} from "./baseSchemas.ts";
 import { VcsDriverKind } from "./vcs.ts";
 
 /** Accept unknown hosts so clients can fall back to generic presentation. */
@@ -62,7 +68,7 @@ export type SourceControlRepositoryInfo = typeof SourceControlRepositoryInfo.Typ
 export const SourceControlRepositoryLookupInput = Schema.Struct({
   provider: SourceControlProviderKind,
   repository: TrimmedNonEmptyString,
-  cwd: Schema.optional(TrimmedNonEmptyString),
+  cwd: Schema.optional(NonBlankString),
 });
 export type SourceControlRepositoryLookupInput = typeof SourceControlRepositoryLookupInput.Type;
 
@@ -96,7 +102,7 @@ export type SourceControlEnsureRepositoryProjectResult =
   typeof SourceControlEnsureRepositoryProjectResult.Type;
 
 export const SourceControlPublishRepositoryInput = Schema.Struct({
-  cwd: TrimmedNonEmptyString,
+  cwd: NonBlankString,
   provider: SourceControlProviderKind,
   repository: TrimmedNonEmptyString,
   visibility: SourceControlRepositoryVisibility,
@@ -107,7 +113,7 @@ export const SourceControlPublishRepositoryInput = Schema.Struct({
 export type SourceControlPublishRepositoryInput = typeof SourceControlPublishRepositoryInput.Type;
 
 export const SourceControlPublishHostInput = Schema.Struct({
-  cwd: TrimmedNonEmptyString,
+  cwd: NonBlankString,
   provider: SourceControlProviderKind,
 });
 export type SourceControlPublishHostInput = typeof SourceControlPublishHostInput.Type;
