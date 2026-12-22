@@ -129,9 +129,9 @@ const makeHarness = Effect.fn("test.make_boot_service_harness")(function* (
       commands.push(command);
       const marker = path.join(baseDir, "runtime", DESKTOP_UPDATE_RESTART_MARKER_FILE);
       if (
-        command === "systemctl --user stop t3code.service" ||
-        command === "systemctl --user disable --now t3code.service" ||
-        command === "systemctl --user restart --no-block t3code.service" ||
+        command === "systemctl --user stop pinacode.service" ||
+        command === "systemctl --user disable --now pinacode.service" ||
+        command === "systemctl --user restart --no-block pinacode.service" ||
         command.startsWith("launchctl bootout --wait ") ||
         (input.command === SCHTASKS && input.args[0] === "/End")
       ) {
@@ -153,7 +153,7 @@ const makeHarness = Effect.fn("test.make_boot_service_harness")(function* (
       }
       if (
         !failed &&
-        (command === "systemctl --user enable t3code.service" ||
+        (command === "systemctl --user enable pinacode.service" ||
           command.startsWith("launchctl enable "))
       ) {
         control.enabled = true;
@@ -182,18 +182,18 @@ const makeHarness = Effect.fn("test.make_boot_service_harness")(function* (
       }
       // The manager loads units only from its own unit directory.
       const unitOutsideManager =
-        command === "systemctl --user enable t3code.service" &&
-        !(yield* fs.exists(path.join(managerUnitDir, "t3code.service")));
+        command === "systemctl --user enable pinacode.service" &&
+        !(yield* fs.exists(path.join(managerUnitDir, "pinacode.service")));
       // A timed-out stop may still stop the service.
       if (
-        command === "systemctl --user stop t3code.service" ||
+        command === "systemctl --user stop pinacode.service" ||
         command.startsWith("launchctl bootout --wait ")
       ) {
         control.active = false;
       }
       if (
         control.stateAfterStop !== undefined &&
-        (command === "systemctl --user stop t3code.service" ||
+        (command === "systemctl --user stop pinacode.service" ||
           command.startsWith("launchctl bootout --wait "))
       ) {
         yield* fs.writeFileString(statePath, control.stateAfterStop);
@@ -247,10 +247,11 @@ const makeHarness = Effect.fn("test.make_boot_service_harness")(function* (
                   input.args[0] === "show-user" &&
                   control.linger === undefined) ||
                 (input.args[1] === "is-active" && !control.active) ||
-                (input.command === "launchctl" && input.args[0] === "print" && !control.active) ||
                 (input.args[1] === "is-enabled" && !control.enabled)
               ? 1
-              : 0,
+              : input.command === "launchctl" && input.args[0] === "print" && !control.active
+                ? 113
+                : 0,
         ),
         timedOut: false,
         stdoutTruncated: false,
@@ -307,7 +308,11 @@ const makeHarness = Effect.fn("test.make_boot_service_harness")(function* (
                 ...(insideService
                   ? {
                       T3_BOOT_SERVICE_UNIT:
-                        platform === "win32" ? "t3code-task.xml" : "t3code.service",
+                        platform === "win32"
+                          ? "pinacode-task.xml"
+                          : platform === "darwin"
+                            ? "app.pinacode.client.service.plist"
+                            : "pinacode.service",
                     }
                   : {}),
                 ...(underSudo ? { SUDO_USER: "julius" } : {}),
@@ -516,7 +521,7 @@ it.layer(NodeServices.layer)("boot service install", (it) => {
           : path.join(home, ".config"),
         "systemd",
         "user",
-        "t3code.service",
+        "pinacode.service",
       );
       expect(yield* service.status).toMatchObject({ installed: false, unitPath });
       const plan = yield* service.install();
@@ -563,7 +568,7 @@ it.layer(NodeServices.layer)("boot service install", (it) => {
       expect(yield* fs.exists(unitPath)).toBe(false);
       expect((yield* discoveredService.status).installed).toBe(false);
       // systemd can take 90s to stop, exceeding the runner's 60s default.
-      expect(timeouts.get("systemctl --user disable --now t3code.service")).toEqual(
+      expect(timeouts.get("systemctl --user disable --now pinacode.service")).toEqual(
         Duration.seconds(120),
       );
     }),
@@ -700,9 +705,9 @@ it.layer(NodeServices.layer)("boot service install", (it) => {
           (command) => command.startsWith("systemctl ") && !command.includes("show-environment"),
         ),
       ).toEqual([
-        "systemctl --user stop t3code.service",
-        "systemctl --user reset-failed t3code.service",
-        "systemctl --user restart t3code.service",
+        "systemctl --user stop pinacode.service",
+        "systemctl --user reset-failed pinacode.service",
+        "systemctl --user restart pinacode.service",
       ]);
     }),
   );
@@ -772,7 +777,7 @@ it.layer(NodeServices.layer)("boot service install", (it) => {
       expect(markersAtStop).toEqual([false]);
       expect(control.active).toBe(true);
 
-      control.failCommand = "systemctl --user stop t3code.service";
+      control.failCommand = "systemctl --user stop pinacode.service";
       let ran = false;
       const stopFailure = yield* service
         .withStopped(
@@ -793,12 +798,12 @@ it.layer(NodeServices.layer)("boot service install", (it) => {
       commands.length = 0;
       yield* service.withStopped(Effect.sync(() => commands.push("repair")));
       expect(commands).toEqual([
-        "systemctl --user is-enabled t3code.service",
-        "systemctl --user is-active t3code.service",
-        "systemctl --user stop t3code.service",
+        "systemctl --user is-enabled pinacode.service",
+        "systemctl --user is-active pinacode.service",
+        "systemctl --user stop pinacode.service",
         "repair",
-        "systemctl --user reset-failed t3code.service",
-        "systemctl --user restart t3code.service",
+        "systemctl --user reset-failed pinacode.service",
+        "systemctl --user restart pinacode.service",
       ]);
       expect(control.active).toBe(true);
       control.enabled = false;
@@ -808,8 +813,8 @@ it.layer(NodeServices.layer)("boot service install", (it) => {
       control.enabled = false;
       commands.length = 0;
       yield* service.withStopped(Effect.sync(() => commands.push("repair")));
-      expect(commands).toContain("systemctl --user stop t3code.service");
-      expect(commands).not.toContain("systemctl --user restart t3code.service");
+      expect(commands).toContain("systemctl --user stop pinacode.service");
+      expect(commands).not.toContain("systemctl --user restart pinacode.service");
       expect(control.active).toBe(false);
       control.enabled = true;
       control.active = true;
@@ -871,7 +876,7 @@ it.layer(NodeServices.layer)("boot service install", (it) => {
 
       expect(yield* fs.readFileString(statePath)).toBe(state);
       expect(yield* fs.readFileString(plan.unitPath)).toBe(unit);
-      expect(commands).not.toContain("systemctl --user stop t3code.service");
+      expect(commands).not.toContain("systemctl --user stop pinacode.service");
       expect(result).toMatchObject({ handedOff: true, logPath: plan.logPath });
       const handoffs = invocations.filter(({ command }) => command === "systemd-run");
       expect(handoffs).toHaveLength(1);
@@ -897,7 +902,7 @@ it.layer(NodeServices.layer)("boot service install", (it) => {
       expect(yield* fs.readFileString(statePath)).toBe(state);
       expect(yield* fs.readFileString(plan.unitPath)).toBe(unit);
       expect(control.active).toBe(true);
-      expect(commands).not.toContain("systemctl --user stop t3code.service");
+      expect(commands).not.toContain("systemctl --user stop pinacode.service");
     }),
   );
 
@@ -932,7 +937,7 @@ it.layer(NodeServices.layer)("boot service install", (it) => {
         expect(markersAtPreparation.at(-1)).toBe(false);
         expect(markersAtStop).toEqual([]);
 
-        const queueCommand = "systemctl --user restart --no-block t3code.service";
+        const queueCommand = "systemctl --user restart --no-block pinacode.service";
         control.failCommand = queueCommand;
         expect((yield* inside.restart.pipe(Effect.flip))._tag).toBe("BootServiceCommandError");
         expect(markersAtStop).toEqual([true]);
@@ -952,9 +957,9 @@ it.layer(NodeServices.layer)("boot service install", (it) => {
         expect(commands).toEqual([
           "systemctl --user daemon-reload",
           `/bin/sh -c ${RESTORE_OOMD_WATCH_SCRIPT}`,
-          "systemctl --user enable t3code.service",
-          "systemctl --user reset-failed t3code.service",
-          "systemctl --user restart --no-block t3code.service",
+          "systemctl --user enable pinacode.service",
+          "systemctl --user reset-failed pinacode.service",
+          "systemctl --user restart --no-block pinacode.service",
         ]);
         expect(outcome).toBe("queued");
         expect(markersAtStop).toEqual([true, true, true]);
@@ -992,9 +997,9 @@ it.layer(NodeServices.layer)("boot service install", (it) => {
             (command) => command.startsWith("systemctl ") && !command.includes("show-environment"),
           ),
         ).toEqual([
-          "systemctl --user stop t3code.service",
-          "systemctl --user reset-failed t3code.service",
-          "systemctl --user restart t3code.service",
+          "systemctl --user stop pinacode.service",
+          "systemctl --user reset-failed pinacode.service",
+          "systemctl --user restart pinacode.service",
         ]);
       }
     }),
@@ -1090,7 +1095,7 @@ it.layer(NodeServices.layer)("boot service install", (it) => {
       const task = decodeServiceUnit(yield* fs.readFile(plan.unitPath));
 
       expect(plan.unitPath).toBe(
-        path.join(path.dirname(plan.baseDir), "AppData", "Local", "t3code", "t3code-task.xml"),
+        path.join(path.dirname(plan.baseDir), "AppData", "Local", "pinacode", "pinacode-task.xml"),
       );
       expect(BootService.bootServiceProgramOf(task)).toBe(runtime.entryPath);
       expect(BootService.bootServiceBaseDirOf(task)).toBe(plan.baseDir);
@@ -1103,8 +1108,8 @@ it.layer(NodeServices.layer)("boot service install", (it) => {
         activeVersion: "1.2.3",
       });
       expect(commands.filter((command) => command.startsWith(`${SCHTASKS} `))).toEqual([
-        `${SCHTASKS} /Create /XML ${plan.unitPath} /TN t3code-PC-theo /F`,
-        `${SCHTASKS} /Run /TN t3code-PC-theo`,
+        `${SCHTASKS} /Create /XML ${plan.unitPath} /TN pinacode-PC-theo /F`,
+        `${SCHTASKS} /Run /TN pinacode-PC-theo`,
       ]);
       // No launcher holds the lock here.
       expect(yield* service.status).toMatchObject({
@@ -1114,7 +1119,7 @@ it.layer(NodeServices.layer)("boot service install", (it) => {
       });
 
       // A task that Task Scheduler refuses to delete stays installed, so a retry finds it.
-      control.failCommand = `${SCHTASKS} /Delete /TN t3code-PC-theo /F`;
+      control.failCommand = `${SCHTASKS} /Delete /TN pinacode-PC-theo /F`;
       expect((yield* service.uninstall.pipe(Effect.flip))._tag).toBe("BootServiceCommandError");
       expect((yield* service.status).installed).toBe(true);
       control.failCommand = undefined;
@@ -1122,9 +1127,9 @@ it.layer(NodeServices.layer)("boot service install", (it) => {
       commands.length = 0;
       expect(yield* service.uninstall).toBe(true);
       expect(commands).toEqual([
-        `${SCHTASKS} /Change /TN t3code-PC-theo /DISABLE`,
-        `${SCHTASKS} /End /TN t3code-PC-theo`,
-        `${SCHTASKS} /Delete /TN t3code-PC-theo /F`,
+        `${SCHTASKS} /Change /TN pinacode-PC-theo /DISABLE`,
+        `${SCHTASKS} /End /TN pinacode-PC-theo`,
+        `${SCHTASKS} /Delete /TN pinacode-PC-theo /F`,
       ]);
       expect(control.task).toBeUndefined();
       expect((yield* service.status).installed).toBe(false);
@@ -1164,11 +1169,11 @@ it.layer(NodeServices.layer)("boot service install", (it) => {
       commands.length = 0;
       yield* service.withStopped(Effect.sync(() => commands.push("repair")));
       expect(commands.filter((command) => !command.includes("/Query"))).toEqual([
-        `${SCHTASKS} /Change /TN t3code-PC-theo /DISABLE`,
-        `${SCHTASKS} /End /TN t3code-PC-theo`,
+        `${SCHTASKS} /Change /TN pinacode-PC-theo /DISABLE`,
+        `${SCHTASKS} /End /TN pinacode-PC-theo`,
         "repair",
-        `${SCHTASKS} /Change /TN t3code-PC-theo /ENABLE`,
-        `${SCHTASKS} /Run /TN t3code-PC-theo`,
+        `${SCHTASKS} /Change /TN pinacode-PC-theo /ENABLE`,
+        `${SCHTASKS} /Run /TN pinacode-PC-theo`,
       ]);
     }),
   );
@@ -1249,7 +1254,7 @@ it.layer(NodeServices.layer)("boot service install", (it) => {
       expect(repaired).toMatchObject({ _tag: "Success", value: "repaired" });
       expect(commands).toContain(`${TASKKILL} /PID 4242 /F`);
       expect(control.task).toMatchObject({ enabled: true });
-      expect(commands.at(-1)).toBe(`${SCHTASKS} /Run /TN t3code-PC-theo`);
+      expect(commands.at(-1)).toBe(`${SCHTASKS} /Run /TN pinacode-PC-theo`);
     }),
   );
 
@@ -1269,9 +1274,9 @@ it.layer(NodeServices.layer)("boot service install", (it) => {
       const inside = yield* makeService(undefined, "1.2.4", undefined, true);
       const relayMarker = `${plan.baseDir}/runtime/${DESKTOP_UPDATE_RESTART_MARKER_FILE}`;
       const handoff = [
-        `${SCHTASKS} /Create /XML ${plan.unitPath} /TN t3code-PC-theo /F`,
-        `${SCHTASKS} /End /TN t3code-PC-theo`,
-        `${SCHTASKS} /Run /TN t3code-PC-theo`,
+        `${SCHTASKS} /Create /XML ${plan.unitPath} /TN pinacode-PC-theo /F`,
+        `${SCHTASKS} /End /TN pinacode-PC-theo`,
+        `${SCHTASKS} /Run /TN pinacode-PC-theo`,
       ];
       commands.length = 0;
 
@@ -1299,6 +1304,52 @@ it.layer(NodeServices.layer)("boot service install", (it) => {
       expect(yield* fs.exists(relayMarker)).toBe(false);
       expect(markersAtPreparation.at(-1)).toBe(false);
       expect(markersAtStop).toEqual([true, true]);
+    }),
+  );
+
+  it.effect("hands an in-service install and restart to launchd on macOS", () =>
+    Effect.gen(function* () {
+      const { service, fs, baseDir, statePath, commands, invocations, control, makeService } =
+        yield* makeHarness("darwin");
+      const path = yield* Path.Path;
+      const plan = yield* service.install();
+      const state = yield* fs.readFileString(statePath);
+      const inside = yield* makeService(undefined, "1.2.4", undefined, true);
+      const target = `gui/501/${BootService.BOOT_SERVICE_LAUNCHD_LABEL}`;
+      const bootout = `launchctl bootout --wait ${target}`;
+      const relayMarker = path.join(baseDir, "runtime", DESKTOP_UPDATE_RESTART_MARKER_FILE);
+      const readHandoff = Effect.gen(function* () {
+        expect(commands).not.toContain(bootout);
+        const plistPath = invocations.findLast(({ args }) => args[0] === "bootstrap")!.args[2]!;
+        expect(plistPath).not.toBe(plan.unitPath);
+        const plist = yield* fs.readFileString(plistPath);
+        return Array.from(plist.matchAll(/<string>([^<]*)<\/string>/g), (match) => match[1]);
+      });
+
+      commands.length = 0;
+      expect(yield* inside.install({ allowDowngrade: true })).toMatchObject({
+        handedOff: true,
+        logPath: plan.logPath,
+      });
+      expect(yield* fs.readFileString(statePath)).toBe(state);
+      expect((yield* readHandoff).join(" ")).toContain(
+        `${pinnedRuntimePaths(path, baseDir, "1.2.4", "darwin").entryPath} service install --base-dir ${baseDir} --allow-downgrade`,
+      );
+
+      // A probe that fails without saying "not loaded" must not stop the job from inside it.
+      control.failCommand = `launchctl print ${target}`;
+      commands.length = 0;
+      expect(yield* inside.restart).toBe("queued");
+      expect((yield* readHandoff).join(" ")).toContain(`${target} gui/501 ${plan.unitPath}`);
+      expect(yield* fs.exists(relayMarker)).toBe(true);
+      control.failCommand = undefined;
+
+      // A shell that outlived the service still carries its marker; nothing is left to protect.
+      control.active = false;
+      commands.length = 0;
+      expect(yield* inside.restart).toBe("restarted");
+      expect(commands).toContain(bootout);
+      expect(control.active).toBe(true);
     }),
   );
 

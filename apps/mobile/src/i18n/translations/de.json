@@ -6688,6 +6688,15 @@
     ]
   ],
   "5906e2d9c2a37c35": ["„", ["name"], "“ überschreitet das Anhanglimit von ", ["size"], "."],
+  "668c14e86d7e28d5": [
+    "„",
+    ["name"],
+    "“ überschreitet das Anhanglimit von ",
+    ["limit"],
+    " MB über Pina Connect. Verbinde dich über LAN oder Tailscale, um Dateien bis zu ",
+    ["directLimit"],
+    " GB anzuhängen."
+  ],
   "b4761d662bed1fc9": "Ab der letzten Antwort kann kein Fork erstellt werden.",
   "2cab5cc58b8bf952": "Die Versionen der Geräte-Tools wurden nicht geprüft.",
   "faf9a54c3da0cfa0": "Geräte-Hub",
@@ -13605,7 +13614,7 @@
   "6e8a03b314b28718": "Gruppe abschließen",
   "66029954dc3532cb": "MCP-Server",
   "889c35cc22f62748": "MCP-Gateway",
-  "168c6a8d52ad8d87": "Agenten erreichen HTTP-MCP-Server über Pina Code, das sie anmeldet und die Anmeldung aus der Konfiguration des Agenten heraushält. Anderswo angemeldete Server werden hier neu angemeldet. Offene Threads wechseln, sobald ihr Agent neu startet.",
+  "d5af005b52652927": "Pina Code übernimmt die Anmeldung bei HTTP-MCP-Servern. Wenn du dich anderswo angemeldet hast, melde dich hier erneut an. Sobald Pina Code die Tools kennt, startet Claude Befehlsserver bei der ersten Nutzung. Soll ein Server bei jeder Sitzung starten, wähle ihn unter Einstellungen → Tools aus. Änderungen gelten nach dem Neustart des Agenten.",
   "ab8c13ed56c1c28b": "Nächsten Prompt vorschlagen",
   "8c876bf61f962449": "Nach einer Runde eine vorhergesagte nächste Nachricht im leeren Eingabefeld anzeigen, sofern der Anbieter das unterstützt. Im Web und auf dem Desktop übernimmt Tab sie, auf Mobilgeräten die Leertaste. Jede ist eine zusätzliche gecachte Anfrage in deinem Tarif. Offene Threads übernehmen eine Änderung eventuell erst nach einem Neustart.",
   "df8a013dbb54d56e": "nächsten prompt vorschlagen",
@@ -13673,7 +13682,6 @@
   "599789f783e8fee1": "Keine Anmeldung",
   "c81395b5770debd2": "Braucht keine Anmeldung. Jeder Agent in diesem Projekt erhält ihn.",
   "9eac33b5dfe37339": "Braucht keine Anmeldung. Jeder Agent erhält ihn.",
-  "df44fd2648fe2216": "Läuft auf diesem Rechner; Agenten starten ihn selbst.",
   "838c1249439fe482": "Unverschlüsseltes HTTP zu einem anderen Rechner; Pina Code sendet keine Anmeldung dorthin.",
   "87f474254f5564fe": "In den Einstellungen deaktiviert.",
   "d6064ab3de2ceb9b": "Diesen Sendeversuch vergessen?",
@@ -13836,5 +13844,53 @@
   "3a213909e52af774": "Alle 6 Stunden",
   "6cb54d08789d796f": "Instabile Tests beobachten",
   "0b56144cfba079e9": "Die instabile Testsuite erneut ausführen und Tests melden, die zweimal fehlgeschlagen sind.",
-  "69b9a667f6add019": ["Referenz in ", ["source"]]
+  "69b9a667f6add019": ["Referenz in ", ["source"]],
+  "500ee9f256ddaf2f": "Nicht vertrauenswürdiges Zertifikat",
+  "b298a371fda5ec6b": "Pina Code konnte das TLS-Zertifikat des MCP-Servers beim Prüfen der Anmeldeoptionen nicht verifizieren. Wenn du eine private Zertifizierungsstelle verwendest, setze NODE_EXTRA_CA_CERTS auf den Pfad zu ihrer PEM-Datei und starte den Pina Code-Server neu.",
+  "ad480c858a398334": "Läuft auf diesem Computer.",
+  "41bbc658cf19dbe0": [
+    "„",
+    ["name"],
+    "“ überschreitet das Anhanglimit von ",
+    ["limit"],
+    " MB für diese Verbindung. Verbinde dich über LAN oder Tailscale, um Dateien bis zu ",
+    ["directLimit"],
+    " GB anzuhängen."
+  ],
+  "8d7d4c2cb1e435e6": ["Anbieter wird erneut versucht (", ["progress"], ")"],
+  "263afa19a3ef31de": [
+    [
+      "attempt",
+      "plural",
+      {
+        "one": ["Anbieter wiederhergestellt (", ["progress"], " Versuch)"],
+        "other": ["Anbieter wiederhergestellt (", ["progress"], " Versuche)"]
+      }
+    ]
+  ],
+  "52d574b7f1eaf3ce": [
+    [
+      "attempt",
+      "plural",
+      {
+        "one": ["Nutzungslimit nach ", ["progress"], " Versuch erreicht"],
+        "other": ["Nutzungslimit nach ", ["progress"], " Versuchen erreicht"]
+      }
+    ]
+  ],
+  "a0b431fe56ba143a": [
+    [
+      "attempt",
+      "plural",
+      {
+        "one": ["Anbieterfehler nach ", ["progress"], " Versuch"],
+        "other": ["Anbieterfehler nach ", ["progress"], " Versuchen"]
+      }
+    ]
+  ],
+  "aa136a6a72e0aa8b": ["Wiederholung beim Anbieter gestoppt (", ["progress"], ")"],
+  "e30ed48a0b98a0ca": ["Neuer Versuch in ", ["delay"], " ms."],
+  "6a566abbb26c0730": ["Neuer Versuch in ", ["delay"], " s."],
+  "9e0d01a5e08c6f0a": "Diese Zeile ist zu lang für Screenreader. Deaktiviere den Zeilenumbruch, um sie zu lesen.",
+  "737cf82c622fa96f": "Mit jeder Claude-Sitzung starten"
 }

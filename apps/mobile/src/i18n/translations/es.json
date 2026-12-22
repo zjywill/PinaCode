@@ -6690,6 +6690,15 @@
     ]
   ],
   "5906e2d9c2a37c35": ["'", ["name"], "' supera el límite de adjuntos de ", ["size"], "."],
+  "668c14e86d7e28d5": [
+    "'",
+    ["name"],
+    "' supera el límite de adjuntos de ",
+    ["limit"],
+    " MB a través de Pina Connect. Conéctate por LAN o Tailscale para adjuntar archivos de hasta ",
+    ["directLimit"],
+    " GB."
+  ],
   "b4761d662bed1fc9": "No se puede bifurcar desde la última respuesta.",
   "2cab5cc58b8bf952": "No se han comprobado las versiones de las herramientas del dispositivo.",
   "faf9a54c3da0cfa0": "Centro de dispositivos",
@@ -13573,7 +13582,7 @@
   "6e8a03b314b28718": "Finalizar grupo",
   "66029954dc3532cb": "Servidores MCP",
   "889c35cc22f62748": "Pasarela MCP",
-  "168c6a8d52ad8d87": "Los agentes acceden a los servidores MCP HTTP a través de Pina Code, que inicia sesión en ellos y mantiene la sesión fuera de la configuración del agente. Los servidores con sesión iniciada en otro lugar vuelven a iniciarla aquí. Los hilos abiertos cambian cuando su agente se reinicia.",
+  "d5af005b52652927": "Pina Code gestiona el inicio de sesión en servidores MCP HTTP. Si iniciaste sesión en otro lugar, vuelve a hacerlo aquí. Una vez que Pina Code conoce las herramientas, Claude inicia los servidores de comandos al usarlos por primera vez. Para iniciar un servidor en cada sesión, ve a Configuración → Herramientas. Los cambios se aplican al reiniciar el agente.",
   "ab8c13ed56c1c28b": "Sugerir el siguiente prompt",
   "8c876bf61f962449": "Muestra un mensaje siguiente previsto en el cuadro de mensaje vacío tras un turno, en los proveedores que lo admiten. Tab lo usa en la web y el escritorio, y Espacio en el móvil. Cada uno es una solicitud extra en caché de tu plan. Los hilos abiertos pueden necesitar reiniciarse para aplicar un cambio.",
   "df8a013dbb54d56e": "sugerir el siguiente prompt",
@@ -13641,7 +13650,6 @@
   "599789f783e8fee1": "Sin inicio de sesión",
   "c81395b5770debd2": "No necesita iniciar sesión. Todos los agentes de este proyecto lo reciben.",
   "9eac33b5dfe37339": "No necesita iniciar sesión. Todos los agentes lo reciben.",
-  "df44fd2648fe2216": "Se ejecuta en esta máquina; los agentes lo inician ellos mismos.",
   "838c1249439fe482": "HTTP sin cifrar a otra máquina; Pina Code no le enviará un inicio de sesión.",
   "87f474254f5564fe": "Desactivado en la configuración.",
   "d6064ab3de2ceb9b": "¿Olvidar este intento de envío?",
@@ -13804,5 +13812,53 @@
   "3a213909e52af774": "Cada 6 horas",
   "6cb54d08789d796f": "Vigilar pruebas inestables",
   "0b56144cfba079e9": "Vuelve a ejecutar la suite inestable e informa de las pruebas que fallaron dos veces.",
-  "69b9a667f6add019": ["Referencia en ", ["source"]]
+  "69b9a667f6add019": ["Referencia en ", ["source"]],
+  "500ee9f256ddaf2f": "Certificado no confiable",
+  "b298a371fda5ec6b": "Pina Code no pudo verificar el certificado TLS del servidor MCP al comprobar las opciones de inicio de sesión. Si usas una autoridad de certificación privada, asigna la ruta de su archivo PEM a NODE_EXTRA_CA_CERTS y reinicia el servidor de Pina Code.",
+  "ad480c858a398334": "Se ejecuta en esta máquina.",
+  "41bbc658cf19dbe0": [
+    "'",
+    ["name"],
+    "' supera el límite de adjuntos de ",
+    ["limit"],
+    " MB en esta conexión. Conéctate por LAN o Tailscale para adjuntar archivos de hasta ",
+    ["directLimit"],
+    " GB."
+  ],
+  "8d7d4c2cb1e435e6": ["Reintentando con el proveedor (", ["progress"], ")"],
+  "263afa19a3ef31de": [
+    [
+      "attempt",
+      "plural",
+      {
+        "one": ["El proveedor se recuperó (", ["progress"], " reintento)"],
+        "other": ["El proveedor se recuperó (", ["progress"], " reintentos)"]
+      }
+    ]
+  ],
+  "52d574b7f1eaf3ce": [
+    [
+      "attempt",
+      "plural",
+      {
+        "one": ["Límite de uso alcanzado tras ", ["progress"], " reintento"],
+        "other": ["Límite de uso alcanzado tras ", ["progress"], " reintentos"]
+      }
+    ]
+  ],
+  "a0b431fe56ba143a": [
+    [
+      "attempt",
+      "plural",
+      {
+        "one": ["Error del proveedor tras ", ["progress"], " reintento"],
+        "other": ["Error del proveedor tras ", ["progress"], " reintentos"]
+      }
+    ]
+  ],
+  "aa136a6a72e0aa8b": ["Se detuvieron los reintentos con el proveedor (", ["progress"], ")"],
+  "e30ed48a0b98a0ca": ["Reintentando en ", ["delay"], " ms."],
+  "6a566abbb26c0730": ["Reintentando en ", ["delay"], " s."],
+  "9e0d01a5e08c6f0a": "Esta línea es demasiado larga para los lectores de pantalla. Desactiva el ajuste de línea para leerla.",
+  "737cf82c622fa96f": "Iniciar con cada sesión de Claude"
 }
