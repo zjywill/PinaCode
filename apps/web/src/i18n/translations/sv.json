@@ -3740,6 +3740,7 @@
   "1d14864a4e15c953": "Kunde inte slutföra röstinspelningen.",
   "30ddc1e7b6b674a5": "Utkastet ändrades medan röstinmatningen pågick. Transkriptionen lades inte till.",
   "b41988d3bac56d0c": "Inget tal upptäcktes.",
+  "4250f1bc9600c13a": "Ingen fil på den sökvägen matchar en modellvariant som stöds och som inte redan är installerad.",
   "7f312331e19e4fea": "Livetranskriberingen slutade svara.",
   "2dbbedc82a1e6f3b": "Rösttranskriberingen avbröts.",
   "3fe7f357b504912f": "Samtycket till röstinspelning återkallades.",
@@ -5712,6 +5713,7 @@
   "f3ccff9ed3620d1d": ["Kunde inte öppna i ", ["editor"]],
   "2ecc2a03a970aa21": "Kunde inte öppna filen",
   "b493dfbf4be54572": "Det gick inte att visa filen",
+  "b703a07bf0c84227": "Kopiera fil",
   "1526b2291263031f": "Det gick inte att öppna länken.",
   "0e9bcadb0926d4dd": "Det gick inte att öppna Systeminställningar.",
   "1fa5fc7da32a345d": "Open VSX returnerade felformaterad temainformation.",
@@ -9106,6 +9108,8 @@
     }
   ],
   "1b1131295f62c44c": "Leverantörsprocessen finns inte längre. Avbryt eller starta om undertråden för att svara.",
+  "40adb5cd08074f76": "Utdata har kortats ned",
+  "08f051faff6541de": "Kopiera sökväg till loggen",
   "410ca2b79a82f31f": [
     "Kunde inte läsa in utdata: ",
     {
@@ -10716,6 +10720,7 @@
   "576dfa37e05731fb": "Öppna fork",
   "1e18736c5a0b0c8f": ["på ", ["environment"]],
   "173bb3a942561a0e": "Ny session",
+  "1ab7245a1a413ac2": "Kontexten har mergats tillbaka. Ditt nästa meddelande tar med den.",
   "e068ab7312d3a55a": "Kontextöverlämning väntar",
   "50f167ba2a9765f4": "Kontextöverlämning",
   "37c5c772522019f5": [
@@ -12014,6 +12019,9 @@
   "6040bfe66c32b5d2": "Frågan mot arbetsytan misslyckades.",
   "ba30c99f384b47e2": ["'", ["path"], "' finns inte."],
   "889dc706634b035f": "Det gick inte att läsa in mappen.",
+  "354e20c203638cd8": "Laddar ner filen…",
+  "11ac2059c450348e": "Du kan klistra in den när nedladdningen är klar.",
+  "21394636104a9b95": "Kopierar fil…",
   "fd0322cdd77dacec": "Förbereder filnedladdning…",
   "5b1c5de444b1e917": "Det gick inte att ladda ned filen",
   "d498e8e9a32fe62b": "Kunde inte nå servern.",
@@ -12294,8 +12302,10 @@
   "b8c60be2df7aa20e": "Det här inbäddade mediet kunde inte avkodas.",
   "314c87d544d027f4": ["Filen kunde inte hämtas (HTTP ", ["status"], ")."],
   "9fa58f15744d91b3": "Filen kunde inte hämtas. Kontrollera anslutningen och försök igen.",
+  "cde589a75b36d8bb": "Filen har kopierats",
   "e015c4babeb9ea41": "Filen kunde inte hämtas. Värden kanske blockerar webbläsaråtkomst (CORS), eller så är anslutningen inte tillgänglig.",
   "da0bbcbc9e959289": "Den här länken returnerade en webbsida i stället för media. Öppna den ursprungliga URL:en.",
+  "aed6bdfce1106a08": "Filen kunde inte sparas på den här datorn. Kontrollera det lediga diskutrymmet.",
   "7d9ccc7743329c4f": "Webbläsaren kunde inte avkoda bilden för kopiering. Försök spara den i stället.",
   "c437138069a08cb9": "Den här bilden är för stor eller saknar användbara mått. Försök spara den i stället.",
   "4f4ef19ac038646d": "Det går inte att kopiera bilder i den här webbläsaren.",
@@ -14378,6 +14388,7 @@
     ],
     " stängd"
   ],
+  "dce58d50fa8b38e9": "Tidigare godkänd",
   "706cecbec562025a": "Godkänd, före de senaste commitsen",
   "1878ef25fdc8e3b5": "Ändringar begärda, före de senaste commitsen",
   "ed3e5bfacce01990": "Granskning avfärdad, före de senaste commitsen",
@@ -14482,19 +14493,41 @@
     ["size"],
     ": om du mergar ett lager landar de under det."
   ],
-  "82f90776dbf36695": [
-    ["size"],
-    " ",
+  "183ff20025514abd": [
     [
-      "terms",
-      "select",
+      "count",
+      "plural",
       {
-        "cr": "ändringsbegäranden",
-        "mr": "merge requests",
-        "other": "pull requests"
+        "one": [
+          ["count"],
+          " ",
+          [
+            "terms",
+            "select",
+            {
+              "cr": "ändringsbegäranden",
+              "mr": "merge requests",
+              "other": "pull requests"
+            }
+          ],
+          " kedjade efter basgren."
+        ],
+        "other": [
+          ["count"],
+          " ",
+          [
+            "terms",
+            "select",
+            {
+              "cr": "ändringsbegäranden",
+              "mr": "merge requests",
+              "other": "pull requests"
+            }
+          ],
+          " kedjade efter basgren."
+        ]
       }
-    ],
-    " kedjade efter basgren."
+    ]
   ],
   "3050b8972fc460c8": ["Åtgärder för #", ["number"]],
   "37cf0f199f9afac1": "Sluta bevaka",
@@ -19890,6 +19923,7 @@
   "c0669001abafbec7": "Anpassade instruktioner för rensning",
   "aee29150e98ad30c": "Rättelsefras",
   "a828c1aab4c856c6": "Frasen du säger för att rätta ett misstag, till exempel ”stryk det”.",
+  "b7a7f16b7321aaf2": "förlåt",
   "41713934f94f2521": [
     "Använder din fil på ",
     {

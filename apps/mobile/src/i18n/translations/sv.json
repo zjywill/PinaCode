@@ -7414,6 +7414,7 @@
   "1d14864a4e15c953": "Kunde inte slutföra röstinspelningen.",
   "30ddc1e7b6b674a5": "Utkastet ändrades medan röstinmatningen pågick. Transkriptionen lades inte till.",
   "b41988d3bac56d0c": "Inget tal upptäcktes.",
+  "4250f1bc9600c13a": "Ingen fil på den sökvägen matchar en modellvariant som stöds och som inte redan är installerad.",
   "7f312331e19e4fea": "Livetranskriberingen slutade svara.",
   "2dbbedc82a1e6f3b": "Rösttranskriberingen avbröts.",
   "3fe7f357b504912f": "Samtycket till röstinspelning återkallades.",
@@ -10703,6 +10704,21 @@
   "9a6397f82ad26163": ["Öppna löst diskussion i ", ["path"]],
   "2ea75752b27ee653": ["Öppna olöst diskussion i ", ["path"]],
   "61f42539358d6835": ["Visa commit ", ["sha"], ", ", ["headline"]],
+  "51086378047a279e": [
+    {
+      "t": "Text",
+      "i": 1,
+      "c": {
+        "i": 2,
+        "v": "v"
+      }
+    },
+    {
+      "t": "Text",
+      "i": 3,
+      "c": " godkände tidigare"
+    }
+  ],
   "928d3424675dfce4": [
     {
       "t": "Text",
@@ -10716,6 +10732,21 @@
       "t": "Text",
       "i": 3,
       "c": " godkände"
+    }
+  ],
+  "c74217b40d06cd8f": [
+    {
+      "t": "Text",
+      "i": 1,
+      "c": {
+        "i": 2,
+        "v": "v"
+      }
+    },
+    {
+      "t": "Text",
+      "i": 3,
+      "c": " drog tillbaka sitt godkännande"
     }
   ],
   "e22ef57cbb035e7f": [
@@ -11669,6 +11700,7 @@
   "0cd2f28e806054ac": "Kopiera färdighet",
   "173bb3a942561a0e": "Ny session",
   "e068ab7312d3a55a": "Kontextöverlämning väntar",
+  "1ab7245a1a413ac2": "Kontexten har mergats tillbaka. Ditt nästa meddelande tar med den.",
   "0eacc25529bfcee6": "Läser in överhoppad aktivitet…",
   "b305d7ec9afe74c5": "Läs in överhoppad aktivitet",
   "ded43a280aed9f20": "Öppna tråd",
@@ -11844,6 +11876,8 @@
   "432b9348e3be0d06": "Servern kunde inte förbereda triage.",
   "d709f5b9ca38b7d9": "Skickar…",
   "55122b5dbc32e6d1": "Identifieringen av leverantörer misslyckades.",
+  "40adb5cd08074f76": "Utdata har kortats ned",
+  "08f051faff6541de": "Kopiera sökväg till loggen",
   "346e42415ac6d374": "Tidigare utdata visas inte",
   "fcbb0fb807f28ffe": "Visa leverantörskonto",
   "ee1504893044fff8": "Maximera tråden",

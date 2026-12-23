@@ -12,9 +12,6 @@
     "./relay": "./src/relay.ts",
     "./baseSchemas": "./src/baseSchemas.ts"
   },
-  "scripts": {
-    "test": "vp test run --config ../../vite.config.ts --dir ."
-  },
   "dependencies": {
     "effect": "catalog:"
   },

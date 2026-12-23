@@ -7350,6 +7350,7 @@
   "1d14864a4e15c953": "Could not finish voice recording.",
   "30ddc1e7b6b674a5": "The draft changed while voice input was running. The transcript was not added.",
   "b41988d3bac56d0c": "No speech was detected.",
+  "4250f1bc9600c13a": "No file at that path matches a supported model variant that is not installed yet.",
   "7f312331e19e4fea": "Live transcription stopped responding.",
   "2dbbedc82a1e6f3b": "Voice transcription was cancelled.",
   "3fe7f357b504912f": "Voice consent was revoked.",
@@ -10640,6 +10641,21 @@
   "9a6397f82ad26163": ["Open resolved discussion in ", ["path"]],
   "2ea75752b27ee653": ["Open unresolved discussion in ", ["path"]],
   "61f42539358d6835": ["View commit ", ["sha"], ", ", ["headline"]],
+  "51086378047a279e": [
+    {
+      "t": "Text",
+      "i": 1,
+      "c": {
+        "i": 2,
+        "v": "v"
+      }
+    },
+    {
+      "t": "Text",
+      "i": 3,
+      "c": " previously approved"
+    }
+  ],
   "928d3424675dfce4": [
     {
       "t": "Text",
@@ -10653,6 +10669,21 @@
       "t": "Text",
       "i": 3,
       "c": " approved"
+    }
+  ],
+  "c74217b40d06cd8f": [
+    {
+      "t": "Text",
+      "i": 1,
+      "c": {
+        "i": 2,
+        "v": "v"
+      }
+    },
+    {
+      "t": "Text",
+      "i": 3,
+      "c": " withdrew approval"
     }
   ],
   "e22ef57cbb035e7f": [
@@ -11607,6 +11638,7 @@
   "0cd2f28e806054ac": "Copy skill",
   "173bb3a942561a0e": "New session",
   "e068ab7312d3a55a": "Context handoff pending",
+  "1ab7245a1a413ac2": "Context merged back. Your next message will include it.",
   "0eacc25529bfcee6": "Loading skipped activity…",
   "b305d7ec9afe74c5": "Load skipped activity",
   "ded43a280aed9f20": "Open thread",
@@ -11783,6 +11815,8 @@
   "432b9348e3be0d06": "The server could not prepare triage.",
   "d709f5b9ca38b7d9": "Sending…",
   "55122b5dbc32e6d1": "Provider discovery failed.",
+  "40adb5cd08074f76": "Output truncated",
+  "08f051faff6541de": "Copy log path",
   "346e42415ac6d374": "Earlier output not shown",
   "fcbb0fb807f28ffe": "Show provider account",
   "ee1504893044fff8": "Maximize thread",

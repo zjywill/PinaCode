@@ -3808,6 +3808,7 @@
   "1d14864a4e15c953": "Die Sprachaufnahme konnte nicht abgeschlossen werden.",
   "30ddc1e7b6b674a5": "Der Entwurf hat sich während der Spracheingabe geändert. Das Transkript wurde nicht eingefügt.",
   "b41988d3bac56d0c": "Es wurde keine Sprache erkannt.",
+  "4250f1bc9600c13a": "Unter diesem Pfad passt keine Datei zu einer unterstützten Modellvariante, die noch nicht installiert ist.",
   "7f312331e19e4fea": "Die Live-Transkription reagiert nicht mehr.",
   "2dbbedc82a1e6f3b": "Die Sprachtranskription wurde abgebrochen.",
   "3fe7f357b504912f": "Die Einwilligung zur Spracheingabe wurde widerrufen.",
@@ -5812,6 +5813,7 @@
   "f3ccff9ed3620d1d": ["Konnte nicht in ", ["editor"], " geöffnet werden"],
   "2ecc2a03a970aa21": "Datei konnte nicht geöffnet werden",
   "b493dfbf4be54572": "Datei kann nicht angezeigt werden",
+  "b703a07bf0c84227": "Datei kopieren",
   "1526b2291263031f": "Link kann nicht geöffnet werden.",
   "0e9bcadb0926d4dd": "Systemeinstellungen können nicht geöffnet werden.",
   "1fa5fc7da32a345d": "Open VSX hat fehlerhafte Design-Details zurückgegeben.",
@@ -9231,6 +9233,8 @@
     }
   ],
   "1b1131295f62c44c": "Der Anbieterprozess ist beendet. Unterbrich den untergeordneten Thread oder starte ihn neu, um zu antworten.",
+  "40adb5cd08074f76": "Ausgabe gekürzt",
+  "08f051faff6541de": "Protokollpfad kopieren",
   "410ca2b79a82f31f": [
     "Ausgabe konnte nicht geladen werden: ",
     {
@@ -10880,6 +10884,7 @@
   "576dfa37e05731fb": "Fork öffnen",
   "1e18736c5a0b0c8f": ["auf ", ["environment"]],
   "173bb3a942561a0e": "Neue Sitzung",
+  "1ab7245a1a413ac2": "Kontext zurückgeführt. Deine nächste Nachricht enthält ihn.",
   "e068ab7312d3a55a": "Kontextübergabe ausstehend",
   "50f167ba2a9765f4": "Kontextübergabe",
   "37c5c772522019f5": [
@@ -12191,6 +12196,9 @@
   "6040bfe66c32b5d2": "Abfrage des Arbeitsbereichs fehlgeschlagen.",
   "ba30c99f384b47e2": ["'", ["path"], "' existiert nicht."],
   "889dc706634b035f": "Ordner kann nicht geladen werden.",
+  "354e20c203638cd8": "Datei wird heruntergeladen…",
+  "11ac2059c450348e": "Du kannst sie einfügen, sobald der Download abgeschlossen ist.",
+  "21394636104a9b95": "Datei wird kopiert…",
   "fd0322cdd77dacec": "Dateidownload wird vorbereitet…",
   "5b1c5de444b1e917": "Datei konnte nicht heruntergeladen werden",
   "d498e8e9a32fe62b": "Der Server ist nicht erreichbar.",
@@ -12475,8 +12483,10 @@
   "b8c60be2df7aa20e": "Dieses eingebettete Medium konnte nicht decodiert werden.",
   "314c87d544d027f4": ["Die Datei konnte nicht abgerufen werden (HTTP ", ["status"], ")."],
   "9fa58f15744d91b3": "Die Datei konnte nicht abgerufen werden. Prüfe die Verbindung und versuche es erneut.",
+  "cde589a75b36d8bb": "Datei kopiert",
   "e015c4babeb9ea41": "Die Datei konnte nicht abgerufen werden. Der Host blockiert möglicherweise den Browserzugriff (CORS), oder die Verbindung ist nicht verfügbar.",
   "da0bbcbc9e959289": "Dieser Link hat eine Webseite statt eines Mediums zurückgegeben. Öffne die ursprüngliche URL.",
+  "aed6bdfce1106a08": "Die Datei konnte nicht auf diesem Computer gespeichert werden. Prüfe den freien Speicherplatz.",
   "7d9ccc7743329c4f": "Der Browser konnte dieses Bild zum Kopieren nicht decodieren. Speichere es stattdessen.",
   "c437138069a08cb9": "Dieses Bild ist zu groß oder hat keine verwendbaren Abmessungen. Speichere es stattdessen.",
   "4f4ef19ac038646d": "Bilder können in diesem Browser nicht kopiert werden.",
@@ -14498,6 +14508,7 @@
       }
     ]
   ],
+  "dce58d50fa8b38e9": "Zuvor genehmigt",
   "706cecbec562025a": "Genehmigt, vor den neuesten Commits",
   "1878ef25fdc8e3b5": "Änderungen angefordert, vor den neuesten Commits",
   "ed3e5bfacce01990": "Review verworfen, vor den neuesten Commits",
@@ -14597,14 +14608,33 @@
     ["size"],
     ": Das Mergen einer Ebene übernimmt die darunterliegenden."
   ],
-  "82f90776dbf36695": [
+  "183ff20025514abd": [
     [
-      "terms",
-      "select",
+      "count",
+      "plural",
       {
-        "cr": [["size"], " Änderungsanfragen, über den Basis-Branch verkettet."],
-        "mr": [["size"], " Merge Requests, über den Basis-Branch verkettet."],
-        "other": [["size"], " Pull Requests, über den Basis-Branch verkettet."]
+        "one": [
+          [
+            "terms",
+            "select",
+            {
+              "cr": [["count"], " Änderungsanfragen, über den Basis-Branch verkettet."],
+              "mr": [["count"], " Merge Requests, über den Basis-Branch verkettet."],
+              "other": [["count"], " Pull Requests, über den Basis-Branch verkettet."]
+            }
+          ]
+        ],
+        "other": [
+          [
+            "terms",
+            "select",
+            {
+              "cr": [["count"], " Änderungsanfragen, über den Basis-Branch verkettet."],
+              "mr": [["count"], " Merge Requests, über den Basis-Branch verkettet."],
+              "other": [["count"], " Pull Requests, über den Basis-Branch verkettet."]
+            }
+          ]
+        ]
       }
     ]
   ],
@@ -20051,6 +20081,7 @@
   "c0669001abafbec7": "Eigene Bereinigungsanweisungen",
   "aee29150e98ad30c": "Korrektursignal",
   "a828c1aab4c856c6": "Die Phrase, die du sagst, um einen Fehler zu korrigieren, etwa „streich das“.",
+  "b7a7f16b7321aaf2": "Entschuldigung",
   "41713934f94f2521": [
     "Deine Datei unter ",
     {
