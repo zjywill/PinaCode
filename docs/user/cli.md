@@ -35,12 +35,12 @@ See [Install PinaCode](./install.md#command-line) to set up the command.
 
 ## Environments, auth, themes, and policy
 
-| Command                | Description                                                                                                                                            |
-| ---------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------ |
-| `pinacode environment` | Link or manage peer environments (`pinacode environment link <addr> --pairing-code <code> --access <mode>`, `--from <file>`).                          |
-| `pinacode auth`        | Manage pairing codes, sessions, and T3 Connect device approvals (`pairing create`, `session list/revoke/issue`, `connect-device list/approve/revoke`). |
-| `pinacode theme`       | Manage server-published themes (`set <id>`, `clear`, `show`). See [Appearance](./appearance.md#environment-themes).                                    |
-| `pinacode policy`      | Validate, inspect, and generate MDM/GPO templates for [managed policies](./managed-policy.md) (`check`, `show`, `settings`, `templates`).              |
+| Command                | Description                                                                                                                                             |
+| ---------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `pinacode environment` | Link or manage peer environments (`pinacode environment link <addr> --pairing-code <code> --access <mode>`, `--from <file>`).                           |
+| `pinacode auth`        | Manage pairing codes, sessions, and T3 Connect device approvals (`pairing create`, `session list/revoke/issue`, `connect-device list/approve/revoke`).  |
+| `pinacode theme`       | Manage server-published themes (`set <id>`, `clear`, `show`). See [Appearance](./appearance.md#environment-themes).                                     |
+| `pinacode policy`      | Validate, inspect, sign, and generate MDM/GPO templates for [managed policies](./managed-policy.md) (`check`, `show`, `settings`, `templates`, `sign`). |
 
 ## Diagnostics and maintenance
 

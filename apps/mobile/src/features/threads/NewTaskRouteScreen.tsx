@@ -45,6 +45,7 @@ import { AppText as Text } from "../../components/ui/AppText";
 import { ProjectFavicon } from "../../components/ProjectFavicon";
 import { PinaAvatar } from "../../components/PinaAvatar";
 import { useProjects, useServerConfigs } from "../../state/entities";
+import { readNewThreadProject } from "../../state/new-thread-project";
 import { projectEnvironment } from "../../state/projects";
 import { threadEnvironment } from "../../state/threads";
 import { useEnvironmentsWithScope } from "../../state/session";
@@ -411,7 +412,7 @@ export function NewTaskRouteScreen({ route }: StaticScreenProps<NewTaskRoutePara
 
   function chooseProject(project: EnvironmentProject): void {
     cancelPendingScratch();
-    void selectProject(project);
+    void selectProject(readNewThreadProject(project));
   }
 
   async function startScratch(): Promise<void> {

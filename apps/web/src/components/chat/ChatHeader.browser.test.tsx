@@ -39,7 +39,9 @@ function header(
         activeThreadTitle={title}
         isServerThread
         activeProject={project}
-        parentThreadLink={null}
+        originTitle={null}
+        originDescription={null}
+        onOpenOrigin={() => {}}
         onOpenThread={() => {}}
         rightPanelOpen={false}
         onNewThreadInProject={() => {}}

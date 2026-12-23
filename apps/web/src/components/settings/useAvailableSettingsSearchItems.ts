@@ -58,6 +58,12 @@ export function useAvailableSettingsSearchItems() {
         environment.connection.phase === "connected" &&
         environment.serverConfig?.environment.capabilities.fastWorktreeCheckout === true,
     ) === true;
+  const hasDeleteOldToolCallsEnvironment =
+    environments.some(
+      (environment) =>
+        environment.connection.phase === "connected" &&
+        environment.serverConfig?.environment.capabilities.deleteOldToolCalls === true,
+    ) === true;
   const hasTextGeneratorsEnvironment =
     environments.some(
       (environment) =>
@@ -89,6 +95,7 @@ export function useAvailableSettingsSearchItems() {
     hasThreadAutoSettlement,
     hasPeerLinkHost,
     hasFastWorktreeCheckoutEnvironment,
+    hasDeleteOldToolCallsEnvironment,
     hasTextGeneratorsEnvironment,
     hasPrimaryEnvironment: primaryEnvironmentId !== null,
     hasSecretProvidersEnvironment,

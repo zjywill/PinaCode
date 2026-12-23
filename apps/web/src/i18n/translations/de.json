@@ -148,6 +148,7 @@
   ],
   "a279312cbf1d834e": "Wartet im ursprünglichen Thread",
   "d9fb5f81e4193e31": "Nicht gesendet",
+  "70e007bc58648755": "Abgebrochen",
   "1ba73c78066f8f9d": "Sonstiges",
   "d07e2b7e8fb4477a": "Die Datei konnte nicht geladen werden. Verbinde dich erneut und versuch es noch einmal.",
   "efae3b7c2acd13c8": "Vorschau abgebrochen.",
@@ -252,6 +253,20 @@
   "961568ec31c542e9": [["first"], " und ", ["second"]],
   "ece098da718ddc46": [["first"], " und ", ["last"]],
   "4a6cef2560bb9a7d": [["first"], ", ", ["rest"]],
+  "74ab58b09f8d1f1d": "Pina Code hat bereits einen Server mit diesem Namen.",
+  "4c8fdccc2aa47bd4": "Verwende Kleinbuchstaben, Ziffern, - und _, beginnend mit einem Buchstaben.",
+  "8adcfd90f83553fa": "Gib den Befehl ein, der den Server startet.",
+  "e7a5f92008d567ce": "Gib die URL des Servers ein.",
+  "aa8cc502f57e502a": "Gib eine http://- oder https://-URL ein.",
+  "a94333217d0fcbd4": "Gib die Client-ID ein, die du registriert hast.",
+  "77ce0bd6f40f4c08": "Gib ihm einen Namen ohne Leerzeichen.",
+  "ea8581ebb8f9741b": "Dieser Name wird oben bereits verwendet.",
+  "053e2daa6d09b84c": "Gib einen Wert ein oder entferne ihn.",
+  "d0ac7748c5bef346": [
+    "Schreibe ",
+    ["reference"],
+    ", um einen Wert aus den Variablen der Umgebung zu lesen, statt ihn hier zu speichern."
+  ],
   "ecc6d3027eee509d": "Normal",
   "4d4fa2e9cff279f9": [["label"], " an"],
   "c3ebf54d06929c29": [["label"], " aus"],
@@ -2617,6 +2632,9 @@
   "b069ded57ef01684": "Die Onboarding-Texte prüfen",
   "01f591cca48d38b4": "Den Editor auf die neue API umstellen",
   "10205cfa484b5416": "Herausfinden, warum die Seitenleiste springt, wenn das Fenster in der geteilten Ansicht skaliert wird",
+  "ce22530aca719ca1": "Agenten in Pina Code laden diesen Server nicht mehr. Die ursprüngliche Konfiguration bleibt erhalten. Unter „In deinen Agenten gefunden“ kannst du ihn wieder aktivieren.",
+  "bdb67e1a30f2a2e3": "Pina Code meldet dich ab, sofern keine andere Konfiguration diese Anmeldung verwendet.",
+  "b60c81e27220a61e": "Agenten erhalten ihn nicht mehr über Pina Code.",
   "cbf47c59b0ae22c4": "Angemeldet",
   "a41f942a5d5544d7": "Anmeldung erforderlich",
   "c7b3ae5f93e6f973": "Weitere Server",
@@ -6307,6 +6325,8 @@
   "b10f802fa3f8a882": "Versuche zu antworten, sobald die Verbindung oder ausstehende Eingabe geklärt ist.",
   "837993cecee361ca": "Unterhaltung",
   "8199deb7ae65312b": "Übergeordneter Thread",
+  "da7eaac788ee189c": ["Geforkt von ", ["title"]],
+  "9387a8ef7971f6fa": ["Gestartet von ", ["title"]],
   "0e6e50ef4a7327bf": "Schritt der Workflow-Ausführung",
   "dbd3febb5f3e109a": "Ausführung öffnen",
   "687716a9a272fdbc": [["name"], " konnte nicht heruntergeladen werden"],
@@ -6316,6 +6336,8 @@
   "730483f0d07d3c11": "Das Eingabefeld ist beschäftigt; versuche es erneut, sobald es bereit ist.",
   "271a3606de81e9f3": "Nachrichten von Apps brauchen einen gestarteten Thread.",
   "94dd8557c6472b2a": "Die Nachricht der App konnte nicht gesendet werden.",
+  "b0cfab8608b4fb40": ["Workflow-Ausführung öffnen: ", ["title"]],
+  "06833c1a3d034eac": "Quell-Thread",
   "a3bf0c85c10be78d": "Nebenchats können keine Nebenchats starten.",
   "809d0e3585ae77f9": "Subagenten-Threads können keine Nebenchats starten.",
   "2bf8fbd744403f7e": "Nebenchats sind noch nicht bereit. Versuche es gleich noch einmal.",
@@ -7513,6 +7535,15 @@
   "9fc9c45ad6a9bd17": "Thread-Aktion nicht verfügbar",
   "c09ae2eda0c0bdb5": "Diese Verbindung kann einen oder mehrere der ausgewählten Threads nicht ändern.",
   "b80b9f86f2172c46": "Alle Projekte",
+  "eeb78eea8e8a26a5": [
+    [
+      "hidden",
+      "plural",
+      {
+        "other": [["hidden"], " ausgeblendet"]
+      }
+    ]
+  ],
   "7f1ecb85ce32596b": "Branch konnte nicht kopiert werden",
   "373e4ba119612e4e": "Thread-ID konnte nicht kopiert werden",
   "98fc8937fe327596": "Der Thread-Titel darf nicht leer sein",
@@ -8582,6 +8613,7 @@
   "d1b05dce314d9c1e": "Thread „dieser Thread“ loslösen?",
   "d76787f796274a3c": ["Thread „", ["title"], "“ loslösen?"],
   "6695b76e97426e7a": "Dadurch wird der Thread aus deinem Bereich „Angeheftet“ entfernt.",
+  "9238b273e323d140": "Zurückstellen konnte nicht rückgängig gemacht werden",
   "705d2c620bd5c963": "Thread gelöscht, aber die Navigation ist fehlgeschlagen",
   "e7948a6f2bea1555": "Archivieren konnte nicht rückgängig gemacht werden",
   "99a1e8b0fadf39c2": "Dieser Thread ist der einzige, der mit diesem Worktree verknüpft ist:",
@@ -10012,7 +10044,6 @@
   "0a390286be34ef82": "Wird gespeichert",
   "aa48b4d278b7fae5": "Wird im Eingabefeld bearbeitet",
   "49414ffb9aed57ab": "Aus der Warteschlange entfernen",
-  "ded43a280aed9f20": "Thread öffnen",
   "7635dd64bbbe10ec": "Automatisierung öffnen",
   "6f0e108a57a89d78": "Pull Requests nicht verfügbar",
   "9d4dd7d1d3c2c1bf": "Issues nicht verfügbar",
@@ -10454,6 +10485,7 @@
   "70821a606b7a7b4f": "Gesamten Workflow stoppen",
   "14172f88d51d8511": "Fehlgeschlagen",
   "2a61b633ec5035a5": "Noch keine Agenten",
+  "ef739f0494c3851b": ["Thread ", ["title"], " öffnen"],
   "46a1f59b084a6fbe": "Startet",
   "9d5919ee08628e3e": "Läuft",
   "e5a415ec6e6134ad": "Eingereiht",
@@ -10478,13 +10510,8 @@
   "a0670e2dc3d3c7af": ["Auf ", ["label"], " öffnen"],
   "658f0fb266dfb29d": "Der übergeordnete Thread konnte nicht geöffnet werden",
   "7e2cba596d81ca14": "Der übergeordnete Thread wurde gelöscht",
-  "d31763024acacb68": [
-    "Delegiert von ",
-    ["label"],
-    ". Verbinde dich damit, um den übergeordneten Thread zu öffnen."
-  ],
-  "31c8f30f37ec949b": "Delegiert von einer verknüpften Umgebung. Verbinde dich damit, um den übergeordneten Thread zu öffnen.",
   "a11ac76703e592b9": ["Übergeordneten Agenten auf ", ["label"], " öffnen"],
+  "d888e308d64709c6": "Übergeordneten Agenten in einer verknüpften Umgebung öffnen",
   "2f1833ad03b2c8e2": "Frühere Agenten",
   "a5e8accd9ab1ecdd": "Zurückführen fehlgeschlagen",
   "23d9cb78e50a71b5": "Agentensitzung konnte nicht getrennt werden",
@@ -10600,11 +10627,13 @@
   "ff8499f923b0d7d6": "Thread verschoben von",
   "f58539dda26ef3a3": "Thread verschoben",
   "bec2ae5558e973aa": "von einem anderen Rechner",
+  "dd551f89d570c20b": "Ursprünglichen Thread öffnen",
   "071df873d735b899": "Agent",
   "a15d535be88d2ed9": "Der Snapshot ist zu groß zum Kopieren.",
   "dfcaa7a8efd41b6e": "Du",
   "62ded9fcbceb5b7b": [["name"], " (Gast)"],
   "2f61fd8d7d7dc60d": "Wartet darauf, dass der Agent dies liest. Er liest Umlenkungen zwischen Schritten, nachdem ein laufender Befehl beendet ist.",
+  "c200964be0b383bb": "Gestoppt, bevor der Agent das Lesen bestätigt hat. Die Nachricht wurde möglicherweise nicht zugestellt.",
   "90005ecaf617a07c": "Zuerst eingereiht, dann zum Umlenken der aktiven Runde vorgezogen",
   "ad7ed8b0d622f0f2": "Hat die aktive Runde umgelenkt",
   "5661986afecc9e5e": "Umlenkung · wartet darauf, gelesen zu werden",
@@ -10723,6 +10752,18 @@
     }
   ],
   "91aadfc843c600de": "Google-Konto bestätigen",
+  "0aee0f02b1b40ceb": [
+    {
+      "t": "span",
+      "i": 1,
+      "c": "beantwortet von"
+    },
+    " ",
+    {
+      "i": 2,
+      "v": "v"
+    }
+  ],
   "a2aaca7ff8310186": "Chat öffnen",
   "3a02a2fef4bc8115": "Aktivität",
   "2e3883e61e916493": "Bild",
@@ -11836,6 +11877,7 @@
   "6e121d73fc197357": "Größe des Datei-Explorers ändern",
   "d4f11bddd5433567": "Dateipasswort",
   "51cbb1c3dc221ce0": "Entsperren",
+  "8251def45cd3f5ad": "Im Panel öffnen",
   "d3712f31ab236465": "Diese Datei ist nicht verfügbar.",
   "7cf00bd57f039338": "Datei",
   "d78cfeb7477ba03b": "Diese Verbindung kann keine Host-Dateien lesen.",
@@ -12247,7 +12289,6 @@
   "9d82ebf35bfb4043": "Hier ist noch nichts passiert.",
   "72676bb6ee0259c2": "Status",
   "b41dac24853bef0c": "Beteiligung",
-  "5bcb1854d06fdb27": [["hidden"], " ausgeblendet"],
   "e339f34bb2e4ad66": "Beliebig",
   "2b234896c0ffea22": [
     [
@@ -13165,7 +13206,16 @@
       }
     ]
   ],
-  "ddadb39f4b251309": [["count"], "+ Dateien"],
+  "4b385e7de73cb88a": [
+    [
+      "count",
+      "plural",
+      {
+        "one": [["count"], "+ Dateien"],
+        "other": [["count"], "+ Dateien"]
+      }
+    ]
+  ],
   "f192df1431dc553d": ["in ", ["app"], " angesehen"],
   "b220feac2662ad6e": "angesehen",
   "5ed25b84783d8069": "Diese Häkchen werden hier gespeichert, nicht auf dem Host",
@@ -16721,6 +16771,10 @@
   "8d64869059ad6f90": "Gastlinks",
   "a3b2c6c321a32f4b": "Führe mehrstufige Workflows aus Dateien im Ordner workflows des T3-Home dieses Servers aus. Öffne sie über die Befehlspalette. Solange es aus ist, läuft nichts aus diesem Ordner; Läufe warten, bis es wieder an ist.",
   "1c1929d5704758d3": "Verknüpfte Umgebungen",
+  "770555c758a61386": "Löscht Tool-Aufrufe und Denkschritte dauerhaft, wenn ein Subagent 2 Tage oder ein anderer Thread 30 Tage inaktiv war, und lange Tool-Eingaben und -Ausgaben von vor einer Komprimierung nach 2 Tagen. Nachrichten und Antworten bleiben. Läuft nur, wenn die Datenbank größer als 1 GiB ist.",
+  "5d4bc25be26e6736": "Alte Tool-Aufrufe löschen",
+  "438623164fe8ee89": "Diese Funktionen sind EXPERIMENTELL.",
+  "4ce090096269a1dc": "Hier kann jederzeit etwas ausfallen, sich ändern oder verschwinden",
   "b43641ed4dc3539a": "Workflows",
   "1740c3938dd7faa9": "Wie viele übersprungene Läufe jeder Workflow in seinem Verlauf behält. Ältere übersprungene Läufe werden gelöscht; Läufe, die etwas getan haben, bleiben immer erhalten.",
   "a8db80235fa5f820": "Behaltene übersprungene Läufe auf Standard zurücksetzen",
@@ -16907,14 +16961,6 @@
   "7cdd2d273988c65d": "Token-Endpunkt, falls nicht unter der Adresse des Ausstellers",
   "ef9d2fa913e924e7": "Dieser MCP-Server existiert nicht mehr.",
   "27b44316eab62b46": "Server hinzufügen",
-  "d5ae1220fef464ca": "Verwende Kleinbuchstaben, Ziffern, - und _, beginnend mit einem Buchstaben.",
-  "b8f689eb90bde889": "Gib den Befehl ein, der den Server startet.",
-  "5997d8db800cf069": "Gib die URL des Servers ein.",
-  "eed34bc76fe74838": "Gib eine http://- oder https://-URL ein.",
-  "7c9b0b2119661b39": "Gib die Client-ID ein, die du registriert hast.",
-  "c2ac0eee8da337ef": "Gib ihm einen Namen ohne Leerzeichen.",
-  "25a4a012dd886310": "Dieser Name wird oben bereits verwendet.",
-  "00d8e3b4b0df9b81": "Gib einen Wert ein oder entferne ihn.",
   "5528dc2da8d80128": "Geheim",
   "cf6dd5eb5d624b4b": "Mikrofone, bevorzugte zuerst",
   "77ed3a8ee4c895f3": [["name"], " nach oben verschieben"],
@@ -17906,6 +17952,14 @@
       "i": 1
     }
   ],
+  "95b576909ec269d0": [
+    "Geplant von",
+    " ",
+    {
+      "i": 1,
+      "v": "v"
+    }
+  ],
   "f2a687289f3b3c81": "Zustellungen",
   "fdf273ca647a967f": "Löschen",
   "bb8f728be563f991": [
@@ -18157,6 +18211,7 @@
   "707775b217e0ff0b": "Tastenkürzel zum Senden",
   "606a5e428d8689d7": "Verhalten bei Folgenachrichten",
   "a31a6194d7041928": "Subagenten und Nebenchats öffnen in",
+  "fef3b2a44c4bbc0f": "Dateilinks öffnen in",
   "9ef3a733ac26bb62": "Tool-Aufrufe im Chat",
   "a9790e6e86fd66cb": "Screenreader-Ansagen",
   "b885cead8901c361": "Fenstertitel für Screenreader",
@@ -18244,6 +18299,10 @@
   "18b71ad624469523": "Öffnungsort für Subagenten und Nebenchats auf Standard zurücksetzen",
   "8467ff4782eb3d00": "Seitenleiste",
   "2843b5e02c1d158e": "Hauptansicht",
+  "43101688c1b8ad39": "Dateilinks",
+  "f1cf825eb937c677": "Wo ein Klick auf eine Datei im Chat sie öffnet. Der Dialog lässt die Seitenleiste unverändert.",
+  "39e88767c80a4321": "Öffnungsort für Dateilinks auf Standard zurücksetzen",
+  "50abca311e4884c6": "Dialog",
   "67ade6d93560c517": "Screenreader",
   "f81a46ae2bdf1781": "Die Befehle, Bearbeitungen und Suchen ausblenden, die Agenten ausführen. „Erfolgreiche ausblenden“ behält Fehler. „Zen“ zeigt nur endgültige Antworten. Genehmigungen, Fragen und Fehler werden immer angezeigt.",
   "d9507e2ba61f5d8a": "Tool-Aufrufe im Chat auf Standard zurücksetzen",
@@ -18330,6 +18389,7 @@
   "c711b55bc1500f08": "Umlenken",
   "e79128045796685d": "Seitenleiste",
   "d81dc62319ba223e": "Hauptansicht",
+  "fd95adc37a0f38d4": "Dialog",
   "54139af0114a2729": "Rot & Grün (Standard)",
   "8d4a851d370639e4": "Blau & Orange",
   "b1d7c1ea891b7db5": "Ausgeklappt",
@@ -20237,6 +20297,7 @@
   "6c09c8eca7fa5da8": "Simlock-Geräte-Hosts (Alpha)",
   "f64cfb78d6194173": "beta alpha simlock callstack simulator emulator ios android pool lease gateway",
   "53893f6abff70b43": "beta schneller worktree checkout klonen apfs copy-on-write cache macos geschwindigkeit",
+  "058e1fec997e39e2": "beta datenbank größe festplatte speicher bereinigung aufbewahrung tool ausgabe denkschritte",
   "7980d0b2268783f3": "mikrofon audio senden diktat ziel sprache spracheingabe stt transkription umgebung rechner einwilligung datenschutz cloud OpenAI Grok OpenRouter",
   "3645943f4c91d7ff": "mikrofon eingabe audio gerät reihenfolge priorität bevorzugt",
   "a2fbf8687257120c": "sprache spracheingabe tastatur hotkey halten umschalten auto",
@@ -20274,6 +20335,7 @@
   "6aa85bf2d9d5f5e1": "enter return befehl strg ctrl mehrzeilig prompt neue zeile eingabefeld",
   "f4746c09bca05263": "warteschlange einreihen umlenken laufende runde senden standardverhalten eingabefeld",
   "638e14382e89a758": "subagent nebenchat verknüpfter thread klick rechte leiste seitenleiste hauptansicht befehl strg mittelklick",
+  "9c14669e3cb7e075": "klick datei pfad chip vorschau dialog popup modal rechte seitenleiste panel",
   "dc537c6650e2c7b3": "installierte cli versionen neuer verfügbar codex claude cursor grok fx kiro opencode",
   "e53f6cbec5550e10": "fortsetzen laufende aktive unterbrochene arbeit neustart rechner absturz desktop update automatisch",
   "613eaeb9848690c9": "caffeinate ruhezustand verhindern wach bleiben energie laptop deckel inhibit",
@@ -22399,12 +22461,6 @@
   "4dfea773d58f15a8": ["Eingabe: ", ["tokens"]],
   "a9de1f058a7e1f55": ["Ausgabe: ", ["tokens"]],
   "eaf3beb8101eccd9": "Nichts ausgewählt",
-  "6a1d62b29c4562f0": "Labs-Funktionen sind nicht stabil",
-  "d35a2f7b216acf35": "Alles in Labs ist noch in Arbeit. Die Funktionen hier können sich mit jedem Update ändern, kaputtgehen oder verschwinden, und manche wirken sich auf deine Threads und Rechner aus.",
-  "66825eec862c9c1c": "Schalte nur ein, was du ausprobieren möchtest. Du kannst alles hier später wieder ausschalten.",
-  "454bb336dd9f898e": "Zurück",
-  "0cba1f5dd57f69fe": "Verstanden",
-  "7fb7ec3e37bcad13": "Speichern fehlgeschlagen. Versuch es noch einmal.",
   "a1cf50ddc345b7f3": "Archivierte Threads durchsuchen",
   "7396d44bd1e6a2d7": "Suche leeren",
   "17465962a6b31078": "Keine passenden archivierten Threads",
@@ -23181,7 +23237,6 @@
   "f3b713c3a029a364": "Jeder Agent erhält ihn über Pina Code. Die eigene Konfiguration des Agenten bleibt unverändert.",
   "02a181d1cc9b2a2a": "Nutze einen Client, den du beim Server registriert hast, für Server wie die von Google, bei denen Pina Code keinen registrieren kann.",
   "0c4a6a825ffd6a74": "Pina Code registriert selbst einen Client, wenn sich der Server per OAuth anmeldet und das erlaubt.",
-  "6ecca86a6c05f4b0": "Pina Code hat bereits einen Server mit diesem Namen.",
   "45039d4d4b299bbb": [
     "Wir raten davon ab, mehrere ",
     {
@@ -23243,9 +23298,6 @@
   "5f3ccffcd697cc61": "Läuft auf diesem Rechner. Pina Code ist weiterhin angemeldet.",
   "d08b90544bbec015": "Unverschlüsseltes HTTP zu einem anderen Rechner; Pina Code sendet keine Anmeldung dorthin. Pina Code ist weiterhin angemeldet.",
   "838c1249439fe482": "Unverschlüsseltes HTTP zu einem anderen Rechner; Pina Code sendet keine Anmeldung dorthin.",
-  "1d9eedcb07997850": "Agenten in Pina Code laden diesen Server nicht mehr. Die ursprüngliche Konfiguration bleibt erhalten. Unter „In deinen Agenten gefunden“ kannst du ihn wieder aktivieren.",
-  "546510a60555ed93": "Pina Code meldet dich ab, sofern keine andere Konfiguration diese Anmeldung verwendet.",
-  "d6de91adc46847e4": "Agenten erhalten ihn nicht mehr über Pina Code.",
   "acfc729168d7916c": "Server aus den eigenen Konfigurationen deiner Agenten. Beim Hinzufügen wird ein Eintrag nach Pina Code kopiert, ohne ihre Dateien zu ändern.",
   "85965383c15980a2": "Added",
   "0f93e814fc8c2393": "Add",

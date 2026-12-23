@@ -144,6 +144,7 @@
   ],
   "a279312cbf1d834e": "Väntar i den ursprungliga tråden",
   "d9fb5f81e4193e31": "Inte skickat",
+  "70e007bc58648755": "Avbrutet",
   "1ba73c78066f8f9d": "Övrigt",
   "d07e2b7e8fb4477a": "Filen kunde inte läsas in. Återanslut och försök igen.",
   "efae3b7c2acd13c8": "Förhandsvisningen avbröts.",
@@ -242,6 +243,20 @@
   "961568ec31c542e9": [["first"], " och ", ["second"]],
   "ece098da718ddc46": [["first"], " och ", ["last"]],
   "4a6cef2560bb9a7d": [["first"], ", ", ["rest"]],
+  "74ab58b09f8d1f1d": "Pina Code har redan en server med det här namnet.",
+  "4c8fdccc2aa47bd4": "Använd gemener, siffror, - och _, och börja med en bokstav.",
+  "8adcfd90f83553fa": "Ange kommandot som startar servern.",
+  "e7a5f92008d567ce": "Ange serverns URL.",
+  "aa8cc502f57e502a": "Ange en http://- eller https://-URL.",
+  "a94333217d0fcbd4": "Ange klient-ID:t du registrerade.",
+  "77ce0bd6f40f4c08": "Ge den ett namn utan mellanslag.",
+  "ea8581ebb8f9741b": "Det här namnet används redan ovan.",
+  "053e2daa6d09b84c": "Ange ett värde eller ta bort det.",
+  "d0ac7748c5bef346": [
+    "Skriv ",
+    ["reference"],
+    " för att läsa ett värde från miljöns variabler i stället för att spara det här."
+  ],
   "ecc6d3027eee509d": "Normal",
   "4d4fa2e9cff279f9": [["label"], " på"],
   "c3ebf54d06929c29": [["label"], " av"],
@@ -2603,6 +2618,9 @@
   "b069ded57ef01684": "Granska introduktionstexterna",
   "01f591cca48d38b4": "Uppgradera redigeraren till nya API:et",
   "10205cfa484b5416": "Ta reda på varför sidofältet hoppar när fönstret ändrar storlek i delad vy",
+  "ce22530aca719ca1": "Agenter i Pina Code slutar läsa in den här servern. Den ursprungliga konfigurationen finns kvar. Du kan aktivera servern igen under Hittade i dina agenter.",
+  "bdb67e1a30f2a2e3": "Pina Code loggar ut dig om ingen annan konfiguration använder inloggningen.",
+  "b60c81e27220a61e": "Agenterna slutar få den från Pina Code.",
   "df4fdf30955a7955": "Komprimerar innan cachen går ut…",
   "01072a167f10eb08": "Komprimerar…",
   "cd7b04b6cf312a8e": "Komprimerades automatiskt innan cachen gick ut",
@@ -6187,6 +6205,8 @@
   "b10f802fa3f8a882": "Försök svara när anslutningen eller den väntande inmatningen är löst.",
   "837993cecee361ca": "Konversation",
   "8199deb7ae65312b": "Överordnad tråd",
+  "da7eaac788ee189c": ["Forkad från ", ["title"]],
+  "9387a8ef7971f6fa": ["Startad av ", ["title"]],
   "0e6e50ef4a7327bf": "Steg i arbetsflödeskörningen",
   "dbd3febb5f3e109a": "Öppna körning",
   "687716a9a272fdbc": ["Kunde inte ladda ned ", ["name"]],
@@ -6196,6 +6216,8 @@
   "730483f0d07d3c11": "Inmatningsfältet är upptaget; försök igen när det är redo.",
   "271a3606de81e9f3": "Meddelanden från appar kräver en startad tråd.",
   "94dd8557c6472b2a": "Kunde inte skicka appens meddelande.",
+  "b0cfab8608b4fb40": ["Öppna arbetsflödeskörning: ", ["title"]],
+  "06833c1a3d034eac": "Källtråd",
   "a3bf0c85c10be78d": "Sidochattar kan inte starta sidochattar.",
   "809d0e3585ae77f9": "Subagenttrådar kan inte starta sidochattar.",
   "2bf8fbd744403f7e": "Sidochattar är inte redo än. Försök igen om en stund.",
@@ -7399,6 +7421,15 @@
   "9fc9c45ad6a9bd17": "Trådåtgärden är inte tillgänglig",
   "c09ae2eda0c0bdb5": "Den här anslutningen kan inte ändra en eller flera av de valda trådarna.",
   "b80b9f86f2172c46": "Alla projekt",
+  "eeb78eea8e8a26a5": [
+    [
+      "hidden",
+      "plural",
+      {
+        "other": [["hidden"], " dolda"]
+      }
+    ]
+  ],
   "7f1ecb85ce32596b": "Det gick inte att kopiera grenen",
   "373e4ba119612e4e": "Det gick inte att kopiera tråd-ID",
   "98fc8937fe327596": "Trådens titel får inte vara tom",
@@ -8461,6 +8492,7 @@
   "d1b05dce314d9c1e": "Lossa tråden ”den här tråden”?",
   "d76787f796274a3c": ["Lossa tråden ”", ["title"], "”?"],
   "6695b76e97426e7a": "Det här flyttar tråden från dina fästa trådar.",
+  "9238b273e323d140": "Det gick inte att ångra snoozen",
   "705d2c620bd5c963": "Tråden togs bort, men navigeringen misslyckades",
   "e7948a6f2bea1555": "Det gick inte att ångra arkiveringen",
   "99a1e8b0fadf39c2": "Den här tråden är den enda som är länkad till den här worktree:n:",
@@ -9871,7 +9903,6 @@
   "0a390286be34ef82": "Sparar",
   "aa48b4d278b7fae5": "Redigeras i inmatningsfältet",
   "49414ffb9aed57ab": "Ta bort från kön",
-  "ded43a280aed9f20": "Öppna tråd",
   "7635dd64bbbe10ec": "Öppna automatisering",
   "6f0e108a57a89d78": "Pull requests är inte tillgängliga",
   "9d4dd7d1d3c2c1bf": "Ärenden är inte tillgängliga",
@@ -10290,6 +10321,7 @@
   "70821a606b7a7b4f": "Stoppa hela arbetsflödet",
   "14172f88d51d8511": "Misslyckad",
   "2a61b633ec5035a5": "Inga agenter än",
+  "ef739f0494c3851b": ["Öppna tråden ", ["title"]],
   "46a1f59b084a6fbe": "Startar",
   "9d5919ee08628e3e": "Körs",
   "e5a415ec6e6134ad": "I kö",
@@ -10314,13 +10346,8 @@
   "a0670e2dc3d3c7af": ["Öppna på ", ["label"]],
   "658f0fb266dfb29d": "Kunde inte öppna den överordnade tråden",
   "7e2cba596d81ca14": "Den överordnade tråden togs bort",
-  "d31763024acacb68": [
-    "Delegerad från ",
-    ["label"],
-    ". Anslut till den för att öppna den överordnade tråden."
-  ],
-  "31c8f30f37ec949b": "Delegerad från en länkad miljö. Anslut till den för att öppna den överordnade tråden.",
   "a11ac76703e592b9": ["Öppna den överordnade agenten på ", ["label"]],
+  "d888e308d64709c6": "Öppna den överordnade agenten i en länkad miljö",
   "2f1833ad03b2c8e2": "Tidigare agenter",
   "a5e8accd9ab1ecdd": "Kunde inte merga tillbaka",
   "23d9cb78e50a71b5": "Kunde inte koppla från agentsessionen",
@@ -10436,11 +10463,13 @@
   "ff8499f923b0d7d6": "Tråd flyttad från",
   "f58539dda26ef3a3": "Tråd flyttad",
   "bec2ae5558e973aa": "från en annan dator",
+  "dd551f89d570c20b": "Öppna den ursprungliga tråden",
   "071df873d735b899": "Agent",
   "a15d535be88d2ed9": "Ögonblicksbilden är för stor för att kopieras.",
   "dfcaa7a8efd41b6e": "Du",
   "62ded9fcbceb5b7b": [["name"], " (gäst)"],
   "2f61fd8d7d7dc60d": "Väntar på att agenten ska läsa det här. Den läser omstyrningar mellan stegen, efter att ett körande kommando är klart.",
+  "c200964be0b383bb": "Stoppades innan agenten bekräftade att den läst detta. Meddelandet kanske inte levererades.",
   "90005ecaf617a07c": "Köades först och flyttades sedan upp för att styra om den aktiva omgången",
   "ad7ed8b0d622f0f2": "Styrde om den aktiva omgången",
   "5661986afecc9e5e": "Omstyrning · väntar på att läsas",
@@ -10559,6 +10588,18 @@
     }
   ],
   "91aadfc843c600de": "Verifiera Google-konto",
+  "0aee0f02b1b40ceb": [
+    {
+      "t": "span",
+      "i": 1,
+      "c": "besvarad av"
+    },
+    " ",
+    {
+      "i": 2,
+      "v": "v"
+    }
+  ],
   "a2aaca7ff8310186": "Öppna chatt",
   "3a02a2fef4bc8115": "Aktivitet",
   "2e3883e61e916493": "bild",
@@ -11659,6 +11700,7 @@
   "6e121d73fc197357": "Ändra storlek på filutforskaren",
   "d4f11bddd5433567": "Filens lösenord",
   "51cbb1c3dc221ce0": "Lås upp",
+  "8251def45cd3f5ad": "Öppna i panelen",
   "d3712f31ab236465": "Den här filen är inte tillgänglig.",
   "7cf00bd57f039338": "Fil",
   "d78cfeb7477ba03b": "Den här anslutningen kan inte läsa värdens filer.",
@@ -12070,7 +12112,6 @@
   "9d82ebf35bfb4043": "Inget har hänt här än.",
   "72676bb6ee0259c2": "Status",
   "b41dac24853bef0c": "Inblandning",
-  "5bcb1854d06fdb27": [["hidden"], " dolda"],
   "e339f34bb2e4ad66": "Alla",
   "2b234896c0ffea22": [
     [
@@ -12984,7 +13025,16 @@
       }
     ]
   ],
-  "ddadb39f4b251309": [["count"], "+ filer"],
+  "4b385e7de73cb88a": [
+    [
+      "count",
+      "plural",
+      {
+        "one": [["count"], "+ filer"],
+        "other": [["count"], "+ filer"]
+      }
+    ]
+  ],
   "f192df1431dc553d": ["visade i ", ["app"]],
   "b220feac2662ad6e": "visade",
   "5ed25b84783d8069": "De här bockarna sparas här, inte på värden",
@@ -16569,6 +16619,10 @@
   "8d64869059ad6f90": "Gästlänkar",
   "a3b2c6c321a32f4b": "Kör arbetsflöden i flera steg från filer i mappen workflows i serverns T3-hemkatalog. Öppna dem från kommandopaletten. När det är av körs inget i mappen; körningar väntar tills det slås på igen.",
   "1c1929d5704758d3": "Länkade miljöer",
+  "770555c758a61386": "Tar permanent bort verktygsanrop och resonemang när en subagent har varit inaktiv i 2 dagar eller en annan tråd i 30 dagar, och lång verktygsindata och utdata från före en komprimering efter 2 dagar. Meddelanden och svar finns kvar. Körs bara när databasen är större än 1 GiB.",
+  "5d4bc25be26e6736": "Ta bort gamla verktygsanrop",
+  "438623164fe8ee89": "Det här är EXPERIMENTELLA funktioner.",
+  "4ce090096269a1dc": "Saker här kan när som helst sluta fungera, ändras eller försvinna",
   "b43641ed4dc3539a": "Arbetsflöden",
   "1740c3938dd7faa9": "Hur många överhoppade körningar varje arbetsflöde behåller i sin historik. Äldre överhoppade körningar tas bort; körningar som gjorde något behålls alltid.",
   "a8db80235fa5f820": "Återställ antal sparade överhoppade körningar till standard",
@@ -16751,14 +16805,6 @@
   "7cdd2d273988c65d": "Tokenslutpunkt, om den inte finns på utfärdarens adress",
   "ef9d2fa913e924e7": "MCP-servern finns inte längre.",
   "27b44316eab62b46": "Lägg till server",
-  "d5ae1220fef464ca": "Använd gemener, siffror, - och _, och börja med en bokstav.",
-  "b8f689eb90bde889": "Ange kommandot som startar servern.",
-  "5997d8db800cf069": "Ange serverns URL.",
-  "eed34bc76fe74838": "Ange en http://- eller https://-URL.",
-  "7c9b0b2119661b39": "Ange klient-ID:t du registrerade.",
-  "c2ac0eee8da337ef": "Ge den ett namn utan mellanslag.",
-  "25a4a012dd886310": "Det här namnet används redan ovan.",
-  "00d8e3b4b0df9b81": "Ange ett värde eller ta bort det.",
   "5528dc2da8d80128": "Hemlig",
   "cf6dd5eb5d624b4b": "Mikrofoner, föredragen först",
   "77ed3a8ee4c895f3": ["Flytta upp ", ["name"]],
@@ -17758,6 +17804,14 @@
       "i": 1
     }
   ],
+  "95b576909ec269d0": [
+    "Schemalagd av",
+    " ",
+    {
+      "i": 1,
+      "v": "v"
+    }
+  ],
   "f2a687289f3b3c81": "Leveranser",
   "fdf273ca647a967f": "Ta bort",
   "bb8f728be563f991": [
@@ -18009,6 +18063,7 @@
   "707775b217e0ff0b": "Kortkommando för att skicka",
   "606a5e428d8689d7": "Beteende för uppföljningar",
   "a31a6194d7041928": "Öppna subagenter och sidochattar i",
+  "fef3b2a44c4bbc0f": "Öppna fillänkar i",
   "9ef3a733ac26bb62": "Verktygsanrop i chatten",
   "a9790e6e86fd66cb": "Uppläsningar för skärmläsare",
   "b885cead8901c361": "Fönstertitel för skärmläsare",
@@ -18096,6 +18151,10 @@
   "18b71ad624469523": "Återställ var subagenter och sidochattar öppnas till standard",
   "8467ff4782eb3d00": "Sidopanel",
   "2843b5e02c1d158e": "Huvudvy",
+  "43101688c1b8ad39": "Fillänkar",
+  "f1cf825eb937c677": "Var en fil öppnas när du klickar på den i chatten. Dialogrutan lämnar sidopanelen som den är.",
+  "39e88767c80a4321": "Återställ var fillänkar öppnas till standard",
+  "50abca311e4884c6": "Dialogruta",
   "67ade6d93560c517": "Skärmläsare",
   "f81a46ae2bdf1781": "Dölj kommandon, redigeringar och sökningar som agenter kör. Dölj lyckade behåller misslyckanden. Zen visar bara slutliga svar. Godkännanden, frågor och fel visas alltid.",
   "d9507e2ba61f5d8a": "Återställ verktygsanrop i chatten till standard",
@@ -18181,6 +18240,7 @@
   "c711b55bc1500f08": "Styr om",
   "e79128045796685d": "Sidopanel",
   "d81dc62319ba223e": "Huvudvy",
+  "fd95adc37a0f38d4": "Dialogruta",
   "54139af0114a2729": "Rött och grönt (standard)",
   "8d4a851d370639e4": "Blått och orange",
   "b1d7c1ea891b7db5": "Utfällda",
@@ -20075,6 +20135,7 @@
   "6c09c8eca7fa5da8": "Simlock-enhetsvärdar (alfa)",
   "f64cfb78d6194173": "beta alpha simlock callstack simulator emulator ios android pool lån gateway",
   "53893f6abff70b43": "beta snabb worktree utcheckning klon apfs copy-on-write cache macos hastighet",
+  "058e1fec997e39e2": "beta databas storlek disk lagring rensning lagringstid verktyg utdata resonemang",
   "7980d0b2268783f3": "skicka mikrofonljud diktering mål tal röst stt transkribering miljö dator samtycke integritet moln OpenAI Grok OpenRouter",
   "3645943f4c91d7ff": "mikrofon indata ljud enhet ordning prioritet föredragen",
   "a2fbf8687257120c": "tal röst tangentbord snabbtangent håll växla auto",
@@ -20111,6 +20172,7 @@
   "6aa85bf2d9d5f5e1": "enter retur command ctrl flera rader prompt ny rad inmatningsfält",
   "f4746c09bca05263": "kö styr om pågående omgång skicka standardbeteende inmatningsfält",
   "638e14382e89a758": "subagent sidochatt länkad tråd klick högerpanel sidopanel huvudvy kommando ctrl mittenklick",
+  "9c14669e3cb7e075": "klick fil sökväg chip förhandsvisning dialogruta popup modal högerpanel sidopanel",
   "dc537c6650e2c7b3": "installerade cli versioner nyare tillgänglig codex claude cursor grok fx kiro opencode",
   "e53f6cbec5550e10": "återuppta pågående aktiv avbrutet arbete omstart starta om dator krasch skrivbord uppdatering automatiskt",
   "613eaeb9848690c9": "caffeinate viloläge förhindra håll vaken ström laptop lock förhindra",
@@ -22195,12 +22257,6 @@
   "4dfea773d58f15a8": ["Indata: ", ["tokens"]],
   "a9de1f058a7e1f55": ["Utdata: ", ["tokens"]],
   "eaf3beb8101eccd9": "Inget valt",
-  "6a1d62b29c4562f0": "Labs-funktioner är inte stabila",
-  "d35a2f7b216acf35": "Allt i Labs är fortfarande under utveckling. Funktionerna här kan ändras, sluta fungera eller försvinna i vilken uppdatering som helst, och vissa påverkar dina trådar och datorer.",
-  "66825eec862c9c1c": "Slå bara på det du vill prova. Du kan stänga av dem här senare.",
-  "454bb336dd9f898e": "Tillbaka",
-  "0cba1f5dd57f69fe": "Jag förstår",
-  "7fb7ec3e37bcad13": "Det gick inte att spara. Försök igen.",
   "a1cf50ddc345b7f3": "Sök arkiverade trådar",
   "7396d44bd1e6a2d7": "Rensa sökning",
   "17465962a6b31078": "Inga matchande arkiverade trådar",
@@ -22953,7 +23009,6 @@
   "f3b713c3a029a364": "Alla agenter får den från Pina Code. Agentens egen konfiguration förblir som den är.",
   "02a181d1cc9b2a2a": "Använd en klient du registrerat hos servern, för servrar som Googles som inte låter Pina Code registrera en.",
   "0c4a6a825ffd6a74": "Pina Code registrerar själv en klient när servern loggar in med OAuth och tillåter det.",
-  "6ecca86a6c05f4b0": "Pina Code har redan en server med det här namnet.",
   "45039d4d4b299bbb": [
     "Vi rekommenderar inte att du hanterar flera ",
     {
@@ -23015,9 +23070,6 @@
   "5f3ccffcd697cc61": "Körs på den här datorn. Pina Code har kvar inloggningen.",
   "d08b90544bbec015": "Okrypterad HTTP till en annan dator; Pina Code skickar ingen inloggning dit. Pina Code har kvar inloggningen.",
   "838c1249439fe482": "Okrypterad HTTP till en annan dator; Pina Code skickar ingen inloggning dit.",
-  "1d9eedcb07997850": "Agenter i Pina Code slutar läsa in den här servern. Den ursprungliga konfigurationen finns kvar. Du kan aktivera servern igen under Hittade i dina agenter.",
-  "546510a60555ed93": "Pina Code loggar ut dig om ingen annan konfiguration använder inloggningen.",
-  "d6de91adc46847e4": "Agenterna slutar få den från Pina Code.",
   "acfc729168d7916c": "Servrar från dina agenters egna konfigurationer. När du lägger till en kopieras den till Pina Code utan att ändra deras filer.",
   "85965383c15980a2": "Added",
   "0f93e814fc8c2393": "Add",

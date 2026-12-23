@@ -139,6 +139,7 @@
   ],
   "a279312cbf1d834e": "En espera en el hilo original",
   "d9fb5f81e4193e31": "No enviado",
+  "70e007bc58648755": "Cancelado",
   "1ba73c78066f8f9d": "Otros",
   "d07e2b7e8fb4477a": "No se pudo cargar el archivo. Vuelve a conectarte e inténtalo de nuevo.",
   "efae3b7c2acd13c8": "Vista previa cancelada.",
@@ -244,6 +245,20 @@
   "961568ec31c542e9": [["first"], " y ", ["second"]],
   "ece098da718ddc46": [["first"], " y ", ["last"]],
   "4a6cef2560bb9a7d": [["first"], ", ", ["rest"]],
+  "74ab58b09f8d1f1d": "Pina Code ya tiene un servidor con este nombre.",
+  "4c8fdccc2aa47bd4": "Usa letras minúsculas, dígitos, - y _, empezando por una letra.",
+  "8adcfd90f83553fa": "Escribe el comando que inicia el servidor.",
+  "e7a5f92008d567ce": "Escribe la URL del servidor.",
+  "aa8cc502f57e502a": "Escribe una URL http:// o https://.",
+  "a94333217d0fcbd4": "Escribe el ID de cliente que registraste.",
+  "77ce0bd6f40f4c08": "Ponle un nombre sin espacios.",
+  "ea8581ebb8f9741b": "Este nombre ya se usa arriba.",
+  "053e2daa6d09b84c": "Escribe un valor o quítalo.",
+  "d0ac7748c5bef346": [
+    "Escribe ",
+    ["reference"],
+    " para leer un valor de las variables del entorno en lugar de guardarlo aquí."
+  ],
   "ecc6d3027eee509d": "Normal",
   "4d4fa2e9cff279f9": [["label"], " activado"],
   "c3ebf54d06929c29": [["label"], " desactivado"],
@@ -2602,6 +2617,9 @@
   "b069ded57ef01684": "Revisar los textos de bienvenida",
   "01f591cca48d38b4": "Actualizar el editor a la nueva API",
   "10205cfa484b5416": "Averiguar por qué la barra lateral salta al cambiar el tamaño de la ventana en vista dividida",
+  "ce22530aca719ca1": "Los agentes de Pina Code dejarán de cargar este servidor. Se conserva la configuración original. Puedes volver a activarlo en «Encontrados en tus agentes».",
+  "bdb67e1a30f2a2e3": "Pina Code cierra la sesión a menos que otra configuración la use.",
+  "b60c81e27220a61e": "Los agentes dejan de recibirlo de Pina Code.",
   "cbf47c59b0ae22c4": "Sesión iniciada",
   "a41f942a5d5544d7": "Requiere inicio de sesión",
   "c7b3ae5f93e6f973": "Otros servidores",
@@ -6246,6 +6264,8 @@
   "b10f802fa3f8a882": "Prueba a responder cuando se resuelva la conexión o la entrada pendiente.",
   "837993cecee361ca": "Conversación",
   "8199deb7ae65312b": "Hilo principal",
+  "da7eaac788ee189c": ["Bifurcado de ", ["title"]],
+  "9387a8ef7971f6fa": ["Iniciado por ", ["title"]],
   "0e6e50ef4a7327bf": "Paso de la ejecución del flujo de trabajo",
   "dbd3febb5f3e109a": "Abrir ejecución",
   "687716a9a272fdbc": ["No se pudo descargar ", ["name"]],
@@ -6255,6 +6275,8 @@
   "730483f0d07d3c11": "El cuadro de mensaje está ocupado; vuelve a intentarlo cuando esté listo.",
   "271a3606de81e9f3": "Los mensajes de apps necesitan un hilo iniciado.",
   "94dd8557c6472b2a": "No se pudo enviar el mensaje de la app.",
+  "b0cfab8608b4fb40": ["Abrir la ejecución del flujo de trabajo: ", ["title"]],
+  "06833c1a3d034eac": "Hilo de origen",
   "a3bf0c85c10be78d": "Los chats laterales no pueden iniciar chats laterales.",
   "809d0e3585ae77f9": "Los hilos de subagentes no pueden iniciar chats laterales.",
   "2bf8fbd744403f7e": "Los chats laterales aún no están listos. Vuelve a intentarlo en un momento.",
@@ -7464,6 +7486,15 @@
   "9fc9c45ad6a9bd17": "Acción de hilo no disponible",
   "c09ae2eda0c0bdb5": "Esta conexión no puede cambiar uno o más de los hilos seleccionados.",
   "b80b9f86f2172c46": "Todos los proyectos",
+  "eeb78eea8e8a26a5": [
+    [
+      "hidden",
+      "plural",
+      {
+        "other": [["hidden"], " ocultos"]
+      }
+    ]
+  ],
   "7f1ecb85ce32596b": "No se pudo copiar la rama",
   "373e4ba119612e4e": "No se pudo copiar el ID del hilo",
   "98fc8937fe327596": "El título del hilo no puede estar vacío",
@@ -8511,6 +8542,7 @@
   "d1b05dce314d9c1e": "¿Desfijar el hilo \"este hilo\"?",
   "d76787f796274a3c": ["¿Desfijar el hilo \"", ["title"], "\"?"],
   "6695b76e97426e7a": "Esto sacará el hilo de tu sección de fijados.",
+  "9238b273e323d140": "No se pudo deshacer el aplazamiento",
   "705d2c620bd5c963": "Hilo eliminado, pero falló la navegación",
   "e7948a6f2bea1555": "No se pudo deshacer el archivado",
   "99a1e8b0fadf39c2": "Este hilo es el único vinculado a este worktree:",
@@ -9917,7 +9949,6 @@
   "0a390286be34ef82": "Guardando",
   "aa48b4d278b7fae5": "Editando en el cuadro de mensaje",
   "49414ffb9aed57ab": "Quitar de la cola",
-  "ded43a280aed9f20": "Abrir hilo",
   "7635dd64bbbe10ec": "Abrir automatización",
   "6f0e108a57a89d78": "Pull requests no disponibles",
   "9d4dd7d1d3c2c1bf": "Issues no disponibles",
@@ -10336,6 +10367,7 @@
   "70821a606b7a7b4f": "Detener todo el flujo de trabajo",
   "14172f88d51d8511": "Falló",
   "2a61b633ec5035a5": "Aún no hay agentes",
+  "ef739f0494c3851b": ["Abrir el hilo ", ["title"]],
   "46a1f59b084a6fbe": "Iniciando",
   "9d5919ee08628e3e": "En ejecución",
   "e5a415ec6e6134ad": "En cola",
@@ -10360,9 +10392,8 @@
   "a0670e2dc3d3c7af": ["Abrir en ", ["label"]],
   "658f0fb266dfb29d": "No se pudo abrir el hilo principal",
   "7e2cba596d81ca14": "El hilo principal se eliminó",
-  "d31763024acacb68": ["Delegado desde ", ["label"], ". Conéctate para abrir el hilo principal."],
-  "31c8f30f37ec949b": "Delegado desde un entorno vinculado. Conéctate a él para abrir el hilo principal.",
   "a11ac76703e592b9": ["Abrir el agente principal en ", ["label"]],
+  "d888e308d64709c6": "Abrir el agente principal en un entorno vinculado",
   "2f1833ad03b2c8e2": "Agentes anteriores",
   "a5e8accd9ab1ecdd": "No se pudo fusionar de vuelta",
   "23d9cb78e50a71b5": "No se pudo desconectar la sesión del agente",
@@ -10478,11 +10509,13 @@
   "ff8499f923b0d7d6": "Hilo movido desde",
   "f58539dda26ef3a3": "Hilo movido",
   "bec2ae5558e973aa": "desde otra máquina",
+  "dd551f89d570c20b": "Abrir el hilo original",
   "071df873d735b899": "Agente",
   "a15d535be88d2ed9": "La instantánea es demasiado grande para copiarla.",
   "dfcaa7a8efd41b6e": "Tú",
   "62ded9fcbceb5b7b": [["name"], " (invitado)"],
   "2f61fd8d7d7dc60d": "Esperando a que el agente lea esto. Lee las redirecciones entre pasos, cuando termina un comando en ejecución.",
+  "c200964be0b383bb": "Se detuvo antes de que el agente confirmara la lectura. Es posible que el mensaje no se haya entregado.",
   "90005ecaf617a07c": "Se puso en cola y luego se promovió para redirigir el turno activo",
   "ad7ed8b0d622f0f2": "Redirigió el turno activo",
   "5661986afecc9e5e": "Redirección · esperando a que se lea",
@@ -10605,6 +10638,18 @@
     }
   ],
   "91aadfc843c600de": "Verificar cuenta de Google",
+  "0aee0f02b1b40ceb": [
+    {
+      "t": "span",
+      "i": 1,
+      "c": "respondido por"
+    },
+    " ",
+    {
+      "i": 2,
+      "v": "v"
+    }
+  ],
   "a2aaca7ff8310186": "Abrir chat",
   "3a02a2fef4bc8115": "Actividad",
   "2e3883e61e916493": "imagen",
@@ -11725,6 +11770,7 @@
   "6e121d73fc197357": "Cambiar el tamaño del explorador de archivos",
   "d4f11bddd5433567": "Contraseña del archivo",
   "51cbb1c3dc221ce0": "Desbloquear",
+  "8251def45cd3f5ad": "Abrir en el panel",
   "d3712f31ab236465": "Este archivo no está disponible.",
   "7cf00bd57f039338": "Archivo",
   "d78cfeb7477ba03b": "Esta conexión no puede leer archivos del host.",
@@ -12128,7 +12174,6 @@
   "9d82ebf35bfb4043": "Aquí no ha pasado nada todavía.",
   "72676bb6ee0259c2": "Estado",
   "b41dac24853bef0c": "Participación",
-  "5bcb1854d06fdb27": [["hidden"], " ocultos"],
   "e339f34bb2e4ad66": "Cualquiera",
   "2b234896c0ffea22": [
     [
@@ -13053,7 +13098,16 @@
       }
     ]
   ],
-  "ddadb39f4b251309": [["count"], "+ archivos"],
+  "4b385e7de73cb88a": [
+    [
+      "count",
+      "plural",
+      {
+        "one": [["count"], "+ archivos"],
+        "other": [["count"], "+ archivos"]
+      }
+    ]
+  ],
   "f192df1431dc553d": ["visto en ", ["app"]],
   "b220feac2662ad6e": "vistos",
   "5ed25b84783d8069": "Estas marcas se guardan aquí, no en el host",
@@ -16658,6 +16712,10 @@
   "8d64869059ad6f90": "Enlaces de invitado",
   "a3b2c6c321a32f4b": "Ejecuta flujos de trabajo de varios pasos a partir de archivos en la carpeta workflows del directorio T3 de este servidor. Ábrelos desde la paleta de comandos. Mientras está desactivado, no se ejecuta nada de esa carpeta; las ejecuciones esperan hasta que se vuelva a activar.",
   "1c1929d5704758d3": "Entornos vinculados",
+  "770555c758a61386": "Elimina de forma permanente las llamadas a herramientas y el razonamiento cuando un subagente lleva 2 días inactivo u otro hilo lleva 30 días, y las entradas y salidas largas de herramientas anteriores a una compactación después de 2 días. Los mensajes y las respuestas se conservan. Solo se ejecuta cuando la base de datos supera 1 GiB.",
+  "5d4bc25be26e6736": "Eliminar llamadas a herramientas antiguas",
+  "438623164fe8ee89": "Estas funciones son EXPERIMENTALES.",
+  "4ce090096269a1dc": "Lo que hay aquí puede fallar, cambiar o desaparecer en cualquier momento",
   "b43641ed4dc3539a": "Flujos de trabajo",
   "1740c3938dd7faa9": "Cuántas ejecuciones omitidas conserva cada flujo de trabajo en su historial. Las ejecuciones omitidas más antiguas se eliminan; las que hicieron algo se conservan siempre.",
   "a8db80235fa5f820": "Restablecer las ejecuciones omitidas conservadas al valor predeterminado",
@@ -16852,14 +16910,6 @@
   "7cdd2d273988c65d": "Endpoint de token, si no está en la dirección del emisor",
   "ef9d2fa913e924e7": "Este servidor MCP ya no existe.",
   "27b44316eab62b46": "Añadir servidor",
-  "d5ae1220fef464ca": "Usa letras minúsculas, dígitos, - y _, empezando por una letra.",
-  "b8f689eb90bde889": "Escribe el comando que inicia el servidor.",
-  "5997d8db800cf069": "Escribe la URL del servidor.",
-  "eed34bc76fe74838": "Escribe una URL http:// o https://.",
-  "7c9b0b2119661b39": "Escribe el ID de cliente que registraste.",
-  "c2ac0eee8da337ef": "Ponle un nombre sin espacios.",
-  "25a4a012dd886310": "Este nombre ya se usa arriba.",
-  "00d8e3b4b0df9b81": "Escribe un valor o quítalo.",
   "5528dc2da8d80128": "Secreto",
   "cf6dd5eb5d624b4b": "Micrófonos, el preferido primero",
   "77ed3a8ee4c895f3": ["Subir ", ["name"]],
@@ -17871,6 +17921,14 @@
       "i": 1
     }
   ],
+  "95b576909ec269d0": [
+    "Programada por",
+    " ",
+    {
+      "i": 1,
+      "v": "v"
+    }
+  ],
   "f2a687289f3b3c81": "Entregas",
   "fdf273ca647a967f": "Eliminar",
   "bb8f728be563f991": [
@@ -18123,6 +18181,7 @@
   "707775b217e0ff0b": "Atajo de envío",
   "606a5e428d8689d7": "Comportamiento de los seguimientos",
   "a31a6194d7041928": "Abrir subagentes y chats laterales en",
+  "fef3b2a44c4bbc0f": "Abrir enlaces de archivos en",
   "9ef3a733ac26bb62": "Llamadas a herramientas en el chat",
   "a9790e6e86fd66cb": "Anuncios del lector de pantalla",
   "b885cead8901c361": "Título de ventana para el lector de pantalla",
@@ -18210,6 +18269,10 @@
   "18b71ad624469523": "Restablecer dónde se abren los subagentes y chats laterales al valor predeterminado",
   "8467ff4782eb3d00": "Panel lateral",
   "2843b5e02c1d158e": "Vista principal",
+  "43101688c1b8ad39": "Enlaces de archivos",
+  "f1cf825eb937c677": "Dónde se abre un archivo al hacer clic en él en el chat. El cuadro de diálogo deja el panel lateral como está.",
+  "39e88767c80a4321": "Restablecer dónde se abren los enlaces de archivos al valor predeterminado",
+  "50abca311e4884c6": "Cuadro de diálogo",
   "67ade6d93560c517": "Lector de pantalla",
   "f81a46ae2bdf1781": "Oculta los comandos, ediciones y búsquedas que ejecutan los agentes. Ocultar las correctas mantiene los fallos. Zen solo muestra las respuestas finales. Las aprobaciones, preguntas y errores siempre se muestran.",
   "d9507e2ba61f5d8a": "Restablecer las llamadas a herramientas en el chat al valor predeterminado",
@@ -18296,6 +18359,7 @@
   "c711b55bc1500f08": "Redirigir",
   "e79128045796685d": "Panel lateral",
   "d81dc62319ba223e": "Vista principal",
+  "fd95adc37a0f38d4": "Cuadro de diálogo",
   "54139af0114a2729": "Rojo y verde (predeterminado)",
   "8d4a851d370639e4": "Azul y naranja",
   "b1d7c1ea891b7db5": "Expandidos",
@@ -20180,6 +20244,7 @@
   "6c09c8eca7fa5da8": "Hosts de dispositivos Simlock (alfa)",
   "f64cfb78d6194173": "beta alfa simlock callstack simulador emulador ios android grupo préstamo gateway",
   "53893f6abff70b43": "beta worktree rápido checkout clonar apfs copy-on-write caché macos velocidad",
+  "058e1fec997e39e2": "beta base de datos tamaño disco almacenamiento limpieza retención herramienta salida razonamiento",
   "7980d0b2268783f3": "enviar audio del micrófono dictado destino voz habla stt transcripción entorno máquina consentimiento privacidad nube OpenAI Grok OpenRouter",
   "3645943f4c91d7ff": "micrófono entrada audio dispositivo orden prioridad preferido",
   "a2fbf8687257120c": "voz habla teclado atajo mantener alternar automático",
@@ -20217,6 +20282,7 @@
   "6aa85bf2d9d5f5e1": "enter intro comando ctrl multilínea prompt nueva línea cuadro mensaje compositor",
   "f4746c09bca05263": "cola redirigir turno en ejecución enviar comportamiento predeterminado cuadro mensaje compositor",
   "638e14382e89a758": "subagente chat lateral hilo vinculado clic panel derecho panel lateral vista principal comando ctrl clic central",
+  "9c14669e3cb7e075": "clic archivo ruta chip vista previa diálogo ventana emergente modal panel derecho panel lateral",
   "dc537c6650e2c7b3": "instalado cli versiones más recientes disponibles codex claude cursor grok fx kiro opencode",
   "e53f6cbec5550e10": "reanudar en ejecución activo interrumpido trabajo reiniciar máquina fallo actualización de escritorio automáticamente",
   "613eaeb9848690c9": "caffeinate reposo evitar mantener activo energía portátil tapa inhibir",
@@ -22360,12 +22426,6 @@
   "4dfea773d58f15a8": ["Entrada: ", ["tokens"]],
   "a9de1f058a7e1f55": ["Salida: ", ["tokens"]],
   "eaf3beb8101eccd9": "Ninguna opción seleccionada",
-  "6a1d62b29c4562f0": "Las funciones de Labs no son estables",
-  "d35a2f7b216acf35": "Todo lo que hay en Labs sigue en desarrollo. Estas funciones pueden cambiar, fallar o desaparecer en cualquier actualización, y algunas actúan sobre tus hilos y máquinas.",
-  "66825eec862c9c1c": "Activa solo lo que quieras probar. Puedes desactivar cualquiera de ellas aquí más adelante.",
-  "454bb336dd9f898e": "Volver",
-  "0cba1f5dd57f69fe": "Entendido",
-  "7fb7ec3e37bcad13": "No se pudo guardar. Inténtalo de nuevo.",
   "a1cf50ddc345b7f3": "Buscar hilos archivados",
   "7396d44bd1e6a2d7": "Borrar búsqueda",
   "17465962a6b31078": "No hay hilos archivados que coincidan",
@@ -23130,7 +23190,6 @@
   "f3b713c3a029a364": "Todos los agentes lo reciben de Pina Code. La configuración propia del agente no cambia.",
   "02a181d1cc9b2a2a": "Usa un cliente que registraste con el servidor, para servidores como los de Google que no permiten que Pina Code registre uno.",
   "0c4a6a825ffd6a74": "Pina Code registra un cliente por sí mismo cuando el servidor inicia sesión con OAuth y lo permite.",
-  "6ecca86a6c05f4b0": "Pina Code ya tiene un servidor con este nombre.",
   "45039d4d4b299bbb": [
     "No recomendamos gestionar varias cuentas de ",
     {
@@ -23192,9 +23251,6 @@
   "5f3ccffcd697cc61": "Se ejecuta en esta máquina. Pina Code mantiene su inicio de sesión.",
   "d08b90544bbec015": "HTTP sin cifrar a otra máquina; Pina Code no le enviará un inicio de sesión. Pina Code mantiene su inicio de sesión.",
   "838c1249439fe482": "HTTP sin cifrar a otra máquina; Pina Code no le enviará un inicio de sesión.",
-  "1d9eedcb07997850": "Los agentes de Pina Code dejarán de cargar este servidor. Se conserva la configuración original. Puedes volver a activarlo en «Encontrados en tus agentes».",
-  "546510a60555ed93": "Pina Code cierra la sesión a menos que otra configuración la use.",
-  "d6de91adc46847e4": "Los agentes dejan de recibirlo de Pina Code.",
   "acfc729168d7916c": "Servidores de la configuración propia de tus agentes. Añadir uno lo copia a Pina Code sin cambiar sus archivos.",
   "85965383c15980a2": "Added",
   "0f93e814fc8c2393": "Add",

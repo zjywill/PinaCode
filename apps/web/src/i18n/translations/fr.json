@@ -148,6 +148,7 @@
   ],
   "a279312cbf1d834e": "En attente dans le fil d'origine",
   "d9fb5f81e4193e31": "Non envoyé",
+  "70e007bc58648755": "Annulé",
   "1ba73c78066f8f9d": "Autre",
   "d07e2b7e8fb4477a": "Le fichier n’a pas pu être chargé. Reconnectez-vous et réessayez.",
   "efae3b7c2acd13c8": "Aperçu annulé.",
@@ -252,6 +253,20 @@
   "961568ec31c542e9": [["first"], " et ", ["second"]],
   "ece098da718ddc46": [["first"], " et ", ["last"]],
   "4a6cef2560bb9a7d": [["first"], ", ", ["rest"]],
+  "74ab58b09f8d1f1d": "Pina Code a déjà un serveur portant ce nom.",
+  "4c8fdccc2aa47bd4": "Utilisez des lettres minuscules, des chiffres, - et _, en commençant par une lettre.",
+  "8adcfd90f83553fa": "Saisissez la commande qui démarre le serveur.",
+  "e7a5f92008d567ce": "Saisissez l’URL du serveur.",
+  "aa8cc502f57e502a": "Saisissez une URL http:// ou https://.",
+  "a94333217d0fcbd4": "Saisissez l’ID client que vous avez enregistré.",
+  "77ce0bd6f40f4c08": "Donnez-lui un nom sans espaces.",
+  "ea8581ebb8f9741b": "Ce nom est déjà utilisé plus haut.",
+  "053e2daa6d09b84c": "Saisissez une valeur ou retirez-la.",
+  "d0ac7748c5bef346": [
+    "Écrivez ",
+    ["reference"],
+    " pour lire une valeur dans les variables de l’environnement au lieu de l’enregistrer ici."
+  ],
   "ecc6d3027eee509d": "Normal",
   "4d4fa2e9cff279f9": [["label"], " activé"],
   "c3ebf54d06929c29": [["label"], " désactivé"],
@@ -2611,6 +2626,9 @@
   "b069ded57ef01684": "Relire les textes d'accueil",
   "01f591cca48d38b4": "Passer l'éditeur à la nouvelle API",
   "10205cfa484b5416": "Comprendre pourquoi la barre latérale saute quand on redimensionne la fenêtre en vue partagée",
+  "ce22530aca719ca1": "Les agents de Pina Code ne chargeront plus ce serveur. La configuration d’origine est conservée. Vous pouvez le réactiver dans « Trouvés dans vos agents ».",
+  "bdb67e1a30f2a2e3": "Pina Code vous déconnecte sauf si une autre configuration utilise cette connexion.",
+  "b60c81e27220a61e": "Les agents ne le reçoivent plus de Pina Code.",
   "cbf47c59b0ae22c4": "Connecté",
   "a41f942a5d5544d7": "Connexion requise",
   "c7b3ae5f93e6f973": "Autres serveurs",
@@ -6288,6 +6306,8 @@
   "b10f802fa3f8a882": "Réessayez de répondre une fois la connexion ou la saisie en attente résolue.",
   "837993cecee361ca": "Conversation",
   "8199deb7ae65312b": "Fil parent",
+  "da7eaac788ee189c": ["Fork de ", ["title"]],
+  "9387a8ef7971f6fa": ["Démarré par ", ["title"]],
   "0e6e50ef4a7327bf": "Étape de l’exécution du workflow",
   "dbd3febb5f3e109a": "Ouvrir l’exécution",
   "687716a9a272fdbc": ["Impossible de télécharger ", ["name"]],
@@ -6297,6 +6317,8 @@
   "730483f0d07d3c11": "La zone de saisie est occupée ; réessayez quand elle sera prête.",
   "271a3606de81e9f3": "Les messages des apps nécessitent un fil démarré.",
   "94dd8557c6472b2a": "Impossible d’envoyer le message de l’app.",
+  "b0cfab8608b4fb40": ["Ouvrir l’exécution du workflow : ", ["title"]],
+  "06833c1a3d034eac": "Fil source",
   "a3bf0c85c10be78d": "Les discussions annexes ne peuvent pas lancer de discussions annexes.",
   "809d0e3585ae77f9": "Les fils de sous-agents ne peuvent pas lancer de discussions annexes.",
   "2bf8fbd744403f7e": "Les discussions annexes ne sont pas encore prêtes. Réessayez dans un instant.",
@@ -7505,6 +7527,15 @@
   "9fc9c45ad6a9bd17": "Action sur le fil indisponible",
   "c09ae2eda0c0bdb5": "Cette connexion ne peut pas modifier un ou plusieurs des fils sélectionnés.",
   "b80b9f86f2172c46": "Tous les projets",
+  "eeb78eea8e8a26a5": [
+    [
+      "hidden",
+      "plural",
+      {
+        "other": [["hidden"], " masqués"]
+      }
+    ]
+  ],
   "7f1ecb85ce32596b": "Échec de la copie de la branche",
   "373e4ba119612e4e": "Échec de la copie de l’ID du fil",
   "98fc8937fe327596": "Le titre du fil ne peut pas être vide",
@@ -8561,6 +8592,7 @@
   "d1b05dce314d9c1e": "Désépingler le fil « ce fil » ?",
   "d76787f796274a3c": ["Désépingler le fil « ", ["title"], " » ?"],
   "6695b76e97426e7a": "Le fil sera retiré de votre section des épinglés.",
+  "9238b273e323d140": "Échec de l’annulation du report",
   "705d2c620bd5c963": "Fil supprimé, mais la navigation a échoué",
   "e7948a6f2bea1555": "Échec de l’annulation de l’archivage",
   "99a1e8b0fadf39c2": "Ce fil est le seul associé à ce worktree :",
@@ -9988,7 +10020,6 @@
   "0a390286be34ef82": "Enregistrement",
   "aa48b4d278b7fae5": "Modification dans la zone de saisie",
   "49414ffb9aed57ab": "Retirer de la file d’attente",
-  "ded43a280aed9f20": "Ouvrir le fil",
   "7635dd64bbbe10ec": "Ouvrir l’automatisation",
   "6f0e108a57a89d78": "Pull requests indisponibles",
   "9d4dd7d1d3c2c1bf": "Tickets indisponibles",
@@ -10407,6 +10438,7 @@
   "70821a606b7a7b4f": "Arrêter tout le workflow",
   "14172f88d51d8511": "Échec",
   "2a61b633ec5035a5": "Pas encore d’agent",
+  "ef739f0494c3851b": ["Ouvrir le fil ", ["title"]],
   "46a1f59b084a6fbe": "Démarrage",
   "9d5919ee08628e3e": "En cours",
   "e5a415ec6e6134ad": "En file d’attente",
@@ -10431,13 +10463,8 @@
   "a0670e2dc3d3c7af": ["Ouvrir sur ", ["label"]],
   "658f0fb266dfb29d": "Impossible d’ouvrir le fil parent",
   "7e2cba596d81ca14": "Le fil parent a été supprimé",
-  "d31763024acacb68": [
-    "Délégué depuis ",
-    ["label"],
-    ". Connectez-vous-y pour ouvrir le fil parent."
-  ],
-  "31c8f30f37ec949b": "Délégué depuis un environnement associé. Connectez-vous-y pour ouvrir le fil parent.",
   "a11ac76703e592b9": ["Ouvrir l’agent parent sur ", ["label"]],
+  "d888e308d64709c6": "Ouvrir l’agent parent dans un environnement associé",
   "2f1833ad03b2c8e2": "Agents précédents",
   "a5e8accd9ab1ecdd": "Impossible de fusionner en retour",
   "23d9cb78e50a71b5": "Impossible de déconnecter la session de l’agent",
@@ -10553,11 +10580,13 @@
   "ff8499f923b0d7d6": "Fil déplacé depuis",
   "f58539dda26ef3a3": "Fil déplacé",
   "bec2ae5558e973aa": "depuis une autre machine",
+  "dd551f89d570c20b": "Ouvrir le fil d’origine",
   "071df873d735b899": "Agent",
   "a15d535be88d2ed9": "L’instantané est trop volumineux pour être copié.",
   "dfcaa7a8efd41b6e": "Vous",
   "62ded9fcbceb5b7b": [["name"], " (invité)"],
   "2f61fd8d7d7dc60d": "En attente de lecture par l’agent. Il lit les réorientations entre deux étapes, une fois la commande en cours terminée.",
+  "c200964be0b383bb": "Arrêté avant que l’agent ne confirme la lecture. Le message n’a peut-être pas été remis.",
   "90005ecaf617a07c": "Initialement en file d’attente, puis promu pour réorienter le tour actif",
   "ad7ed8b0d622f0f2": "A réorienté le tour actif",
   "5661986afecc9e5e": "Réorientation · en attente de lecture",
@@ -10676,6 +10705,18 @@
     }
   ],
   "91aadfc843c600de": "Vérifier le compte Google",
+  "0aee0f02b1b40ceb": [
+    {
+      "t": "span",
+      "i": 1,
+      "c": "réponse de"
+    },
+    " ",
+    {
+      "i": 2,
+      "v": "v"
+    }
+  ],
   "a2aaca7ff8310186": "Ouvrir la discussion",
   "3a02a2fef4bc8115": "Activité",
   "2e3883e61e916493": "image",
@@ -11799,6 +11840,7 @@
   "6e121d73fc197357": "Redimensionner l’explorateur de fichiers",
   "d4f11bddd5433567": "Mot de passe du fichier",
   "51cbb1c3dc221ce0": "Déverrouiller",
+  "8251def45cd3f5ad": "Ouvrir dans le panneau",
   "d3712f31ab236465": "Ce fichier n’est pas disponible.",
   "7cf00bd57f039338": "Fichier",
   "d78cfeb7477ba03b": "Cette connexion ne peut pas lire les fichiers de l’hôte.",
@@ -12202,7 +12244,6 @@
   "9d82ebf35bfb4043": "Rien ne s’est encore passé ici.",
   "72676bb6ee0259c2": "État",
   "b41dac24853bef0c": "Participation",
-  "5bcb1854d06fdb27": [["hidden"], " masqués"],
   "e339f34bb2e4ad66": "Tous",
   "2b234896c0ffea22": [
     [
@@ -13115,7 +13156,16 @@
       }
     ]
   ],
-  "ddadb39f4b251309": [["count"], "+ fichiers"],
+  "4b385e7de73cb88a": [
+    [
+      "count",
+      "plural",
+      {
+        "one": [["count"], "+ fichiers"],
+        "other": [["count"], "+ fichiers"]
+      }
+    ]
+  ],
   "f192df1431dc553d": ["vus dans ", ["app"]],
   "b220feac2662ad6e": "vus",
   "5ed25b84783d8069": "Ces coches sont conservées ici, pas sur l’hôte",
@@ -16733,6 +16783,10 @@
   "8d64869059ad6f90": "Liens invités",
   "a3b2c6c321a32f4b": "Exécutez des workflows en plusieurs étapes à partir des fichiers du dossier workflows du répertoire T3 de ce serveur. Ouvrez-les depuis la palette de commandes. Tant que c'est désactivé, rien dans ce dossier ne s'exécute ; les exécutions attendent sa réactivation.",
   "1c1929d5704758d3": "Environnements associés",
+  "770555c758a61386": "Supprime définitivement les appels d’outils et le raisonnement après 2 jours d’inactivité d’un sous-agent ou 30 jours pour un autre fil, et les longues entrées et sorties d’outils antérieures à un compactage après 2 jours. Les messages et les réponses restent. S’exécute seulement quand la base de données dépasse 1 Gio.",
+  "5d4bc25be26e6736": "Supprimer les anciens appels d’outils",
+  "438623164fe8ee89": "Ces fonctionnalités sont EXPÉRIMENTALES.",
+  "4ce090096269a1dc": "Ce qui se trouve ici peut cesser de fonctionner, changer ou disparaître à tout moment",
   "b43641ed4dc3539a": "Workflows",
   "1740c3938dd7faa9": "Nombre d’exécutions ignorées que chaque workflow conserve dans son historique. Les exécutions ignorées plus anciennes sont supprimées ; celles qui ont fait quelque chose sont toujours conservées.",
   "a8db80235fa5f820": "Rétablir la valeur par défaut des exécutions ignorées conservées",
@@ -16924,14 +16978,6 @@
   "7cdd2d273988c65d": "Point de terminaison des jetons, s’il n’est pas à l’adresse de l’émetteur",
   "ef9d2fa913e924e7": "Ce serveur MCP n’existe plus.",
   "27b44316eab62b46": "Ajouter un serveur",
-  "d5ae1220fef464ca": "Utilisez des lettres minuscules, des chiffres, - et _, en commençant par une lettre.",
-  "b8f689eb90bde889": "Saisissez la commande qui démarre le serveur.",
-  "5997d8db800cf069": "Saisissez l’URL du serveur.",
-  "eed34bc76fe74838": "Saisissez une URL http:// ou https://.",
-  "7c9b0b2119661b39": "Saisissez l’ID client que vous avez enregistré.",
-  "c2ac0eee8da337ef": "Donnez-lui un nom sans espaces.",
-  "25a4a012dd886310": "Ce nom est déjà utilisé plus haut.",
-  "00d8e3b4b0df9b81": "Saisissez une valeur ou retirez-la.",
   "5528dc2da8d80128": "Secret",
   "cf6dd5eb5d624b4b": "Microphones, par ordre de préférence",
   "77ed3a8ee4c895f3": ["Monter ", ["name"]],
@@ -17950,6 +17996,14 @@
       "i": 1
     }
   ],
+  "95b576909ec269d0": [
+    "Planifiée par",
+    " ",
+    {
+      "i": 1,
+      "v": "v"
+    }
+  ],
   "f2a687289f3b3c81": "Livraisons",
   "fdf273ca647a967f": "Supprimer",
   "bb8f728be563f991": [
@@ -18202,6 +18256,7 @@
   "707775b217e0ff0b": "Raccourci d’envoi",
   "606a5e428d8689d7": "Comportement des relances",
   "a31a6194d7041928": "Ouvrir les sous-agents et discussions annexes dans",
+  "fef3b2a44c4bbc0f": "Ouvrir les liens de fichiers dans",
   "9ef3a733ac26bb62": "Appels d’outils dans la discussion",
   "a9790e6e86fd66cb": "Annonces du lecteur d’écran",
   "b885cead8901c361": "Titre de fenêtre pour le lecteur d’écran",
@@ -18289,6 +18344,10 @@
   "18b71ad624469523": "Réinitialiser l’emplacement d’ouverture des sous-agents et discussions annexes à la valeur par défaut",
   "8467ff4782eb3d00": "Panneau latéral",
   "2843b5e02c1d158e": "Vue principale",
+  "43101688c1b8ad39": "Liens de fichiers",
+  "f1cf825eb937c677": "Où s’ouvre un fichier quand vous cliquez dessus dans la discussion. La boîte de dialogue laisse le panneau latéral tel quel.",
+  "39e88767c80a4321": "Réinitialiser l’emplacement d’ouverture des liens de fichiers à la valeur par défaut",
+  "50abca311e4884c6": "Boîte de dialogue",
   "67ade6d93560c517": "Lecteur d’écran",
   "f81a46ae2bdf1781": "Masque les commandes, modifications et recherches lancées par les agents. Masquer les réussis garde les échecs. Zen n’affiche que les réponses finales. Les approbations, questions et erreurs s’affichent toujours.",
   "d9507e2ba61f5d8a": "Réinitialiser les appels d’outils dans la discussion à la valeur par défaut",
@@ -18375,6 +18434,7 @@
   "c711b55bc1500f08": "Réorienter",
   "e79128045796685d": "Panneau latéral",
   "d81dc62319ba223e": "Vue principale",
+  "fd95adc37a0f38d4": "Boîte de dialogue",
   "54139af0114a2729": "Rouge et vert (par défaut)",
   "8d4a851d370639e4": "Bleu et orange",
   "b1d7c1ea891b7db5": "Développés",
@@ -20289,6 +20349,7 @@
   "6c09c8eca7fa5da8": "Hôtes d’appareils Simlock (alpha)",
   "f64cfb78d6194173": "bêta alpha simlock callstack simulateur émulateur ios android pool bail passerelle",
   "53893f6abff70b43": "bêta rapide worktree extraction clone apfs copie sur écriture cache macos vitesse",
+  "058e1fec997e39e2": "bêta base de données taille disque stockage nettoyage conservation outil sortie raisonnement",
   "7980d0b2268783f3": "envoyer microphone audio dictée destination parole voix stt transcription environnement machine consentement confidentialité cloud OpenAI Grok OpenRouter",
   "3645943f4c91d7ff": "micro entrée audio appareil ordre priorité préféré",
   "a2fbf8687257120c": "parole voix clavier raccourci maintenir basculer auto",
@@ -20326,6 +20387,7 @@
   "6aa85bf2d9d5f5e1": "entrée retour commande ctrl multiligne prompt nouvelle ligne zone de saisie",
   "f4746c09bca05263": "file d’attente réorienter tour en cours envoyer comportement par défaut zone de saisie",
   "638e14382e89a758": "sous-agent discussion annexe fil associé clic panneau droit panneau latéral vue principale commande ctrl clic du milieu",
+  "9c14669e3cb7e075": "clic fichier chemin puce aperçu boîte de dialogue popup modale panneau droit panneau latéral",
   "dc537c6650e2c7b3": "installé cli versions plus récentes disponibles codex claude cursor grok fx kiro opencode",
   "e53f6cbec5550e10": "reprendre en cours actif interrompu travail redémarrer redémarrage machine plantage mise à jour bureau automatiquement",
   "613eaeb9848690c9": "caffeinate veille empêcher rester éveillé alimentation portable capot inhiber",
@@ -22450,12 +22512,6 @@
   "4dfea773d58f15a8": ["Entrée : ", ["tokens"]],
   "a9de1f058a7e1f55": ["Sortie : ", ["tokens"]],
   "eaf3beb8101eccd9": "Aucune sélection",
-  "6a1d62b29c4562f0": "Les fonctionnalités Labs ne sont pas stables",
-  "d35a2f7b216acf35": "Tout ce qui se trouve dans Labs est encore en cours de développement. Ces fonctionnalités peuvent changer, cesser de fonctionner ou disparaître à chaque mise à jour, et certaines agissent sur vos fils et vos machines.",
-  "66825eec862c9c1c": "N’activez que ce que vous voulez essayer. Vous pourrez les désactiver ici plus tard.",
-  "454bb336dd9f898e": "Retour",
-  "0cba1f5dd57f69fe": "J’ai compris",
-  "7fb7ec3e37bcad13": "Impossible d’enregistrer. Réessayez.",
   "a1cf50ddc345b7f3": "Rechercher dans les fils archivés",
   "7396d44bd1e6a2d7": "Effacer la recherche",
   "17465962a6b31078": "Aucun fil archivé correspondant",
@@ -23221,7 +23277,6 @@
   "f3b713c3a029a364": "Chaque agent le reçoit de Pina Code. La configuration propre de l’agent reste inchangée.",
   "02a181d1cc9b2a2a": "Utilisez un client enregistré auprès du serveur, pour les serveurs comme ceux de Google qui ne laissent pas Pina Code en enregistrer un.",
   "0c4a6a825ffd6a74": "Pina Code enregistre lui-même un client quand le serveur se connecte avec OAuth et le permet.",
-  "6ecca86a6c05f4b0": "Pina Code a déjà un serveur portant ce nom.",
   "45039d4d4b299bbb": [
     "Nous déconseillons de gérer plusieurs comptes ",
     {
@@ -23283,9 +23338,6 @@
   "5f3ccffcd697cc61": "S'exécute sur cette machine. Pina Code conserve sa connexion.",
   "d08b90544bbec015": "HTTP non chiffré vers une autre machine ; Pina Code n'y enverra pas de connexion. Pina Code conserve sa connexion.",
   "838c1249439fe482": "HTTP non chiffré vers une autre machine ; Pina Code n'y enverra pas de connexion.",
-  "1d9eedcb07997850": "Les agents de Pina Code ne chargeront plus ce serveur. La configuration d’origine est conservée. Vous pouvez le réactiver dans « Trouvés dans vos agents ».",
-  "546510a60555ed93": "Pina Code vous déconnecte sauf si une autre configuration utilise cette connexion.",
-  "d6de91adc46847e4": "Les agents ne le reçoivent plus de Pina Code.",
   "acfc729168d7916c": "Serveurs issus des propres configurations de vos agents. En ajouter un le copie dans Pina Code sans modifier leurs fichiers.",
   "85965383c15980a2": "Added",
   "0f93e814fc8c2393": "Add",

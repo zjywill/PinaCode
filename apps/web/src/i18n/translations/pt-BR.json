@@ -139,6 +139,7 @@
   ],
   "a279312cbf1d834e": "Aguardando na thread original",
   "d9fb5f81e4193e31": "Não enviada",
+  "70e007bc58648755": "Cancelado",
   "1ba73c78066f8f9d": "Outros",
   "d07e2b7e8fb4477a": "Não foi possível carregar o arquivo. Reconecte e tente novamente.",
   "efae3b7c2acd13c8": "Pré-visualização cancelada.",
@@ -244,6 +245,20 @@
   "961568ec31c542e9": [["first"], " e ", ["second"]],
   "ece098da718ddc46": [["first"], " e ", ["last"]],
   "4a6cef2560bb9a7d": [["first"], ", ", ["rest"]],
+  "74ab58b09f8d1f1d": "O Pina Code já tem um servidor com este nome.",
+  "4c8fdccc2aa47bd4": "Use letras minúsculas, dígitos, - e _, começando com uma letra.",
+  "8adcfd90f83553fa": "Digite o comando que inicia o servidor.",
+  "e7a5f92008d567ce": "Digite a URL do servidor.",
+  "aa8cc502f57e502a": "Digite uma URL http:// ou https://.",
+  "a94333217d0fcbd4": "Digite o ID do cliente que você registrou.",
+  "77ce0bd6f40f4c08": "Dê um nome sem espaços.",
+  "ea8581ebb8f9741b": "Este nome já está em uso acima.",
+  "053e2daa6d09b84c": "Digite um valor ou remova-o.",
+  "d0ac7748c5bef346": [
+    "Escreva ",
+    ["reference"],
+    " para ler um valor das variáveis do ambiente em vez de salvá-lo aqui."
+  ],
   "ecc6d3027eee509d": "Normal",
   "4d4fa2e9cff279f9": [["label"], " ativado"],
   "c3ebf54d06929c29": [["label"], " desativado"],
@@ -2596,6 +2611,9 @@
   "b069ded57ef01684": "Revisar os textos de boas-vindas",
   "01f591cca48d38b4": "Atualizar o editor para a nova API",
   "10205cfa484b5416": "Descobrir por que a barra lateral pula ao redimensionar a janela na tela dividida",
+  "ce22530aca719ca1": "Os agentes no Pina Code deixarão de carregar este servidor. A configuração original será mantida. Você pode reativá-lo em “Encontrados nos seus agentes”.",
+  "bdb67e1a30f2a2e3": "O Pina Code encerra a sessão, a menos que outra configuração a utilize.",
+  "b60c81e27220a61e": "Os agentes deixam de recebê-lo do Pina Code.",
   "cbf47c59b0ae22c4": "Conectado",
   "a41f942a5d5544d7": "Precisa de login",
   "c7b3ae5f93e6f973": "Outros servidores",
@@ -6253,6 +6271,8 @@
   "b10f802fa3f8a882": "Tente responder depois que a conexão ou a resposta pendente for resolvida.",
   "837993cecee361ca": "Conversa",
   "8199deb7ae65312b": "Thread principal",
+  "da7eaac788ee189c": ["Fork de ", ["title"]],
+  "9387a8ef7971f6fa": ["Iniciada por ", ["title"]],
   "0e6e50ef4a7327bf": "Etapa da execução do workflow",
   "dbd3febb5f3e109a": "Abrir execução",
   "687716a9a272fdbc": ["Não foi possível baixar ", ["name"]],
@@ -6262,6 +6282,8 @@
   "730483f0d07d3c11": "O editor de mensagens está ocupado; tente novamente quando estiver pronto.",
   "271a3606de81e9f3": "Mensagens de apps precisam de uma thread iniciada.",
   "94dd8557c6472b2a": "Não foi possível enviar a mensagem do app.",
+  "b0cfab8608b4fb40": ["Abrir a execução do workflow: ", ["title"]],
+  "06833c1a3d034eac": "Thread de origem",
   "a3bf0c85c10be78d": "Chats paralelos não podem iniciar chats paralelos.",
   "809d0e3585ae77f9": "Threads de subagentes não podem iniciar chats paralelos.",
   "2bf8fbd744403f7e": "Os chats paralelos ainda não estão prontos. Tente novamente em instantes.",
@@ -7464,6 +7486,15 @@
   "9fc9c45ad6a9bd17": "Ação de thread indisponível",
   "c09ae2eda0c0bdb5": "Esta conexão não pode alterar uma ou mais das threads selecionadas.",
   "b80b9f86f2172c46": "Todos os projetos",
+  "eeb78eea8e8a26a5": [
+    [
+      "hidden",
+      "plural",
+      {
+        "other": [["hidden"], " ocultos"]
+      }
+    ]
+  ],
   "7f1ecb85ce32596b": "Falha ao copiar o branch",
   "373e4ba119612e4e": "Falha ao copiar o ID da thread",
   "98fc8937fe327596": "O título da thread não pode ficar vazio",
@@ -8548,6 +8579,7 @@
   "d1b05dce314d9c1e": "Desafixar a thread \"esta thread\"?",
   "d76787f796274a3c": ["Desafixar a thread \"", ["title"], "\"?"],
   "6695b76e97426e7a": "A thread sairá da seção de fixadas.",
+  "9238b273e323d140": "Falha ao desfazer o adiamento",
   "705d2c620bd5c963": "Thread excluída, mas a navegação falhou",
   "e7948a6f2bea1555": "Falha ao desfazer o arquivamento",
   "99a1e8b0fadf39c2": "Esta é a única thread vinculada a este worktree:",
@@ -9958,7 +9990,6 @@
   "0a390286be34ef82": "Salvando",
   "aa48b4d278b7fae5": "Editando no editor de mensagens",
   "49414ffb9aed57ab": "Remover da fila",
-  "ded43a280aed9f20": "Abrir thread",
   "7635dd64bbbe10ec": "Abrir automação",
   "6f0e108a57a89d78": "Pull requests indisponíveis",
   "9d4dd7d1d3c2c1bf": "Issues indisponíveis",
@@ -10376,6 +10407,7 @@
   "70821a606b7a7b4f": "Parar todo o workflow",
   "14172f88d51d8511": "Com falha",
   "2a61b633ec5035a5": "Nenhum agente ainda",
+  "ef739f0494c3851b": ["Abrir a thread ", ["title"]],
   "46a1f59b084a6fbe": "Iniciando",
   "9d5919ee08628e3e": "Executando",
   "e5a415ec6e6134ad": "Na fila",
@@ -10400,13 +10432,8 @@
   "a0670e2dc3d3c7af": ["Abrir em ", ["label"]],
   "658f0fb266dfb29d": "Não foi possível abrir a thread principal",
   "7e2cba596d81ca14": "A thread principal foi excluída",
-  "d31763024acacb68": [
-    "Delegada de ",
-    ["label"],
-    ". Conecte-se a ele para abrir a thread principal."
-  ],
-  "31c8f30f37ec949b": "Delegada de um ambiente vinculado. Conecte-se a ele para abrir a thread principal.",
   "a11ac76703e592b9": ["Abrir o agente principal em ", ["label"]],
+  "d888e308d64709c6": "Abrir o agente principal em um ambiente vinculado",
   "2f1833ad03b2c8e2": "Agentes anteriores",
   "a5e8accd9ab1ecdd": "Não foi possível mesclar de volta",
   "23d9cb78e50a71b5": "Não foi possível desconectar a sessão do agente",
@@ -10522,11 +10549,13 @@
   "ff8499f923b0d7d6": "Thread movida de",
   "f58539dda26ef3a3": "Thread movida",
   "bec2ae5558e973aa": "de outra máquina",
+  "dd551f89d570c20b": "Abrir a thread original",
   "071df873d735b899": "Agente",
   "a15d535be88d2ed9": "O snapshot é grande demais para copiar.",
   "dfcaa7a8efd41b6e": "Você",
   "62ded9fcbceb5b7b": [["name"], " (convidado)"],
   "2f61fd8d7d7dc60d": "Aguardando o agente ler isto. Ele lê os direcionamentos entre as etapas, depois que um comando em execução termina.",
+  "c200964be0b383bb": "Interrompido antes de o agente confirmar a leitura. A mensagem pode não ter sido entregue.",
   "90005ecaf617a07c": "Estava na fila e depois foi promovido para direcionar o turno ativo",
   "ad7ed8b0d622f0f2": "Direcionou o turno ativo",
   "5661986afecc9e5e": "Direcionamento · aguardando leitura",
@@ -10645,6 +10674,18 @@
     }
   ],
   "91aadfc843c600de": "Verificar conta Google",
+  "0aee0f02b1b40ceb": [
+    {
+      "t": "span",
+      "i": 1,
+      "c": "respondida por"
+    },
+    " ",
+    {
+      "i": 2,
+      "v": "v"
+    }
+  ],
   "a2aaca7ff8310186": "Abrir chat",
   "3a02a2fef4bc8115": "Atividade",
   "2e3883e61e916493": "imagem",
@@ -11755,6 +11796,7 @@
   "6e121d73fc197357": "Redimensionar o explorador de arquivos",
   "d4f11bddd5433567": "Senha do arquivo",
   "51cbb1c3dc221ce0": "Desbloquear",
+  "8251def45cd3f5ad": "Abrir no painel",
   "d3712f31ab236465": "Este arquivo não está disponível.",
   "7cf00bd57f039338": "Arquivo",
   "d78cfeb7477ba03b": "Esta conexão não pode ler arquivos do host.",
@@ -12166,7 +12208,6 @@
   "9d82ebf35bfb4043": "Nada aconteceu aqui ainda.",
   "72676bb6ee0259c2": "Estado",
   "b41dac24853bef0c": "Envolvimento",
-  "5bcb1854d06fdb27": [["hidden"], " ocultos"],
   "e339f34bb2e4ad66": "Qualquer",
   "2b234896c0ffea22": [
     [
@@ -13083,7 +13124,16 @@
       }
     ]
   ],
-  "ddadb39f4b251309": [["count"], "+ arquivos"],
+  "4b385e7de73cb88a": [
+    [
+      "count",
+      "plural",
+      {
+        "one": [["count"], "+ arquivos"],
+        "other": [["count"], "+ arquivos"]
+      }
+    ]
+  ],
   "f192df1431dc553d": ["vistos no ", ["app"]],
   "b220feac2662ad6e": "vistos",
   "5ed25b84783d8069": "Estas marcações ficam aqui, não no host",
@@ -16686,6 +16736,10 @@
   "8d64869059ad6f90": "Links de convidado",
   "a3b2c6c321a32f4b": "Execute workflows de várias etapas a partir de arquivos na pasta workflows da pasta T3 deste servidor. Abra-os pela paleta de comandos. Enquanto estiver desativado, nada dessa pasta é executado; as execuções aguardam até que seja ativado novamente.",
   "1c1929d5704758d3": "Ambientes vinculados",
+  "770555c758a61386": "Exclui permanentemente chamadas de ferramenta e raciocínio quando um subagente fica 2 dias inativo ou outra thread fica 30 dias, e as entradas e saídas longas de ferramentas anteriores a uma compactação após 2 dias. Mensagens e respostas permanecem. Só é executado quando o banco de dados passa de 1 GiB.",
+  "5d4bc25be26e6736": "Excluir chamadas de ferramenta antigas",
+  "438623164fe8ee89": "Estes recursos são EXPERIMENTAIS.",
+  "4ce090096269a1dc": "O que está aqui pode parar de funcionar, mudar ou desaparecer a qualquer momento",
   "b43641ed4dc3539a": "Workflows",
   "1740c3938dd7faa9": "Quantas execuções ignoradas cada workflow mantém no histórico. Execuções ignoradas mais antigas são excluídas; execuções que fizeram algo são sempre mantidas.",
   "a8db80235fa5f820": "Redefinir execuções ignoradas mantidas para o padrão",
@@ -16873,14 +16927,6 @@
   "7cdd2d273988c65d": "Endpoint de token, se não estiver no endereço do emissor",
   "ef9d2fa913e924e7": "Este servidor MCP não existe mais.",
   "27b44316eab62b46": "Adicionar servidor",
-  "d5ae1220fef464ca": "Use letras minúsculas, dígitos, - e _, começando com uma letra.",
-  "b8f689eb90bde889": "Digite o comando que inicia o servidor.",
-  "5997d8db800cf069": "Digite a URL do servidor.",
-  "eed34bc76fe74838": "Digite uma URL http:// ou https://.",
-  "7c9b0b2119661b39": "Digite o ID do cliente que você registrou.",
-  "c2ac0eee8da337ef": "Dê um nome sem espaços.",
-  "25a4a012dd886310": "Este nome já está em uso acima.",
-  "00d8e3b4b0df9b81": "Digite um valor ou remova-o.",
   "5528dc2da8d80128": "Secreto",
   "cf6dd5eb5d624b4b": "Microfones, preferido primeiro",
   "77ed3a8ee4c895f3": ["Mover ", ["name"], " para cima"],
@@ -17885,6 +17931,14 @@
       "i": 1
     }
   ],
+  "95b576909ec269d0": [
+    "Agendada por",
+    " ",
+    {
+      "i": 1,
+      "v": "v"
+    }
+  ],
   "f2a687289f3b3c81": "Entregas",
   "fdf273ca647a967f": "Excluir",
   "bb8f728be563f991": [
@@ -18137,6 +18191,7 @@
   "707775b217e0ff0b": "Atalho de envio",
   "606a5e428d8689d7": "Comportamento de mensagens de acompanhamento",
   "a31a6194d7041928": "Abrir subagentes e chats paralelos em",
+  "fef3b2a44c4bbc0f": "Abrir links de arquivos em",
   "9ef3a733ac26bb62": "Chamadas de ferramentas no chat",
   "a9790e6e86fd66cb": "Anúncios do leitor de tela",
   "b885cead8901c361": "Título da janela para leitor de tela",
@@ -18224,6 +18279,10 @@
   "18b71ad624469523": "Redefinir onde subagentes e chats paralelos abrem para o padrão",
   "8467ff4782eb3d00": "Painel lateral",
   "2843b5e02c1d158e": "Visualização principal",
+  "43101688c1b8ad39": "Links de arquivos",
+  "f1cf825eb937c677": "Onde um arquivo abre quando você clica nele no chat. A caixa de diálogo deixa o painel lateral como está.",
+  "39e88767c80a4321": "Redefinir onde links de arquivos abrem para o padrão",
+  "50abca311e4884c6": "Caixa de diálogo",
   "67ade6d93560c517": "Leitor de tela",
   "f81a46ae2bdf1781": "Oculta os comandos, edições e pesquisas que os agentes executam. \"Ocultar bem-sucedidas\" mantém as falhas. Zen mostra só as respostas finais. Aprovações, perguntas e erros sempre aparecem.",
   "d9507e2ba61f5d8a": "Redefinir as chamadas de ferramentas no chat para o padrão",
@@ -18310,6 +18369,7 @@
   "c711b55bc1500f08": "Direcionar",
   "e79128045796685d": "Painel lateral",
   "d81dc62319ba223e": "Visualização principal",
+  "fd95adc37a0f38d4": "Caixa de diálogo",
   "54139af0114a2729": "Vermelho e verde (padrão)",
   "8d4a851d370639e4": "Azul e laranja",
   "b1d7c1ea891b7db5": "Expandido",
@@ -20202,6 +20262,7 @@
   "6c09c8eca7fa5da8": "Hosts de dispositivos Simlock (alfa)",
   "f64cfb78d6194173": "beta alpha simlock callstack simulador emulador ios android pool lease gateway",
   "53893f6abff70b43": "beta rápido worktree checkout clonar apfs copy-on-write cache macos velocidade",
+  "058e1fec997e39e2": "beta banco de dados tamanho disco armazenamento limpeza retenção ferramenta saída raciocínio",
   "7980d0b2268783f3": "enviar áudio do microfone ditado destino fala voz stt transcrição ambiente máquina consentimento privacidade nuvem OpenAI Grok OpenRouter",
   "3645943f4c91d7ff": "microfone entrada áudio dispositivo ordem prioridade preferido",
   "a2fbf8687257120c": "fala voz teclado atalho manter pressionado alternar automático",
@@ -20239,6 +20300,7 @@
   "6aa85bf2d9d5f5e1": "enter return command ctrl várias linhas prompt nova linha editor de mensagens",
   "f4746c09bca05263": "fila enfileirar direcionar turno em execução enviar comportamento padrão editor de mensagens",
   "638e14382e89a758": "subagente chat paralelo thread vinculada clique painel direito painel lateral visualização principal comando ctrl clique do meio",
+  "9c14669e3cb7e075": "clique arquivo caminho chip pré-visualização caixa de diálogo popup modal painel direito painel lateral",
   "dc537c6650e2c7b3": "cli instaladas versões mais novas disponíveis codex claude cursor grok fx kiro opencode",
   "e53f6cbec5550e10": "retomar em execução ativo interrompido trabalho reiniciar reboot máquina falha atualização do desktop automaticamente",
   "613eaeb9848690c9": "caffeinate repouso impedir manter acordado energia notebook tampa inibir",
@@ -22360,12 +22422,6 @@
   "4dfea773d58f15a8": ["Entrada: ", ["tokens"]],
   "a9de1f058a7e1f55": ["Saída: ", ["tokens"]],
   "eaf3beb8101eccd9": "Nenhuma opção selecionada",
-  "6a1d62b29c4562f0": "Os recursos do Labs não são estáveis",
-  "d35a2f7b216acf35": "Tudo no Labs ainda está em desenvolvimento. Estes recursos podem mudar, quebrar ou sumir em qualquer atualização, e alguns agem sobre suas threads e máquinas.",
-  "66825eec862c9c1c": "Ative apenas o que você quiser testar. Você pode desativar qualquer um deles aqui depois.",
-  "454bb336dd9f898e": "Voltar",
-  "0cba1f5dd57f69fe": "Entendi",
-  "7fb7ec3e37bcad13": "Não foi possível salvar. Tente novamente.",
   "a1cf50ddc345b7f3": "Pesquisar threads arquivadas",
   "7396d44bd1e6a2d7": "Limpar pesquisa",
   "17465962a6b31078": "Nenhuma thread arquivada correspondente",
@@ -23127,7 +23183,6 @@
   "f3b713c3a029a364": "Todo agente o recebe do Pina Code. A configuração do próprio agente continua como está.",
   "02a181d1cc9b2a2a": "Use um cliente que você registrou no servidor, para servidores como os do Google que não deixam o Pina Code registrar um.",
   "0c4a6a825ffd6a74": "O Pina Code registra um cliente sozinho quando o servidor faz login com OAuth e permite isso.",
-  "6ecca86a6c05f4b0": "O Pina Code já tem um servidor com este nome.",
   "45039d4d4b299bbb": [
     "Não recomendamos gerenciar várias contas ",
     {
@@ -23189,9 +23244,6 @@
   "5f3ccffcd697cc61": "Roda nesta máquina. O Pina Code ainda mantém o login.",
   "d08b90544bbec015": "HTTP sem criptografia para outra máquina; o Pina Code não envia login para ele. O Pina Code ainda mantém o login.",
   "838c1249439fe482": "HTTP sem criptografia para outra máquina; o Pina Code não envia login para ele.",
-  "1d9eedcb07997850": "Os agentes no Pina Code deixarão de carregar este servidor. A configuração original será mantida. Você pode reativá-lo em “Encontrados nos seus agentes”.",
-  "546510a60555ed93": "O Pina Code encerra a sessão, a menos que outra configuração a utilize.",
-  "d6de91adc46847e4": "Os agentes deixam de recebê-lo do Pina Code.",
   "acfc729168d7916c": "Servidores das configurações dos seus agentes. Adicionar um copia para o Pina Code sem alterar os arquivos deles.",
   "85965383c15980a2": "Added",
   "0f93e814fc8c2393": "Add",

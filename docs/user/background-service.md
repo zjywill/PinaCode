@@ -88,7 +88,13 @@ For T3 Connect issues, see [T3 Connect troubleshooting](./t3-connect-troubleshoo
 
 ## Reclaim database space
 
-PinaCode automatically prunes old internal history while keeping conversations. Older databases that still hold freed space show a **Reclaim** button in **Settings → Maintenance** when at least 1 GiB is reclaimable (pauses the server/agents during repair).
+PinaCode automatically prunes old internal history while keeping conversations.
+
+To reduce database size, turn on **Settings → Labs → Delete old tool calls** on each machine. This setting is off by default. Once the database exceeds 1 GiB, PinaCode permanently removes old tool calls and reasoning after 2 days of inactivity for subagents and 30 days for other threads. Two days after compaction, it also shortens long tool inputs and outputs from before that compaction.
+
+Messages, answers, plans, failed steps, checkpoints, rendered pages, side chats and content still visible in a live fork stay available. Turning the setting off stops future deletion. It cannot restore deleted data. The provider’s own session files stay unchanged.
+
+Older databases that still hold freed space show a **Reclaim** button in **Settings → Maintenance** when at least 1 GiB is reclaimable (pauses the server/agents during repair).
 
 For manually started servers (or CLI use), stop any hand-started server or desktop app and run:
 
