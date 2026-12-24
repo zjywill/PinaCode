@@ -1,6 +1,3 @@
-import * as Effect from "effect/Effect";
-import * as Schema from "effect/Schema";
-import type { HttpClient } from "effect/http";
 import {
   EnvironmentCloudEndpointUnavailableError,
   type EnvironmentCloudLinkStateResult,
@@ -9,8 +6,12 @@ import {
   EnvironmentHttpForbiddenError,
   EnvironmentHttpInternalServerError,
   EnvironmentHttpUnauthorizedError,
-  EnvironmentId,
-} from "@t3tools/contracts";
+} from "@t3tools/contracts/environmentHttp";
+import { EnvironmentId } from "@t3tools/contracts/baseSchemas";
+import * as Effect from "effect/Effect";
+import * as Schema from "effect/Schema";
+import type * as HttpClient from "effect/http/HttpClient";
+
 import { EnvironmentRegistry } from "@t3tools/client-runtime/connection";
 import { ManagedRelay, relayRequestFailureDetail } from "@t3tools/client-runtime/relay";
 import { executeConnectedEnvironmentHttpRequest } from "@t3tools/client-runtime/state/environmentHttpAuth";

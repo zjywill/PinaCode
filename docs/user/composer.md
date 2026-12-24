@@ -234,16 +234,20 @@ For [cloud dictation](./voice-input.md#choose-where-audio-goes), open **Cloud pr
 under the environment in **Settings → Voice** and confirm which provider may receive recordings.
 On Android, keep PinaCode open while recording and transcribing.
 
-On-device dictation may need a network connection to download a speech model the
-first time. After that it works offline for that language. iPhone dictates in the
-first of your preferred languages (**Settings → General → Language & Region**)
-that Apple’s speech model supports. If none is supported, it tries the app’s
-language. Android transcribes on the device while you
-record and finishes after you stop. Recordings can be up to five
-minutes long. Canceling or an audio interruption discards the recording and
-preserves your existing draft. Navigating to another screen keeps dictation active;
-use the floating controls to finish or cancel. While recording, the screen stays
-awake; it can sleep normally once recording stops.
+**Local model** reads replies on your selected environment, so the text never leaves it.
+Download a model once from the same settings page. After a PinaCode update, the first playback
+may need an internet connection to update the speech engine. It reuses your downloaded models.
+The list starts filtered to your language, so clear the filter to see every model.
+Kokoro (about 220 MB) is the default, with natural English voices plus Spanish, French, Hindi,
+Italian, and Portuguese. Qwen3-TTS 1.7B (about 2.8 GB) sounds the most natural and reads numbers
+and units best in ten languages, but needs a GPU and about 7 GB of memory; Qwen3-TTS 0.6B (about
+2 GB) is close behind and lighter. Tiny models such as Kale TTS, Piper, Kitten TTS Mini, and
+Pocket TTS stay fast without a GPU, while the largest need a GPU and several gigabytes of memory.
+Models with recorded voices imitate speakers from LibriTTS-R audiobook recordings. A few models
+are licensed for non-commercial use only, and their descriptions say so. Like dictation models,
+they reuse a copy already in the Hugging Face cache, and on web or desktop you can paste the path
+of a copy elsewhere and choose **Use existing**. Local models use the GPU through Metal on Apple silicon Macs and Vulkan on Windows
+and Linux, and run on macOS, Windows, and Linux with glibc 2.28 or newer.
 
 Choose a preferred order in **Settings → Voice**. Voice input requests the first
 connected microphone in the list. The list mixes kinds (built-in, other wired, other

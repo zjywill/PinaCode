@@ -1,3 +1,15 @@
+import { AcpRegistryOperationError } from "@t3tools/contracts/acpRegistry";
+import {
+  EventId,
+  MessageId,
+  ProjectId,
+  ProviderThreadId,
+  RunId,
+  ThreadId,
+} from "@t3tools/contracts/baseSchemas";
+import { ProviderDriverKind, ProviderInstanceId } from "@t3tools/contracts/providerInstance";
+import { type OrchestrationV2DomainEvent } from "@t3tools/contracts/orchestrationV2";
+import { type ServerProvider } from "@t3tools/contracts/server";
 import * as AcpRegistryRuntimeCoordinator from "@t3tools/provider-acp-registry/server/AcpRegistryRuntimeCoordinator";
 import {
   defaultProviderContinuationIdentity,
@@ -6,19 +18,7 @@ import {
 import { makeManualOnlyProviderMaintenanceCapabilities } from "@t3tools/provider-core/server/maintenanceResolver";
 import { fromRunner } from "@t3tools/provider-core/server/textGenerationOperations";
 import { assert, it } from "@effect/vitest";
-import {
-  AcpRegistryOperationError,
-  EventId,
-  MessageId,
-  ProjectId,
-  ProviderDriverKind,
-  ProviderInstanceId,
-  ProviderThreadId,
-  RunId,
-  ThreadId,
-  type OrchestrationV2DomainEvent,
-  type ServerProvider,
-} from "@t3tools/contracts";
+
 import * as DateTime from "effect/DateTime";
 import * as Effect from "effect/Effect";
 import * as Layer from "effect/Layer";

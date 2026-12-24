@@ -1,15 +1,12 @@
 import * as Cause from "effect/Cause";
 import { RegistryContext } from "@effect/atom-react";
-import {
-  DEFAULT_UNIFIED_SETTINGS,
-  EnvironmentId,
-  ProviderDriverKind,
-  ProviderInstanceId,
-  type ProviderAuthState,
-  type ServerProvider,
-  type UnifiedSettings,
-} from "@t3tools/contracts";
-import { AsyncResult, type Atom } from "effect/reactivity";
+import { EnvironmentId } from "@t3tools/contracts/baseSchemas";
+import { ProviderDriverKind, ProviderInstanceId } from "@t3tools/contracts/providerInstance";
+import type { ProviderAuthState } from "@t3tools/contracts/providerSetup";
+import type { ServerProvider } from "@t3tools/contracts/server";
+import { DEFAULT_UNIFIED_SETTINGS, type UnifiedSettings } from "@t3tools/contracts/settings";
+import * as AsyncResult from "effect/reactivity/AsyncResult";
+import type * as Atom from "effect/reactivity/Atom";
 import type { ReactNode } from "react";
 import { describe, expect, it, vi } from "vite-plus/test";
 import { page, userEvent } from "vite-plus/test/browser";
@@ -367,10 +364,7 @@ describe("EnvironmentProviderSettings routing", () => {
       await using screen = await render(panel({ targetInstanceId: customId }));
       const rename = async (slug: string, name: string) => {
         await userEvent.click(screen.getByRole("button", { name: `Edit ${slug}`, exact: true }));
-        await userEvent.fill(
-          screen.getByRole("textbox", { name: "Display name", exact: true }),
-          name,
-        );
+        await userEvent.fill(screen.getByPlaceholder(/^model-[ab]$/), name);
         await userEvent.click(screen.getByRole("button", { name: "Save", exact: true }));
       };
 
@@ -422,7 +416,7 @@ describe("EnvironmentProviderSettings routing", () => {
       .mockResolvedValueOnce(AsyncResult.failure(Cause.fail(new Error("Still offline"))));
     await using screen = await render(panel({ targetInstanceId: customId }));
     await screen.getByRole("button", { name: "Edit model-a", exact: true }).click();
-    const displayName = screen.getByRole("textbox", { name: "Display name", exact: true });
+    const displayName = screen.getByPlaceholder(/^model-[ab]$/);
     await userEvent.fill(displayName, "Entered A");
     const save = screen.getByRole("button", { name: "Save", exact: true });
     await save.click();

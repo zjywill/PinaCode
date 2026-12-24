@@ -1,5 +1,6 @@
+import { type ScopedThreadRef } from "@t3tools/contracts/environment";
 import type { WorkspaceTab } from "./workspace/workspace-tabs-state";
-import type { ScopedThreadRef } from "@t3tools/contracts";
+
 import { createContext, use } from "react";
 import type { InspectorContent } from "./inspector-panes";
 import type { WorkspaceDetail, WorkspaceDetailSheet } from "./workspace/workspace-detail-selection";

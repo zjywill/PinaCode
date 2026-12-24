@@ -1,3 +1,5 @@
+import { ProviderInstanceId } from "@t3tools/contracts/providerInstance";
+import { type ProviderReplayEntry } from "@t3tools/contracts/orchestrationV2";
 import * as NodeCrypto from "@effect/platform-node/NodeCrypto";
 // oxlint-disable effecttsgo/node-builtin-import, effecttsgo/global-timers, effecttsgo/global-date, effecttsgo/global-random, effecttsgo/global-console, effecttsgo/effect-fn-opportunity -- a standalone recorder talks to a daemon, the filesystem and an HTTP fixture directly; Effect services buy nothing at this boundary.
 // Records a Dim App Server transcript from a local, zero-cost daemon.
@@ -15,7 +17,7 @@ import * as NodePath from "node:path";
 import * as NodeURL from "node:url";
 
 import * as NodeServices from "@effect/platform-node/NodeServices";
-import { ProviderInstanceId, type ProviderReplayEntry } from "@t3tools/contracts";
+
 import * as Effect from "effect/Effect";
 import * as Layer from "effect/Layer";
 

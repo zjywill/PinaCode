@@ -1,19 +1,22 @@
-import * as AgentSourceControlEnvironment from "../../sourceControl/AgentSourceControlEnvironment.ts";
-import * as NodeCrypto from "@effect/platform-node/NodeCrypto";
-import * as NodeServices from "@effect/platform-node/NodeServices";
 import {
   ProjectId,
   MessageId,
   NodeId,
   RunAttemptId,
   RunId,
+  ProviderSessionId,
+  ThreadId,
+} from "@t3tools/contracts/baseSchemas";
+import {
   type OrchestrationV2UserInputQuestion,
   type OrchestrationV2RuntimeRequest,
-  ProviderInstanceId,
-  ProviderSessionId,
-  type RuntimeMode,
-  ThreadId,
-} from "@t3tools/contracts";
+} from "@t3tools/contracts/orchestrationV2";
+import { ProviderInstanceId } from "@t3tools/contracts/providerInstance";
+import { type RuntimeMode } from "@t3tools/contracts/providerPolicy";
+import * as AgentSourceControlEnvironment from "../../sourceControl/AgentSourceControlEnvironment.ts";
+import * as NodeCrypto from "@effect/platform-node/NodeCrypto";
+import * as NodeServices from "@effect/platform-node/NodeServices";
+
 import { GrokSettings } from "@t3tools/provider-grok/settings";
 import * as HostProcess from "@t3tools/shared/HostProcess";
 import { resolveSelfInvocation } from "@t3tools/shared/nodeRuntime";

@@ -142,6 +142,7 @@
     ["variable"],
     " på servern."
   ],
+  "bf60cc833b8ad1a8": "Använd eller återkallad",
   "a279312cbf1d834e": "Väntar i den ursprungliga tråden",
   "d9fb5f81e4193e31": "Inte skickat",
   "70e007bc58648755": "Avbrutet",
@@ -243,12 +244,17 @@
   "961568ec31c542e9": [["first"], " och ", ["second"]],
   "ece098da718ddc46": [["first"], " och ", ["last"]],
   "4a6cef2560bb9a7d": [["first"], ", ", ["rest"]],
+  "02e51bc910b0155a": "Alla agenter i den här miljön får den.",
+  "bf4c74081225126d": "Bara agenter som arbetar i det här projektet får den.",
+  "bac62ec12d456c64": "Starta med varje session",
+  "18865b1ff5d8d40d": "Annars startar agenterna den första gången de använder ett av dess verktyg. Slå på det för en server som bevakar filer eller öppnar en port.",
   "74ab58b09f8d1f1d": "Pina Code har redan en server med det här namnet.",
   "4c8fdccc2aa47bd4": "Använd gemener, siffror, - och _, och börja med en bokstav.",
   "8adcfd90f83553fa": "Ange kommandot som startar servern.",
   "e7a5f92008d567ce": "Ange serverns URL.",
   "aa8cc502f57e502a": "Ange en http://- eller https://-URL.",
   "a94333217d0fcbd4": "Ange klient-ID:t du registrerade.",
+  "91472d01d2cbe260": "Ange klienthemligheten igen. Den stannar i miljön som har den.",
   "77ce0bd6f40f4c08": "Ge den ett namn utan mellanslag.",
   "ea8581ebb8f9741b": "Det här namnet används redan ovan.",
   "053e2daa6d09b84c": "Ange ett värde eller ta bort det.",
@@ -263,6 +269,9 @@
   "b6bcd5a674924f68": "Pull requests",
   "b1b6544a2908aef6": "Ärenden",
   "883cb1fd1467ce6f": "Användning",
+  "a08fa7fae2c83e8c": "Codex med din ChatGPT-prenumeration",
+  "a1dd2ca7b02c0f85": "ACP Registry",
+  "281495af8cfb8c0b": "Sök agenter som stöder Agent Client Protocol",
   "a4656c0da1840e7b": [
     ["names"],
     " kräver ",
@@ -326,6 +335,7 @@
       }
     ]
   ],
+  "304d81d7536cfb68": "Blandat",
   "59f4536684883ae6": [
     "Inget projekt i den här miljön kan läsa ",
     ["host"],
@@ -2620,7 +2630,27 @@
   "10205cfa484b5416": "Ta reda på varför sidofältet hoppar när fönstret ändrar storlek i delad vy",
   "ce22530aca719ca1": "Agenter i Pina Code slutar läsa in den här servern. Den ursprungliga konfigurationen finns kvar. Du kan aktivera servern igen under Hittade i dina agenter.",
   "bdb67e1a30f2a2e3": "Pina Code loggar ut dig om ingen annan konfiguration använder inloggningen.",
+  "2cc08647bf57a097": [
+    [
+      "count",
+      "plural",
+      {
+        "one": [["count"], " miljö"],
+        "other": [["count"], " miljöer"]
+      }
+    ]
+  ],
+  "ac2547de2f991da0": "De finns i agenternas egna konfigurationer, som Pina Code aldrig ändrar.",
+  "9d4d6599f0fad84d": "Om du stänger av den i en miljö slutar Claude och Codex läsa in den där. Andra agenter gör det fortfarande.",
+  "be76cdbc306079a9": [
+    "MCP-gatewayen är avstängd på: ",
+    ["environments"],
+    ". Inloggningar används inte där."
+  ],
+  "8deba54eb5e045d1": "Det gick inte att läsa dina agenters konfigurationer",
+  "01d3bf21b276a7dc": "Kunde inte kontrollera dina MCP-servrar",
   "b60c81e27220a61e": "Agenterna slutar få den från Pina Code.",
+  "fa08b2e229482baf": ["Den finns kvar på: ", ["environments"]],
   "df4fdf30955a7955": "Komprimerar innan cachen går ut…",
   "01072a167f10eb08": "Komprimerar…",
   "cd7b04b6cf312a8e": "Komprimerades automatiskt innan cachen gick ut",
@@ -2708,6 +2738,16 @@
     " och försök sedan igen."
   ],
   "e3f82d69d5f4af68": "Om det fortsätter att misslyckas, kopiera diagnostiken och rapportera det.",
+  "35dccce859a35a97": [
+    "Försök igen. Om det fortsätter att misslyckas, starta om Pina Code på ",
+    ["host"],
+    "."
+  ],
+  "83f9ac2b9e79bfdb": [
+    "Om det inte hjälper, kopiera diagnostiken och sök efter spårnings-ID:t i Pina Codes logg på ",
+    ["host"],
+    "."
+  ],
   "39eb7a38b5f05efa": [
     "Ett VPN eller en Tailscale-exitnod på ",
     ["host"],
@@ -2731,6 +2771,24 @@
   ],
   "908211dc25baaa25": "Försök igen. Om det fortsätter att misslyckas, kopiera diagnostiken.",
   "d794ec1b0592d85a": "Den här enheten",
+  "135da465e56d2ce3": [["count"], " av ", ["total"]],
+  "7a3fbaac3170fbda": [
+    [
+      "count",
+      "plural",
+      {
+        "one": [["count"], " session"],
+        "other": [["count"], " sessioner"]
+      }
+    ]
+  ],
+  "346112031bda707f": "Ansluten nu",
+  "02bd7fbe438241b8": ["Senast ansluten: ", ["time"]],
+  "e48527440345225c": "Den här miljön kräver inte längre godkännande, så en väntande enhet får åtkomst nästa gång den ansluter.",
+  "d13c145e3c4c55a2": "Bara en enhet som får hantera åtkomsten till den här miljön kan godkänna den.",
+  "6b1268f8b7ceaff8": "Offline",
+  "0fe88389c9dcfe8d": "Kan inte hantera",
+  "da240aea90636e95": "Kunde inte kontrolleras",
   "febd60fc49e52e52": ["Tunnel för ", ["host"]],
   "19525502f7f9d83d": "Orsak",
   "142615b813f083e3": "HTTP-status",
@@ -2956,6 +3014,8 @@
     ["timeoutMs"],
     " ms."
   ],
+  "4060dde727a89567": [["environment"], " svarade inte."],
+  "62542601efda1082": [["environment"], " gav ett oväntat svar."],
   "62111f83eab9de94": ["Fjärrmiljöns slutpunkt returnerade ett ogiltigt svar från ", ["url"], "."],
   "35348754fe18ee78": ["Kunde inte hämta fjärrmiljöns slutpunkt ", ["url"], " (", ["cause"], ")."],
   "699cbc0e36dd2d82": [["host"], " kunde inte upprätta en WebSocket-anslutning."],
@@ -3015,6 +3075,9 @@
   "eb6ece736b73c30b": "Ingen DPoP-signerare finns för att auktorisera miljöbegäran.",
   "1cc3606699b32265": "Kunde inte skapa auktoriseringsbeviset för miljöbegäran.",
   "80f2e896f90df81a": "Miljön är inte ansluten.",
+  "e284e166130fb6fb": "Välj minst en miljö.",
+  "178bd873eaeb52d1": "På",
+  "bb037186150844ec": "Av",
   "b99d23b1147d1483": "Ingen auktoriseringstjänst för reläet finns för miljöbegäran.",
   "4e2c7d3a46bfc1a4": "Kunde inte auktorisera miljöbegäran.",
   "a38602a0ece3f34d": "Miljön avvisade den förnyade sessionsauktoriseringen.",
@@ -3674,6 +3737,7 @@
   "ffe2543835965fb9": ["Uppdaterar ", ["provider"], "…"],
   "5bf4e4a7d3901fc7": ["Uppdaterar ", ["count"], " leverantörer…"],
   "c0c720add533e30c": "Uppdaterar…",
+  "503092fc40f40583": "Filer saknas i installationen.",
   "8f1d27e2eb919df2": ["Uppdaterar ", ["environment"], "…"],
   "08450a53b35a1bec": ["Uppdaterar ", ["count"], " miljöer…"],
   "e47bff1f4fec4e62": ["Versionshanteringsåtgärden ”", ["operation"], "” är inte tillgänglig."],
@@ -3712,6 +3776,10 @@
     ]
   ],
   "db330a304b3c7a17": "Inte ansluten",
+  "c8b24d4dfd6623cf": "Inte ansluten. Den senaste sparningen kan ha nått den.",
+  "846d77f0e8c8d837": "Uppgifterna ändras inte förrän alla valda miljöer har dem. Redigera dem efteråt.",
+  "c68c3eb6b02115cb": "Den senaste sparningen kan ha nått en miljö som inte är ansluten. Avmarkera den för att ändra uppgifterna.",
+  "76533165ad41b82e": ["Kan inte spara än på: ", ["environments"]],
   "5bd53cc3c8ecec50": "Läser in miljöer",
   "06a6837ef2355d03": "Kontrollerar sparade miljöer på den här enheten.",
   "476fd625ccf17b09": "Inga miljöer anslutna",
@@ -6023,6 +6091,9 @@
   "1c7a3992dd8e38af": "Kopiera ignorerade filer",
   "7d4bb884e519b298": "Filerna kopieras när kloningen är klar. Mappar som git ignorerar helt, som node_modules, utelämnas.",
   "10da7d087cc8511f": "Stäng",
+  "1019f7f4e0084b01": "Kasta ändringarna?",
+  "93ba9bd4e6aea7c1": "Dina osparade ändringar går förlorade.",
+  "30276660969a337e": "Fortsätt redigera",
   "68c3fc91482c027e": "Stäng (Esc)",
   "cfbdf75fdb0c8102": "Anpassat gränssnitt",
   "3fe91fa543770231": "Konfigurera…",
@@ -7403,6 +7474,7 @@
   "8b21f11b7c0996f8": "Omstartskommandot kopierades",
   "bb3c0629dd10fa7b": "Kunde inte kopiera uppdateringskommandot",
   "791034d8f578b489": "Kopiera uppdateringskommando",
+  "789fe2a0bc6290c7": ["Kör det på ", ["environment"], "."],
   "e57d9acafee56822": "Kopiera omstartskommando",
   "bbcecf4812943489": "Uppdatera",
   "0f653542ff9c0cae": [["action"], " för ", ["serverLabel"]],
@@ -7423,11 +7495,12 @@
   "9fc9c45ad6a9bd17": "Trådåtgärden är inte tillgänglig",
   "c09ae2eda0c0bdb5": "Den här anslutningen kan inte ändra en eller flera av de valda trådarna.",
   "b80b9f86f2172c46": "Alla projekt",
-  "eeb78eea8e8a26a5": [
+  "8e4a0116a2538d46": [
     [
       "hidden",
       "plural",
       {
+        "one": [["hidden"], " dolt"],
         "other": [["hidden"], " dolda"]
       }
     ]
@@ -8457,6 +8530,11 @@
   "b17960a16cc445b4": "Det gick inte att spara. Försök att återansluta och spara igen.",
   "80d6f348b2263cd0": "Inställningen sparades i vissa miljöer",
   "e75521c17d51ef09": ["Sparat på ", ["environments"], "."],
+  "9b85cddd49582738": [
+    "Modellen är inte tillgänglig i ",
+    ["environments"],
+    ". Det tidigare valet behölls där."
+  ],
   "5ddd22b70b76ed3e": "Öppna i sidopanelen",
   "8d739f39efade9eb": ["Kunde inte kopiera. Skriv ", ["command"], " i stället."],
   "5d3ec9d6b326fe06": "Kunde inte starta felsökningen",
@@ -8758,6 +8836,36 @@
   "857a246a038cdef7": "Projektet visades inte i skrivbordsappen.",
   "408c27891222a45e": [["organization"], " har stängt av produktanvändningsdata."],
   "004b2b37fbbf025e": ["Hanteras av ", ["organization"], "."],
+  "169e08ba80f5ac2b": "Den här sessionen kan visa leverantörer men inte ändra deras inställningar.",
+  "20fb9b2fa519d081": "Redan tillagd",
+  "6f09460a39aa7994": "Uppgifterna använder en hemlighet från en annan miljö. Lägg till leverantören här separat.",
+  "f2d17df44c89ca5c": [
+    ["provider"],
+    " är inte installerat. Du kan installera det när du loggar in."
+  ],
+  "7e8b2685127adcda": [
+    ["provider"],
+    " är inte installerat. Du kan lägga till det nu, och det fungerar när det har installerats."
+  ],
+  "d413fdd7f41e0e04": [
+    ["provider"],
+    " är inte installerat på ",
+    ["environments"],
+    ". Du kan installera det där när du loggar in."
+  ],
+  "3be8ce79df0ae6b8": [
+    ["provider"],
+    " är inte installerat på ",
+    ["environments"],
+    ". Du kan lägga till det nu, och det fungerar där när det har installerats."
+  ],
+  "22e56aecc51e83e3": [
+    "Pina Code kontrollerar om ",
+    ["provider"],
+    " är installerat när du har lagt till det."
+  ],
+  "50a7509fbd1ffd51": "Stänga medan det läggs till?",
+  "aa2eaad62af67d7b": "Det läggs ändå till när det är klart.",
   "32fc030f2962f0cf": "Anslut till den här servern för att söka efter versioner.",
   "14cba9a2080ebbc9": "Den här servern stöder inte registeruppslag. Uppdatera den innan du byter spår.",
   "5d381e48fec89417": "Kunde inte kontrollera den här miljöns npm-register. Kontrollera anslutningen och registerinställningarna.",
@@ -10425,7 +10533,18 @@
   "92347683e33e9f02": "Vidarebefordra till den här datorn, för alla appar här",
   "3c7763243445b28d": "Stoppa server",
   "98221e86b713e652": "Kontrollerar…",
+  "af4c8d786e76f11e": "Bara du",
   "82bae19370780d87": "Kontrollera igen",
+  "f9c8b29294db0566": "Lägg till",
+  "d75da1327d7c4b27": "Lägg till agenternas egen kopia",
+  "0019e97b2f3494a0": "Slå på",
+  "d9490cd0395a943f": "Stäng av",
+  "be53fcb88a74fd09": "Redigera",
+  "505a2a9deaa8fa0e": "Logga ut",
+  "b270daa51cf1d73d": ["Ta bort från ", ["environment"]],
+  "795f6b613f378165": "Ta bort",
+  "e5898d81e5421df5": "MCP-servern finns inte längre.",
+  "c372405c9b02c6d2": ["Den tas bort från: ", ["environments"]],
   "16a8dea865f34121": "Målprojekt",
   "0ee67c40e79362f8": "Arbetsmappen saknas",
   "32cfc1bf9dd250a7": "Byt projektmapp",
@@ -11245,6 +11364,23 @@
   "2b8428279389cdb2": "Kunde inte ansluta miljön",
   "a96f5ab812199261": "Du verkar vara offline.",
   "3f8d665962f5a2a4": "Inte tillagd",
+  "fb1e0a1a9e287b2d": "Kräver inloggning",
+  "434454a0d31e8eab": "Kunde inte startas",
+  "e64431d59b1605cf": ["Finns i ", ["agents"]],
+  "0e3fe0755dea4902": ["Kräver inloggning på ", ["environment"]],
+  "54028c4f8c1efe1e": ["Kräver inloggning på ", ["count"], " miljöer"],
+  "4167f1bf8f061fad": "Inställningarna kunde inte sparas.",
+  "e2b87d2ef6a9ce0d": [
+    [
+      "count",
+      "plural",
+      {
+        "one": ["Sparades inte på ", ["count"], " miljö"],
+        "other": ["Sparades inte på ", ["count"], " miljöer"]
+      }
+    ]
+  ],
+  "a01dd5f8cb988636": ["Sparat på: ", ["environments"]],
   "129078f5268de503": "Reläet är online",
   "05ef30f104d234b1": "Reläet är offline",
   "d0ffdce542456c62": "Kontrollerar reläets status…",
@@ -11457,6 +11593,7 @@
   "31ad731a32e4dfe4": [["tool"], ": inte installerad. Visa detaljer"],
   "95dc8e41958f66ae": [["tool"], ": okänd version. Visa detaljer"],
   "0ff2465b58b32b0c": "Inte installerad",
+  "1e827ff95187f71f": "Redo",
   "43958d41c4759e96": "Okänd version",
   "75fbeae8ec601c58": "Versioner är inte tillgängliga",
   "43fcfd1dcb02d09d": "Versioner",
@@ -12320,6 +12457,26 @@
   "4591b4cd227d043e": "Installerad · näst på tur",
   "0275eb1124b6ad4a": "Näst på tur",
   "8eacea665a81477b": "Inte konfigurerad",
+  "6d57d44e56da252c": [
+    [
+      "count",
+      "plural",
+      {
+        "one": [["count"], " behöver uppmärksamhet"],
+        "other": [["count"], " behöver uppmärksamhet"]
+      }
+    ]
+  ],
+  "c48010c7d9c100a0": [
+    [
+      "count",
+      "plural",
+      {
+        "one": [["count"], " kräver inloggning"],
+        "other": [["count"], " kräver inloggning"]
+      }
+    ]
+  ],
   "2fd5c6bab62300f4": "Uppdatera",
   "c1e424b1544bf550": "Detaljer",
   "5104a3fd52b9baa2": ["Konfigurera ", ["agent"]],
@@ -12637,7 +12794,7 @@
   "d6383e4d9c5818ca": "Mer",
   "9a4b206f464e2a69": "Sök på sidan",
   "ca25cfeda6c731f5": "Hård omladdning",
-  "7632e576bfdde552": "Öppna DevTools",
+  "60596eecf48fd5ad": "Växla DevTools",
   "a1f05362e8741905": "Utseende",
   "b9bc0e4256a4f6a5": "Zoom",
   "c3f240817daeb15f": [
@@ -13717,6 +13874,18 @@
     }
   ],
   "40aef797726fc7a7": ["Söker på alla värdar efter ”", ["query"], "”"],
+  "8797da8e9b2e9e27": [
+    ["error"],
+    " ",
+    [
+      "count",
+      "plural",
+      {
+        "one": [["count"], " projekt till kunde inte genomsökas."],
+        "other": [["count"], " projekt till kunde inte genomsökas."]
+      }
+    ]
+  ],
   "0cded91bcc813e54": "Kontrollerar...",
   "90d5841d810ade3e": "Inget med de här filtren",
   "9c5012ffad51f359": "Inga pull requests",
@@ -13725,6 +13894,14 @@
   "a4eda188f4f06e36": "Läs in fler pull requests",
   "45084f66eb18094b": "Inga projekt i den här arbetsytan",
   "12caa5f714eef2d1": "Lägg till ett projekt, så visas pull requests från dess repo här.",
+  "89156df0382ac23d": [
+    "Det gick inte att slutföra sökningen efter ”",
+    {
+      "i": 1,
+      "v": "v"
+    },
+    "”"
+  ],
   "f93c662f9f98d7b3": [
     "Inget matchar ”",
     {
@@ -14847,6 +15024,18 @@
   "e747678bca485d48": ["Kopiera version ", ["version"]],
   "18040c4f55f3b533": "Version",
   "fd1d2853467e6195": "Kopiera version",
+  "00b07ccfc441a061": "Klienter",
+  "4448aefa25b4f40a": "Alla enheter och webbläsare som kan ansluta, och när varje miljö senast såg dem.",
+  "8056ab028242a2bd": "Det gick inte att kontrollera vem som har åtkomst",
+  "f019762dfe74c117": "Andra klienter",
+  "2e4714efb137d03f": "Klienter i alla miljöer",
+  "de69229a2886f20a": "Klient",
+  "ea8701b3facb4a6f": "Ingen ansluten miljö har den här klienten i sin lista.",
+  "ab78101c235783a5": "Separata sessioner med samma namn",
+  "b74e994bcf970883": "Vad varje miljö rapporterar om den här klienten",
+  "6f67d1124faee517": ["Återkalla i ", ["count"], " miljöer"],
+  "49117e987fca1a96": ["Återkalla på ", ["environment"]],
+  "3bc87e304318762a": "Åtgärden kunde inte slutföras. Försök igen.",
   "9b43664a04147b5d": "ACP:n kunde inte förberedas.",
   "c1700d02d01e7577": "Sök i ACP Registry",
   "63d9d513f86087ec": "Sök agenter…",
@@ -14984,6 +15173,7 @@
   "c269e209043238c5": "Visa mer",
   "f26ff5861e819ae9": "Fler leverantörer",
   "b52d5696e3dd83ca": "Ange manuellt",
+  "89f5fbe6118a6737": "Ett register-ID eller ett kommando i miljön",
   "c3f9fa259cdecbbd": ["Kör en installerad ACP-fil på ", ["environment"], "."],
   "75f79257fbe9b637": "Ange ett officiellt register-ID och eventuell lokal körbar fil eller autentiseringsöverstyrning.",
   "27fc1a3908e0c7bd": ["Öppna dokumentationen för ", ["name"], " (", ["id"], ")"],
@@ -15146,10 +15336,37 @@
   "e3b779ad4005fa71": "Parkopplingslänk. Skanna för att öppna på en annan enhet",
   "0f789aa53e979191": "Återkallar…",
   "c3634a39f8c033a6": "Återkalla",
+  "1af78ee204448b39": ["Återkalla i ", ["count"]],
+  "4e78b94f800a981d": [["name"], " kan fortfarande ha åtkomst"],
+  "a35f28f68e2bdf8a": ["Återkallad på: ", ["environments"]],
+  "24c2ed79ad9fe161": ["Återkalla alla andra klienter på ", ["environment"], "?"],
+  "bd119eaca90fe559": ["Loggas ut: ", ["clients"], "."],
+  "33a463528e3f883a": "Oanvända parkopplingslänkar slutar också fungera.",
+  "785ab3baf50c6767": ["Återkalla den här sessionen på ", ["environment"], "?"],
+  "bc25b5601e5a26dc": [["name"], ", parkopplad ", ["date"], "."],
+  "9632dbc64e5b24b5": [["name"], " på ", ["address"], ", parkopplad ", ["date"], "."],
+  "e7fd8be9c0d74e48": [
+    [
+      "count",
+      "plural",
+      {
+        "one": "Den andra sessionen behåller sin åtkomst.",
+        "other": ["De andra ", ["count"], " sessionerna behåller sin åtkomst."]
+      }
+    ]
+  ],
+  "aba00bc39c08e837": ["Redan tillagd på ", ["environments"]],
+  "6b938dd7b55e7e27": ["Inte tillgänglig på ", ["environments"]],
   "09ba343962484e0f": "Slutpunkt som parkopplingens QR-kod och URL använder",
   "dd89d1ad1667ec1e": ["Ansluten i ", ["duration"]],
   "4c036a30f07c7caf": ["Senast ansluten ", ["time"]],
   "3590f38baae16865": "Inte ansluten än.",
+  "4abebb673c8083bb": "Den här sessionen på din enhet avslutas. Den du använder nu finns kvar.",
+  "f870a026b31747b7": "Detta avslutar även andra sessioner här som Pina Code känner igen som den här klienten.",
+  "95f9bfb16d2ac924": "Om det är en annan enhet kan även dess andra sessioner här avslutas.",
+  "a23b92692940232f": "Den kopplas från nu och behöver en ny parkopplingslänk för att ansluta igen.",
+  "c0531c35fd2a5cdc": "Den måste godkännas här innan den kan ansluta igen.",
+  "ba804d5da65a41af": "Den kopplas från nu. Om det är en annan enhet måste den godkännas här innan den kan ansluta igen.",
   "6926af8ef81aa40a": "Skrivbord",
   "e29138233134f2b1": "Mobil",
   "b496347fa0c25ab7": "Surfplatta",
@@ -15162,6 +15379,7 @@
   "d8b7199edb364a4e": "Standard",
   "b9a29a7513949379": "Terminalkommandon kan läsa eller ändra filer inom serverkontots behörigheter.",
   "cd904b1454c70227": "Den här klienten kan ändra vem som får utfärda parkopplingsuppgifter.",
+  "d94faa282a751961": "Den här klienten kan skapa eller återkalla åtkomst för andra enheter.",
   "83415d81aad5dbb9": "Skapar…",
   "568aae4a722512f5": "Beviljade omfång",
   "95e792b0c8b0121a": "Skapa en ny länk att dela från den här klienten.",
@@ -15179,7 +15397,6 @@
   "f65d50129cd76fd7": "Begränsa vad den parkopplade klienten kan göra.",
   "4e3d361728cb9b37": "Endast läsning",
   "e9b142be5c4b1e9a": "Välj minst en behörighet.",
-  "3ac47fc45cfe7327": "Den här klienten kan skapa eller återkalla åtkomst för andra enheter.",
   "d7b3a54919b1e460": "Inga parkopplingslänkar eller klientsessioner.",
   "1c5879d287821457": "Ange som standard",
   "61918b75e76d6335": "Balanserad",
@@ -15422,7 +15639,6 @@
   "4bf700ad94c0c486": "Jag har lagt till kortkommandot",
   "cfbbe439fd61d6dd": "ChatGPT-konto att ansluta",
   "b0f535667fb1e651": "Återanslut ChatGPT",
-  "0060cf3253f851c6": "Logga in hos OpenAI med kontot du väljer här.",
   "dc729eb6c1af3d9b": "Använd ett annat konto",
   "647aa17e2ff223b1": "Ta bort anslutning",
   "182883a609f139c2": "Fortsätt med ChatGPT",
@@ -15539,9 +15755,10 @@
   "73e395d4cb08ad28": "Installerar Codex.",
   "2d911c334e9f2a0d": "Kontrollerar Codex.",
   "cbbe7293960a5d6f": ["Använder ditt installerade Codex · v", ["version"], "."],
-  "ce84e0c74d921247": "Använder ditt installerade Codex.",
   "66f98835467ce801": "Slutför inloggningen...",
   "222f13f4adfb81ed": ["Fortsätt som ", ["email"], " hos OpenAI."],
+  "2bec1740b2fe46a1": "Koppla från Pina Code i ChatGPT:s inställningar också.",
+  "505101204c4bea25": "Logga in hos OpenAI med kontot du väljer här.",
   "ba40572040ee5f0f": "Slutför inloggningen i webbläsaren.",
   "ed66a38561f3551f": "Växla synlighet för kontots e-postadress",
   "b7dfcbdfda54b4e4": "Klicka för att visa e-postadressen",
@@ -15588,8 +15805,6 @@
   "c4e68ca143d1cb28": "Byt konto",
   "d356add77d113720": "Koppla från",
   "ad6392ce4488c5dc": "Använd befintligt CLI",
-  "9cadf972da80c2d7": ["Återkalla ", ["name"], "?"],
-  "495adccdce09ec07": "Kunde inte återkalla enheten",
   "485d8d60c22f0aaa": [
     "Väntar på godkännande ·",
     " ",
@@ -15656,6 +15871,56 @@
       }
     ]
   ],
+  "b68dc15c45b968f1": [["name"], " behöver godkännas"],
+  "902b5f6a61a1be0e": [["count"], " enheter behöver godkännas"],
+  "f2fef14cfa53f32d": [["count"], " parkopplingslänkar öppna"],
+  "5d2ca69ab7cf2c10": "Parkopplingslänk öppen, mindre än en minut kvar",
+  "11b1bf5f772c686d": ["Parkopplingslänk öppen, ", ["count"], " min kvar"],
+  "865aa978667a3574": ["Parkopplingslänk öppen, ", ["count"], " tim kvar"],
+  "fbe75e806cee70d9": ["Parkopplingslänk öppen, ", ["count"], " d kvar"],
+  "ac4e802cda2c7745": [["name"], " ansluten"],
+  "63598fd2314dd4fa": [["first"], " och ", ["second"], " anslutna"],
+  "e2934e6d2ee854c1": [
+    [
+      "count",
+      "plural",
+      {
+        "one": [["name"], " och ", ["count"], " till anslutna"],
+        "other": [["name"], " och ", ["count"], " till anslutna"]
+      }
+    ]
+  ],
+  "236ef89f5456efc7": [
+    "Visas inte eftersom den här enheten inte kan se vem som har åtkomst: ",
+    ["environments"]
+  ],
+  "b5dc71921c078689": "Inga anslutna miljöer.",
+  "e638c560cb338127": "Inga auktoriserade klienter.",
+  "8d4eca3355d9ff35": ["Visas inte eftersom de är offline: ", ["environments"]],
+  "2a2edb6abfed5ac8": "Anslut miljön för att hantera vem som har åtkomst till den.",
+  "084c575a3deafc62": "Den här anslutningen har inte behörighet att hantera åtkomst.",
+  "46ba525042bcf602": ["Återkalla ", ["name"], " på ", ["environment"], "?"],
+  "146a671f11d4b6ad": ["Återkalla ", ["name"], " i ", ["count"], " miljöer?"],
+  "4daa733cecc2f30f": [
+    "Detta loggar ut den här klienten från ",
+    ["environments"],
+    ". Om den också finns i listan som en separat klient, återkalla även den."
+  ],
+  "835429661916a69c": [
+    "Eventuell åtkomst till ",
+    ["environments"],
+    " finns kvar, eftersom Pina Code inte kan ansluta dit nu."
+  ],
+  "a9c1a2d4dba9bd09": [
+    "Åtkomsten till ",
+    ["environments"],
+    " kunde inte kontrolleras och ändras inte."
+  ],
+  "ffcb5edff7f668ac": [
+    "Den behåller åtkomsten till ",
+    ["environments"],
+    ", där du inte kan återkalla klienter."
+  ],
   "a90dd420b1880cc9": [
     [
       "count",
@@ -15672,14 +15937,31 @@
   "ceeec3aac269c31b": "Kan nås från var som helst",
   "318e47cb88f2b022": "Klienter på den här datorn",
   "4e8cd5d0917d4178": "den här enheten",
+  "6ed6c61fb4fc82c3": "Visa åtkomst efter",
   "3285a72e3c54dfb1": "Okänd enhet",
+  "506dde8d68833380": "Okänt",
+  "13f1e50c1cee26df": "Nu",
+  "e4dd96709b8fccf9": "Kan ansluta",
+  "eae1124565a84f49": ["Parkopplad ", ["date"]],
+  "4f1b702d3fcbff22": [
+    "Den kan fortfarande ha åtkomst till ",
+    ["environments"],
+    ". Pina Code kan inte kontrollera det förrän anslutningen är tillbaka."
+  ],
+  "a7db6004a91bb3ab": "Pina Code kan inte avgöra om det är den här enheten du använder. Öppna en av dessa miljöer för att återkalla den.",
+  "1ae506180ae7a7da": "Du använder den här enheten och kan därför inte återkalla den här.",
+  "d95d19c4df945da6": "De ser likadana ut men kan vara olika enheter.",
+  "eac6d541ac41cebc": ["Den här enheten får inte återkalla klienter på ", ["environments"], "."],
+  "870561906726e7b1": "Ingen åtkomst",
+  "c97264361b2fcd48": "Vill ha åtkomst",
+  "e93c7d300004d24c": ["Vill ha åtkomst till ", ["environment"]],
+  "d5fc596e8730f22e": "Begränsad",
   "b676c03278242d7b": "Det gick inte att konfigurera Tailscale HTTPS.",
   "4a429c57c9be8024": "Kunde inte konfigurera Tailscale HTTPS",
   "40c0719e5564bdfa": "Det gick inte att inaktivera Tailscale HTTPS.",
   "79cca4d998390db3": "Kunde inte inaktivera Tailscale HTTPS",
   "013949ad896e32ac": "Det gick inte att återkalla parkopplingslänken.",
   "dff23614ef9faa84": "Kunde inte återkalla parkopplingslänken",
-  "c0141018210d6de2": "Det gick inte att återkalla klientåtkomsten.",
   "b7015c38581f686e": "Kunde inte återkalla klientåtkomsten",
   "3e4b562f883d33b8": "Återkallade 1 annan klient",
   "9c0c2b3c20e3c78b": [
@@ -15693,7 +15975,8 @@
     ]
   ],
   "8d9150851ebc6c50": "Andra parkopplade klienter behöver en ny parkopplingslänk innan de kan återansluta.",
-  "9c1b99fcc371af0f": "Det gick inte att återkalla andra klienter.",
+  "5bb21a819caa40da": "Godkännande för nya enheter är avstängt, så en återkallad enhet som är inloggad på ditt Pina Connect-konto kan ansluta igen på egen hand.",
+  "05eafb32f5469017": "Återkallade åtkomsten för alla andra enheter",
   "316902c450bb7c62": "Kunde inte återkalla andra klienter",
   "c769ccb88389d452": "Det gick inte att slå på backenden.",
   "3e804a199e8fac42": "Det gick inte att stänga av backenden.",
@@ -15706,7 +15989,6 @@
     ["environment"],
     " från den här enheten?\nDet här glömmer dess parkoppling, autentiseringsuppgifter och cachade trådar här. Stäng av den i stället för att behålla den sparad."
   ],
-  "9601411b66e0e2a4": "Återkalla alla andra klienter?",
   "22bc67cd349cb76e": "Det gick inte att uppdatera WSL-backenden.",
   "51ea846864fce77a": "Kunde inte ändra WSL-backenden",
   "960a48b69a7e401e": "Kunde inte läsa in WSL-backendens status.",
@@ -15800,11 +16082,17 @@
   "eb7bc66b7b9b37bf": "Databas",
   "42753134eeeb6c33": "Återta frigjort databasutrymme",
   "28a7fc63df8afd24": "Databaserna håller fortfarande utrymme som frigjorts av historikrensning.",
-  "60edca873aeab5aa": "Databaserna håller fortfarande utrymme som frigjorts av historikrensning. Kör kommandot på varje dator för att återta det. Det startar om bakgrundstjänsten. Avsluta skrivbordsappen först om den är värd för miljön.",
+  "627edeaa6c3ac7d9": "Databaserna håller fortfarande utrymme som frigjorts av historikrensning. Om en dator visar ett kommando kör du det där. Det startar om bakgrundstjänsten. Avsluta skrivbordsappen först om den är värd för miljön.",
   "63e94f9165c2d8be": [["amount"], " på ", ["environment"]],
   "5e566004b35a229c": ["Återtar ", ["amount"], " på ", ["environment"]],
   "891e6a0042a5823d": ["Kunde inte återta utrymme på ", ["environment"]],
   "127d03b4d22e1c7e": ["Senaste försöket misslyckades: ", ["reason"]],
+  "ea35157a716cd8a0": [
+    "Krymper av sig själv med tiden. Om du återtar utrymmet nu startas Pina Code om där. Det är offline i cirka ",
+    ["minutes"],
+    " min."
+  ],
+  "a2fd277893d171ee": ["Startar om Pina Code där. Det är offline i cirka ", ["minutes"], " min."],
   "2b083cdcf213ce2f": "Återta",
   "32441d85d8403ba4": "Kopiera kommando",
   "ce4546e7cc603908": [
@@ -15902,7 +16190,7 @@
   "f5b66c481aa3e4df": "Redigera",
   "3b20ef0670ae4b0b": "Dator via SSH",
   "121ccffacb6b8c6d": "Expo-simulatorer",
-  "130b55a1410a8030": "Simlock-pool (alfa)",
+  "45dd2a4d6316cdbe": "Simlock-pool",
   "1936a63ac805b25d": "Urklipps-API:t är inte tillgängligt vid kopiering av spårnings-ID:t.",
   "03820481d442c134": "Kunde inte kopiera spårnings-ID:t till urklipp.",
   "72a07b3f7c9cb16d": "Underprocess",
@@ -16664,9 +16952,6 @@
   "8c876bf61f962449": "Visa ett förutsagt nästa meddelande i det tomma inmatningsfältet efter en omgång, för leverantörer som stöder det. Tab använder det på webben och datorn, mellanslag i mobilen. Varje förslag är en extra cachad begäran i ditt abonnemang. Öppna trådar kan behöva startas om för att ta in en ändring.",
   "ab8c13ed56c1c28b": "Föreslå nästa prompt",
   "bfe8496c33b2169d": "Komprimering i bakgrunden",
-  "d5af005b52652927": "Pina Code hanterar inloggning på MCP-servrar via HTTP. Om du loggade in någon annanstans loggar du in igen här. När Pina Code känner till verktygen startar Claude kommandoservrar vid första användningen. Om en server ska starta vid varje session väljer du Inställningar → Verktyg. Ändringarna gäller när agenten startas om.",
-  "889c35cc22f62748": "MCP-gateway",
-  "a9a30551ce8c448f": "Simlock-enhetsvärdar",
   "eaa192350a5a77de": "Snabb utcheckning av worktree",
   "3836976622328d61": "Vad agenter här får göra där",
   "b20c269e7ad96f42": "En agent får aldrig mer åtkomst där än sitt eget läge här. Utan full åtkomst kan den bara ändra trådar som den här länken startade, inte den datorns egna trådar, projekt eller inställningar.",
@@ -16813,9 +17098,7 @@
   "9d81377ebcc1ad8c": ["Värde för ", ["name"]],
   "305dbd9eab931373": "Ta bort huvud",
   "a8f1086a51ee475d": "Ta bort variabel",
-  "c6441dec648218e1": "Alla agenter i den här miljön får den.",
   "dc634d8a4725cea7": "URL",
-  "4b38d6d240fa28ea": "Argument, ett per rad",
   "6447d18e36447191": "HTTP-huvuden",
   "9cdd790f59a62a8e": "Miljövariabler",
   "c9ecf66bcd100d79": "Lägg till huvud",
@@ -17376,7 +17659,9 @@
   "e2b388715f77b641": "Leverantören togs bort, men hanterade filer finns kvar",
   "07d441d36e89e44a": "Rensningen av den hanterade binärfilen misslyckades.",
   "589d377cc1945adc": ["Återställa leverantören ", ["provider"], " till standardvärdena?"],
-  "a8c47158ab868bc5": "Den stängs också av.",
+  "64de83dfff7365ff": "Dess sparade inställningar, inklusive en eventuell anpassad sökväg till binärfilen, tas bort. Den stängs också av.",
+  "9b48dee535176302": ["Det valda projektet har ingen utcheckning på ", ["environment"], "."],
+  "80fc2800a419891f": "På i vissa av projektets utcheckningar, av i andra.",
   "83df3974f69b8f9e": "Kunde inte återställa leverantörsinstansen",
   "0886ab613479add3": "Uppdaterar leverantörer",
   "70637b2572ccdabd": "Begränsade behörigheter",
@@ -17384,6 +17669,10 @@
     "Den här sessionen kan visa leverantörerna för ",
     ["environment"],
     " men inte ändra deras inställningar."
+  ],
+  "fe670bac1732e300": [
+    "Den här sessionen kan visa leverantörer men inte ändra deras inställningar på: ",
+    ["environments"]
   ],
   "9445febcf106dd58": "Leverantörsinstansen är inte längre tillgänglig på den här enheten.",
   "414fa5c5df73621c": "Inga leverantörer konfigurerade.",
@@ -17406,6 +17695,8 @@
   "4a5322248e3eb6a1": "Uppdatering krävs",
   "fb86ececef091faa": ["Uppdatera den här miljön för att hantera ", ["name"], "."],
   "4737b0dad5c901c7": ["Kontrollerar ", ["name"], "."],
+  "f069a45313594bae": ["Installeras på ", ["environment"], "."],
+  "661c0c350ffee76c": ["Laddar ned ", ["size"], " MB till ", ["environment"], "."],
   "194825587b4774fd": ["Laddar ned ", ["downloaded"], " MB av ", ["total"], " MB."],
   "db6a463e0ab588d4": ["Packar upp ", ["name"], "."],
   "0d638292306b307d": "Installerad.",
@@ -17999,6 +18290,7 @@
   "0c12243b96d6ea87": [["overrideSummary"], ". Visa var värdet kommer ifrån"],
   "c8587e0c341ca0d0": "Återställ",
   "fffe0c4762768026": "Återställ alla",
+  "e52765b6de6e856c": "Tillämpa på alla",
   "3fa51936e068fcb4": "Samma på alla datorer",
   "fd8f43bc63f03412": "Åsidosatt av",
   "eca8f0f5e82dca02": "Diagnostik",
@@ -19667,6 +19959,8 @@
   "1ed037385c0ab77b": "Det här projektets servrar",
   "c05d6d0dace18dc4": "Bara agenter som arbetar i det här projektet får dem.",
   "a9a28873cfcc18bd": "De här servrarna gäller hela miljön. Välj Alla projekt för att ändra dem.",
+  "a41fb26933aa649e": "Slå på agenternas egen kopia",
+  "9a0aa0b29b94b524": "Stäng av agenternas egen kopia",
   "87fb3f6be3f8e816": ["Återkalla godkännandet för ", ["tool"]],
   "f0636125267e255b": ["Kunde inte logga ut från ", ["server"]],
   "7f29049c25857579": ["Utloggad från ", ["server"]],
@@ -19687,6 +19981,11 @@
   ],
   "7acaee18e3a7470e": ["Inloggning krävs för ", ["provider"]],
   "30a9a76e5bc07697": ["Kunde inte starta i ", ["provider"]],
+  "4cb6713c457f6d35": ["Kan inte nås på ", ["environment"]],
+  "b965ada8a9c8bad5": ["Kunde inte startas på ", ["environment"]],
+  "70816a739305477f": ["Kan inte nås på ", ["count"], " miljöer"],
+  "9fad101f09918244": ["Kunde inte startas på ", ["count"], " miljöer"],
+  "6da62d67c035a71b": ["Kunde inte kontrollera ", ["environments"]],
   "ed16b7112186fcee": "Hittade i dina agenter",
   "ac0e43322ffe0fa7": "Visa servrar från",
   "62f675cebd956a18": "Avstängd",
@@ -19708,7 +20007,6 @@
   "dd2e77252c30ab9d": "Inga MCP-servrar är konfigurerade i den här miljön.",
   "d2186474e9a34805": "Server",
   "e0f1789c4964d62c": "Adress eller kommando",
-  "96a93da2b0cbb58c": "Öppna Labs",
   "ce3e67b64d87bb9c": "Loggar ut …",
   "7d15dc75ec276b91": "Läser dina agenters konfigurationer …",
   "14f96c8b70800339": "Det gick inte att läsa dina agenters konfigurationer",
@@ -20082,6 +20380,10 @@
   "ef28651b439c7ef2": "Sparad på den här enheten. Välj Alla projekt för att ändra den.",
   "4bec371d2bc40155": "Blandat bland valda miljöer",
   "3e5dfaef8d5cc08a": "Åsidosatt för det här projektet",
+  "2da10feda785e931": "Inte inloggad",
+  "11935d5dd5e3ca4f": "Den installerade versionen har begränsat stöd.",
+  "59d84325450a746a": "Den installerade versionen stöds inte.",
+  "4300ea97cdcc40f1": "Den installerade versionen har kända fel.",
   "d8e7674da43f3186": "Ärvt från repots t3.json",
   "c4477849dc0359c1": "Ärvt från miljön",
   "84fa83b8efce4497": ["Ärvt från ", ["environment"]],
@@ -20165,9 +20467,6 @@
   "ab8f35e31aabf233": "beta komprimera komprimering kontext kontextfönster sammanfatta paus codex claude pi opencode",
   "d2f2aa0fd4e21fc9": "tab complete autokomplettering komplettering förutsäg nästa prompt meddelande claude codex spöktext",
   "c6fcc247fc1ddb08": "Återställ förslag på nästa prompt till standard",
-  "68cb5aca87d53d1d": "beta mcp server gateway logga in oauth token claude codex anslutning proxy",
-  "6c09c8eca7fa5da8": "Simlock-enhetsvärdar (alfa)",
-  "f64cfb78d6194173": "beta alpha simlock callstack simulator emulator ios android pool lån gateway",
   "53893f6abff70b43": "beta snabb worktree utcheckning klon apfs copy-on-write cache macos hastighet",
   "058e1fec997e39e2": "beta databas storlek disk lagring rensning lagringstid verktyg utdata resonemang",
   "7980d0b2268783f3": "skicka mikrofonljud diktering mål tal röst stt transkribering miljö dator samtycke integritet moln OpenAI Grok OpenRouter",
@@ -20287,6 +20586,7 @@
   "2188f8c4a49df39f": "pull request pr guidad granskning guide inställningar smak prompt anpassad",
   "461a015c5a76d153": "kommandon skript konfiguration kör dev-server utcheckning worktree t3.json importera",
   "fa837fdbe5649031": "spårade mappar multi repo arbetsyta code-workspace skanna om lägg till mapp",
+  "923bdaf621ef007b": "enheter webbläsare sessioner åtkomst återkalla senast ansluten överallt",
   "56530cce23d87a06": "Miljöns ikon",
   "1101a5eddb2993e3": "dator symbol sidofält mac mini studio laptop skrivbord server moln vm",
   "5c848638dd4603b3": "stäng av slå på inaktivera aktivera lokal server agenter bara fjärr starta om",
@@ -20361,7 +20661,6 @@
     ["environment"],
     ". Välj den miljön för att välja dess modell separat."
   ],
-  "d0e044944aaf0bfb": "Modellen är inte tillgänglig i en vald miljö. Välj den miljön för att välja dess modell separat.",
   "b5550427288c7e1b": "Den här anslutningen saknar behörighet att ändra de här inställningarna.",
   "1c87438d92076772": ["Kunde inte spara på ", ["label"], ": ", ["message"]],
   "ec5403735cffbcd4": "Kunde inte starta inspelning av kortkommando.",
@@ -20969,6 +21268,9 @@
   "2d7f09fb99b5c4a9": "Uppdateringen tillämpades inte",
   "9e415f0ae5ad30e1": "Leverantörsuppdateringen avbröts",
   "aed147971ae54e39": "Kunde inte kopiera",
+  "72d1c7bd9f9a10ec": "Föregående månad",
+  "8b20245acb50edfd": "Nästa månad",
+  "a30f97d7f85ecb99": "Vald",
   "6f1987ad33d55517": ["Mättnad och ljusstyrka för ", ["label"]],
   "7370efcc114209eb": ["Mättnad för ", ["label"]],
   "031b07fed8a4c4a8": ["Mättnad ", ["value"], " %"],
@@ -21211,6 +21513,20 @@
   "842d1da3568f931c": ["Ändringarna gäller ", ["destination"]],
   "e9c2ea712df2dc1c": "Kasta väntande ändringar",
   "a96c8598ac960564": "Kasta ändringar",
+  "6b5c7ae770d1cd1c": ["Det gick inte att lägga till ", ["provider"]],
+  "1fb72ef67210fc7b": "Ange ett namn för kontot.",
+  "221e7756298285c0": [
+    "Pina Code använder namnet ",
+    ["name"],
+    " för själva leverantören. Välj ett annat för det här kontot."
+  ],
+  "d6e51caf0bf1df54": "Sparat",
+  "964bf1f1730cb384": [["provider"], " är inte installerat"],
+  "66d9d64f86af6d49": "Använd bokstäver, siffror och understreck i namnet, och börja inte med en siffra.",
+  "39c008a0b477ef12": "Den här leverantören har redan en variabel med det namnet.",
+  "9f9e7a9a88cb93e1": "Den här variabeln har ett eget fält under Konfiguration. Ange den där.",
+  "2686d440417a2cd8": "Den här variabeln togs bort på en annan enhet.",
+  "cec3e9be0100d829": "Din organisation hanterar den här variabeln.",
   "94bad292dda970dc": "Försök spara misslyckade igen",
   "444207c5e39fb191": "Anpassade modellpriser",
   "551ebfb727b3c9a4": "Priser och mappningar gäller all tidigare och framtida användning i de miljöer du väljer.",
@@ -22461,6 +22777,7 @@
   "5225c907d42d0d15": ["Pina Code på ", ["host"], " avvisade den här enhetens inloggningsbevis"],
   "e4e8857e478d5082": [["host"], " är inte länkad till ditt Pina Connect-konto"],
   "89bc45e3e6bd2215": "Pina Connect returnerade ett fel",
+  "2dc3cdb5724f8b0b": ["Pina Code på ", ["host"], " returnerade ett fel"],
   "a4fb6ea7952c98a2": ["Pina Connect är inte aktiverat för ", ["host"]],
   "ba2ace4002893612": ["Tunneln fungerar, men Pina Code på ", ["host"], " svarade inte"],
   "594347329a651fbb": ["Pina Code på ", ["host"], " skickade ett oväntat svar"],
@@ -22936,7 +23253,9 @@
   "eb9136ba5dc18674": "Ta bort",
   "0a4841ca061ef236": "Installera",
   "9f1104a74ae8b47a": ["Hanteras av Pina Code · v", ["version"], "."],
-  "ff0e14f255e35313": "Hanteras av Pina Code.",
+  "b9c862d60252ffbd": "Uppdatera Codex",
+  "2ce519c30604fc15": "Använder den anpassade binärsökvägen nedan.",
+  "a80d0b669e35663a": "Pina Code kan inte installera det här.",
   "a61cd7627c096855": "Pina Code laddar ned och hanterar Codex åt dig.",
   "147253e77045a8d0": "Vald av Pina Code.",
   "487aaf2142cccc3f": "Om inloggningen inte återvänder till Pina Code, klistra in URL:en från den sista localhost-sidan.",
@@ -22960,7 +23279,6 @@
   "d9af23d1e391c8b0": "Pina Code startar om den lokala backenden utan Tailscale Serve.",
   "2f70e79b2db762db": "Pina Code startar om den lokala backenden med Tailscale Serve aktiverat och ber Tailscale att vidarebefordra HTTPS-trafik till den här backenden.",
   "cc770d299c6fd077": ["Pina Code där startar om och är tillbaka om cirka ", ["minutes"], " min."],
-  "3cef246212206fd1": ["Startar om Pina Code där. Det är offline i cirka ", ["minutes"], " min."],
   "92602d6f39f9e95b": [
     "Pina Code på ",
     {
@@ -22998,24 +23316,6 @@
       "t": "Link"
     },
     ". När funktionen stängs av slutar alla gästlänkar att fungera."
-  ],
-  "4c7556730f8c6028": [
-    "Låt enhetspanelen hyra simulatorer och emulatorer från din egen",
-    " ",
-    {
-      "c": "Simlock",
-      "i": 1,
-      "t": "a"
-    },
-    "-",
-    "pool, tillagd under",
-    " ",
-    {
-      "c": "Enheter",
-      "i": 2,
-      "t": "Link"
-    },
-    ". En alfaversion som kan ändras eller sluta fungera. Pina Code installerar aldrig Simlock."
   ],
   "bff0033ea41eb38e": [
     "Låt agenter här arbeta på dina andra datorer, och deras här. Aktivera det på varje dator och länka dem sedan under",
@@ -23059,11 +23359,6 @@
   ],
   "e9dd1aeb039905f4": "Systemaviseringar när en tråd blir klar, misslyckas eller behöver indata eller godkännande. Gäller den här enheten medan Pina Code är öppen.",
   "480f20e643e73358": "Uppdatera modeller",
-  "7eb337848c4f73a3": "Sökväg till Dim-CLI:n. Ett PATH från inloggningsskalet löser upp `dima`.",
-  "34ba30e95c048e0a": "Dim-hem",
-  "ada9aba620391b21": "Ditt Dim-hem som delas med dima-CLI:n. Tomt använder DIMCODE_HOME, annars ~/.dimcode-alpha.",
-  "611272ad2eb1f839": "Socket-åsidosättning",
-  "37b787ae9211559a": "Anslut till en redan körande daemon på denna socket. Ett satt åsidosättande startar aldrig en daemon.",
   "3ec2e840fbd8113a": "Lämna tomt för att låta Pina Code starta servern vid behov.",
   "04474c5898dcb08c": "Miljön stöder inte den här inställningen. Uppdatera Pina Code där.",
   "03ce8a22576aecfc": ["Installera ", ["package"], " med npm på ", ["environment"], "."],
@@ -23232,7 +23527,7 @@
   "c7b3ae5f93e6f973": "Andra servrar",
   "e68dd637d9cfef4e": "MCP-gatewayen är avstängd, så du kan inte logga in här.",
   "ebdbdde697bb064d": "MCP-gatewayen är avstängd, så agenter använder inte de här inloggningarna.",
-  "8fe865d8891b046f": "MCP-gatewayen är avstängd. Slå på den i Labs för att använda inloggningar här.",
+  "3a5b4b9346aff588": "MCP-gatewayen är avstängd, så du kan inte logga in här och agenter använder inte de här inloggningarna.",
   "d6064ab3de2ceb9b": "Glöm det här sändningsförsöket?",
   "95f6e6eb39eb739a": "Leveransen har inte bekräftats. Det ursprungliga meddelandet kan fortfarande komma fram.",
   "5862b59a59f2ffb3": "Ditt utkast finns kvar här. Om du glömmer det här försöket startar en ny sidochatt nästa gång du skickar meddelandet.",
@@ -23427,7 +23722,6 @@
     ["path"],
     " ändrades på disken medan du redigerade. Öppna filen igen för att välja vilken version du vill behålla."
   ],
-  "e3dc3aec2178d44a": "Starta med varje Claude-session",
   "500ee9f256ddaf2f": "Certifikatet är inte betrott",
   "b298a371fda5ec6b": "Pina Code kunde inte verifiera MCP-serverns TLS-certifikat när inloggningsalternativen kontrollerades. Om du använder en privat certifikatutfärdare anger du sökvägen till dess PEM-fil i NODE_EXTRA_CA_CERTS och startar om Pina Code-servern.",
   "ad480c858a398334": "Körs på den här datorn.",

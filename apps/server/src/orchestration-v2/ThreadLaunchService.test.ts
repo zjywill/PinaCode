@@ -1,4 +1,7 @@
-import { type ServerProvider, RunId, EventId, pinaThreadId } from "@t3tools/contracts";
+import { type ServerProvider } from "@t3tools/contracts/server";
+import { RunId, EventId } from "@t3tools/contracts/baseSchemas";
+import { pinaThreadId } from "@t3tools/contracts/pina";
+
 import * as DateTime from "effect/DateTime";
 import * as ProviderRegistryMock from "../provider/testUtils/providerRegistryMock.ts";
 import * as EventSink from "./EventSink.ts";
@@ -7,14 +10,8 @@ import * as SqlClient from "effect/sql/SqlClient";
 import * as PinaTurnReports from "./PinaTurnReports.ts";
 import { assert, it } from "@effect/vitest";
 import type * as ProviderAdapter from "@t3tools/provider-core/server/ProviderAdapter";
-import {
-  CommandId,
-  MessageId,
-  ProjectId,
-  ProviderDriverKind,
-  ProviderInstanceId,
-  ThreadId,
-} from "@t3tools/contracts";
+import { CommandId, MessageId, ProjectId, ThreadId } from "@t3tools/contracts/baseSchemas";
+import { ProviderDriverKind, ProviderInstanceId } from "@t3tools/contracts/providerInstance";
 import * as Cause from "effect/Cause";
 import * as Deferred from "effect/Deferred";
 import * as Effect from "effect/Effect";

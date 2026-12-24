@@ -1,14 +1,13 @@
+import { EventId, ThreadId } from "@t3tools/contracts/baseSchemas";
+import { type ModelSelection } from "@t3tools/contracts/modelSelection";
+import { type OrchestrationV2DomainEvent } from "@t3tools/contracts/orchestrationV2";
 import {
-  EventId,
-  type ModelSelection,
-  type OrchestrationV2DomainEvent,
   ProviderDriverKind,
   type ProviderInstanceConfig,
   ProviderInstanceId,
-  resolveProviderInstanceEnabled,
-  type ServerSettings,
-  ThreadId,
-} from "@t3tools/contracts";
+} from "@t3tools/contracts/providerInstance";
+import { resolveProviderInstanceEnabled, type ServerSettings } from "@t3tools/contracts/settings";
+
 import {
   DIM_DEFAULT_PRODUCT_HOME,
   restrictLegacyDimRuntimeMode,

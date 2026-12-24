@@ -1,9 +1,7 @@
-import {
-  isPinaThread,
-  type ComposerContextRecord,
-  type EnvironmentId,
-  type ThreadId,
-} from "@t3tools/contracts";
+import { isPinaThread } from "@t3tools/contracts/pina";
+import { type ComposerContextRecord } from "@t3tools/contracts/composerContext";
+import { type EnvironmentId, type ThreadId } from "@t3tools/contracts/baseSchemas";
+
 import { collectComposerContextReferences } from "@t3tools/shared/composerContextReferences";
 
 const PINA_SOURCE_CONTEXT_PREFIX = "pina-source-";

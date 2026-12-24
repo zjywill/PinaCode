@@ -1,10 +1,7 @@
-import {
-  CommandId,
-  MessageId,
-  isPinaThread,
-  reportsTurnsToPina,
-  type OrchestrationV2Run,
-} from "@t3tools/contracts";
+import { CommandId, MessageId } from "@t3tools/contracts/baseSchemas";
+import { isPinaThread, reportsTurnsToPina } from "@t3tools/contracts/pina";
+import { type OrchestrationV2Run } from "@t3tools/contracts/orchestrationV2";
+
 import {
   subagentResultForRun,
   SUBAGENT_RESULT_TURN_ITEM_TYPES,

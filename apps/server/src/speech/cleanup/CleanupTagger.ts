@@ -5,7 +5,9 @@ import * as Clock from "effect/Clock";
 import * as Context from "effect/Context";
 import * as Effect from "effect/Effect";
 import * as FileSystem from "effect/FileSystem";
-import { HttpClient, HttpClientRequest, HttpClientResponse } from "effect/http";
+import * as HttpClient from "effect/http/HttpClient";
+import * as HttpClientRequest from "effect/http/HttpClientRequest";
+import * as HttpClientResponse from "effect/http/HttpClientResponse";
 import * as Layer from "effect/Layer";
 import * as Path from "effect/Path";
 import * as Schema from "effect/Schema";
@@ -68,7 +70,7 @@ export class SpeechCleanupTagger extends Context.Service<
     /** Frees the loaded model; the next clean loads it again. */
     readonly release: Effect.Effect<void>;
   }
->()("t3/speech/cleanup/CleanupTagger/SpeechCleanupTagger") {}
+>()("pinacode/speech/cleanup/CleanupTagger/SpeechCleanupTagger") {}
 
 const make = Effect.gen(function* () {
   const fs = yield* FileSystem.FileSystem;

@@ -146,6 +146,7 @@
     ["variable"],
     " na serwerze."
   ],
+  "bf60cc833b8ad1a8": "Użyty lub unieważniony",
   "a279312cbf1d834e": "Oczekiwanie w pierwotnym wątku",
   "d9fb5f81e4193e31": "Nie wysłano",
   "70e007bc58648755": "Anulowano",
@@ -250,12 +251,17 @@
   "961568ec31c542e9": [["first"], " i ", ["second"]],
   "ece098da718ddc46": [["first"], " i ", ["last"]],
   "4a6cef2560bb9a7d": [["first"], ", ", ["rest"]],
+  "02e51bc910b0155a": "Każdy agent w tym środowisku go dostaje.",
+  "bf4c74081225126d": "Dostają go tylko agenci pracujący w tym projekcie.",
+  "bac62ec12d456c64": "Uruchamiaj z każdą sesją",
+  "18865b1ff5d8d40d": "W przeciwnym razie agenci uruchamiają go przy pierwszym użyciu jednego z jego narzędzi. Włącz dla serwera, który obserwuje pliki lub otwiera port.",
   "74ab58b09f8d1f1d": "Pina Code ma już serwer o tej nazwie.",
   "4c8fdccc2aa47bd4": "Użyj małych liter, cyfr, - i _, zaczynając od litery.",
   "8adcfd90f83553fa": "Wpisz polecenie, które uruchamia serwer.",
   "e7a5f92008d567ce": "Wpisz URL serwera.",
   "aa8cc502f57e502a": "Wpisz URL http:// lub https://.",
   "a94333217d0fcbd4": "Wpisz zarejestrowane ID klienta.",
+  "91472d01d2cbe260": "Wpisz ponownie sekret klienta. Pozostaje w środowisku, które go ma.",
   "77ce0bd6f40f4c08": "Nadaj nazwę bez spacji.",
   "ea8581ebb8f9741b": "Ta nazwa jest już używana powyżej.",
   "053e2daa6d09b84c": "Wpisz wartość lub ją usuń.",
@@ -270,6 +276,9 @@
   "b6bcd5a674924f68": "Pull requesty",
   "b1b6544a2908aef6": "Zgłoszenia",
   "883cb1fd1467ce6f": "Użycie",
+  "a08fa7fae2c83e8c": "Codex z Twoją subskrypcją ChatGPT",
+  "a1dd2ca7b02c0f85": "Rejestr ACP",
+  "281495af8cfb8c0b": "Szukaj agentów obsługujących Agent Client Protocol",
   "a4656c0da1840e7b": [
     "Używanie ",
     ["names"],
@@ -336,6 +345,7 @@
       }
     ]
   ],
+  "304d81d7536cfb68": "Różnie",
   "59f4536684883ae6": [
     "Żaden projekt w tym środowisku nie może odczytać ",
     ["host"],
@@ -3259,13 +3269,35 @@
   "10205cfa484b5416": "Sprawdź, dlaczego pasek boczny skacze przy zmianie rozmiaru okna w widoku podzielonym",
   "ce22530aca719ca1": "Agenci w Pina Code przestaną wczytywać ten serwer. Oryginalna konfiguracja pozostanie bez zmian. Możesz go ponownie włączyć w sekcji „Znalezione u Twoich agentów”.",
   "bdb67e1a30f2a2e3": "Pina Code wyloguje Cię, chyba że inna konfiguracja korzysta z tego logowania.",
+  "2cc08647bf57a097": [
+    [
+      "count",
+      "plural",
+      {
+        "few": [["count"], " środowiska"],
+        "many": [["count"], " środowisk"],
+        "one": [["count"], " środowisko"],
+        "other": [["count"], " środowisk"]
+      }
+    ]
+  ],
+  "ac2547de2f991da0": "Są we własnych konfiguracjach agentów, których Pina Code nigdy nie zmienia.",
+  "9d4d6599f0fad84d": "Po wyłączeniu go w środowisku Claude i Codex przestają go tam wczytywać. Inni agenci nadal to robią.",
+  "be76cdbc306079a9": [
+    "Brama MCP jest wyłączona w: ",
+    ["environments"],
+    ". Logowania nie są tam używane."
+  ],
+  "8deba54eb5e045d1": "Nie udało się odczytać konfiguracji agentów",
+  "01d3bf21b276a7dc": "Nie udało się sprawdzić serwerów MCP",
   "b60c81e27220a61e": "Agenci przestają go dostawać od Pina Code.",
+  "fa08b2e229482baf": ["Pozostaje w: ", ["environments"]],
   "cbf47c59b0ae22c4": "Zalogowano",
   "a41f942a5d5544d7": "Wymagają logowania",
   "c7b3ae5f93e6f973": "Inne serwery",
   "e68dd637d9cfef4e": "Brama MCP jest wyłączona, więc nie możesz się tu zalogować.",
   "ebdbdde697bb064d": "Brama MCP jest wyłączona, więc agenci nie korzystają z tych logowań.",
-  "8fe865d8891b046f": "Brama MCP jest wyłączona. Włącz ją w Laboratorium, aby korzystać tu z logowań.",
+  "3a5b4b9346aff588": "Brama MCP jest wyłączona, więc nie możesz się tu zalogować, a agenci nie używają tych logowań.",
   "d6064ab3de2ceb9b": "Zapomnieć tę próbę wysłania?",
   "95f6e6eb39eb739a": "Nie potwierdzono dostarczenia wiadomości. Pierwotna wiadomość może jeszcze dotrzeć.",
   "5862b59a59f2ffb3": "Wersja robocza zostanie tutaj. Jeśli zapomnisz tę próbę, ponowne wysłanie rozpocznie osobny czat boczny.",
@@ -3358,6 +3390,16 @@
     ", a następnie spróbuj ponownie."
   ],
   "e3f82d69d5f4af68": "Jeśli nadal się nie udaje, skopiuj diagnostykę i zgłoś to.",
+  "35dccce859a35a97": [
+    "Spróbuj ponownie. Jeśli nadal się nie udaje, uruchom ponownie Pina Code na ",
+    ["host"],
+    "."
+  ],
+  "83f9ac2b9e79bfdb": [
+    "Jeśli to nie pomoże, skopiuj diagnostykę i poszukaj Trace ID w dzienniku Pina Code na ",
+    ["host"],
+    "."
+  ],
   "39eb7a38b5f05efa": [
     "VPN lub węzeł wyjściowy Tailscale na ",
     ["host"],
@@ -3381,6 +3423,26 @@
   ],
   "908211dc25baaa25": "Spróbuj ponownie. Jeśli nadal się nie udaje, skopiuj diagnostykę.",
   "d794ec1b0592d85a": "To urządzenie",
+  "135da465e56d2ce3": [["count"], " z ", ["total"]],
+  "7a3fbaac3170fbda": [
+    [
+      "count",
+      "plural",
+      {
+        "one": [["count"], " sesja"],
+        "few": [["count"], " sesje"],
+        "many": [["count"], " sesji"],
+        "other": [["count"], " sesji"]
+      }
+    ]
+  ],
+  "346112031bda707f": "Teraz połączony",
+  "02bd7fbe438241b8": ["Ostatnie połączenie: ", ["time"]],
+  "e48527440345225c": "To środowisko nie wymaga już zatwierdzania, więc oczekujące urządzenie uzyska dostęp przy następnym połączeniu.",
+  "d13c145e3c4c55a2": "Zatwierdzić je może tylko urządzenie, które może zarządzać dostępem do tego środowiska.",
+  "6b1268f8b7ceaff8": "Offline",
+  "0fe88389c9dcfe8d": "Brak uprawnień",
+  "da240aea90636e95": "Nie udało się sprawdzić",
   "febd60fc49e52e52": ["Tunel ", ["host"]],
   "19525502f7f9d83d": "Przyczyna",
   "142615b813f083e3": "Status HTTP",
@@ -3612,6 +3674,8 @@
     ["timeoutMs"],
     " ms."
   ],
+  "4060dde727a89567": [["environment"], ": brak odpowiedzi."],
+  "62542601efda1082": [["environment"], ": nieoczekiwana odpowiedź."],
   "62111f83eab9de94": [
     "Zdalny punkt końcowy środowiska zwrócił nieprawidłową odpowiedź z ",
     ["url"],
@@ -3690,6 +3754,9 @@
   "eb6ece736b73c30b": "Brak podpisującego DPoP do autoryzacji żądania środowiska.",
   "1cc3606699b32265": "Nie udało się utworzyć dowodu autoryzacji żądania środowiska.",
   "80f2e896f90df81a": "Środowisko nie jest połączone.",
+  "e284e166130fb6fb": "Wybierz co najmniej jedno środowisko.",
+  "178bd873eaeb52d1": "Włączone",
+  "bb037186150844ec": "Wyłączone",
   "b99d23b1147d1483": "Brak usługi autoryzacji relay dla żądania środowiska.",
   "4e2c7d3a46bfc1a4": "Nie udało się autoryzować żądania środowiska.",
   "a38602a0ece3f34d": "Środowisko odrzuciło odnowioną autoryzację sesji.",
@@ -4394,6 +4461,7 @@
   "ffe2543835965fb9": ["Aktualizowanie ", ["provider"], "…"],
   "5bf4e4a7d3901fc7": ["Aktualizowanie ", ["count"], " dostawców…"],
   "c0c720add533e30c": "Aktualizowanie…",
+  "503092fc40f40583": "W instalacji brakuje plików.",
   "8f1d27e2eb919df2": ["Aktualizowanie ", ["environment"], "…"],
   "08450a53b35a1bec": ["Aktualizowanie ", ["count"], " środowisk…"],
   "e47bff1f4fec4e62": ["Operacja kontroli wersji '", ["operation"], "' jest niedostępna."],
@@ -4432,6 +4500,10 @@
     ]
   ],
   "db330a304b3c7a17": "Niepołączony",
+  "c8b24d4dfd6623cf": "Brak połączenia. Ostatni zapis mógł tam dotrzeć.",
+  "846d77f0e8c8d837": "Dane pozostają bez zmian, dopóki nie trafią do wszystkich wybranych środowisk. Edytuj je później.",
+  "c68c3eb6b02115cb": "Ostatni zapis mógł dotrzeć do środowiska, które nie jest połączone. Odznacz je, aby zmienić dane.",
+  "76533165ad41b82e": ["Nie można jeszcze zapisać w: ", ["environments"]],
   "5bd53cc3c8ecec50": "Wczytywanie środowisk",
   "06a6837ef2355d03": "Sprawdzanie zapisanych środowisk na tym urządzeniu.",
   "476fd625ccf17b09": "Brak połączonych środowisk",
@@ -6805,6 +6877,9 @@
   "1c7a3992dd8e38af": "Kopiuj ignorowane pliki",
   "7d4bb884e519b298": "Pliki są kopiowane po zakończeniu klonowania. Foldery ignorowane w całości przez gita, jak node_modules, są pomijane.",
   "10da7d087cc8511f": "Zamknij",
+  "1019f7f4e0084b01": "Odrzucić zmiany?",
+  "93ba9bd4e6aea7c1": "Twoje niezapisane zmiany zostaną utracone.",
+  "30276660969a337e": "Kontynuuj edycję",
   "68c3fc91482c027e": "Zamknij (Esc)",
   "cfbdf75fdb0c8102": "Własny frontend",
   "3fe91fa543770231": "Konfiguruj…",
@@ -8230,6 +8305,7 @@
   "8b21f11b7c0996f8": "Polecenie ponownego uruchomienia skopiowane",
   "bb3c0629dd10fa7b": "Nie udało się skopiować polecenia aktualizacji",
   "791034d8f578b489": "Skopiuj polecenie aktualizacji",
+  "789fe2a0bc6290c7": ["Uruchom je na ", ["environment"], "."],
   "e57d9acafee56822": "Skopiuj polecenie ponownego uruchomienia",
   "bbcecf4812943489": "Zaktualizuj",
   "0f653542ff9c0cae": [["action"], " dla ", ["serverLabel"]],
@@ -8250,7 +8326,7 @@
   "9fc9c45ad6a9bd17": "Działanie na wątku niedostępne",
   "c09ae2eda0c0bdb5": "To połączenie nie może zmieniać jednego lub więcej wybranych wątków.",
   "b80b9f86f2172c46": "Wszystkie projekty",
-  "eeb78eea8e8a26a5": [
+  "8e4a0116a2538d46": [
     [
       "hidden",
       "plural",
@@ -9473,6 +9549,11 @@
   "b17960a16cc445b4": "Zapis nie powiódł się. Spróbuj ponownie połączyć się i zapisać.",
   "80d6f348b2263cd0": "Ustawienie zapisane na części środowisk",
   "e75521c17d51ef09": ["Zapisano na ", ["environments"], "."],
+  "9b85cddd49582738": [
+    "Model jest niedostępny w środowiskach ",
+    ["environments"],
+    ". Zachowano tam dotychczasowy wybór."
+  ],
   "5ddd22b70b76ed3e": "Otwórz w panelu bocznym",
   "8d739f39efade9eb": ["Nie udało się skopiować. Wpisz zamiast tego ", ["command"], "."],
   "5d3ec9d6b326fe06": "Nie udało się rozpocząć triażu",
@@ -9788,6 +9869,32 @@
     " wyłączyła zbieranie danych o użytkowaniu produktu."
   ],
   "004b2b37fbbf025e": ["Zarządzane przez ", ["organization"], "."],
+  "169e08ba80f5ac2b": "Ta sesja może wyświetlać dostawców, ale nie może zmieniać ich ustawień.",
+  "20fb9b2fa519d081": "Już dodano",
+  "6f09460a39aa7994": "Te dane używają sekretu z innego środowiska. Dodaj tu dostawcę osobno.",
+  "f2d17df44c89ca5c": [
+    ["provider"],
+    " nie jest zainstalowany. Możesz go zainstalować podczas logowania."
+  ],
+  "7e8b2685127adcda": [
+    ["provider"],
+    " nie jest zainstalowany. Możesz dodać go teraz, a zadziała po instalacji."
+  ],
+  "d413fdd7f41e0e04": [
+    ["provider"],
+    " nie jest zainstalowany w: ",
+    ["environments"],
+    ". Możesz go tam zainstalować podczas logowania."
+  ],
+  "3be8ce79df0ae6b8": [
+    ["provider"],
+    " nie jest zainstalowany w: ",
+    ["environments"],
+    ". Możesz dodać go teraz, a zadziała tam po instalacji."
+  ],
+  "22e56aecc51e83e3": ["Po dodaniu Pina Code sprawdzi, czy ", ["provider"], " jest zainstalowany."],
+  "50a7509fbd1ffd51": "Zamknąć podczas dodawania?",
+  "aa2eaad62af67d7b": "Dodawanie i tak się dokończy.",
   "32fc030f2962f0cf": "Połącz się z tym serwerem, aby sprawdzić wydania.",
   "14cba9a2080ebbc9": "Ten serwer nie obsługuje sprawdzania rejestru. Zaktualizuj go przed przełączeniem torów.",
   "5d381e48fec89417": "Nie udało się sprawdzić rejestru npm tego środowiska. Sprawdź połączenie i ustawienia rejestru.",
@@ -11498,7 +11605,18 @@
   "92347683e33e9f02": "Przekieruj na ten komputer, dla dowolnej aplikacji tutaj",
   "3c7763243445b28d": "Zatrzymaj serwer",
   "98221e86b713e652": "Sprawdzanie…",
+  "af4c8d786e76f11e": "Tylko Ty",
   "82bae19370780d87": "Sprawdź ponownie",
+  "f9c8b29294db0566": "Dodaj",
+  "d75da1327d7c4b27": "Dodaj własną kopię agentów",
+  "0019e97b2f3494a0": "Włącz",
+  "d9490cd0395a943f": "Wyłącz",
+  "be53fcb88a74fd09": "Edytuj",
+  "505a2a9deaa8fa0e": "Wyloguj się",
+  "b270daa51cf1d73d": ["Usuń z ", ["environment"]],
+  "795f6b613f378165": "Usuń",
+  "e5898d81e5421df5": "Ten serwer MCP już nie istnieje.",
+  "c372405c9b02c6d2": ["Zostanie usunięty z: ", ["environments"]],
   "16a8dea865f34121": "Projekt docelowy",
   "0ee67c40e79362f8": "Brak folderu roboczego",
   "32cfc1bf9dd250a7": "Zmień folder projektu",
@@ -12384,6 +12502,25 @@
   "2b8428279389cdb2": "Nie udało się połączyć środowiska",
   "a96f5ab812199261": "Wygląda na to, że jesteś offline.",
   "3f8d665962f5a2a4": "Nie dodano",
+  "fb1e0a1a9e287b2d": "Wymaga logowania",
+  "434454a0d31e8eab": "Nie udało się uruchomić",
+  "e64431d59b1605cf": ["Znaleziono w ", ["agents"]],
+  "0e3fe0755dea4902": ["Wymaga logowania w ", ["environment"]],
+  "54028c4f8c1efe1e": ["Wymaga logowania w ", ["count"], " środowiskach"],
+  "4167f1bf8f061fad": "Nie udało się zapisać ustawień.",
+  "e2b87d2ef6a9ce0d": [
+    [
+      "count",
+      "plural",
+      {
+        "few": ["Nie zapisano w ", ["count"], " środowiskach"],
+        "many": ["Nie zapisano w ", ["count"], " środowiskach"],
+        "one": ["Nie zapisano w ", ["count"], " środowisku"],
+        "other": ["Nie zapisano w ", ["count"], " środowiska"]
+      }
+    ]
+  ],
+  "a01dd5f8cb988636": ["Zapisano w: ", ["environments"]],
   "129078f5268de503": "Relay online",
   "05ef30f104d234b1": "Relay offline",
   "d0ffdce542456c62": "Sprawdzanie statusu Relay…",
@@ -12599,6 +12736,7 @@
   "31ad731a32e4dfe4": [["tool"], ": nie zainstalowano. Pokaż szczegóły"],
   "95dc8e41958f66ae": [["tool"], ": nieznana wersja. Pokaż szczegóły"],
   "0ff2465b58b32b0c": "Nie zainstalowano",
+  "1e827ff95187f71f": "Gotowy",
   "43958d41c4759e96": "Nieznana wersja",
   "75fbeae8ec601c58": "Wersje niedostępne",
   "43fcfd1dcb02d09d": "Wersje",
@@ -13496,6 +13634,30 @@
   "4591b4cd227d043e": "Zainstalowano · następny w kolejce",
   "0275eb1124b6ad4a": "Następny w kolejce",
   "8eacea665a81477b": "Nieskonfigurowany",
+  "6d57d44e56da252c": [
+    [
+      "count",
+      "plural",
+      {
+        "few": [["count"], " wymagają uwagi"],
+        "many": [["count"], " wymaga uwagi"],
+        "one": [["count"], " wymaga uwagi"],
+        "other": [["count"], " wymaga uwagi"]
+      }
+    ]
+  ],
+  "c48010c7d9c100a0": [
+    [
+      "count",
+      "plural",
+      {
+        "few": [["count"], " wymagają logowania"],
+        "many": [["count"], " wymaga logowania"],
+        "one": [["count"], " wymaga logowania"],
+        "other": [["count"], " wymaga logowania"]
+      }
+    ]
+  ],
   "2fd5c6bab62300f4": "Aktualizuj",
   "c1e424b1544bf550": "Szczegóły",
   "5104a3fd52b9baa2": ["Skonfiguruj ", ["agent"]],
@@ -13853,7 +14015,7 @@
   "d6383e4d9c5818ca": "Więcej",
   "9a4b206f464e2a69": "Znajdź na stronie",
   "ca25cfeda6c731f5": "Wymuszone przeładowanie",
-  "7632e576bfdde552": "Otwórz DevTools",
+  "60596eecf48fd5ad": "Przełącz DevTools",
   "a1f05362e8741905": "Wygląd",
   "b9bc0e4256a4f6a5": "Powiększenie",
   "c3f240817daeb15f": [
@@ -15002,6 +15164,20 @@
     }
   ],
   "40aef797726fc7a7": ["Przeszukiwanie wszystkich hostów pod kątem “", ["query"], "”"],
+  "8797da8e9b2e9e27": [
+    ["error"],
+    " ",
+    [
+      "count",
+      "plural",
+      {
+        "one": [["count"], " kolejnego projektu nie udało się przeszukać."],
+        "few": [["count"], " kolejnych projektów nie udało się przeszukać."],
+        "many": [["count"], " kolejnych projektów nie udało się przeszukać."],
+        "other": [["count"], " kolejnego projektu nie udało się przeszukać."]
+      }
+    ]
+  ],
   "0cded91bcc813e54": "Sprawdzanie...",
   "90d5841d810ade3e": "Nic przy tych filtrach",
   "9c5012ffad51f359": "Brak pull requestów",
@@ -15010,6 +15186,14 @@
   "a4eda188f4f06e36": "Wczytaj więcej pull requestów",
   "45084f66eb18094b": "Brak projektów w tym obszarze roboczym",
   "12caa5f714eef2d1": "Dodaj projekt, a pull requesty z jego repozytorium pojawią się tutaj.",
+  "89156df0382ac23d": [
+    "Nie udało się dokończyć wyszukiwania „",
+    {
+      "i": 1,
+      "v": "v"
+    },
+    "”"
+  ],
   "f93c662f9f98d7b3": [
     "Nic nie pasuje do “",
     {
@@ -16323,6 +16507,18 @@
   "e747678bca485d48": ["Kopiuj wersję ", ["version"]],
   "18040c4f55f3b533": "Wersja",
   "fd1d2853467e6195": "Kopiuj wersję",
+  "00b07ccfc441a061": "Klienci",
+  "4448aefa25b4f40a": "Wszystkie urządzenia i przeglądarki, które mogą się połączyć, oraz czas ich ostatniego połączenia z każdym środowiskiem.",
+  "8056ab028242a2bd": "Nie udało się sprawdzić, kto ma dostęp",
+  "f019762dfe74c117": "Inni klienci",
+  "2e4714efb137d03f": "Klienci we wszystkich środowiskach",
+  "de69229a2886f20a": "Klient",
+  "ea8701b3facb4a6f": "Żadne połączone środowisko nie ma tego klienta na liście.",
+  "ab78101c235783a5": "Oddzielne sesje o tej samej nazwie",
+  "b74e994bcf970883": "Co każde środowisko podaje o tym kliencie",
+  "6f67d1124faee517": ["Unieważnij w środowiskach (", ["count"], ")"],
+  "49117e987fca1a96": ["Unieważnij w ", ["environment"]],
+  "3bc87e304318762a": "Nie udało się ukończyć akcji. Spróbuj ponownie.",
   "9b43664a04147b5d": "Nie udało się przygotować ACP.",
   "c1700d02d01e7577": "Szukaj w rejestrze ACP",
   "63d9d513f86087ec": "Szukaj agentów…",
@@ -16468,6 +16664,7 @@
   "c269e209043238c5": "Pokaż więcej",
   "f26ff5861e819ae9": "Więcej dostawców",
   "b52d5696e3dd83ca": "Wprowadź ręcznie",
+  "89f5fbe6118a6737": "Identyfikator z rejestru albo polecenie w środowisku",
   "c3f9fa259cdecbbd": ["Uruchom zainstalowany plik wykonywalny ACP na ", ["environment"], "."],
   "75f79257fbe9b637": "Wprowadź identyfikator z oficjalnego rejestru oraz dowolny lokalny plik wykonywalny lub nadpisanie uwierzytelniania.",
   "27fc1a3908e0c7bd": ["Otwórz dokumentację ", ["name"], " (", ["id"], ")"],
@@ -16631,10 +16828,39 @@
   "e3b779ad4005fa71": "Link parowania. Zeskanuj, aby otworzyć na innym urządzeniu",
   "0f789aa53e979191": "Unieważnianie…",
   "c3634a39f8c033a6": "Unieważnij",
+  "1af78ee204448b39": ["Unieważnij (", ["count"], ")"],
+  "4e78b94f800a981d": [["name"], " może nadal mieć dostęp"],
+  "a35f28f68e2bdf8a": ["Unieważniono w: ", ["environments"]],
+  "24c2ed79ad9fe161": ["Unieważnić wszystkich innych klientów w ", ["environment"], "?"],
+  "bd119eaca90fe559": ["Zostaną wylogowani: ", ["clients"], "."],
+  "33a463528e3f883a": "Nieużyte linki parowania też przestaną działać.",
+  "785ab3baf50c6767": ["Unieważnić tę sesję w ", ["environment"], "?"],
+  "bc25b5601e5a26dc": [["name"], ", sparowano ", ["date"], "."],
+  "9632dbc64e5b24b5": [["name"], " pod adresem ", ["address"], ", sparowano ", ["date"], "."],
+  "e7fd8be9c0d74e48": [
+    [
+      "count",
+      "plural",
+      {
+        "one": "Druga sesja zachowa dostęp.",
+        "few": ["Pozostałe ", ["count"], " sesje zachowają dostęp."],
+        "many": ["Pozostałych ", ["count"], " sesji zachowa dostęp."],
+        "other": ["Pozostałe ", ["count"], " sesji zachowa dostęp."]
+      }
+    ]
+  ],
+  "aba00bc39c08e837": ["Już dodano w: ", ["environments"]],
+  "6b938dd7b55e7e27": ["Niedostępne w: ", ["environments"]],
   "09ba343962484e0f": "Punkt końcowy używany przez kod QR i adres URL parowania",
   "dd89d1ad1667ec1e": ["Połączono od ", ["duration"]],
   "4c036a30f07c7caf": ["Ostatnio połączono ", ["time"]],
   "3590f38baae16865": "Jeszcze nie połączono.",
+  "4abebb673c8083bb": "Ta sesja Twojego urządzenia się zakończy. Sesja, której teraz używasz, zostanie zachowana.",
+  "f870a026b31747b7": "To zakończy też inne sesje tutaj, które Pina Code rozpoznaje jako tego klienta.",
+  "95f9bfb16d2ac924": "Jeśli to inne urządzenie, jego pozostałe sesje tutaj też mogą się zakończyć.",
+  "a23b92692940232f": "Zostanie teraz rozłączony i do ponownego połączenia będzie potrzebował nowego linku parowania.",
+  "c0531c35fd2a5cdc": "Musi zostać tu zatwierdzone, zanim będzie mogło połączyć się ponownie.",
+  "ba804d5da65a41af": "Zostanie teraz rozłączony. Jeśli to inne urządzenie, musi zostać tu zatwierdzone, zanim będzie mogło połączyć się ponownie.",
   "6926af8ef81aa40a": "Komputer stacjonarny",
   "e29138233134f2b1": "Telefon",
   "b496347fa0c25ab7": "Tablet",
@@ -16647,6 +16873,7 @@
   "d8b7199edb364a4e": "Standardowe",
   "b9a29a7513949379": "Polecenia terminala mogą odczytywać lub zmieniać pliki w ramach uprawnień konta serwera.",
   "cd904b1454c70227": "Ten klient może zmieniać, kto może wystawiać dane parowania.",
+  "d94faa282a751961": "Ten klient może tworzyć albo unieważniać dostęp dla innych urządzeń.",
   "83415d81aad5dbb9": "Tworzenie…",
   "568aae4a722512f5": "Nadane zakresy",
   "95e792b0c8b0121a": "Utwórz nowy link do udostępnienia z tego klienta.",
@@ -16664,7 +16891,6 @@
   "f65d50129cd76fd7": "Ogranicz, co sparowany klient może robić.",
   "4e3d361728cb9b37": "Tylko odczyt",
   "e9b142be5c4b1e9a": "Wybierz co najmniej jedno uprawnienie.",
-  "3ac47fc45cfe7327": "Ten klient może tworzyć albo unieważniać dostęp dla innych urządzeń.",
   "d7b3a54919b1e460": "Brak linków parowania lub sesji klientów.",
   "1c5879d287821457": "Ustaw jako domyślne",
   "61918b75e76d6335": "Zrównoważony",
@@ -16937,7 +17163,6 @@
   "4bf700ad94c0c486": "Dodałem skrót",
   "cfbbe439fd61d6dd": "Konto ChatGPT do połączenia",
   "b0f535667fb1e651": "Połącz ponownie z ChatGPT",
-  "0060cf3253f851c6": "Na OpenAI zaloguj się kontem, które wybierzesz tutaj.",
   "dc729eb6c1af3d9b": "Użyj innego konta",
   "647aa17e2ff223b1": "Usuń połączenie",
   "182883a609f139c2": "Kontynuuj z ChatGPT",
@@ -17062,9 +17287,10 @@
   "73e395d4cb08ad28": "Instalowanie Codex.",
   "2d911c334e9f2a0d": "Sprawdzanie Codex.",
   "cbbe7293960a5d6f": ["Twój zainstalowany Codex · v", ["version"], "."],
-  "ce84e0c74d921247": "Używa zainstalowanego przez Ciebie Codex.",
   "66f98835467ce801": "Kończenie logowania...",
   "222f13f4adfb81ed": ["Kontynuuj jako ", ["email"], " na OpenAI."],
+  "2bec1740b2fe46a1": "Odłącz Pina Code także w ustawieniach ChatGPT.",
+  "505101204c4bea25": "Na OpenAI zaloguj się kontem, które wybierzesz tutaj.",
   "ba40572040ee5f0f": "Dokończ logowanie w przeglądarce.",
   "ed66a38561f3551f": "Przełącz widoczność e-maila konta",
   "b7dfcbdfda54b4e4": "Kliknij, aby pokazać e-mail",
@@ -17111,8 +17337,6 @@
   "c4e68ca143d1cb28": "Zmień konto",
   "d356add77d113720": "Rozłącz",
   "ad6392ce4488c5dc": "Użyj istniejącego CLI",
-  "9cadf972da80c2d7": ["Unieważnić ", ["name"], "?"],
-  "495adccdce09ec07": "Nie udało się unieważnić urządzenia",
   "485d8d60c22f0aaa": [
     "Oczekiwanie na zatwierdzenie ·",
     " ",
@@ -17181,6 +17405,58 @@
       }
     ]
   ],
+  "b68dc15c45b968f1": [["name"], " wymaga zatwierdzenia"],
+  "902b5f6a61a1be0e": ["Urządzenia do zatwierdzenia: ", ["count"]],
+  "f2fef14cfa53f32d": ["Otwarte linki parowania: ", ["count"]],
+  "5d2ca69ab7cf2c10": "Link parowania otwarty, została mniej niż minuta",
+  "11b1bf5f772c686d": ["Link parowania otwarty, zostało ", ["count"], " min"],
+  "865aa978667a3574": ["Link parowania otwarty, zostało ", ["count"], " godz."],
+  "fbe75e806cee70d9": ["Link parowania otwarty, zostało ", ["count"], " d"],
+  "ac4e802cda2c7745": ["Połączono: ", ["name"]],
+  "63598fd2314dd4fa": ["Połączono: ", ["first"], " i ", ["second"]],
+  "e2934e6d2ee854c1": [
+    [
+      "count",
+      "plural",
+      {
+        "one": ["Połączono: ", ["name"], " i ", ["count"], " inny"],
+        "few": ["Połączono: ", ["name"], " i ", ["count"], " inne"],
+        "many": ["Połączono: ", ["name"], " i ", ["count"], " innych"],
+        "other": ["Połączono: ", ["name"], " i ", ["count"], " innych"]
+      }
+    ]
+  ],
+  "236ef89f5456efc7": [
+    "Nie pokazano, ponieważ to urządzenie nie może sprawdzić, kto ma dostęp: ",
+    ["environments"]
+  ],
+  "b5dc71921c078689": "Brak połączonych środowisk.",
+  "e638c560cb338127": "Brak autoryzowanych klientów.",
+  "8d4eca3355d9ff35": ["Nie pokazano, ponieważ są offline: ", ["environments"]],
+  "2a2edb6abfed5ac8": "Połącz to środowisko, aby zarządzać tym, kto ma do niego dostęp.",
+  "084c575a3deafc62": "To połączenie nie ma uprawnienia do zarządzania dostępem.",
+  "46ba525042bcf602": ["Unieważnić ", ["name"], " w ", ["environment"], "?"],
+  "146a671f11d4b6ad": ["Unieważnić ", ["name"], " w środowiskach (", ["count"], ")?"],
+  "4daa733cecc2f30f": [
+    "To wyloguje tego klienta z: ",
+    ["environments"],
+    ". Jeśli jest też na liście jako osobny klient, unieważnij również tamten wpis."
+  ],
+  "835429661916a69c": [
+    "Ewentualny dostęp do ",
+    ["environments"],
+    " pozostanie, ponieważ Pina Code nie może się tam teraz połączyć."
+  ],
+  "a9c1a2d4dba9bd09": [
+    "Nie udało się sprawdzić dostępu do ",
+    ["environments"],
+    ", więc się nie zmieni."
+  ],
+  "ffcb5edff7f668ac": [
+    "Zachowa dostęp do ",
+    ["environments"],
+    ", gdzie nie możesz unieważniać klientów."
+  ],
   "a90dd420b1880cc9": [
     [
       "count",
@@ -17199,14 +17475,31 @@
   "ceeec3aac269c31b": "Osiągalne z dowolnego miejsca",
   "318e47cb88f2b022": "Klienci na tym komputerze",
   "4e8cd5d0917d4178": "to urządzenie",
+  "6ed6c61fb4fc82c3": "Pokaż dostęp według",
   "3285a72e3c54dfb1": "Nieznane urządzenie",
+  "506dde8d68833380": "Nieznane",
+  "13f1e50c1cee26df": "Teraz",
+  "e4dd96709b8fccf9": "Może się połączyć",
+  "eae1124565a84f49": ["Sparowano ", ["date"]],
+  "4f1b702d3fcbff22": [
+    "Może nadal mieć dostęp do ",
+    ["environments"],
+    ". Pina Code sprawdzi to dopiero po przywróceniu połączenia."
+  ],
+  "a7db6004a91bb3ab": "Pina Code nie może ustalić, czy to urządzenie, którego używasz. Aby je unieważnić, otwórz jedno z tych środowisk.",
+  "1ae506180ae7a7da": "Używasz tego urządzenia, więc nie możesz go tutaj unieważnić.",
+  "d95d19c4df945da6": "Wyglądają tak samo, ale mogą to być różne urządzenia.",
+  "eac6d541ac41cebc": ["To urządzenie nie może unieważniać klientów w: ", ["environments"], "."],
+  "870561906726e7b1": "Brak dostępu",
+  "c97264361b2fcd48": "Prosi o dostęp",
+  "e93c7d300004d24c": ["Prosi o dostęp do ", ["environment"]],
+  "d5fc596e8730f22e": "Ograniczony",
   "b676c03278242d7b": "Nie udało się skonfigurować Tailscale HTTPS.",
   "4a429c57c9be8024": "Nie udało się skonfigurować Tailscale HTTPS",
   "40c0719e5564bdfa": "Nie udało się wyłączyć Tailscale HTTPS.",
   "79cca4d998390db3": "Nie udało się wyłączyć Tailscale HTTPS",
   "013949ad896e32ac": "Nie udało się unieważnić linku parowania.",
   "dff23614ef9faa84": "Nie udało się unieważnić linku parowania",
-  "c0141018210d6de2": "Nie udało się unieważnić dostępu klienta.",
   "b7015c38581f686e": "Nie udało się unieważnić dostępu klienta",
   "3e4b562f883d33b8": "Unieważniono 1 innego klienta",
   "9c0c2b3c20e3c78b": [
@@ -17219,7 +17512,8 @@
     ]
   ],
   "8d9150851ebc6c50": "Inni sparowani klienci przed ponownym połączeniem będą potrzebowali nowego linku parowania.",
-  "9c1b99fcc371af0f": "Nie udało się unieważnić innych klientów.",
+  "5bb21a819caa40da": "Zatwierdzanie nowych urządzeń jest wyłączone, więc odwołane urządzenie zalogowane do Twojego konta Pina Connect może połączyć się ponownie samodzielnie.",
+  "05eafb32f5469017": "Unieważniono dostęp wszystkich innych urządzeń",
   "316902c450bb7c62": "Nie udało się unieważnić innych klientów",
   "c769ccb88389d452": "Nie udało się włączyć backendu.",
   "3e804a199e8fac42": "Nie udało się wyłączyć backendu.",
@@ -17232,7 +17526,6 @@
     ["environment"],
     " z tego urządzenia?\nTa operacja usuwa jego parowanie, poświadczenia i wątki z cache na tym urządzeniu. Wyłącz je zamiast tego, aby je zachować."
   ],
-  "9601411b66e0e2a4": "Unieważnić wszystkich innych klientów?",
   "22bc67cd349cb76e": "Nie udało się zaktualizować backendu WSL.",
   "51ea846864fce77a": "Nie udało się zmienić backendu WSL",
   "960a48b69a7e401e": "Nie udało się wczytać stanu backendu WSL.",
@@ -17326,11 +17619,21 @@
   "eb7bc66b7b9b37bf": "Baza danych",
   "42753134eeeb6c33": "Odzyskaj zwolnioną przestrzeń bazy danych",
   "28a7fc63df8afd24": "Te bazy danych wciąż zajmują przestrzeń zwolnioną przez czyszczenie historii.",
-  "60edca873aeab5aa": "Te bazy danych wciąż zajmują przestrzeń zwolnioną przez czyszczenie historii. Uruchom polecenie na każdym komputerze, aby ją odzyskać. To uruchamia ponownie usługę w tle. Najpierw zamknij aplikację na komputerze, jeśli hostuje to środowisko.",
+  "627edeaa6c3ac7d9": "Te bazy danych wciąż zajmują przestrzeń zwolnioną przez czyszczenie historii. Jeśli przy komputerze widać polecenie, uruchom je na nim. To uruchamia ponownie usługę w tle. Najpierw zamknij aplikację na komputerze, jeśli hostuje to środowisko.",
   "63e94f9165c2d8be": [["amount"], " w ", ["environment"]],
   "5e566004b35a229c": ["Odzyskiwanie ", ["amount"], " w ", ["environment"]],
   "891e6a0042a5823d": ["Nie udało się odzyskać przestrzeni w ", ["environment"]],
   "127d03b4d22e1c7e": ["Ostatnia próba nie powiodła się: ", ["reason"]],
+  "ea35157a716cd8a0": [
+    "Z czasem zmniejsza się sama. Odzyskanie przestrzeni teraz uruchamia Pina Code tam ponownie. Będzie offline przez około ",
+    ["minutes"],
+    " min."
+  ],
+  "a2fd277893d171ee": [
+    "Uruchamia Pina Code tam ponownie. Będzie offline przez około ",
+    ["minutes"],
+    " min."
+  ],
   "2b083cdcf213ce2f": "Odzyskaj",
   "32441d85d8403ba4": "Skopiuj polecenie",
   "ce4546e7cc603908": [
@@ -17425,7 +17728,7 @@
   "f5b66c481aa3e4df": "Edytuj",
   "3b20ef0670ae4b0b": "Komputer przez SSH",
   "121ccffacb6b8c6d": "Symulatory Expo",
-  "130b55a1410a8030": "Pula Simlock (alfa)",
+  "45dd2a4d6316cdbe": "Pula Simlock",
   "1936a63ac805b25d": "API schowka jest niedostępne podczas kopiowania Trace ID.",
   "03820481d442c134": "Nie udało się skopiować Trace ID do schowka.",
   "72a07b3f7c9cb16d": "Proces potomny",
@@ -18229,9 +18532,6 @@
   "8c876bf61f962449": "Pokazuj przewidywaną następną wiadomość w pustym composerze po turze, u dostawców, którzy to obsługują. W przeglądarce i na komputerze wpisuje ją Tab, na telefonie spacja. Każda to dodatkowe zapisane żądanie w ramach Twojego planu. Otwarte wątki mogą wymagać restartu, by uwzględnić zmianę.",
   "ab8c13ed56c1c28b": "Proponuj następny prompt",
   "bfe8496c33b2169d": "Kompaktowanie w tle",
-  "d5af005b52652927": "Pina Code obsługuje logowanie do serwerów MCP przez HTTP. Jeśli logujesz się gdzie indziej, zaloguj się ponownie tutaj. Gdy Pina Code pozna narzędzia, Claude uruchomi serwery poleceń przy pierwszym użyciu. Aby uruchamiać serwer w każdej sesji, wybierz Ustawienia → Narzędzia. Zmiany zaczną obowiązywać po ponownym uruchomieniu agenta.",
-  "889c35cc22f62748": "Brama MCP",
-  "a9a30551ce8c448f": "Hosty urządzeń Simlock",
   "eaa192350a5a77de": "Szybki checkout worktree",
   "3836976622328d61": "Co agenci tutaj mogą robić tam",
   "b20c269e7ad96f42": "Agent nigdy nie uzyska tam więcej dostępu niż wynika z jego trybu tutaj. Poniżej pełnego dostępu może zmieniać tylko wątki rozpoczęte przez to powiązanie, a nie własne wątki, projekty ani ustawienia tamtego komputera.",
@@ -18394,9 +18694,7 @@
   "9d81377ebcc1ad8c": ["Wartość ", ["name"]],
   "305dbd9eab931373": "Usuń nagłówek",
   "a8f1086a51ee475d": "Usuń zmienną",
-  "c6441dec648218e1": "Każdy agent w tym środowisku go dostaje.",
   "dc634d8a4725cea7": "URL",
-  "4b38d6d240fa28ea": "Argumenty, jeden na wiersz",
   "6447d18e36447191": "Nagłówki",
   "9cdd790f59a62a8e": "Zmienne środowiskowe",
   "c9ecf66bcd100d79": "Dodaj nagłówek",
@@ -18957,7 +19255,9 @@
   "e2b388715f77b641": "Dostawca usunięty, ale zarządzane pliki pozostały",
   "07d441d36e89e44a": "Czyszczenie zarządzanych plików binarnych nie powiodło się.",
   "589d377cc1945adc": ["Przywrócić dostawcę ", ["provider"], " do ustawień domyślnych?"],
-  "a8c47158ab868bc5": "Zostanie on również wyłączony.",
+  "64de83dfff7365ff": "Jego zapisane ustawienia, w tym niestandardowa ścieżka pliku binarnego, zostaną usunięte. Zostanie on również wyłączony.",
+  "9b48dee535176302": ["Wybrany projekt nie ma checkoutu w ", ["environment"], "."],
+  "80fc2800a419891f": "Włączone w niektórych checkoutach tego projektu, wyłączone w innych.",
   "83df3974f69b8f9e": "Nie udało się przywrócić instancji dostawcy",
   "0886ab613479add3": "Odświeżanie dostawców",
   "70637b2572ccdabd": "Ograniczone uprawnienia",
@@ -18965,6 +19265,10 @@
     "Ta sesja może wyświetlać dostawców ",
     ["environment"],
     ", ale nie może zmieniać ich ustawień."
+  ],
+  "fe670bac1732e300": [
+    "Ta sesja może wyświetlać dostawców, ale nie może zmieniać ich ustawień w: ",
+    ["environments"]
   ],
   "9445febcf106dd58": "Ta instancja dostawcy nie jest już dostępna na tym urządzeniu.",
   "414fa5c5df73621c": "Brak skonfigurowanych dostawców.",
@@ -18987,6 +19291,8 @@
   "4a5322248e3eb6a1": "Wymagana aktualizacja",
   "fb86ececef091faa": ["Zaktualizuj to środowisko, aby zarządzać ", ["name"], "."],
   "4737b0dad5c901c7": ["Sprawdzanie ", ["name"], "."],
+  "f069a45313594bae": ["Instaluje się na ", ["environment"], "."],
+  "661c0c350ffee76c": ["Pobiera ", ["size"], " MB na ", ["environment"], "."],
   "194825587b4774fd": ["Pobieranie ", ["downloaded"], " MB z ", ["total"], " MB."],
   "db6a463e0ab588d4": ["Rozpakowywanie ", ["name"], "."],
   "0d638292306b307d": "Zainstalowano.",
@@ -19606,6 +19912,7 @@
   "0c12243b96d6ea87": [["overrideSummary"], ". Pokaż, skąd pochodzi ta wartość"],
   "c8587e0c341ca0d0": "Zresetuj to",
   "fffe0c4762768026": "Zresetuj wszystkie",
+  "e52765b6de6e856c": "Zastosuj do wszystkich",
   "3fa51936e068fcb4": "To samo na wszystkich komputerach",
   "fd8f43bc63f03412": "Nadpisane przez",
   "eca8f0f5e82dca02": "Diagnostyka",
@@ -21324,6 +21631,8 @@
   "1ed037385c0ab77b": "Serwery tego projektu",
   "c05d6d0dace18dc4": "Dostają je tylko agenci pracujący w tym projekcie.",
   "a9a28873cfcc18bd": "Te serwery dotyczą całego środowiska. Wybierz Wszystkie projekty, aby je zmienić.",
+  "a41fb26933aa649e": "Włącz własną kopię agentów",
+  "9a0aa0b29b94b524": "Wyłącz własną kopię agentów",
   "87fb3f6be3f8e816": ["Cofnij zgodę na użycie ", ["tool"]],
   "f0636125267e255b": ["Nie udało się wylogować z ", ["server"]],
   "7f29049c25857579": ["Wylogowano z ", ["server"]],
@@ -21346,6 +21655,11 @@
   ],
   "7acaee18e3a7470e": ["Wymagane logowanie w ", ["provider"]],
   "30a9a76e5bc07697": ["Nie udało się uruchomić w ", ["provider"]],
+  "4cb6713c457f6d35": ["Nieosiągalny w ", ["environment"]],
+  "b965ada8a9c8bad5": ["Nie udało się uruchomić w ", ["environment"]],
+  "70816a739305477f": ["Nieosiągalny w ", ["count"], " środowiskach"],
+  "9fad101f09918244": ["Nie udało się uruchomić w ", ["count"], " środowiskach"],
+  "6da62d67c035a71b": ["Nie udało się sprawdzić: ", ["environments"]],
   "ed16b7112186fcee": "Znalezione u Twoich agentów",
   "ac0e43322ffe0fa7": "Pokaż serwery z",
   "62f675cebd956a18": "Wyłączony",
@@ -21367,7 +21681,6 @@
   "dd2e77252c30ab9d": "W tym środowisku nie skonfigurowano żadnych serwerów MCP.",
   "d2186474e9a34805": "Serwer",
   "e0f1789c4964d62c": "Adres lub polecenie",
-  "96a93da2b0cbb58c": "Otwórz Laboratorium",
   "ce3e67b64d87bb9c": "Wylogowywanie…",
   "7d15dc75ec276b91": "Odczytywanie konfiguracji agentów…",
   "14f96c8b70800339": "Nie udało się odczytać konfiguracji agentów",
@@ -21756,6 +22069,10 @@
   "ef28651b439c7ef2": "Zapisane na tym urządzeniu. Wybierz Wszystkie projekty, aby to zmienić.",
   "4bec371d2bc40155": "Mieszane na wybranych środowiskach",
   "3e5dfaef8d5cc08a": "Nadpisane dla tego projektu",
+  "2da10feda785e931": "Nie zalogowano",
+  "11935d5dd5e3ca4f": "Zainstalowana wersja ma ograniczoną obsługę.",
+  "59d84325450a746a": "Zainstalowana wersja nie jest obsługiwana.",
+  "4300ea97cdcc40f1": "Zainstalowana wersja ma znane błędy.",
   "d8e7674da43f3186": "Dziedziczone z pliku t3.json repozytorium",
   "c4477849dc0359c1": "Dziedziczone ze środowiska",
   "84fa83b8efce4497": ["Dziedziczone z ", ["environment"]],
@@ -21839,9 +22156,6 @@
   "ab8f35e31aabf233": "beta kompaktuj kompaktowanie kontekst okno kontekstu podsumowanie przerwa codex claude pi opencode",
   "d2f2aa0fd4e21fc9": "tab complete autouzupełnianie uzupełnianie przewiduj następny prompt wiadomość claude codex tekst widmo",
   "c6fcc247fc1ddb08": "Przywróć domyślne ustawienie sugerowania następnego promptu",
-  "68cb5aca87d53d1d": "beta mcp serwer brama gateway logowanie oauth token claude codex konektor proxy",
-  "6c09c8eca7fa5da8": "Host urządzeń Simlock (alfa)",
-  "f64cfb78d6194173": "beta alfa simlock callstack symulator emulator ios android pula dzierżawa brama",
   "53893f6abff70b43": "beta szybki worktree checkout klon apfs copy-on-write pamięć podręczna macos szybkość",
   "058e1fec997e39e2": "beta baza danych rozmiar dysk pamięć czyszczenie przechowywanie narzędzie dane wyjściowe rozumowanie",
   "7980d0b2268783f3": "wyślij mikrofon audio dyktowanie cel mowa głos stt transkrypcja środowisko maszyna zgoda prywatność chmura OpenAI Grok OpenRouter",
@@ -21962,6 +22276,7 @@
   "2188f8c4a49df39f": "pull request pr prowadzony przegląd przewodnik preferencje gust prompt własne",
   "461a015c5a76d153": "komendy skrypty konfiguracja uruchom serwer dev checkout worktree t3.json import",
   "fa837fdbe5649031": "śledzone foldery multi repo obszar roboczy code-workspace przeskanuj ponownie dodaj folder",
+  "923bdaf621ef007b": "urządzenia przeglądarki sesje dostęp unieważnij ostatnie połączenie wszędzie",
   "56530cce23d87a06": "Ikona środowiska",
   "1101a5eddb2993e3": "maszyna glif panel boczny mac mini studio laptop pulpit serwer chmura vm",
   "5c848638dd4603b3": "wyłącz włącz wyłącz włącz lokalny serwer agenci tylko zdalnie restart",
@@ -22054,7 +22369,6 @@
     ["environment"],
     ". Wybierz to środowisko, aby osobno wybrać jego model."
   ],
-  "d0e044944aaf0bfb": "Ten model jest niedostępny w jednym z wybranych środowisk. Wybierz to środowisko, aby osobno wybrać jego model.",
   "b5550427288c7e1b": "To połączenie nie ma uprawnień do zmiany tych ustawień.",
   "1c87438d92076772": ["Nie udało się zapisać na ", ["label"], ": ", ["message"]],
   "ec5403735cffbcd4": "Nie udało się rozpocząć nagrywania skrótu.",
@@ -22792,6 +23106,9 @@
   "2d7f09fb99b5c4a9": "Aktualizacja nie została zastosowana",
   "9e415f0ae5ad30e1": "Aktualizacja dostawcy przerwana",
   "aed147971ae54e39": "Nie udało się skopiować",
+  "72d1c7bd9f9a10ec": "Poprzedni miesiąc",
+  "8b20245acb50edfd": "Następny miesiąc",
+  "a30f97d7f85ecb99": "Wybrany",
   "6f1987ad33d55517": ["Nasycenie i jasność: ", ["label"]],
   "7370efcc114209eb": ["Nasycenie: ", ["label"]],
   "031b07fed8a4c4a8": ["Nasycenie ", ["value"], "%"],
@@ -23058,6 +23375,20 @@
   "842d1da3568f931c": ["Zmiany mają zastosowanie do ", ["destination"]],
   "e9c2ea712df2dc1c": "Odrzuć oczekujące zmiany",
   "a96c8598ac960564": "Odrzuć zmiany",
+  "6b5c7ae770d1cd1c": ["Nie udało się dodać: ", ["provider"]],
+  "1fb72ef67210fc7b": "Wprowadź nazwę dla tego konta.",
+  "221e7756298285c0": [
+    "Pina Code używa nazwy ",
+    ["name"],
+    " dla samego dostawcy. Wybierz inną dla tego konta."
+  ],
+  "d6e51caf0bf1df54": "Zapisano",
+  "964bf1f1730cb384": [["provider"], " nie jest zainstalowany"],
+  "66d9d64f86af6d49": "Użyj w nazwie liter, cyfr i podkreśleń i nie zaczynaj jej od cyfry.",
+  "39c008a0b477ef12": "Ten dostawca ma już zmienną o tej nazwie.",
+  "9f9e7a9a88cb93e1": "Ta zmienna ma własne pole w sekcji Konfiguracja. Ustaw ją tam.",
+  "2686d440417a2cd8": "Ta zmienna została usunięta na innym urządzeniu.",
+  "cec3e9be0100d829": "Twoja organizacja zarządza tą zmienną.",
   "94bad292dda970dc": "Ponów nieudane zapisy",
   "444207c5e39fb191": "Własne ceny modeli",
   "551ebfb727b3c9a4": "Ceny i mapowania mają zastosowanie do całego użycia przeszłego i przyszłego w wybranych środowiskach.",
@@ -24339,6 +24670,7 @@
   "5225c907d42d0d15": ["Pina Code na ", ["host"], " odrzucił dowód logowania tego urządzenia"],
   "e4e8857e478d5082": [["host"], " nie jest powiązany z Twoim kontem Pina Connect"],
   "89bc45e3e6bd2215": "Pina Connect zwróciło błąd",
+  "2dc3cdb5724f8b0b": ["Pina Code na ", ["host"], " zwrócił błąd"],
   "a4fb6ea7952c98a2": ["Pina Connect nie jest włączone na ", ["host"]],
   "ba2ace4002893612": ["Tunel działa, ale Pina Code na ", ["host"], " nie odpowiedział"],
   "594347329a651fbb": ["Pina Code na ", ["host"], " wysłał nieoczekiwaną odpowiedź"],
@@ -24825,7 +25157,9 @@
   "eb9136ba5dc18674": "Usuń",
   "0a4841ca061ef236": "Zainstaluj",
   "9f1104a74ae8b47a": ["Zarządzany przez Pina Code · v", ["version"], "."],
-  "ff0e14f255e35313": "Zarządzany przez Pina Code.",
+  "b9c862d60252ffbd": "Zaktualizuj Codex",
+  "2ce519c30604fc15": "Używa niestandardowej ścieżki pliku binarnego poniżej.",
+  "a80d0b669e35663a": "Pina Code nie może go tutaj zainstalować.",
   "a61cd7627c096855": "Pina Code pobiera Codex i zarządza nim za Ciebie.",
   "147253e77045a8d0": "Wybrany przez Pina Code.",
   "487aaf2142cccc3f": "Jeśli logowanie nie wraca do Pina Code, wklej adres URL z końcowej strony localhost.",
@@ -24849,11 +25183,6 @@
   "d9af23d1e391c8b0": "Pina Code uruchomi ponownie lokalny backend bez Tailscale Serve.",
   "2f70e79b2db762db": "Pina Code uruchomi ponownie lokalny backend z włączonym Tailscale Serve i poprosi Tailscale o proxyfikację ruchu HTTPS do tego backendu.",
   "cc770d299c6fd077": ["Pina Code tam restartuje i wraca za około ", ["minutes"], " min."],
-  "3cef246212206fd1": [
-    "Uruchamia Pina Code tam ponownie. Będzie offline przez około ",
-    ["minutes"],
-    " min."
-  ],
   "92602d6f39f9e95b": [
     "Pina Code na ",
     {
@@ -24891,24 +25220,6 @@
       "t": "Link"
     },
     ". Turning it off stops every guest link."
-  ],
-  "4c7556730f8c6028": [
-    "Pozwól panelowi urządzeń dzierżawić symulatory i emulatory z Twojej własnej",
-    " ",
-    {
-      "c": "Simlock",
-      "i": 1,
-      "t": "a"
-    },
-    " ",
-    "puli, dodanej w",
-    " ",
-    {
-      "c": "Urządzenia",
-      "i": 2,
-      "t": "Link"
-    },
-    ". Wersja alfa, która może się zmienić lub zepsuć. Pina Code nigdy nie instaluje Simlock."
   ],
   "bff0033ea41eb38e": [
     "Pozwól agentom tutaj pracować na Twoich innych komputerach i odwrotnie. Włącz to osobno na każdym komputerze, po czym powiąż je w",
@@ -24952,11 +25263,6 @@
   ],
   "e9dd1aeb039905f4": "Alerty systemowe, gdy wątek się zakończy, zakończy się niepowodzeniem albo wymaga danych lub zatwierdzenia. Dotyczy tego urządzenia, gdy Pina Code jest otwarty.",
   "480f20e643e73358": "Odśwież modele",
-  "7eb337848c4f73a3": "Path to the Dim CLI. A login-shell PATH resolves `dima`.",
-  "34ba30e95c048e0a": "Dim home",
-  "ada9aba620391b21": "Your Dim home, shared with the dima CLI. Empty uses DIMCODE_HOME, else ~/.dimcode-alpha.",
-  "611272ad2eb1f839": "Socket override",
-  "37b787ae9211559a": "Connect to an already running daemon at this socket. A set override never starts a daemon.",
   "3ec2e840fbd8113a": "Zostaw puste, aby Pina Code uruchamiało serwer w razie potrzeby.",
   "04474c5898dcb08c": "To środowisko nie obsługuje tego ustawienia. Zaktualizuj na nim Pina Code.",
   "03ce8a22576aecfc": ["Install ", ["package"], " with npm on ", ["environment"], "."],
@@ -25308,7 +25614,6 @@
     ["path"],
     " zmienił się na dysku podczas edycji. Otwórz go ponownie, aby wybrać wersję do zachowania."
   ],
-  "e3dc3aec2178d44a": "Uruchamiaj z każdą sesją Claude",
   "500ee9f256ddaf2f": "Niezaufany certyfikat",
   "b298a371fda5ec6b": "Podczas sprawdzania opcji logowania Pina Code nie mógł zweryfikować certyfikatu TLS serwera MCP. Jeśli korzystasz z prywatnego urzędu certyfikacji, ustaw NODE_EXTRA_CA_CERTS na ścieżkę do jego pliku PEM i uruchom ponownie serwer Pina Code.",
   "ad480c858a398334": "Działa na tym komputerze.",

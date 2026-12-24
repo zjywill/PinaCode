@@ -2,18 +2,20 @@ import {
   AuthMcpClientAccess,
   AuthMcpRegistrationError,
   AuthMcpTokenError,
-  EnvironmentHttpApi,
-  EnvironmentId,
-  type ExecutionEnvironmentCapabilities,
-  isManagedSettingPath,
-  managedPolicyDeniedMessage,
   MCP_PEER_LINK_SOFTWARE_ID,
+} from "@t3tools/contracts/auth";
+import { EnvironmentHttpApi } from "@t3tools/contracts/environmentHttp";
+import { EnvironmentId } from "@t3tools/contracts/baseSchemas";
+import { type ExecutionEnvironmentCapabilities } from "@t3tools/contracts/environment";
+import { isManagedSettingPath, managedPolicyDeniedMessage } from "@t3tools/contracts/managedPolicy";
+import {
   type PeerLink,
   type PeerLinkCreateInput,
   PeerLinkError,
   type PeerLinkName,
   type PeerLinkSummary,
-} from "@t3tools/contracts";
+} from "@t3tools/contracts/peerLink";
+
 import * as NodeSqliteClient from "@t3tools/shared/nodeSqliteClient";
 import * as Cause from "effect/Cause";
 import * as Clock from "effect/Clock";
@@ -257,13 +259,19 @@ const make = Effect.gen(function* () {
   const serverSettings = yield* ServerSettings.ServerSettingsService;
   const isOwnLoopback = yield* LoopbackHost;
   const enabled = serverSettings.getSettings.pipe(
-    Effect.map((settings) => settings.linkedEnvironmentsEnabled),
+    Effect.map(
+      (settings) =>
+        settings.linkedEnvironmentsEnabled &&
+        serverSettings.managedPolicy?.limits?.linkedEnvironments !== false,
+    ),
     Effect.orElseSucceed(() => false),
   );
 
   const policy = serverSettings.managedPolicy;
   const policyDenial =
-    policy !== undefined && isManagedSettingPath(policy, "linkedEnvironmentsEnabled")
+    policy !== undefined &&
+    (policy.limits?.linkedEnvironments === false ||
+      isManagedSettingPath(policy, "linkedEnvironmentsEnabled"))
       ? enabled.pipe(
           Effect.map((on) =>
             on ? undefined : managedPolicyDeniedMessage(policy.organization, "linked environments"),

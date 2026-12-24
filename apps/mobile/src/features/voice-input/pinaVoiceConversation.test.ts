@@ -1,9 +1,9 @@
+import { MessageId, RunId } from "@t3tools/contracts/baseSchemas";
 import {
-  MessageId,
-  RunId,
   type OrchestrationV2ConversationMessage,
   type OrchestrationV2Run,
-} from "@t3tools/contracts";
+} from "@t3tools/contracts/orchestrationV2";
+
 import { expect, it, vi } from "vite-plus/test";
 import {
   v2Now,

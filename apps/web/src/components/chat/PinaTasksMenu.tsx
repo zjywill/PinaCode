@@ -1,15 +1,14 @@
-import { threadKey } from "@t3tools/client-runtime/state/entities";
-import { formatSubagentDisplayTitle } from "@t3tools/client-runtime/state/subagent-display";
 import {
   type OrchestrationV2RemoteTaskChild,
   type OrchestrationV2ThreadShell,
-  type ScopedThreadRef,
-  type ThreadId,
-  type EnvironmentId,
-  reportsTurnsToPina,
-  isNamedPinaConversation,
   isOrchestrationV2WorkActive,
-} from "@t3tools/contracts";
+} from "@t3tools/contracts/orchestrationV2";
+import { type ScopedThreadRef } from "@t3tools/contracts/environment";
+import { type ThreadId, type EnvironmentId } from "@t3tools/contracts/baseSchemas";
+import { reportsTurnsToPina, isNamedPinaConversation } from "@t3tools/contracts/pina";
+import { threadKey } from "@t3tools/client-runtime/state/entities";
+import { formatSubagentDisplayTitle } from "@t3tools/client-runtime/state/subagent-display";
+
 import { plural, part } from "gt-react";
 import { useGT } from "gt-react";
 import { BotIcon, MessageCircleQuestionMarkIcon } from "lucide-react";

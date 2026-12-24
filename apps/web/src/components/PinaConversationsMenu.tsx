@@ -1,9 +1,6 @@
-import {
-  isNamedPinaConversation,
-  isPinaThread,
-  type EnvironmentId,
-  type ThreadId,
-} from "@t3tools/contracts";
+import { isNamedPinaConversation, isPinaThread } from "@t3tools/contracts/pina";
+import { type EnvironmentId, type ThreadId } from "@t3tools/contracts/baseSchemas";
+
 import { useGT } from "gt-react";
 import { ArchiveIcon, CheckIcon, ChevronDownIcon, MessageCircleIcon } from "lucide-react";
 import {

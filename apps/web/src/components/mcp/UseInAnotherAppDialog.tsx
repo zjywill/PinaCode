@@ -1,15 +1,18 @@
-import { environmentMcpUrl } from "@t3tools/client-runtime/connection";
-import { usePreparedConnection } from "~/state/session";
-import { offersLinkedEnvironments } from "@t3tools/client-runtime/link-request";
 import {
   AuthAccessWriteScope,
   AuthMcpClientAccess,
-  type EnvironmentId,
-  managedCapabilityDenial,
-  managedRuntimeModeDenial,
   mcpClientScopes,
   sessionGrantsScope,
-} from "@t3tools/contracts";
+} from "@t3tools/contracts/auth";
+import { type EnvironmentId } from "@t3tools/contracts/baseSchemas";
+import {
+  managedCapabilityDenial,
+  managedRuntimeModeDenial,
+} from "@t3tools/contracts/managedPolicy";
+import { environmentMcpUrl } from "@t3tools/client-runtime/connection";
+import { usePreparedConnection } from "~/state/session";
+import { offersLinkedEnvironments } from "@t3tools/client-runtime/link-request";
+
 import { useNavigate } from "@tanstack/react-router";
 import { CheckIcon, CopyIcon } from "lucide-react";
 import * as Option from "effect/Option";

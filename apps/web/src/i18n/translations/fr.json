@@ -146,6 +146,7 @@
     ["variable"],
     " sur le serveur."
   ],
+  "bf60cc833b8ad1a8": "Utilisé ou révoqué",
   "a279312cbf1d834e": "En attente dans le fil d'origine",
   "d9fb5f81e4193e31": "Non envoyé",
   "70e007bc58648755": "Annulé",
@@ -253,12 +254,17 @@
   "961568ec31c542e9": [["first"], " et ", ["second"]],
   "ece098da718ddc46": [["first"], " et ", ["last"]],
   "4a6cef2560bb9a7d": [["first"], ", ", ["rest"]],
+  "02e51bc910b0155a": "Chaque agent de cet environnement le reçoit.",
+  "bf4c74081225126d": "Seuls les agents qui travaillent dans ce projet le reçoivent.",
+  "bac62ec12d456c64": "Démarrer à chaque session",
+  "18865b1ff5d8d40d": "Sinon, les agents le démarrent à la première utilisation d’un de ses outils. Activez cette option pour un serveur qui surveille des fichiers ou ouvre un port.",
   "74ab58b09f8d1f1d": "Pina Code a déjà un serveur portant ce nom.",
   "4c8fdccc2aa47bd4": "Utilisez des lettres minuscules, des chiffres, - et _, en commençant par une lettre.",
   "8adcfd90f83553fa": "Saisissez la commande qui démarre le serveur.",
   "e7a5f92008d567ce": "Saisissez l’URL du serveur.",
   "aa8cc502f57e502a": "Saisissez une URL http:// ou https://.",
   "a94333217d0fcbd4": "Saisissez l’ID client que vous avez enregistré.",
+  "91472d01d2cbe260": "Saisissez à nouveau le secret du client. Il reste sur l’environnement qui le détient.",
   "77ce0bd6f40f4c08": "Donnez-lui un nom sans espaces.",
   "ea8581ebb8f9741b": "Ce nom est déjà utilisé plus haut.",
   "053e2daa6d09b84c": "Saisissez une valeur ou retirez-la.",
@@ -273,6 +279,9 @@
   "b6bcd5a674924f68": "Pull requests",
   "b1b6544a2908aef6": "Tickets",
   "883cb1fd1467ce6f": "Utilisation",
+  "a08fa7fae2c83e8c": "Codex avec votre abonnement ChatGPT",
+  "a1dd2ca7b02c0f85": "ACP Registry",
+  "281495af8cfb8c0b": "Rechercher des agents compatibles avec Agent Client Protocol",
   "a4656c0da1840e7b": [
     ["names"],
     " nécessite ",
@@ -336,6 +345,7 @@
       }
     ]
   ],
+  "304d81d7536cfb68": "Mixte",
   "59f4536684883ae6": [
     "Aucun projet de cet environnement ne peut lire ",
     ["host"],
@@ -2628,13 +2638,33 @@
   "10205cfa484b5416": "Comprendre pourquoi la barre latérale saute quand on redimensionne la fenêtre en vue partagée",
   "ce22530aca719ca1": "Les agents de Pina Code ne chargeront plus ce serveur. La configuration d’origine est conservée. Vous pouvez le réactiver dans « Trouvés dans vos agents ».",
   "bdb67e1a30f2a2e3": "Pina Code vous déconnecte sauf si une autre configuration utilise cette connexion.",
+  "2cc08647bf57a097": [
+    [
+      "count",
+      "plural",
+      {
+        "one": [["count"], " environnement"],
+        "other": [["count"], " environnements"]
+      }
+    ]
+  ],
+  "ac2547de2f991da0": "Ils se trouvent dans les configurations propres des agents, que Pina Code ne modifie jamais.",
+  "9d4d6599f0fad84d": "Le désactiver pour un environnement empêche Claude et Codex de l’y charger. Les autres agents continuent.",
+  "be76cdbc306079a9": [
+    "La passerelle MCP est désactivée sur : ",
+    ["environments"],
+    ". Les connexions n’y sont pas utilisées."
+  ],
+  "8deba54eb5e045d1": "Impossible de lire les configurations de vos agents",
+  "01d3bf21b276a7dc": "Impossible de vérifier vos serveurs MCP",
   "b60c81e27220a61e": "Les agents ne le reçoivent plus de Pina Code.",
+  "fa08b2e229482baf": ["Il reste sur : ", ["environments"]],
   "cbf47c59b0ae22c4": "Connecté",
   "a41f942a5d5544d7": "Connexion requise",
   "c7b3ae5f93e6f973": "Autres serveurs",
   "e68dd637d9cfef4e": "La passerelle MCP est désactivée, vous ne pouvez donc pas vous connecter ici.",
   "ebdbdde697bb064d": "La passerelle MCP est désactivée, les agents n'utilisent donc pas ces connexions.",
-  "8fe865d8891b046f": "La passerelle MCP est désactivée. Activez-la dans Labs pour utiliser les connexions ici.",
+  "3a5b4b9346aff588": "La passerelle MCP est désactivée : vous ne pouvez pas vous connecter ici et les agents n’utilisent pas ces connexions.",
   "d6064ab3de2ceb9b": "Oublier cette tentative d’envoi ?",
   "95f6e6eb39eb739a": "La remise n’est pas confirmée. Le message d’origine peut encore arriver.",
   "5862b59a59f2ffb3": "Votre brouillon restera ici. Si vous oubliez cette tentative, un nouvel envoi ouvrira une autre discussion parallèle.",
@@ -2725,6 +2755,12 @@
     ", puis réessayez."
   ],
   "e3f82d69d5f4af68": "Si l’échec persiste, copiez les diagnostics et signalez-le.",
+  "35dccce859a35a97": ["Réessayez. Si l’échec persiste, redémarrez Pina Code sur ", ["host"], "."],
+  "83f9ac2b9e79bfdb": [
+    "Si cela ne suffit pas, copiez les diagnostics et recherchez l’ID de trace dans le journal de Pina Code sur ",
+    ["host"],
+    "."
+  ],
   "39eb7a38b5f05efa": [
     "Un VPN ou un nœud de sortie Tailscale sur ",
     ["host"],
@@ -2748,6 +2784,24 @@
   ],
   "908211dc25baaa25": "Réessayez. Si l’échec persiste, copiez les diagnostics.",
   "d794ec1b0592d85a": "Cet appareil",
+  "135da465e56d2ce3": [["count"], " sur ", ["total"]],
+  "7a3fbaac3170fbda": [
+    [
+      "count",
+      "plural",
+      {
+        "one": [["count"], " session"],
+        "other": [["count"], " sessions"]
+      }
+    ]
+  ],
+  "346112031bda707f": "Connecté actuellement",
+  "02bd7fbe438241b8": ["Dernière connexion : ", ["time"]],
+  "e48527440345225c": "Cet environnement ne demande plus d’approbation : un appareil en attente aura accès à sa prochaine connexion.",
+  "d13c145e3c4c55a2": "Seul un appareil autorisé à gérer les accès à cet environnement peut l’approuver.",
+  "6b1268f8b7ceaff8": "Hors ligne",
+  "0fe88389c9dcfe8d": "Gestion impossible",
+  "da240aea90636e95": "Vérification impossible",
   "febd60fc49e52e52": ["Tunnel de ", ["host"]],
   "19525502f7f9d83d": "Cause",
   "142615b813f083e3": "Statut HTTP",
@@ -3001,6 +3055,8 @@
     ["timeoutMs"],
     " ms."
   ],
+  "4060dde727a89567": [["environment"], " n’a pas répondu."],
+  "62542601efda1082": [["environment"], " a renvoyé une réponse inattendue."],
   "62111f83eab9de94": [
     "Le point de terminaison distant de l’environnement a renvoyé une réponse non valide depuis ",
     ["url"],
@@ -3070,6 +3126,9 @@
   "eb6ece736b73c30b": "Aucun signataire DPoP n’est disponible pour autoriser la requête vers l’environnement.",
   "1cc3606699b32265": "Impossible de créer la preuve d’autorisation de la requête vers l’environnement.",
   "80f2e896f90df81a": "L’environnement n’est pas connecté.",
+  "e284e166130fb6fb": "Choisissez au moins un environnement.",
+  "178bd873eaeb52d1": "Activé",
+  "bb037186150844ec": "Désactivé",
   "b99d23b1147d1483": "Aucun service d’autorisation du relais n’est disponible pour la requête vers l’environnement.",
   "4e2c7d3a46bfc1a4": "Impossible d’autoriser la requête vers l’environnement.",
   "a38602a0ece3f34d": "L’environnement a rejeté l’autorisation de session renouvelée.",
@@ -3737,6 +3796,7 @@
   "ffe2543835965fb9": ["Mise à jour de ", ["provider"], "…"],
   "5bf4e4a7d3901fc7": ["Mise à jour de ", ["count"], " fournisseurs…"],
   "c0c720add533e30c": "Mise à jour…",
+  "503092fc40f40583": "Il manque des fichiers à l’installation.",
   "8f1d27e2eb919df2": ["Mise à jour de ", ["environment"], "…"],
   "08450a53b35a1bec": ["Mise à jour de ", ["count"], " environnements…"],
   "e47bff1f4fec4e62": [
@@ -3779,6 +3839,10 @@
     ]
   ],
   "db330a304b3c7a17": "Non connecté",
+  "c8b24d4dfd6623cf": "Non connecté. Le dernier enregistrement a pu l’atteindre.",
+  "846d77f0e8c8d837": "Les détails restent identiques jusqu’à ce que tous les environnements choisis les aient. Modifiez-les ensuite.",
+  "c68c3eb6b02115cb": "Le dernier enregistrement a pu atteindre un environnement non connecté. Décochez-le pour modifier les détails.",
+  "76533165ad41b82e": ["Enregistrement impossible pour l’instant sur : ", ["environments"]],
   "5bd53cc3c8ecec50": "Chargement des environnements",
   "06a6837ef2355d03": "Vérification des environnements enregistrés sur cet appareil.",
   "476fd625ccf17b09": "Aucun environnement connecté",
@@ -6118,6 +6182,9 @@
   "1c7a3992dd8e38af": "Copier les fichiers ignorés",
   "7d4bb884e519b298": "Les fichiers sont copiés une fois le clonage terminé. Les dossiers entièrement ignorés par git, comme node_modules, sont exclus.",
   "10da7d087cc8511f": "Fermer",
+  "1019f7f4e0084b01": "Abandonner les modifications ?",
+  "93ba9bd4e6aea7c1": "Vos modifications non enregistrées seront perdues.",
+  "30276660969a337e": "Continuer la modification",
   "68c3fc91482c027e": "Fermer (Esc)",
   "cfbdf75fdb0c8102": "Frontend personnalisé",
   "3fe91fa543770231": "Configurer…",
@@ -7509,6 +7576,7 @@
   "8b21f11b7c0996f8": "Commande de relance copiée",
   "bb3c0629dd10fa7b": "Impossible de copier la commande de mise à jour",
   "791034d8f578b489": "Copier la commande de mise à jour",
+  "789fe2a0bc6290c7": ["Exécutez-la sur ", ["environment"], "."],
   "e57d9acafee56822": "Copier la commande de relance",
   "bbcecf4812943489": "Mettre à jour",
   "0f653542ff9c0cae": [["action"], " pour ", ["serverLabel"]],
@@ -7529,11 +7597,12 @@
   "9fc9c45ad6a9bd17": "Action sur le fil indisponible",
   "c09ae2eda0c0bdb5": "Cette connexion ne peut pas modifier un ou plusieurs des fils sélectionnés.",
   "b80b9f86f2172c46": "Tous les projets",
-  "eeb78eea8e8a26a5": [
+  "8e4a0116a2538d46": [
     [
       "hidden",
       "plural",
       {
+        "one": [["hidden"], " masqué"],
         "other": [["hidden"], " masqués"]
       }
     ]
@@ -8557,6 +8626,11 @@
   "b17960a16cc445b4": "L’enregistrement a échoué. Essayez de vous reconnecter puis d’enregistrer à nouveau.",
   "80d6f348b2263cd0": "Paramètre enregistré sur certains environnements",
   "e75521c17d51ef09": ["Enregistré sur ", ["environments"], "."],
+  "9b85cddd49582738": [
+    "Modèle indisponible sur ",
+    ["environments"],
+    ". La sélection actuelle y est conservée."
+  ],
   "5ddd22b70b76ed3e": "Ouvrir dans le panneau latéral",
   "8d739f39efade9eb": ["Copie impossible. Saisissez plutôt ", ["command"], "."],
   "5d3ec9d6b326fe06": "Impossible de lancer le tri",
@@ -8861,6 +8935,36 @@
   "857a246a038cdef7": "Le projet n’est pas apparu dans l’app desktop.",
   "408c27891222a45e": [["organization"], " a désactivé les données d’utilisation du produit."],
   "004b2b37fbbf025e": ["Géré par ", ["organization"], "."],
+  "169e08ba80f5ac2b": "Cette session peut afficher les fournisseurs, mais pas modifier leurs paramètres.",
+  "20fb9b2fa519d081": "Déjà ajouté",
+  "6f09460a39aa7994": "Les informations utilisent un secret d’un autre environnement. Ajoutez le fournisseur ici séparément.",
+  "f2d17df44c89ca5c": [
+    ["provider"],
+    " n’est pas installé. Vous pourrez l’installer en vous connectant."
+  ],
+  "7e8b2685127adcda": [
+    ["provider"],
+    " n’est pas installé. Vous pouvez l’ajouter maintenant ; il fonctionnera une fois installé."
+  ],
+  "d413fdd7f41e0e04": [
+    ["provider"],
+    " n’est pas installé sur ",
+    ["environments"],
+    ". Vous pourrez l’y installer en vous connectant."
+  ],
+  "3be8ce79df0ae6b8": [
+    ["provider"],
+    " n’est pas installé sur ",
+    ["environments"],
+    ". Vous pouvez l’ajouter maintenant ; il y fonctionnera une fois installé."
+  ],
+  "22e56aecc51e83e3": [
+    "Pina Code vérifie si ",
+    ["provider"],
+    " est installé une fois que vous l’avez ajouté."
+  ],
+  "50a7509fbd1ffd51": "Fermer pendant l’ajout ?",
+  "aa2eaad62af67d7b": "L’ajout se terminera quand même.",
   "32fc030f2962f0cf": "Connectez-vous à ce serveur pour vérifier les versions.",
   "14cba9a2080ebbc9": "Ce serveur ne prend pas en charge les recherches dans le registre. Mettez-le à jour avant de changer de canal.",
   "5d381e48fec89417": "Impossible de vérifier le registre npm de cet environnement. Vérifiez la connexion et les paramètres du registre.",
@@ -10542,7 +10646,18 @@
   "92347683e33e9f02": "Rediriger vers cette machine, pour toute app ici",
   "3c7763243445b28d": "Arrêter le serveur",
   "98221e86b713e652": "Vérification…",
+  "af4c8d786e76f11e": "Vous uniquement",
   "82bae19370780d87": "Vérifier à nouveau",
+  "f9c8b29294db0566": "Ajouter",
+  "d75da1327d7c4b27": "Ajouter la copie propre aux agents",
+  "0019e97b2f3494a0": "Activer",
+  "d9490cd0395a943f": "Désactiver",
+  "be53fcb88a74fd09": "Modifier",
+  "505a2a9deaa8fa0e": "Se déconnecter",
+  "b270daa51cf1d73d": ["Retirer de ", ["environment"]],
+  "795f6b613f378165": "Supprimer",
+  "e5898d81e5421df5": "Ce serveur MCP n’existe plus.",
+  "c372405c9b02c6d2": ["Il est retiré de : ", ["environments"]],
   "16a8dea865f34121": "Projet de destination",
   "0ee67c40e79362f8": "Dossier de travail introuvable",
   "32cfc1bf9dd250a7": "Changer le dossier du projet",
@@ -11379,6 +11494,23 @@
   "2b8428279389cdb2": "Impossible de connecter l’environnement",
   "a96f5ab812199261": "Vous semblez hors ligne.",
   "3f8d665962f5a2a4": "Non ajouté",
+  "fb1e0a1a9e287b2d": "Connexion requise",
+  "434454a0d31e8eab": "Échec du démarrage",
+  "e64431d59b1605cf": ["Trouvé dans ", ["agents"]],
+  "0e3fe0755dea4902": ["Connexion requise sur ", ["environment"]],
+  "54028c4f8c1efe1e": ["Connexion requise sur ", ["count"], " environnements"],
+  "4167f1bf8f061fad": "Les paramètres n’ont pas pu être enregistrés.",
+  "e2b87d2ef6a9ce0d": [
+    [
+      "count",
+      "plural",
+      {
+        "one": ["Non enregistré sur ", ["count"], " environnement"],
+        "other": ["Non enregistré sur ", ["count"], " environnements"]
+      }
+    ]
+  ],
+  "a01dd5f8cb988636": ["Enregistré sur : ", ["environments"]],
   "129078f5268de503": "Relais en ligne",
   "05ef30f104d234b1": "Relais hors ligne",
   "d0ffdce542456c62": "Vérification de l’état du relais…",
@@ -11597,6 +11729,7 @@
   "31ad731a32e4dfe4": [["tool"], " : non installé. Afficher les détails"],
   "95dc8e41958f66ae": [["tool"], " : version inconnue. Afficher les détails"],
   "0ff2465b58b32b0c": "Non installé",
+  "1e827ff95187f71f": "Prêt",
   "43958d41c4759e96": "Version inconnue",
   "75fbeae8ec601c58": "Versions indisponibles",
   "43fcfd1dcb02d09d": "Versions",
@@ -12452,6 +12585,26 @@
   "4591b4cd227d043e": "Installé · ensuite",
   "0275eb1124b6ad4a": "Ensuite",
   "8eacea665a81477b": "Non configuré",
+  "6d57d44e56da252c": [
+    [
+      "count",
+      "plural",
+      {
+        "one": [["count"], " demande votre attention"],
+        "other": [["count"], " demandent votre attention"]
+      }
+    ]
+  ],
+  "c48010c7d9c100a0": [
+    [
+      "count",
+      "plural",
+      {
+        "one": [["count"], " nécessite une connexion"],
+        "other": [["count"], " nécessitent une connexion"]
+      }
+    ]
+  ],
   "2fd5c6bab62300f4": "Mettre à jour",
   "c1e424b1544bf550": "Détails",
   "5104a3fd52b9baa2": ["Configurer ", ["agent"]],
@@ -12772,7 +12925,7 @@
   "d6383e4d9c5818ca": "Plus",
   "9a4b206f464e2a69": "Rechercher dans la page",
   "ca25cfeda6c731f5": "Recharger sans le cache",
-  "7632e576bfdde552": "Ouvrir les DevTools",
+  "60596eecf48fd5ad": "Afficher/masquer les DevTools",
   "a1f05362e8741905": "Apparence",
   "b9bc0e4256a4f6a5": "Zoom",
   "c3f240817daeb15f": [
@@ -13850,6 +14003,18 @@
     }
   ],
   "40aef797726fc7a7": ["Recherche de « ", ["query"], " » sur tous les hôtes"],
+  "8797da8e9b2e9e27": [
+    ["error"],
+    " ",
+    [
+      "count",
+      "plural",
+      {
+        "one": [["count"], " autre projet n’a pas pu être parcouru."],
+        "other": [["count"], " autres projets n’ont pas pu être parcourus."]
+      }
+    ]
+  ],
   "0cded91bcc813e54": "Vérification...",
   "90d5841d810ade3e": "Rien avec ces filtres",
   "9c5012ffad51f359": "Aucune pull request",
@@ -13858,6 +14023,14 @@
   "a4eda188f4f06e36": "Charger plus de pull requests",
   "45084f66eb18094b": "Aucun projet dans cet espace de travail",
   "12caa5f714eef2d1": "Ajoutez un projet, et les pull requests de son dépôt apparaîtront ici.",
+  "89156df0382ac23d": [
+    "Impossible de terminer la recherche de « ",
+    {
+      "i": 1,
+      "v": "v"
+    },
+    " »"
+  ],
   "f93c662f9f98d7b3": [
     "Rien ne correspond à « ",
     {
@@ -14994,6 +15167,18 @@
   "e747678bca485d48": ["Copier la version ", ["version"]],
   "18040c4f55f3b533": "Version",
   "fd1d2853467e6195": "Copier la version",
+  "00b07ccfc441a061": "Clients",
+  "4448aefa25b4f40a": "Tous les appareils et navigateurs qui peuvent se connecter, et la dernière fois que chaque environnement les a vus.",
+  "8056ab028242a2bd": "Impossible de vérifier qui a accès",
+  "f019762dfe74c117": "Autres clients",
+  "2e4714efb137d03f": "Clients de tous les environnements",
+  "de69229a2886f20a": "Client",
+  "ea8701b3facb4a6f": "Aucun environnement connecté ne répertorie ce client.",
+  "ab78101c235783a5": "Sessions distinctes portant le même nom",
+  "b74e994bcf970883": "Ce que chaque environnement indique sur ce client",
+  "6f67d1124faee517": ["Révoquer sur ", ["count"], " environnements"],
+  "49117e987fca1a96": ["Révoquer sur ", ["environment"]],
+  "3bc87e304318762a": "L’action n’a pas pu être effectuée. Réessayez.",
   "9b43664a04147b5d": "L’ACP n’a pas pu être préparé.",
   "c1700d02d01e7577": "Rechercher dans l’ACP Registry",
   "63d9d513f86087ec": "Rechercher des agents…",
@@ -15131,6 +15316,7 @@
   "c269e209043238c5": "Afficher plus",
   "f26ff5861e819ae9": "Plus de fournisseurs",
   "b52d5696e3dd83ca": "Saisir manuellement",
+  "89f5fbe6118a6737": "Un ID du registre ou une commande de l’environnement",
   "c3f9fa259cdecbbd": ["Exécuter un exécutable ACP installé sur ", ["environment"], "."],
   "75f79257fbe9b637": "Saisissez un ID du registre officiel et, si besoin, un exécutable local ou un remplacement d’authentification.",
   "27fc1a3908e0c7bd": ["Ouvrir la documentation de ", ["name"], " (", ["id"], ")"],
@@ -15293,10 +15479,37 @@
   "e3b779ad4005fa71": "Lien d’appairage. Scannez pour l’ouvrir sur un autre appareil",
   "0f789aa53e979191": "Révocation…",
   "c3634a39f8c033a6": "Révoquer",
+  "1af78ee204448b39": ["Révoquer sur ", ["count"]],
+  "4e78b94f800a981d": [["name"], " a peut-être encore accès"],
+  "a35f28f68e2bdf8a": ["Révoqué sur : ", ["environments"]],
+  "24c2ed79ad9fe161": ["Révoquer tous les autres clients sur ", ["environment"], " ?"],
+  "bd119eaca90fe559": ["Seront déconnectés : ", ["clients"], "."],
+  "33a463528e3f883a": "Les liens d’appairage non utilisés cessent aussi de fonctionner.",
+  "785ab3baf50c6767": ["Révoquer cette session sur ", ["environment"], " ?"],
+  "bc25b5601e5a26dc": [["name"], ", appairé le ", ["date"], "."],
+  "9632dbc64e5b24b5": [["name"], " à l’adresse ", ["address"], ", appairé le ", ["date"], "."],
+  "e7fd8be9c0d74e48": [
+    [
+      "count",
+      "plural",
+      {
+        "one": "L’autre session conserve son accès.",
+        "other": ["Les ", ["count"], " autres sessions conservent leur accès."]
+      }
+    ]
+  ],
+  "aba00bc39c08e837": ["Déjà ajouté sur ", ["environments"]],
+  "6b938dd7b55e7e27": ["Non disponible sur ", ["environments"]],
   "09ba343962484e0f": "Point de terminaison utilisé par le QR code et l’URL d’appairage",
   "dd89d1ad1667ec1e": ["Connecté depuis ", ["duration"]],
   "4c036a30f07c7caf": ["Dernière connexion à ", ["time"]],
   "3590f38baae16865": "Pas encore connecté.",
+  "4abebb673c8083bb": "Cette session de votre appareil prend fin. Celle que vous utilisez actuellement est conservée.",
+  "f870a026b31747b7": "Cela met aussi fin aux autres sessions ici que Pina Code reconnaît comme étant ce client.",
+  "95f9bfb16d2ac924": "S’il s’agit d’un autre appareil, ses autres sessions ici peuvent aussi prendre fin.",
+  "a23b92692940232f": "Il est déconnecté immédiatement et aura besoin d’un nouveau lien d’appairage pour se reconnecter.",
+  "c0531c35fd2a5cdc": "Il doit être approuvé ici avant de pouvoir se reconnecter.",
+  "ba804d5da65a41af": "Il est déconnecté immédiatement. S’il s’agit d’un autre appareil, il doit être approuvé ici avant de pouvoir se reconnecter.",
   "6926af8ef81aa40a": "Ordinateur de bureau",
   "e29138233134f2b1": "Mobile",
   "b496347fa0c25ab7": "Tablette",
@@ -15309,6 +15522,7 @@
   "d8b7199edb364a4e": "Standard",
   "b9a29a7513949379": "Les commandes du terminal peuvent lire ou modifier des fichiers selon les autorisations du compte serveur.",
   "cd904b1454c70227": "Ce client peut modifier les personnes autorisées à émettre des identifiants d’appairage.",
+  "d94faa282a751961": "Ce client peut créer ou révoquer l’accès d’autres appareils.",
   "83415d81aad5dbb9": "Création…",
   "568aae4a722512f5": "Portées accordées",
   "95e792b0c8b0121a": "Créez un nouveau lien à partager depuis ce client.",
@@ -15326,7 +15540,6 @@
   "f65d50129cd76fd7": "Limitez ce que le client appairé peut faire.",
   "4e3d361728cb9b37": "Lecture seule",
   "e9b142be5c4b1e9a": "Sélectionnez au moins une autorisation.",
-  "3ac47fc45cfe7327": "Ce client peut créer ou révoquer l’accès d’autres appareils.",
   "d7b3a54919b1e460": "Aucun lien d’appairage ni aucune session client.",
   "1c5879d287821457": "Définir par défaut",
   "61918b75e76d6335": "Équilibré",
@@ -15577,7 +15790,6 @@
   "4bf700ad94c0c486": "J’ai ajouté le raccourci",
   "cfbbe439fd61d6dd": "Compte ChatGPT à connecter",
   "b0f535667fb1e651": "Reconnecter ChatGPT",
-  "0060cf3253f851c6": "Sur OpenAI, connectez-vous avec le compte choisi ici.",
   "dc729eb6c1af3d9b": "Utiliser un autre compte",
   "647aa17e2ff223b1": "Supprimer la connexion",
   "182883a609f139c2": "Continuer avec ChatGPT",
@@ -15694,9 +15906,10 @@
   "73e395d4cb08ad28": "Installation de Codex.",
   "2d911c334e9f2a0d": "Vérification de Codex.",
   "cbbe7293960a5d6f": ["Utilise votre Codex installé · v", ["version"], "."],
-  "ce84e0c74d921247": "Utilise votre Codex installé.",
   "66f98835467ce801": "Finalisation de la connexion...",
   "222f13f4adfb81ed": ["Continuez en tant que ", ["email"], " sur OpenAI."],
+  "2bec1740b2fe46a1": "Déconnectez aussi Pina Code dans les réglages de ChatGPT.",
+  "505101204c4bea25": "Sur OpenAI, connectez-vous avec le compte choisi ici.",
   "ba40572040ee5f0f": "Terminez la connexion dans votre navigateur.",
   "ed66a38561f3551f": "Afficher/masquer l’adresse e-mail du compte",
   "b7dfcbdfda54b4e4": "Cliquez pour afficher l’adresse e-mail",
@@ -15743,8 +15956,6 @@
   "c4e68ca143d1cb28": "Changer de compte",
   "d356add77d113720": "Déconnecter",
   "ad6392ce4488c5dc": "Utiliser la CLI existante",
-  "9cadf972da80c2d7": ["Révoquer ", ["name"], " ?"],
-  "495adccdce09ec07": "Impossible de révoquer l’appareil",
   "485d8d60c22f0aaa": [
     "En attente d’approbation ·",
     " ",
@@ -15811,6 +16022,56 @@
       }
     ]
   ],
+  "b68dc15c45b968f1": [["name"], " doit être approuvé"],
+  "902b5f6a61a1be0e": [["count"], " appareils doivent être approuvés"],
+  "f2fef14cfa53f32d": [["count"], " liens d’appairage ouverts"],
+  "5d2ca69ab7cf2c10": "Lien d’appairage ouvert, moins d’une minute restante",
+  "11b1bf5f772c686d": ["Lien d’appairage ouvert, encore ", ["count"], " min"],
+  "865aa978667a3574": ["Lien d’appairage ouvert, encore ", ["count"], " h"],
+  "fbe75e806cee70d9": ["Lien d’appairage ouvert, encore ", ["count"], " j"],
+  "ac4e802cda2c7745": [["name"], " : connecté"],
+  "63598fd2314dd4fa": [["first"], " et ", ["second"], " : connectés"],
+  "e2934e6d2ee854c1": [
+    [
+      "count",
+      "plural",
+      {
+        "one": [["name"], " et ", ["count"], " autre : connectés"],
+        "other": [["name"], " et ", ["count"], " autres : connectés"]
+      }
+    ]
+  ],
+  "236ef89f5456efc7": [
+    "Non affichés, car cet appareil ne peut pas voir qui a accès : ",
+    ["environments"]
+  ],
+  "b5dc71921c078689": "Aucun environnement connecté.",
+  "e638c560cb338127": "Aucun client autorisé.",
+  "8d4eca3355d9ff35": ["Non affichés, car hors ligne : ", ["environments"]],
+  "2a2edb6abfed5ac8": "Connectez cet environnement pour gérer qui peut y accéder.",
+  "084c575a3deafc62": "Cette connexion n’est pas autorisée à gérer les accès.",
+  "46ba525042bcf602": ["Révoquer ", ["name"], " sur ", ["environment"], " ?"],
+  "146a671f11d4b6ad": ["Révoquer ", ["name"], " sur ", ["count"], " environnements ?"],
+  "4daa733cecc2f30f": [
+    "Cela déconnecte ce client de ",
+    ["environments"],
+    ". S’il apparaît aussi comme client distinct, révoquez également celui-ci."
+  ],
+  "835429661916a69c": [
+    "Son éventuel accès à ",
+    ["environments"],
+    " est conservé, car Pina Code ne peut pas s’y connecter pour le moment."
+  ],
+  "a9c1a2d4dba9bd09": [
+    "Son accès à ",
+    ["environments"],
+    " n’a pas pu être vérifié et ne change pas."
+  ],
+  "ffcb5edff7f668ac": [
+    "Il conserve son accès à ",
+    ["environments"],
+    ", où vous ne pouvez pas révoquer de clients."
+  ],
   "a90dd420b1880cc9": [
     [
       "count",
@@ -15827,14 +16088,35 @@
   "ceeec3aac269c31b": "Joignable de partout",
   "318e47cb88f2b022": "Clients sur cette machine",
   "4e8cd5d0917d4178": "cet appareil",
+  "6ed6c61fb4fc82c3": "Afficher les accès par",
   "3285a72e3c54dfb1": "Appareil inconnu",
+  "506dde8d68833380": "Inconnu",
+  "13f1e50c1cee26df": "Maintenant",
+  "e4dd96709b8fccf9": "Peut se connecter",
+  "eae1124565a84f49": ["Appairé le ", ["date"]],
+  "4f1b702d3fcbff22": [
+    "Il a peut-être encore accès à ",
+    ["environments"],
+    ". Pina Code ne pourra le vérifier qu’une fois la connexion rétablie."
+  ],
+  "a7db6004a91bb3ab": "Pina Code ne peut pas déterminer si vous utilisez actuellement cet appareil. Pour le révoquer, ouvrez l’un de ces environnements.",
+  "1ae506180ae7a7da": "Vous utilisez cet appareil, vous ne pouvez donc pas le révoquer ici.",
+  "d95d19c4df945da6": "Elles se ressemblent, mais il peut s’agir d’appareils différents.",
+  "eac6d541ac41cebc": [
+    "Cet appareil n’est pas autorisé à révoquer des clients sur ",
+    ["environments"],
+    "."
+  ],
+  "870561906726e7b1": "Aucun accès",
+  "c97264361b2fcd48": "Demande l’accès",
+  "e93c7d300004d24c": ["Demande l’accès à ", ["environment"]],
+  "d5fc596e8730f22e": "Limité",
   "b676c03278242d7b": "Échec de la configuration de Tailscale HTTPS.",
   "4a429c57c9be8024": "Impossible de configurer Tailscale HTTPS",
   "40c0719e5564bdfa": "Échec de la désactivation de Tailscale HTTPS.",
   "79cca4d998390db3": "Impossible de désactiver Tailscale HTTPS",
   "013949ad896e32ac": "Échec de la révocation du lien d’appairage.",
   "dff23614ef9faa84": "Impossible de révoquer le lien d’appairage",
-  "c0141018210d6de2": "Échec de la révocation de l’accès du client.",
   "b7015c38581f686e": "Impossible de révoquer l’accès du client",
   "3e4b562f883d33b8": "1 autre client révoqué",
   "9c0c2b3c20e3c78b": [
@@ -15848,7 +16130,8 @@
     ]
   ],
   "8d9150851ebc6c50": "Les autres clients appairés auront besoin d’un nouveau lien d’appairage avant de se reconnecter.",
-  "9c1b99fcc371af0f": "Échec de la révocation des autres clients.",
+  "5bb21a819caa40da": "L’approbation des nouveaux appareils est désactivée : un appareil révoqué connecté à votre compte Pina Connect peut donc se reconnecter de lui-même.",
+  "05eafb32f5469017": "Accès révoqué pour tous les autres appareils",
   "316902c450bb7c62": "Impossible de révoquer les autres clients",
   "c769ccb88389d452": "Échec de l’activation du backend.",
   "3e804a199e8fac42": "Échec de la désactivation du backend.",
@@ -15861,7 +16144,6 @@
     ["environment"],
     " de cet appareil ?\nCela oublie ici son appairage, ses identifiants et ses fils en cache. Désactivez-le plutôt pour le garder enregistré."
   ],
-  "9601411b66e0e2a4": "Révoquer tous les autres clients ?",
   "22bc67cd349cb76e": "Échec de la mise à jour du backend WSL.",
   "51ea846864fce77a": "Impossible de changer le backend WSL",
   "960a48b69a7e401e": "Impossible de charger l’état du backend WSL.",
@@ -15955,11 +16237,21 @@
   "eb7bc66b7b9b37bf": "Base de données",
   "42753134eeeb6c33": "Récupérer l’espace libéré de la base de données",
   "28a7fc63df8afd24": "Ces bases de données occupent encore l’espace libéré par le nettoyage de l’historique.",
-  "60edca873aeab5aa": "Ces bases de données occupent encore l’espace libéré par le nettoyage de l’historique. Lancez la commande sur chaque machine pour le récupérer. Elle redémarre le service en arrière-plan. Quittez d’abord l’app de bureau si elle héberge l’environnement.",
+  "627edeaa6c3ac7d9": "Ces bases de données occupent encore l’espace libéré par le nettoyage de l’historique. Si une machine affiche une commande, lancez-la sur cette machine. Elle redémarre le service en arrière-plan. Quittez d’abord l’app de bureau si elle héberge l’environnement.",
   "63e94f9165c2d8be": [["amount"], " sur ", ["environment"]],
   "5e566004b35a229c": ["Récupération de ", ["amount"], " sur ", ["environment"]],
   "891e6a0042a5823d": ["Impossible de récupérer l’espace sur ", ["environment"]],
   "127d03b4d22e1c7e": ["La dernière tentative a échoué : ", ["reason"]],
+  "ea35157a716cd8a0": [
+    "Elle se réduit d’elle-même avec le temps. Récupérer l’espace maintenant redémarre Pina Code sur cette machine. Il sera hors ligne pendant environ ",
+    ["minutes"],
+    " min."
+  ],
+  "a2fd277893d171ee": [
+    "Redémarre Pina Code sur cette machine. Il sera hors ligne pendant environ ",
+    ["minutes"],
+    " min."
+  ],
   "2b083cdcf213ce2f": "Récupérer",
   "32441d85d8403ba4": "Copier la commande",
   "ce4546e7cc603908": [
@@ -16057,7 +16349,7 @@
   "f5b66c481aa3e4df": "Modifier",
   "3b20ef0670ae4b0b": "Machine via SSH",
   "121ccffacb6b8c6d": "Expo Simulators",
-  "130b55a1410a8030": "Pool Simlock (alpha)",
+  "45dd2a4d6316cdbe": "Pool Simlock",
   "1936a63ac805b25d": "L’API Presse-papiers n’est pas disponible pour copier l’ID de trace.",
   "03820481d442c134": "Impossible de copier l’ID de trace dans le presse-papiers.",
   "72a07b3f7c9cb16d": "Sous-processus",
@@ -16828,9 +17120,6 @@
   "8c876bf61f962449": "Affiche un prochain message suggéré dans la zone de saisie vide après un tour, pour les fournisseurs qui le prennent en charge. Tab l’utilise sur le web et le bureau, Espace sur mobile. Chaque suggestion est une requête en cache supplémentaire sur votre forfait. Les fils ouverts peuvent nécessiter un redémarrage pour appliquer un changement.",
   "ab8c13ed56c1c28b": "Suggérer le prochain prompt",
   "bfe8496c33b2169d": "Compactage en arrière-plan",
-  "d5af005b52652927": "Pina Code gère la connexion aux serveurs MCP HTTP. Si vous vous êtes connecté ailleurs, reconnectez-vous ici. Dès que Pina Code connaît les outils, Claude démarre les serveurs de commandes à la première utilisation. Pour démarrer un serveur à chaque session, ouvrez Paramètres → Outils. Les changements prennent effet au redémarrage de l’agent.",
-  "889c35cc22f62748": "Passerelle MCP",
-  "a9a30551ce8c448f": "Hôtes d’appareils Simlock",
   "eaa192350a5a77de": "Checkout rapide des worktrees",
   "3836976622328d61": "Ce que les agents d’ici peuvent faire là-bas",
   "b20c269e7ad96f42": "Un agent n’a jamais plus d’accès là-bas que son propre mode ici. Sans accès complet, il ne peut modifier que les fils lancés par cette association, pas les fils, projets ou paramètres propres à cette machine.",
@@ -16986,9 +17275,7 @@
   "9d81377ebcc1ad8c": ["Valeur de ", ["name"]],
   "305dbd9eab931373": "Retirer l’en-tête",
   "a8f1086a51ee475d": "Retirer la variable",
-  "c6441dec648218e1": "Chaque agent de cet environnement le reçoit.",
   "dc634d8a4725cea7": "URL",
-  "4b38d6d240fa28ea": "Arguments, un par ligne",
   "6447d18e36447191": "En-têtes",
   "9cdd790f59a62a8e": "Variables d’environnement",
   "c9ecf66bcd100d79": "Ajouter un en-tête",
@@ -17557,7 +17844,9 @@
     ["provider"],
     " à ses valeurs par défaut ?"
   ],
-  "a8c47158ab868bc5": "Il sera aussi désactivé.",
+  "64de83dfff7365ff": "Ses paramètres enregistrés, y compris un éventuel chemin de binaire personnalisé, seront supprimés. Il sera aussi désactivé.",
+  "9b48dee535176302": ["Le projet sélectionné n’a aucun checkout sur ", ["environment"], "."],
+  "80fc2800a419891f": "Activé dans certains checkouts de ce projet, désactivé dans d’autres.",
   "83df3974f69b8f9e": "Impossible de réinitialiser l’instance du fournisseur",
   "0886ab613479add3": "Actualisation des fournisseurs",
   "70637b2572ccdabd": "Autorisations limitées",
@@ -17565,6 +17854,10 @@
     "Cette session peut afficher les fournisseurs de ",
     ["environment"],
     " mais pas modifier leurs paramètres."
+  ],
+  "fe670bac1732e300": [
+    "Cette session peut afficher les fournisseurs, mais pas modifier leurs paramètres sur : ",
+    ["environments"]
   ],
   "9445febcf106dd58": "Cette instance de fournisseur n’est plus disponible sur cet appareil.",
   "414fa5c5df73621c": "Aucun fournisseur configuré.",
@@ -17591,6 +17884,8 @@
   "4a5322248e3eb6a1": "Mise à jour requise",
   "fb86ececef091faa": ["Mettez à jour cet environnement pour gérer ", ["name"], "."],
   "4737b0dad5c901c7": ["Vérification de ", ["name"], "."],
+  "f069a45313594bae": ["S’installe sur ", ["environment"], "."],
+  "661c0c350ffee76c": ["Télécharge ", ["size"], " Mo sur ", ["environment"], "."],
   "194825587b4774fd": ["Téléchargement de ", ["downloaded"], " Mo sur ", ["total"], " Mo."],
   "db6a463e0ab588d4": ["Extraction de ", ["name"], "."],
   "0d638292306b307d": "Installé.",
@@ -18191,6 +18486,7 @@
   "0c12243b96d6ea87": [["overrideSummary"], ". Afficher l’origine de cette valeur"],
   "c8587e0c341ca0d0": "Réinitialiser",
   "fffe0c4762768026": "Tout réinitialiser",
+  "e52765b6de6e856c": "Appliquer à tous",
   "3fa51936e068fcb4": "Identique sur toutes les machines",
   "fd8f43bc63f03412": "Remplacé par",
   "eca8f0f5e82dca02": "Diagnostics",
@@ -19870,6 +20166,8 @@
   "1ed037385c0ab77b": "Serveurs de ce projet",
   "c05d6d0dace18dc4": "Seuls les agents qui travaillent dans ce projet les reçoivent.",
   "a9a28873cfcc18bd": "Ces serveurs s'appliquent à tout l'environnement. Sélectionnez Tous les projets pour les modifier.",
+  "a41fb26933aa649e": "Activer la copie propre aux agents",
+  "9a0aa0b29b94b524": "Désactiver la copie propre aux agents",
   "87fb3f6be3f8e816": ["Révoquer l’autorisation de ", ["tool"]],
   "f0636125267e255b": ["Impossible de se déconnecter de ", ["server"]],
   "7f29049c25857579": ["Déconnecté de ", ["server"]],
@@ -19890,6 +20188,11 @@
   ],
   "7acaee18e3a7470e": ["Connexion requise pour ", ["provider"]],
   "30a9a76e5bc07697": ["Échec du démarrage dans ", ["provider"]],
+  "4cb6713c457f6d35": ["Injoignable sur ", ["environment"]],
+  "b965ada8a9c8bad5": ["Échec du démarrage sur ", ["environment"]],
+  "70816a739305477f": ["Injoignable sur ", ["count"], " environnements"],
+  "9fad101f09918244": ["Échec du démarrage sur ", ["count"], " environnements"],
+  "6da62d67c035a71b": ["Impossible de vérifier ", ["environments"]],
   "ed16b7112186fcee": "Trouvés dans vos agents",
   "ac0e43322ffe0fa7": "Afficher les serveurs de",
   "62f675cebd956a18": "Désactivé",
@@ -19911,7 +20214,6 @@
   "dd2e77252c30ab9d": "Aucun serveur MCP configuré sur cet environnement.",
   "d2186474e9a34805": "Serveur",
   "e0f1789c4964d62c": "Adresse ou commande",
-  "96a93da2b0cbb58c": "Ouvrir Labs",
   "ce3e67b64d87bb9c": "Déconnexion…",
   "7d15dc75ec276b91": "Lecture des configurations de vos agents…",
   "14f96c8b70800339": "Impossible de lire les configurations de vos agents",
@@ -20296,6 +20598,10 @@
   "ef28651b439c7ef2": "Enregistré sur cet appareil. Sélectionnez Tous les projets pour le modifier.",
   "4bec371d2bc40155": "Varie selon les environnements sélectionnés",
   "3e5dfaef8d5cc08a": "Remplacé pour ce projet",
+  "2da10feda785e931": "Non connecté",
+  "11935d5dd5e3ca4f": "La version installée est partiellement prise en charge.",
+  "59d84325450a746a": "La version installée n’est pas prise en charge.",
+  "4300ea97cdcc40f1": "La version installée est connue pour être défectueuse.",
   "d8e7674da43f3186": "Hérité du t3.json du dépôt",
   "c4477849dc0359c1": "Hérité de l’environnement",
   "84fa83b8efce4497": ["Hérité de ", ["environment"]],
@@ -20379,9 +20685,6 @@
   "ab8f35e31aabf233": "bêta compacter compactage contexte fenêtre de contexte résumer pause codex claude pi opencode",
   "d2f2aa0fd4e21fc9": "tab complete autocomplétion complétion prédire prochain prompt message claude codex texte fantôme",
   "c6fcc247fc1ddb08": "Réinitialiser la suggestion du prochain prompt à la valeur par défaut",
-  "68cb5aca87d53d1d": "bêta mcp serveur passerelle gateway connexion oauth jeton claude codex connecteur proxy",
-  "6c09c8eca7fa5da8": "Hôtes d’appareils Simlock (alpha)",
-  "f64cfb78d6194173": "bêta alpha simlock callstack simulateur émulateur ios android pool bail passerelle",
   "53893f6abff70b43": "bêta rapide worktree extraction clone apfs copie sur écriture cache macos vitesse",
   "058e1fec997e39e2": "bêta base de données taille disque stockage nettoyage conservation outil sortie raisonnement",
   "7980d0b2268783f3": "envoyer microphone audio dictée destination parole voix stt transcription environnement machine consentement confidentialité cloud OpenAI Grok OpenRouter",
@@ -20502,6 +20805,7 @@
   "2188f8c4a49df39f": "pull request pr revue guidée guide préférences goût prompt personnalisé",
   "461a015c5a76d153": "commandes scripts configuration exécuter serveur de dev extraction worktree t3.json importer",
   "fa837fdbe5649031": "dossiers suivis multi dépôt espace de travail code-workspace réanalyser ajouter dossier",
+  "923bdaf621ef007b": "appareils navigateurs sessions accès révoquer dernière connexion partout",
   "56530cce23d87a06": "Icône de l’environnement",
   "1101a5eddb2993e3": "machine glyphe barre latérale mac mini studio portable bureau serveur cloud vm",
   "5c848638dd4603b3": "désactiver activer serveur local agents distant uniquement redémarrer",
@@ -20574,7 +20878,6 @@
     ["environment"],
     ". Sélectionnez cet environnement pour choisir son modèle séparément."
   ],
-  "d0e044944aaf0bfb": "Ce modèle n’est pas disponible dans un environnement sélectionné. Sélectionnez cet environnement pour choisir son modèle séparément.",
   "b5550427288c7e1b": "Cette connexion n’est pas autorisée à modifier ces paramètres.",
   "1c87438d92076772": ["Impossible d’enregistrer sur ", ["label"], " : ", ["message"]],
   "ec5403735cffbcd4": "Impossible de démarrer l’enregistrement du raccourci.",
@@ -21192,6 +21495,9 @@
   "2d7f09fb99b5c4a9": "La mise à jour ne s’est pas appliquée",
   "9e415f0ae5ad30e1": "Mise à jour du fournisseur interrompue",
   "aed147971ae54e39": "Échec de la copie",
+  "72d1c7bd9f9a10ec": "Mois précédent",
+  "8b20245acb50edfd": "Mois suivant",
+  "a30f97d7f85ecb99": "Sélectionné",
   "6f1987ad33d55517": ["Saturation et luminosité de ", ["label"]],
   "7370efcc114209eb": ["Saturation de ", ["label"]],
   "031b07fed8a4c4a8": ["Saturation ", ["value"], " %"],
@@ -21459,6 +21765,20 @@
   "842d1da3568f931c": ["Les modifications s’appliquent à ", ["destination"]],
   "e9c2ea712df2dc1c": "Abandonner les modifications en attente",
   "a96c8598ac960564": "Abandonner les modifications",
+  "6b5c7ae770d1cd1c": ["Impossible d’ajouter ", ["provider"]],
+  "1fb72ef67210fc7b": "Saisissez un nom pour ce compte.",
+  "221e7756298285c0": [
+    "Pina Code utilise le nom ",
+    ["name"],
+    " pour le fournisseur lui-même. Choisissez-en un autre pour ce compte."
+  ],
+  "d6e51caf0bf1df54": "Enregistré",
+  "964bf1f1730cb384": [["provider"], " n’est pas installé"],
+  "66d9d64f86af6d49": "Utilisez des lettres, des chiffres et des tirets bas pour le nom, sans commencer par un chiffre.",
+  "39c008a0b477ef12": "Ce fournisseur a déjà une variable portant ce nom.",
+  "9f9e7a9a88cb93e1": "Cette variable a son propre champ dans Configuration. Définissez-la à cet endroit.",
+  "2686d440417a2cd8": "Cette variable a été supprimée sur un autre appareil.",
+  "cec3e9be0100d829": "Votre organisation gère cette variable.",
   "94bad292dda970dc": "Relancer les enregistrements échoués",
   "444207c5e39fb191": "Prix de modèles personnalisés",
   "551ebfb727b3c9a4": "Les prix et correspondances s’appliquent à toute l’utilisation passée et future des environnements sélectionnés.",
@@ -22720,6 +23040,7 @@
   ],
   "e4e8857e478d5082": [["host"], " n’est pas associé à votre compte Pina Connect"],
   "89bc45e3e6bd2215": "Pina Connect a renvoyé une erreur",
+  "2dc3cdb5724f8b0b": ["Pina Code sur ", ["host"], " a renvoyé une erreur"],
   "a4fb6ea7952c98a2": ["Pina Connect n’est pas activé sur ", ["host"]],
   "ba2ace4002893612": ["Le tunnel fonctionne, mais Pina Code sur ", ["host"], " n’a pas répondu"],
   "594347329a651fbb": ["Pina Code sur ", ["host"], " a envoyé une réponse inattendue"],
@@ -23195,7 +23516,9 @@
   "eb9136ba5dc18674": "Supprimer",
   "0a4841ca061ef236": "Installer",
   "9f1104a74ae8b47a": ["Géré par Pina Code · v", ["version"], "."],
-  "ff0e14f255e35313": "Géré par Pina Code.",
+  "b9c862d60252ffbd": "Mettre à jour Codex",
+  "2ce519c30604fc15": "Utilise le chemin de binaire personnalisé ci-dessous.",
+  "a80d0b669e35663a": "Pina Code ne peut pas l’installer ici.",
   "a61cd7627c096855": "Pina Code télécharge et gère Codex pour vous.",
   "147253e77045a8d0": "Sélectionné par Pina Code.",
   "487aaf2142cccc3f": "Si la connexion ne revient pas à Pina Code, collez l’URL de la dernière page localhost.",
@@ -23223,11 +23546,6 @@
   "d9af23d1e391c8b0": "Pina Code va redémarrer le backend local sans Tailscale Serve.",
   "2f70e79b2db762db": "Pina Code va redémarrer le backend local avec Tailscale Serve activé et demander à Tailscale de relayer le trafic HTTPS vers ce backend.",
   "cc770d299c6fd077": ["Pina Code y redémarre et revient dans environ ", ["minutes"], " min."],
-  "3cef246212206fd1": [
-    "Redémarre Pina Code sur cette machine. Il sera hors ligne pendant environ ",
-    ["minutes"],
-    " min."
-  ],
   "92602d6f39f9e95b": [
     "Pina Code sur ",
     {
@@ -23265,25 +23583,6 @@
       "t": "Link"
     },
     ". La désactivation ferme tous les liens invités."
-  ],
-  "4c7556730f8c6028": [
-    "Permet au panneau Appareils de louer des simulateurs et des émulateurs depuis votre propre pool",
-    " ",
-    {
-      "c": "Simlock",
-      "i": 1,
-      "t": "a"
-    },
-    ",",
-    " ",
-    "ajouté dans",
-    " ",
-    {
-      "c": "Appareils",
-      "i": 2,
-      "t": "Link"
-    },
-    ". Une version alpha susceptible de changer ou de casser. Pina Code n’installe jamais Simlock."
   ],
   "bff0033ea41eb38e": [
     "Permet aux agents d’ici de travailler sur vos autres machines, et aux leurs de travailler ici. Activez l’option sur chaque machine, puis associez-les dans",
@@ -23327,11 +23626,6 @@
   ],
   "e9dd1aeb039905f4": "Alertes système quand un fil se termine, échoue ou attend une réponse ou une approbation. S’applique à cet appareil tant que Pina Code est ouvert.",
   "480f20e643e73358": "Actualiser les modèles",
-  "7eb337848c4f73a3": "Chemin vers la CLI Dim. Un PATH de shell de connexion résout `dima`.",
-  "34ba30e95c048e0a": "Dossier Dim",
-  "ada9aba620391b21": "Votre dossier Dim, partagé avec la CLI dima. Vide utilise DIMCODE_HOME, sinon ~/.dimcode-alpha.",
-  "611272ad2eb1f839": "Remplacement du socket",
-  "37b787ae9211559a": "Se connecter à un daemon déjà en cours sur ce socket. Un remplacement défini ne démarre jamais de daemon.",
   "3ec2e840fbd8113a": "Laissez vide pour que Pina Code lance le serveur quand nécessaire.",
   "04474c5898dcb08c": "Cet environnement ne prend pas en charge ce paramètre. Mettez-y Pina Code à jour.",
   "03ce8a22576aecfc": ["Installez ", ["package"], " avec npm sur ", ["environment"], "."],
@@ -23675,7 +23969,6 @@
     ["path"],
     " a changé sur le disque pendant votre modification. Rouvrez-le pour choisir la version à conserver."
   ],
-  "e3dc3aec2178d44a": "Démarrer à chaque session Claude",
   "500ee9f256ddaf2f": "Certificat non approuvé",
   "b298a371fda5ec6b": "Pina Code n'a pas pu vérifier le certificat TLS du serveur MCP lors de la vérification des options de connexion. Si vous utilisez une autorité de certification privée, définissez NODE_EXTRA_CA_CERTS sur le chemin de son fichier PEM et redémarrez le serveur Pina Code.",
   "ad480c858a398334": "S’exécute sur cette machine.",

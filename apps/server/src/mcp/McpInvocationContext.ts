@@ -1,16 +1,17 @@
+import { type AuthMcpClientAccess } from "@t3tools/contracts/auth";
+import { type EnvironmentId, type ThreadId } from "@t3tools/contracts/baseSchemas";
 import {
-  type AuthMcpClientAccess,
-  type EnvironmentId,
   McpCapabilityUnavailableError,
-  OrchestratorMcpFailure,
   PreviewAutomationUnavailableError,
-  type ProviderInstanceId,
-  type ProviderInteractionMode,
+} from "@t3tools/contracts/previewAutomation";
+import { OrchestratorMcpFailure } from "@t3tools/contracts/orchestratorMcp";
+import { type ProviderInstanceId } from "@t3tools/contracts/providerInstance";
+import { type ProviderInteractionMode, type RuntimeMode } from "@t3tools/contracts/providerPolicy";
+import {
   type OrchestrationV2LinkedSender,
   type OrchestrationV2ThreadReference,
-  type RuntimeMode,
-  type ThreadId,
-} from "@t3tools/contracts";
+} from "@t3tools/contracts/orchestrationV2";
+
 import * as Context from "effect/Context";
 import type * as DateTime from "effect/DateTime";
 import * as Effect from "effect/Effect";

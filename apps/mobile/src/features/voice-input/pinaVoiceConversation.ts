@@ -1,4 +1,6 @@
-import type { MessageId, OrchestrationV2ThreadProjection } from "@t3tools/contracts";
+import { type MessageId } from "@t3tools/contracts/baseSchemas";
+import { type OrchestrationV2ThreadProjection } from "@t3tools/contracts/orchestrationV2";
+
 import { voiceInputBlocksSubmission } from "@t3tools/client-runtime/voice-input";
 import { searchableMessageSegments } from "@t3tools/shared/threadFindText";
 import { createVoiceInputTarget, type VoiceInputSession } from "./voiceInputSession";

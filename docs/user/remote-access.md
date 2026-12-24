@@ -526,9 +526,10 @@ pairing links and revoke client sessions. Revoking an unused link prevents new
 pairings; revoke a device's session to remove its existing access. Command-line
 management is available through `t3 auth --help`.
 
-When the app connects to more than one environment, choose one at the top of the
-page. A desktop app with **Local environment** off can manage a background
-service on the same machine this way, including its T3 Connect link.
+With several environments, **Clients** at the top of that page lists every client once, with when it last connected to each environment. Open a device to revoke it on every connected environment that lists it and that you can manage. The app names any environment where it may still have access, so you can try again there. Clients that only look alike stay separate sessions, because PinaCode can't tell whether they are the same device. If a device you revoke is also listed as a separate client, revoke that one too.
+
+- **Scoped tokens**: Pass `--scope <scope>` (repeatable) to `pinacode pair`, `pinacode auth pairing create`, or `pinacode auth session issue` to restrict permissions (e.g. `orchestration:read`, `source-control:write`, `filesystem:read`, `filesystem:write`, `terminal:operate`, `relay:configure`). Re-pair with a fresh link to change an existing client's scopes.
+- Treat pairing URLs and codes as passwords—never paste them into logs or screenshots.
 
 A session with an open connection stays listed after its access credential
 expires.

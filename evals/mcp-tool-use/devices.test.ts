@@ -1,3 +1,4 @@
+import { DeviceOperationError, LOCAL_DEVICE_HOST_ID } from "@t3tools/contracts/device";
 // oxlint-disable effecttsgo/node-builtin-import -- reads and gunzips recorded fixtures synchronously at module load
 import * as NodeFS from "node:fs";
 import * as NodeZlib from "node:zlib";
@@ -31,7 +32,6 @@ import {
   t3SystemAppend,
   withDevices,
 } from "./run.ts";
-import { DeviceOperationError, LOCAL_DEVICE_HOST_ID } from "@t3tools/contracts";
 
 const MAC = "aaaaaaaa-aaaa-4aaa-8aaa-aaaaaaaaaaaa";
 const IPHONE = "BBBBBBBB-BBBB-4BBB-8BBB-BBBBBBBBBBBB";

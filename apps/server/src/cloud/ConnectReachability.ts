@@ -4,7 +4,7 @@ import {
   connectReachabilityHelpUrl,
   type EnvironmentConnectReachability,
   formatConnectReachable,
-} from "@t3tools/contracts";
+} from "@t3tools/contracts/environmentHttp";
 import * as HostProcess from "@t3tools/shared/HostProcess";
 import { SpawnExecutableResolution } from "@t3tools/shared/shell";
 import { readTailscaleExitNode, type TailscaleExitNode } from "@t3tools/tailscale";
@@ -21,8 +21,10 @@ import * as Stream from "effect/Stream";
 import * as SubscriptionRef from "effect/SubscriptionRef";
 import * as SynchronizedRef from "effect/SynchronizedRef";
 import * as Schema from "effect/Schema";
-import { FetchHttpClient, HttpClient, HttpClientResponse } from "effect/http";
-import { ChildProcessSpawner } from "effect/process";
+import * as FetchHttpClient from "effect/http/FetchHttpClient";
+import * as HttpClient from "effect/http/HttpClient";
+import * as HttpClientResponse from "effect/http/HttpClientResponse";
+import * as ChildProcessSpawner from "effect/process/ChildProcessSpawner";
 
 import * as ServerSecretStore from "../auth/ServerSecretStore.ts";
 import { RuntimeConnectTunnel } from "../serverRuntimeState.ts";
@@ -172,8 +174,8 @@ export function classifyReachability(
   if (status === 530 && cloudflareError === "1016") {
     return fail(
       "dns_failed",
-      "The T3 Connect address no longer points to this machine's tunnel (Cloudflare error 1016). T3 Connect may have removed this environment.",
-      "Link this environment again. Turn T3 Connect off and on in Settings > Sharing & access, or run `pinacode connect link` and then restart Pina Code.",
+      "The Pina Connect address no longer points to this machine's tunnel (Cloudflare error 1016). Pina Connect may have removed this environment.",
+      "Link this environment again. Turn Pina Connect off and on in Settings > Sharing & access, or run `pinacode connect link` and then restart Pina Code.",
     );
   }
   if (status !== null) {
@@ -282,7 +284,7 @@ export const TcpConnector = Context.Reference<
 
 const isRuntimeConnectTunnel = Schema.is(RuntimeConnectTunnel);
 
-/** Turning T3 Connect off and on stores the same config again but starts a new connector. */
+/** Turning Pina Connect off and on stores the same config again but starts a new connector. */
 export interface CheckedTunnel {
   readonly configured: boolean;
   readonly connectorPid: number | null;

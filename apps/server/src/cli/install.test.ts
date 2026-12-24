@@ -1,6 +1,6 @@
 import * as Console from "effect/Console";
 import { installCommand } from "./install.ts";
-import { Command } from "effect/cli";
+import * as Command from "effect/cli/Command";
 import * as NodeServices from "@effect/platform-node/NodeServices";
 import { assert, it } from "@effect/vitest";
 import * as HostProcess from "@t3tools/shared/HostProcess";

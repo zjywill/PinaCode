@@ -1,12 +1,13 @@
-import * as NodeCrypto from "@effect/platform-node/NodeCrypto";
-import * as NodeServices from "@effect/platform-node/NodeServices";
+import { ProjectId } from "@t3tools/contracts/baseSchemas";
+import { type Project } from "@t3tools/contracts/project";
+import { type RepositoryIdentity } from "@t3tools/contracts/environment";
 import {
-  ProjectId,
-  type Project,
-  type RepositoryIdentity,
   SourceControlProviderKind,
   SourceControlRepositoryError,
-} from "@t3tools/contracts";
+} from "@t3tools/contracts/sourceControl";
+import * as NodeCrypto from "@effect/platform-node/NodeCrypto";
+import * as NodeServices from "@effect/platform-node/NodeServices";
+
 import { expect, it } from "@effect/vitest";
 import * as Effect from "effect/Effect";
 import * as FileSystem from "effect/FileSystem";

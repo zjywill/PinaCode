@@ -61,15 +61,10 @@ are listed first, newest activity on top. When the remote is on GitHub, the
 group shows the repository as `owner/name`. Clones with the same remote share
 one group. Directories that are not git repositories sit under "Other folders".
 
-The page offers git repositories active within the last 30 days with at least
-three conversations, already checked. Projects already in PinaCode are not checked
-again. Uncheck the box to start without them, or
-select **Review all** to pick from everything found, with "Select all" and
-"Select none". Linked worktrees of bare repositories
-can be offered as separate projects. Conversations in other linked git worktrees
-count toward their main checkout, so a repository is offered even if you only
-worked in its worktrees. Codex scratch directories under `Documents/Codex`, and
-anything under `Downloads` are not offered.
+- Git repositories active in the last 30 days with at least three conversations are pre-selected (excluding already-added projects). Use **Review all** to customize the selection.
+- Your home directory, the system temporary directory, and `Downloads` are never offered on their own. Add one as a project first, for example `pinacode project add ~`, and it appears in **Review all** with its conversations.
+- Codex chats kept in its scratch folder count toward their Codex project.
+- Conversations active in the last 30 days are imported so you can continue them in PinaCode.
 
 A large or malformed history can reach the scan limit. PinaCode keeps the
 projects it found and warns when projects or conversations may be missing.

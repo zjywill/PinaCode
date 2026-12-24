@@ -1,19 +1,20 @@
-// oxlint-disable effecttsgo/node-builtin-import -- writes to a raw file descriptor and edits Node's default TLS CA list; neither has an Effect service
-import * as NodeFS from "node:fs";
-import * as NodeNet from "node:net";
-import * as NodeTls from "node:tls";
-
-import * as NodeStream from "@effect/platform-node/NodeStream";
 import {
   DesktopHostTelemetryMessage,
   type DesktopHostTelemetryMessage as DesktopHostTelemetryMessageValue,
   type DesktopHostTelemetrySnapshot,
   type DesktopShellEnvironmentSnapshot,
   DesktopTelemetryControlMessage,
-  type DesktopUpdateChannel,
   type DesktopUpdateStatusReport,
   type ResourceTelemetrySourceStatus,
-} from "@t3tools/contracts";
+} from "@t3tools/contracts/resourceTelemetry";
+import { type DesktopUpdateChannel } from "@t3tools/contracts/ipc";
+// oxlint-disable effecttsgo/node-builtin-import -- writes to a raw file descriptor and edits Node's default TLS CA list; neither has an Effect service
+import * as NodeFS from "node:fs";
+import * as NodeNet from "node:net";
+import * as NodeTls from "node:tls";
+
+import * as NodeStream from "@effect/platform-node/NodeStream";
+
 import { resolveServerBackgroundActivitySettings } from "@t3tools/shared/backgroundActivitySettings";
 import * as HostProcess from "@t3tools/shared/HostProcess";
 import { applyShellEnvironment } from "@t3tools/shared/shell";

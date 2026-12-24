@@ -1,9 +1,6 @@
-import {
-  type BrowserLinkTarget,
-  DEFAULT_BROWSER_LINK_TARGET,
-  type PreviewError,
-  type ThreadId,
-} from "@t3tools/contracts";
+import type { ThreadId } from "@t3tools/contracts/baseSchemas";
+import type { PreviewError } from "@t3tools/contracts/preview";
+import { type BrowserLinkTarget, DEFAULT_BROWSER_LINK_TARGET } from "@t3tools/contracts/settings";
 import {
   CLIENT_SETTINGS_FILE_NAME,
   decodeClientSettingsJson,
@@ -31,7 +28,7 @@ export class ThreadBrowser extends Context.Service<
       readonly url: string;
     }) => Effect.Effect<BrowserLinkTarget, PreviewError>;
   }
->()("t3/preview/ThreadBrowser") {}
+>()("pinacode/preview/ThreadBrowser") {}
 
 const make = Effect.gen(function* () {
   const previews = yield* PreviewManager.PreviewManager;

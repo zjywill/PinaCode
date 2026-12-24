@@ -1,33 +1,43 @@
+import {
+  EnvironmentId as EnvironmentIdSchema,
+  ForwardCompatibleArray,
+  ProjectId as ProjectIdSchema,
+  type EnvironmentId,
+  type ProjectId,
+  type ThreadId,
+} from "@t3tools/contracts/baseSchemas";
+import {
+  ModelSelection as ModelSelectionSchema,
+  type ModelSelection,
+} from "@t3tools/contracts/modelSelection";
+import {
+  ComposerContextId,
+  ComposerContextRecord,
+  COMPOSER_CONTEXT_MAX_RECORDS,
+  OrchestrationMessageContext,
+} from "@t3tools/contracts/composerContext";
+import { PROVIDER_SEND_TURN_MAX_ATTACHMENTS } from "@t3tools/contracts/chatAttachment";
+import {
+  ProviderInteractionMode as ProviderInteractionModeSchema,
+  RuntimeMode as RuntimeModeSchema,
+  type ProviderInteractionMode,
+  type RuntimeMode,
+} from "@t3tools/contracts/providerPolicy";
+import {
+  ProviderOptionSelection as ProviderOptionSelectionSchema,
+  type ProviderOptionSelection,
+} from "@t3tools/contracts/model";
+import { type ScopedThreadRef } from "@t3tools/contracts/environment";
 import { leadingBoundary } from "@t3tools/client-runtime/composer-editor/inline-context-references";
 import { withoutVoiceReferences } from "@t3tools/client-runtime/user-message";
 import { useAtomValue } from "@effect/atom-react";
 import { getMessages, msg } from "gt-react-native";
 
-import {
-  EnvironmentId as EnvironmentIdSchema,
-  ModelSelection as ModelSelectionSchema,
-  ComposerContextId,
-  ComposerContextRecord,
-  COMPOSER_CONTEXT_MAX_RECORDS,
-  ForwardCompatibleArray,
-  OrchestrationMessageContext,
-  PROVIDER_SEND_TURN_MAX_ATTACHMENTS,
-  ProjectId as ProjectIdSchema,
-  ProviderInteractionMode as ProviderInteractionModeSchema,
-  ProviderOptionSelection as ProviderOptionSelectionSchema,
-  RuntimeMode as RuntimeModeSchema,
-  type EnvironmentId,
-  type ModelSelection,
-  type ProjectId,
-  type ProviderInteractionMode,
-  type ProviderOptionSelection,
-  type RuntimeMode,
-  type ScopedThreadRef,
-  type ThreadId,
-} from "@t3tools/contracts";
 import * as Schema from "effect/Schema";
 import { useEffect, useState } from "react";
-import { AsyncResult, Atom, type AtomRegistry } from "effect/reactivity";
+import * as AsyncResult from "effect/reactivity/AsyncResult";
+import * as Atom from "effect/reactivity/Atom";
+import type * as AtomRegistry from "effect/reactivity/AtomRegistry";
 import * as Option from "effect/Option";
 import {
   lazyScopedThreadKeySet,

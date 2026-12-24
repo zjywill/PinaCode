@@ -1,12 +1,9 @@
-import {
-  CustomModelSetting,
-  isRuntimeModeAbove,
-  type ModelSelection,
-  type RuntimeMode,
-  makeBinaryPathSetting,
-  makeProviderSettingsSchema,
-  TrimmedString,
-} from "@t3tools/contracts";
+import { CustomModelSetting } from "@t3tools/contracts/model";
+import { isRuntimeModeAbove, type RuntimeMode } from "@t3tools/contracts/providerPolicy";
+import { type ModelSelection } from "@t3tools/contracts/modelSelection";
+import { makeBinaryPathSetting, makeProviderSettingsSchema } from "@t3tools/contracts/settings";
+import { TrimmedString } from "@t3tools/contracts/baseSchemas";
+
 import * as Effect from "effect/Effect";
 import * as Schema from "effect/Schema";
 

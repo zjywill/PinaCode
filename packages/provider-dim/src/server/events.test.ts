@@ -1,13 +1,13 @@
 import {
   MessageId,
   NodeId,
-  ProviderDriverKind,
-  ProviderInstanceId,
   ProviderThreadId,
   ProviderTurnId,
   ThreadId,
-  type OrchestrationV2ProviderThread,
-} from "@t3tools/contracts";
+} from "@t3tools/contracts/baseSchemas";
+import { ProviderDriverKind, ProviderInstanceId } from "@t3tools/contracts/providerInstance";
+import { type OrchestrationV2ProviderThread } from "@t3tools/contracts/orchestrationV2";
+
 import * as DateTime from "effect/DateTime";
 import { assert, describe, it } from "@effect/vitest";
 

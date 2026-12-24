@@ -1,13 +1,11 @@
+import { AuthOrchestrationOperateScope } from "@t3tools/contracts/auth";
+import { EnvironmentId, ThreadId } from "@t3tools/contracts/baseSchemas";
+import { PINA_ASSISTANT_NAME } from "@t3tools/contracts/pina";
+import { type ScopedThreadRef } from "@t3tools/contracts/environment";
 import { isDraftThreadRoute } from "./thread-route-state";
 import { errorDisplayMessage } from "@t3tools/client-runtime/errors";
 import { useAtomValue } from "@effect/atom-react";
-import {
-  AuthOrchestrationOperateScope,
-  EnvironmentId,
-  PINA_ASSISTANT_NAME,
-  ThreadId,
-  type ScopedThreadRef,
-} from "@t3tools/contracts";
+
 import { msg, part, plural, T, useGT, useMessages } from "gt-react-native";
 import * as Dialog from "../../components/ui/Dialog";
 import { AppActivityIndicator } from "../../components/ui/AppActivityIndicator";

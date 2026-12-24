@@ -1,6 +1,3 @@
-import * as Effect from "effect/Effect";
-import * as Schema from "effect/Schema";
-import { HttpClient } from "effect/http";
 import {
   EnvironmentCloudEndpointUnavailableError,
   EnvironmentHttpBadRequestError,
@@ -8,7 +5,11 @@ import {
   EnvironmentHttpForbiddenError,
   EnvironmentHttpInternalServerError,
   EnvironmentHttpUnauthorizedError,
-} from "@t3tools/contracts";
+} from "@t3tools/contracts/environmentHttp";
+import * as Effect from "effect/Effect";
+import * as Schema from "effect/Schema";
+import * as HttpClient from "effect/http/HttpClient";
+
 import {
   type RelayEnvironmentLinkResponse as RelayEnvironmentLinkResponseType,
   type RelayManagedEndpointProviderKind,

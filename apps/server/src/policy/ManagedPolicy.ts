@@ -6,7 +6,7 @@
  */
 import * as NodeModule from "node:module";
 
-import { ManagedPolicyDocument, type ManagedPolicySummary } from "@t3tools/contracts";
+import { ManagedPolicyDocument, type ManagedPolicySummary } from "@t3tools/contracts/managedPolicy";
 import * as Config from "effect/Config";
 import * as Context from "effect/Context";
 import * as Digest from "effect/crypto/Digest";
@@ -77,11 +77,38 @@ export function deniedBy(
   return policy.document?.limits?.[capability] === false ? policy.document.organization : undefined;
 }
 
+/**
+ * Settings since removed. A policy that locked one off still applies: the MCP gateway
+ * becomes a limit, and Simlock pools a locked empty list.
+ */
+const withRetiredSettings = (document: ManagedPolicyDocument): ManagedPolicyDocument => {
+  const {
+    mcpGatewayEnabled: gateway,
+    simlockDeviceHostsEnabled: simlock,
+    ...settings
+  } = document.settings ?? {};
+  if (gateway === undefined && simlock === undefined) return document;
+  const lockedOff = (entry: typeof gateway) => entry?.locked === true && entry.value === false;
+  const limits = {
+    ...(lockedOff(gateway) ? { mcpGateway: false } : {}),
+    ...document.limits,
+  };
+  return {
+    ...document,
+    settings: {
+      ...settings,
+      ...(lockedOff(simlock) ? { simlockDeviceHosts: { value: [], locked: true } } : {}),
+    },
+    ...(Object.keys(limits).length === 0 ? {} : { limits }),
+  };
+};
+
 /** Build the service from a decoded document; fails when the document cannot be enforced. */
 export const fromDocument = Effect.fn("ManagedPolicy.fromDocument")(function* (
   path: string,
-  document: ManagedPolicyDocument | undefined,
+  input: ManagedPolicyDocument | undefined,
 ) {
+  const document = input === undefined ? undefined : withRetiredSettings(input);
   if (document === undefined) {
     return ManagedPolicy.of({
       path,
@@ -139,6 +166,8 @@ function summarizeLimits(
     browserCookieImport,
     previewTunnel,
     worktreeLayoutCommands,
+    linkedEnvironments,
+    mcpGateway,
     providers,
     updates,
   } = document.limits ?? {};
@@ -152,6 +181,8 @@ function summarizeLimits(
     ...(browserCookieImport === undefined ? {} : { browserCookieImport }),
     ...(previewTunnel === undefined ? {} : { previewTunnel }),
     ...(worktreeLayoutCommands === undefined ? {} : { worktreeLayoutCommands }),
+    ...(linkedEnvironments === undefined ? {} : { linkedEnvironments }),
+    ...(mcpGateway === undefined ? {} : { mcpGateway }),
     ...(providers?.allowedDrivers === undefined && Object.keys(lockedInstanceFields).length === 0
       ? {}
       : {

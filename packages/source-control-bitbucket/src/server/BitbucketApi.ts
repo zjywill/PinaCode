@@ -1,3 +1,21 @@
+import {
+  GitRefName,
+  NonNegativeInt,
+  TrimmedNonEmptyString,
+  trimAsciiWhitespace,
+} from "@t3tools/contracts/baseSchemas";
+import {
+  requireSettingsSecretLiteral,
+  SettingsSecretUnresolvedError,
+} from "@t3tools/contracts/settingsSecretValue";
+import {
+  SourceControlProviderKind,
+  type SourceControlProviderAuth,
+  type SourceControlProviderInfo,
+  type SourceControlRepositoryCloneUrls,
+  type SourceControlRepositoryVisibility,
+} from "@t3tools/contracts/sourceControl";
+import { type ServerSettings } from "@t3tools/contracts/settings";
 import * as Clock from "effect/Clock";
 import * as Config from "effect/Config";
 import * as Context from "effect/Context";
@@ -7,23 +25,12 @@ import * as Layer from "effect/Layer";
 import * as Option from "effect/Option";
 import * as Redacted from "effect/Redacted";
 import * as Schema from "effect/Schema";
-import type { Scope } from "effect/Scope";
+import type * as Scope from "effect/Scope";
 import * as Semaphore from "effect/Semaphore";
-import {
-  GitRefName,
-  NonNegativeInt,
-  requireSettingsSecretLiteral,
-  SettingsSecretUnresolvedError,
-  SourceControlProviderKind,
-  TrimmedNonEmptyString,
-  trimAsciiWhitespace,
-  type ServerSettings,
-  type SourceControlProviderAuth,
-  type SourceControlProviderInfo,
-  type SourceControlRepositoryCloneUrls,
-  type SourceControlRepositoryVisibility,
-} from "@t3tools/contracts";
-import { HttpClient, HttpClientRequest, HttpClientResponse } from "effect/http";
+
+import * as HttpClient from "effect/http/HttpClient";
+import * as HttpClientRequest from "effect/http/HttpClientRequest";
+import * as HttpClientResponse from "effect/http/HttpClientResponse";
 import { sanitizeBranchFragment, WORKTREE_BRANCH_PREFIX } from "@t3tools/shared/git";
 import { isSshRemoteUrl } from "@t3tools/shared/sourceControl";
 import { recognizeRemoteWith } from "@t3tools/source-control-core/shared/definition";
@@ -1032,7 +1039,7 @@ export const make = Effect.gen(function* () {
       readonly redirects: number;
     },
     credential: BitbucketCredential | null,
-  ): Effect.Effect<HttpClientResponse.HttpClientResponse, BitbucketApiError, Scope> => {
+  ): Effect.Effect<HttpClientResponse.HttpClientResponse, BitbucketApiError, Scope.Scope> => {
     const url = trustedUrl(input.url);
     if (url === null) {
       return Effect.fail(

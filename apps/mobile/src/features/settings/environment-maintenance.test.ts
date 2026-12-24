@@ -1,6 +1,8 @@
+import { ServerProvider } from "@t3tools/contracts/server";
+import { AuthOrchestrationOperateScope } from "@t3tools/contracts/auth";
 import { CLI_RELEASES_PAGE_URL } from "@t3tools/shared/cliRelease";
 import * as Schema from "effect/Schema";
-import { ServerProvider, AuthOrchestrationOperateScope } from "@t3tools/contracts";
+
 import { afterEach, describe, expect, it, vi } from "vite-plus/test";
 
 import {

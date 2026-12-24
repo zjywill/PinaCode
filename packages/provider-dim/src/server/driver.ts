@@ -1,4 +1,6 @@
-import { ProviderDriverKind, TextGenerationError } from "@t3tools/contracts";
+import { ProviderDriverKind } from "@t3tools/contracts/providerInstance";
+import { TextGenerationError } from "@t3tools/contracts/git";
+
 import * as Effect from "effect/Effect";
 import * as Digest from "effect/crypto/Digest";
 import * as HttpClient from "effect/http/HttpClient";

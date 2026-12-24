@@ -3,6 +3,7 @@ import * as Cause from "effect/Cause";
 import * as Exit from "effect/Exit";
 import * as Result from "effect/Result";
 import * as Schema from "effect/Schema";
+import { TrimmedNonEmptyString } from "@t3tools/contracts/baseSchemas";
 import type {
   PullRequestActor,
   PullRequestCheck,
@@ -14,6 +15,7 @@ import type {
   PullRequestMergeability,
   PullRequestMergeCapabilities,
   PullRequestMergeMethod,
+  PullRequestMergeQueueEntry,
   PullRequestReaction,
   PullRequestReactionContent,
   PullRequestReferenceCandidate,
@@ -21,8 +23,7 @@ import type {
   PullRequestConversationThread,
   PullRequestReviewerCandidate,
   PullRequestState,
-} from "@t3tools/contracts";
-import { TrimmedNonEmptyString } from "@t3tools/contracts";
+} from "@t3tools/contracts/pullRequest";
 import { quoteGitPatchPath } from "@t3tools/shared/gitPatchPath";
 import { decodeJsonResult } from "@t3tools/shared/schemaJson";
 import type {
@@ -210,6 +211,15 @@ const RawViewerSchema = Schema.Struct({
 const RawProjectMergeSettingsSchema = Schema.Struct({
   merge_method: Schema.optional(Schema.NullOr(Schema.String)),
   squash_option: Schema.optional(Schema.NullOr(Schema.String)),
+  merge_trains_enabled: Schema.optional(Schema.NullOr(Schema.Boolean)),
+});
+
+const RawMergeTrainCarSchema = Schema.Struct({
+  merge_request: Schema.optional(Schema.NullOr(Schema.Struct({ iid: Schema.Int }))),
+  status: Schema.optional(Schema.NullOr(Schema.String)),
+  pipeline: Schema.optional(
+    Schema.NullOr(Schema.Struct({ status: Schema.optional(Schema.NullOr(Schema.String)) })),
+  ),
 });
 
 export interface GitLabMergeRequestListItem {
@@ -240,6 +250,8 @@ export interface GitLabMergeRequestDetail extends GitLabMergeRequestListItem {
   readonly reviewers: ReadonlyArray<PullRequestActor>;
   readonly checks: ReadonlyArray<ProviderCheck>;
   readonly viewerCanMerge: boolean;
+  /** GitLab is still working out whether this conflicts, so a later read can answer it. */
+  readonly mergeabilityPending?: boolean;
   /** Read only for a closed or merged merge request; absent on an open one. */
   readonly viewerCanDeleteBranch?: boolean;
   /** Set by the detail read, which asks GraphQL; REST carries no label permission. */
@@ -281,6 +293,13 @@ function toState(
       return "open";
   }
 }
+
+const PENDING_MERGE_STATUSES: ReadonlySet<string> = new Set([
+  "unchecked",
+  "checking",
+  "cannot_be_merged_recheck",
+  "cannot_be_merged_rechecking",
+]);
 
 function toMergeability(
   raw: Pick<typeof RawMergeRequestSchema.Type, "has_conflicts" | "merge_status">,
@@ -597,6 +616,11 @@ function toDetail(raw: typeof RawMergeRequestSchema.Type): GitLabMergeRequestDet
     }),
     checks: toChecks(raw),
     viewerCanMerge: raw.user?.can_merge !== false,
+    ...(listItem.state === "open" &&
+    listItem.mergeability === "unknown" &&
+    PENDING_MERGE_STATUSES.has(raw.merge_status?.trim().toLowerCase() ?? "")
+      ? { mergeabilityPending: true }
+      : {}),
     reviewerIds: (raw.reviewers ?? []).flatMap((reviewer) =>
       reviewer.id === undefined ? [] : [reviewer.id],
     ),
@@ -643,6 +667,7 @@ const decodeDiffRefs = decodeJsonResult(RawDiffRefsSchema);
 const decodeRevertTarget = decodeJsonResult(RawRevertTargetSchema);
 const decodeViewer = decodeJsonResult(RawViewerSchema);
 const decodeProjectMergeSettings = decodeJsonResult(RawProjectMergeSettingsSchema);
+const decodeMergeTrainCarEntry = Schema.decodeUnknownExit(RawMergeTrainCarSchema);
 
 type DecodeFailure = Cause.Cause<Schema.SchemaError>;
 
@@ -832,9 +857,13 @@ export function decodeProjectLabelsJson(
   return Result.succeed({ labels, rawCount: decoded.success.length });
 }
 
+export interface GitLabProjectMergeCapabilities extends PullRequestMergeCapabilities {
+  readonly mergeTrainsEnabled?: boolean;
+}
+
 export function decodeProjectMergeCapabilitiesJson(
   raw: string,
-): Result.Result<PullRequestMergeCapabilities, DecodeFailure> {
+): Result.Result<GitLabProjectMergeCapabilities, DecodeFailure> {
   const decoded = decodeProjectMergeSettings(raw);
   if (!Result.isSuccess(decoded)) {
     return Result.fail(decoded.failure);
@@ -846,7 +875,53 @@ export function decodeProjectMergeCapabilitiesJson(
     rebase: mergeMethod === "rebase_merge" || mergeMethod === "ff",
     squash:
       squashOption === "always" || squashOption === "default_on" || squashOption === "default_off",
+    ...(decoded.success.merge_trains_enabled === true ? { mergeTrainsEnabled: true } : {}),
   });
+}
+
+function toMergeTrainQueueState(
+  car: typeof RawMergeTrainCarSchema.Type,
+): PullRequestMergeQueueEntry["state"] | null {
+  const status = car.status?.trim().toLowerCase();
+  if (status === "merged" || status === "skip_merged") return null;
+  if (status === "merging") return "locked";
+  if (status === "idle" || status === "stale") return "queued";
+  if (status === "fresh") {
+    const pipeline = car.pipeline?.status?.trim().toLowerCase();
+    if (pipeline === "success") return "mergeable";
+    if (pipeline === "failed" || pipeline === "canceled" || pipeline === "canceling") {
+      return "unmergeable";
+    }
+  }
+  return "awaiting-checks";
+}
+
+export function decodeMergeTrainEntryJson(
+  raw: string,
+  number: number,
+  offset = 0,
+): Result.Result<
+  {
+    readonly entry: PullRequestMergeQueueEntry | undefined;
+    readonly matched: boolean;
+    readonly rawCount: number;
+  },
+  DecodeFailure
+> {
+  const decoded = decodeUnknownList(raw);
+  if (!Result.isSuccess(decoded)) return Result.fail(decoded.failure);
+  const rawCount = decoded.success.length;
+  for (const [index, entry] of decoded.success.entries()) {
+    const car = decodeMergeTrainCarEntry(entry);
+    if (Exit.isFailure(car) || car.value.merge_request?.iid !== number) continue;
+    const state = toMergeTrainQueueState(car.value);
+    return Result.succeed({
+      entry: state === null ? undefined : { state, position: offset + index + 1 },
+      matched: true,
+      rawCount,
+    });
+  }
+  return Result.succeed({ entry: undefined, matched: false, rawCount });
 }
 
 export interface GitLabDiffRefs {
@@ -1749,7 +1824,16 @@ export interface GitLabMergeRequestListState {
   /** Absent when the approval state can't be judged. */
   readonly reviewDecision?: PullRequestReviewDecision | null;
   readonly checksState: PullRequestChecksState | null;
+  /** Reviewers whose review is in. GitLab keeps them in `reviewers`. Absent when there are none. */
+  readonly reviewedLogins?: ReadonlyArray<string>;
 }
+
+// A new review request resets the reviewer to `UNREVIEWED`.
+const ANSWERED_REVIEW_STATES: ReadonlySet<string> = new Set([
+  "APPROVED",
+  "REQUESTED_CHANGES",
+  "REVIEWED",
+]);
 
 function toChecksState(pipelineStatus: string | null | undefined): PullRequestChecksState | null {
   if (pipelineStatus == null) return null;
@@ -1776,13 +1860,21 @@ function toListState(
   node: typeof RawListStateNodeSchema.Type,
   enterprise: boolean | null | undefined,
 ): GitLabMergeRequestListState {
-  const checksState = toChecksState(node.headPipeline?.status);
+  const reviewedLogins = (node.reviewers?.nodes ?? []).flatMap((reviewer) => {
+    const login = trimmed(reviewer?.username);
+    const state = reviewer?.mergeRequestInteraction?.reviewState ?? "";
+    return login !== null && ANSWERED_REVIEW_STATES.has(state) ? [login] : [];
+  });
+  const shared = {
+    checksState: toChecksState(node.headPipeline?.status),
+    ...(reviewedLogins.length === 0 ? {} : { reviewedLogins }),
+  };
   if (
     node.reviewers?.nodes?.some(
       (reviewer) => reviewer?.mergeRequestInteraction?.reviewState === "REQUESTED_CHANGES",
     )
   ) {
-    return { reviewDecision: "changes-requested", checksState };
+    return { reviewDecision: "changes-requested", ...shared };
   }
   const approvals = node.approvedBy?.nodes?.length;
   if (
@@ -1790,7 +1882,7 @@ function toListState(
     approvals === undefined ||
     (node.approved === false && approvals === 0 && enterprise == null)
   ) {
-    return { checksState };
+    return shared;
   }
   return {
     reviewDecision:
@@ -1799,7 +1891,7 @@ function toListState(
         : approvals > 0
           ? "approved"
           : null,
-    checksState,
+    ...shared,
   };
 }
 

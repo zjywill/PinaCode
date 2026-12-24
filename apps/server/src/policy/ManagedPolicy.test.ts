@@ -1,3 +1,11 @@
+import { DEFAULT_SERVER_SETTINGS, ServerSettings } from "@t3tools/contracts/settings";
+import {
+  ManagedPolicyLimits,
+  ManagedProviderInstance,
+  ManagedProviderLimits,
+  ManagedUpdatesPolicy,
+} from "@t3tools/contracts/managedPolicy";
+import { ProviderDriverKind, ProviderInstanceId } from "@t3tools/contracts/providerInstance";
 import * as NodeCrypto from "@effect/platform-node/NodeCrypto";
 import * as NodeServices from "@effect/platform-node/NodeServices";
 import { assert, it } from "@effect/vitest";
@@ -8,16 +16,6 @@ import * as Layer from "effect/Layer";
 import * as Path from "effect/Path";
 import * as Schema from "effect/Schema";
 
-import {
-  DEFAULT_SERVER_SETTINGS,
-  ManagedPolicyLimits,
-  ManagedProviderInstance,
-  ManagedProviderLimits,
-  ManagedUpdatesPolicy,
-  ProviderDriverKind,
-  ProviderInstanceId,
-  ServerSettings,
-} from "@t3tools/contracts";
 import * as HostProcess from "@t3tools/shared/HostProcess";
 import { ManagedPolicyFileError } from "@t3tools/shared/managedPolicyFile";
 

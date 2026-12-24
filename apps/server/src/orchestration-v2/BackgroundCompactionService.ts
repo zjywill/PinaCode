@@ -1,12 +1,12 @@
 import type {
-  OrchestrationV2DomainEvent,
   ProviderSessionId,
   ProviderThreadId,
   ProviderTurnId,
   RunAttemptId,
   RunId,
   ThreadId,
-} from "@t3tools/contracts";
+} from "@t3tools/contracts/baseSchemas";
+import type { OrchestrationV2DomainEvent } from "@t3tools/contracts/orchestrationV2";
 import type * as ProviderAdapter from "@t3tools/provider-core/server/ProviderAdapter";
 import * as Cause from "effect/Cause";
 import * as Context from "effect/Context";
@@ -92,7 +92,7 @@ export class BackgroundCompactions extends Context.Service<
       predicate: (source: BackgroundCompactionSource | BackgroundCompactionStart) => boolean,
     ) => Effect.Effect<ReadonlyArray<Entry>>;
   }
->()("t3/orchestration-v2/BackgroundCompactionService/BackgroundCompactions") {}
+>()("pinacode/orchestration-v2/BackgroundCompactionService/BackgroundCompactions") {}
 
 const sourceOf = (entry: Entry): BackgroundCompactionSource | BackgroundCompactionStart =>
   entry.state === "starting" || entry.state === "preparing" ? entry.source : entry;

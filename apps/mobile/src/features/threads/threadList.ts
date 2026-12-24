@@ -1,3 +1,4 @@
+import { type EnvironmentId, type ProjectId } from "@t3tools/contracts/baseSchemas";
 import type { DelegationListRow } from "@t3tools/client-runtime/state/thread-relationships";
 import {
   adjacentGroupMembers,
@@ -59,7 +60,7 @@ import {
   resolveThreadListStatus,
   type ThreadListStatus,
 } from "@t3tools/client-runtime/state/thread-status";
-import type { EnvironmentId, ProjectId } from "@t3tools/contracts";
+
 import type { SnoozePresetSetting } from "@t3tools/contracts/settings";
 
 import type { ThreadListProvider } from "../../state/thread-list-environments";

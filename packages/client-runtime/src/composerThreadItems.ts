@@ -1,12 +1,12 @@
+import { isListedThreadLineage } from "@t3tools/contracts/orchestrationV2";
+import { isPinaThread } from "@t3tools/contracts/pina";
+import { type EnvironmentId, type ThreadId } from "@t3tools/contracts/baseSchemas";
 import {
-  isListedThreadLineage,
-  isPinaThread,
-  type EnvironmentId,
   type EnvironmentMachineKind,
   type ScopedProjectRef,
   type ScopedThreadRef,
-  type ThreadId,
-} from "@t3tools/contracts";
+} from "@t3tools/contracts/environment";
+
 import {
   foldSearchQuery,
   rankSearchItems,

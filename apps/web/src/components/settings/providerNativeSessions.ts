@@ -1,4 +1,4 @@
-import type { ServerProvider } from "@t3tools/contracts";
+import { type ServerProvider } from "@t3tools/contracts/server";
 
 /** Whether the provider can list native sessions, which decides if the settings section renders. */
 export function hasNativeSessions(

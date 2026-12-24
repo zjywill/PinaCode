@@ -1,18 +1,21 @@
-import type {
-  MessageId,
-  NodeId,
-  OrchestrationV2ConversationMessage,
-  OrchestrationV2ProviderFailure,
-  OrchestrationV2ProviderThread,
-  OrchestrationV2ProviderTurn,
-  OrchestrationV2UserInputQuestion,
-  ProviderDriverKind,
-  ProviderOptionDescriptor,
-  ProviderRequestKind,
-  ServerProviderModel,
-  ThreadId,
-  ProviderTurnId,
-} from "@t3tools/contracts";
+import {
+  type MessageId,
+  type NodeId,
+  type ThreadId,
+  type ProviderTurnId,
+} from "@t3tools/contracts/baseSchemas";
+import {
+  type OrchestrationV2ConversationMessage,
+  type OrchestrationV2ProviderFailure,
+  type OrchestrationV2ProviderThread,
+  type OrchestrationV2ProviderTurn,
+  type OrchestrationV2UserInputQuestion,
+} from "@t3tools/contracts/orchestrationV2";
+import { type ProviderDriverKind } from "@t3tools/contracts/providerInstance";
+import { type ProviderOptionDescriptor } from "@t3tools/contracts/model";
+import { type ProviderRequestKind } from "@t3tools/contracts/providerPolicy";
+import { type ServerProviderModel } from "@t3tools/contracts/server";
+
 import { createModelCapabilities } from "@t3tools/shared/model";
 import * as DateTime from "effect/DateTime";
 

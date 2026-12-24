@@ -1,15 +1,11 @@
+import { AuthOrchestrationOperateScope } from "@t3tools/contracts/auth";
+import { PINA_ASSISTANT_NAME, isPinaThread, type OpenPinaInput } from "@t3tools/contracts/pina";
+import { type EnvironmentId, type ThreadId } from "@t3tools/contracts/baseSchemas";
+import { type ScopedThreadRef } from "@t3tools/contracts/environment";
 import { useAtomValue } from "@effect/atom-react";
 import { useNavigate } from "@tanstack/react-router";
 import { resolvePinaEnvironment, scopeThreadRef } from "@t3tools/client-runtime/environment";
-import {
-  AuthOrchestrationOperateScope,
-  PINA_ASSISTANT_NAME,
-  isPinaThread,
-  type EnvironmentId,
-  type OpenPinaInput,
-  type ScopedThreadRef,
-  type ThreadId,
-} from "@t3tools/contracts";
+
 import { useServerConfigs } from "../state/entities";
 import { useComposerDraftStore } from "../composerDraftStore";
 import {

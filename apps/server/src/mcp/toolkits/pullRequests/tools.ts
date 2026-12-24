@@ -1,10 +1,4 @@
 import {
-  GitCommandFailureReason,
-  GitManagerFailureReason,
-  McpCapabilityUnavailableError,
-  OrchestratorMcpEnvironmentTarget,
-  OrchestratorMcpFailure,
-  PositiveInt,
   PullRequestCheck,
   PullRequestChecksReport,
   PullRequestCommentKind,
@@ -15,19 +9,31 @@ import {
   PullRequestMergeMethod,
   PullRequestReviewVerdict,
   PullRequestReviewDecision,
-  PullRequestReviewGuide,
-  PullRequestReviewGuideRun,
   PullRequestState,
-  PullRequestFollowUp,
-  PullRequestWorkflowState,
   PullRequestUnavailableError,
   PullRequestVisibility,
+} from "@t3tools/contracts/pullRequest";
+import {
+  PullRequestFollowUp,
+  PullRequestWorkflowState,
+} from "@t3tools/contracts/threadPullRequest";
+import { PositiveInt, TrimmedNonEmptyString, ThreadId } from "@t3tools/contracts/baseSchemas";
+import { GitCommandFailureReason, GitManagerFailureReason } from "@t3tools/contracts/git";
+import {
+  OrchestratorMcpEnvironmentTarget,
+  OrchestratorMcpFailure,
+} from "@t3tools/contracts/orchestratorMcp";
+import { McpCapabilityUnavailableError } from "@t3tools/contracts/previewAutomation";
+
+import {
+  PullRequestReviewGuide,
+  PullRequestReviewGuideRun,
+} from "@t3tools/contracts/pullRequestReviewGuide";
+import { SourceControlFailureReason } from "@t3tools/contracts/sourceControl";
+import {
   PullRequestWatchUntil,
-  SourceControlFailureReason,
   ThreadPullRequestLinkSource,
-  TrimmedNonEmptyString,
-  ThreadId,
-} from "@t3tools/contracts";
+} from "@t3tools/contracts/threadPullRequest";
 import * as Schema from "effect/Schema";
 import * as McpSchema from "effect/ai/McpSchema";
 import * as Tool from "effect/ai/Tool";
@@ -991,7 +997,7 @@ const MergePullRequestTool = Tool.make("pinacode_pull_request_merge", {
     method: Schema.optional(PullRequestMergeMethod),
     auto: Schema.optional(
       Schema.Boolean.annotate({
-        description: "Merge when required checks pass, including later pushes.",
+        description: "Merge when required checks pass. GitLab: a push cancels.",
       }),
     ),
     stack: Schema.optional(

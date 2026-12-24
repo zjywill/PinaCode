@@ -1,10 +1,10 @@
+import { CommandId, ProjectId } from "@t3tools/contracts/baseSchemas";
+import { type RepositoryIdentity } from "@t3tools/contracts/environment";
 import {
-  CommandId,
-  ProjectId,
-  type RepositoryIdentity,
   type SourceControlEnsureRepositoryProjectResult,
   type SourceControlRepositoryError,
-} from "@t3tools/contracts";
+} from "@t3tools/contracts/sourceControl";
+
 import { cloneUrlRepositoryPath, withoutRemoteUrlCredentials } from "@t3tools/shared/cloneUrl";
 import * as KeyedLock from "@t3tools/shared/KeyedLock";
 import { newProjectFolderName } from "@t3tools/shared/path";

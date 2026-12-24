@@ -1,4 +1,5 @@
-import { PINACODE_PR_WORKFLOW_SKILL } from "@t3tools/contracts";
+import { PINACODE_PR_WORKFLOW_SKILL } from "@t3tools/contracts/server";
+
 import { matchInlineSkills } from "@t3tools/shared/inlineSkills";
 // @effect-diagnostics-next-line nodeBuiltinImport:off -- Source runs load the same skill that the build embeds.
 import * as NodeFS from "node:fs";

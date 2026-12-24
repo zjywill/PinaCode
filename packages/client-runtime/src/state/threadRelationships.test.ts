@@ -1,5 +1,7 @@
+import { EnvironmentId, ThreadId } from "@t3tools/contracts/baseSchemas";
+import { type PullRequestFollowUp } from "@t3tools/contracts/threadPullRequest";
 import { describe, expect, it } from "vite-plus/test";
-import { EnvironmentId, ThreadId, type PullRequestFollowUp } from "@t3tools/contracts";
+
 import * as DateTime from "effect/DateTime";
 import { presentThreadShell } from "./models.ts";
 import { v2ThreadShell } from "./orchestrationV2TestFixtures.ts";

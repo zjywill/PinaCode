@@ -1,5 +1,7 @@
+import { EnvironmentId, ProjectId, ThreadId } from "@t3tools/contracts/baseSchemas";
+import { pinaThreadId } from "@t3tools/contracts/pina";
 import { stubGlobal } from "../../../test/render";
-import { EnvironmentId, pinaThreadId, ProjectId, ThreadId } from "@t3tools/contracts";
+
 import type { EnvironmentProject } from "@t3tools/client-runtime/state/models";
 import { expect, it, vi } from "vite-plus/test";
 import { userEvent } from "vite-plus/test/browser";

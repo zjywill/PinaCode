@@ -1,3 +1,5 @@
+import { type EnvironmentId } from "@t3tools/contracts/baseSchemas";
+import { resolveEnvironmentMachineKind } from "@t3tools/contracts/server";
 import { thrownErrorMessage } from "@t3tools/client-runtime/errors";
 import { SessionPermissions } from "./SessionPermissions";
 import { SettingsRow } from "./settingsLayout";
@@ -14,7 +16,7 @@ import {
 } from "lucide-react";
 import { useAtomValue } from "@effect/atom-react";
 import { useState } from "react";
-import { type EnvironmentId, resolveEnvironmentMachineKind } from "@t3tools/contracts";
+
 import {
   connectionRoutes,
   hasSavedBearerRoute,

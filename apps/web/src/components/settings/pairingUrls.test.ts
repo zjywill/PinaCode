@@ -1,6 +1,12 @@
 import { afterEach, describe, expect, it, vi } from "vite-plus/test";
 
-import { resolveDesktopPairingUrl, resolveHostedPairingUrl } from "./pairingUrls";
+import {
+  resolveDirectPairingUrl as resolveDesktopPairingUrl,
+  resolveHostedPairingUrl as hosted,
+} from "@t3tools/client-runtime/environment-access";
+import { configuredHostedAppUrl } from "../../hostedPairing";
+const resolveHostedPairingUrl = (endpoint: string, credential: string) =>
+  hosted(endpoint, credential, configuredHostedAppUrl());
 
 describe("settings pairing URL helpers", () => {
   afterEach(() => {

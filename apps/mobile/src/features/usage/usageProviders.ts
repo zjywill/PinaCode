@@ -1,4 +1,5 @@
-import type { UsageProviderKind } from "@t3tools/contracts";
+import { type UsageProviderKind } from "@t3tools/contracts/usage";
+
 import { useAppearancePreferences } from "../settings/appearance/AppearancePreferencesProvider";
 import { providerColors } from "./providerColors";
 

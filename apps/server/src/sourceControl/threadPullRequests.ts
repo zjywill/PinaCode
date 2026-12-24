@@ -1,4 +1,6 @@
-import type { ThreadId, ThreadPullRequestLink } from "@t3tools/contracts";
+import { type ThreadId } from "@t3tools/contracts/baseSchemas";
+import { type ThreadPullRequestLink } from "@t3tools/contracts/threadPullRequest";
+
 import { makeThreadPullRequests } from "@t3tools/source-control-core/shared/threadPullRequests";
 
 import { sourceControlDefinitions } from "./sourceControlDefinitions.ts";

@@ -1,12 +1,12 @@
+import { type ModelCapabilities, type ProviderOptionDescriptor } from "@t3tools/contracts/model";
+import {
+  type ServerProviderAuth,
+  type ServerProviderModel,
+  type ServerProviderState,
+} from "@t3tools/contracts/server";
 import { resolveProviderProbeTimeoutMs } from "@t3tools/provider-core/server/snapshotProbe";
 import type { SDKModel, SDKUser } from "@cursor/sdk";
-import type {
-  ModelCapabilities,
-  ProviderOptionDescriptor,
-  ServerProviderAuth,
-  ServerProviderModel,
-  ServerProviderState,
-} from "@t3tools/contracts";
+
 import type { CursorSettings } from "../settings.ts";
 import { createModelCapabilities } from "@t3tools/shared/model";
 import * as DateTime from "effect/DateTime";

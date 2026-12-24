@@ -1,6 +1,7 @@
+import { isPinaThread } from "@t3tools/contracts/pina";
 import { activePinaConversations, parseScopedThreadKey } from "@t3tools/client-runtime/environment";
 import { usePinaRow, usePinaEnvironment } from "./usePinaRow";
-import { isPinaThread } from "@t3tools/contracts";
+
 import { createListedThreadGroupsCache } from "@t3tools/client-runtime/state/thread-groups";
 import { threadGroupHeadingPermissions } from "@t3tools/client-runtime/state/thread-list";
 import { useGT, useMessages } from "gt-react-native";

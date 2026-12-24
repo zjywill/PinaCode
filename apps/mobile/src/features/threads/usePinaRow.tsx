@@ -1,5 +1,14 @@
+import { AuthOrchestrationOperateScope } from "@t3tools/contracts/auth";
+import {
+  PINA_ASSISTANT_NAME,
+  isNamedPinaConversation,
+  isPinaThread,
+  type OpenPinaInput,
+} from "@t3tools/contracts/pina";
+import { type EnvironmentId, type ThreadId } from "@t3tools/contracts/baseSchemas";
+import { type ScopedThreadRef } from "@t3tools/contracts/environment";
 import { useAtomValue } from "@effect/atom-react";
-import { AsyncResult } from "effect/reactivity";
+import * as AsyncResult from "effect/reactivity/AsyncResult";
 import { useGT, useMessages, msg } from "gt-react-native";
 import { mobilePreferencesAtom } from "../../state/preferences";
 import { resolvePinaEnvironment } from "@t3tools/client-runtime/environment";
@@ -9,16 +18,7 @@ import { useState } from "react";
 import { useNavigation } from "@react-navigation/native";
 import { Pressable, View } from "react-native";
 import type { EnvironmentThreadShell } from "@t3tools/client-runtime/state/models";
-import {
-  AuthOrchestrationOperateScope,
-  PINA_ASSISTANT_NAME,
-  isNamedPinaConversation,
-  isPinaThread,
-  type EnvironmentId,
-  type OpenPinaInput,
-  type ScopedThreadRef,
-  type ThreadId,
-} from "@t3tools/contracts";
+
 import { errorDisplayMessage } from "@t3tools/client-runtime/errors";
 import {
   isAtomCommandInterrupted,
