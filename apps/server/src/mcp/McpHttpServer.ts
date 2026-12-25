@@ -724,7 +724,7 @@ const decodeJsonText = Schema.decodeUnknownOption(Schema.fromJsonString(Schema.U
 
 /**
  * Rejects top-level arguments the advertised schema does not list, naming them, and the same inside
- * `delegate_task`'s `target`, where a dropped key runs the task on another model. Other nested objects stay
+ * `pinacode_delegate_task`'s `target`, where a dropped key runs the task on another model. Other nested objects stay
  * lenient: the advertised schema merges tagged unions, so strict decoding would reject keys agents were shown.
  */
 const advertisedArgumentsOnly = (tool: Tool.Any) => {
@@ -732,7 +732,9 @@ const advertisedArgumentsOnly = (tool: Tool.Any) => {
   const accepted = new Set(Predicate.isObject(properties) ? Object.keys(properties) : []);
   const acceptedText = [...accepted].join(", ") || "none";
   const targetSchema =
-    tool.name === "delegate_task" && Predicate.isObject(properties) ? properties.target : undefined;
+    tool.name === "pinacode_delegate_task" && Predicate.isObject(properties)
+      ? properties.target
+      : undefined;
   const acceptedTarget =
     Predicate.isObject(targetSchema) && Predicate.isObject(targetSchema.properties)
       ? new Set(Object.keys(targetSchema.properties).map((key) => `target.${key}`))
@@ -1112,9 +1114,18 @@ const registerDeviceScreenshot = Effect.fn("McpHttpServer.registerDeviceScreensh
           ? error.message
           : (parameterValidationMessage(error) ?? "Device screenshot failed.");
       }
-      return error._tag === "DeviceOperationError" && error.reason === "hub_rejected"
-        ? `${error.message} Call pinacode_device_list to check the device state, and pinacode_device_open if it needs to be reopened.`
-        : error.message;
+      if (error._tag !== "DeviceOperationError" || error.operation !== "screenshot") {
+        return error.message;
+      }
+      return [
+        error.message,
+        ...(error.reason === "hub_rejected"
+          ? [
+              "Call pinacode_device_list to check the device state, and pinacode_device_open if it needs to be reopened.",
+            ]
+          : []),
+        "If the device is still open, try once with the agent-device command pinacode_device_open returned: screenshot <path> (after open <app>), then read the file. If that fails too, report both failures and stop.",
+      ].join(" ");
     },
   );
 });

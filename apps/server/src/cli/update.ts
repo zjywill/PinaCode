@@ -56,7 +56,7 @@ import { managedUpdateMirror, managedUpdateRefusal } from "../policy/managedUpda
 import * as ProcessRunner from "../processRunner.ts";
 import { isProcessAlive, readPersistedServerRuntimeState } from "../serverRuntimeState.ts";
 import { projectLocationFlags, resolveCliAuthConfig } from "./config.ts";
-import { hostShellWord } from "./invocation.ts";
+import { followLauncherSymlinks, hostShellWord } from "./invocation.ts";
 import { createUpdateProgress } from "./updateProgress.ts";
 import * as CliService from "./service.ts";
 
@@ -280,8 +280,12 @@ export const repointLauncher = Effect.fn("cli.update.repoint_launcher")(function
     return Option.fromNullishOr(repointed[0]);
   }
 
-  // argv0 names the runtime, not the script that ran it, so repoint every one that runs it.
-  const launchers = yield* findPosixLaunchers({ launchedAs: input.launchedAs, versionsDir });
+  // Keep outer aliases intact. A legacy launcher is the link that points into runtime/versions.
+  const legacy = yield* followLauncherSymlinks(input.launchedAs);
+  const launchers = yield* findPosixLaunchers({
+    launchedAs: legacy?.launcher ?? input.launchedAs,
+    versionsDir,
+  });
   for (const launcher of launchers) {
     yield* remember(launcher);
     yield* writePosixLauncher({
@@ -606,7 +610,7 @@ export const runUpdate = Effect.fn("cli.update.run")(function* (input: {
       ).pipe(Effect.catchTags({ QuitError: () => Effect.succeed(false) }));
     } else {
       yield* Console.log(
-        "  Not a terminal, so the service keeps running its current version. Rerun with --yes to restart it now, or run `t3 service restart` later.",
+        "  Not a terminal, so the service keeps running its current version. Rerun with --yes to restart it now, or run `pinacode service restart` later.",
       );
     }
   }
@@ -765,7 +769,7 @@ export const runUpdate = Effect.fn("cli.update.run")(function* (input: {
           ? `the version before ${serviceVersion}`
           : serviceVersion;
     yield* Console.log(
-      `  Background service still running ${running}. Run \`t3 service restart\` when you are ready to switch it to ${targetVersion}.`,
+      `  Background service still running ${running}. Run \`pinacode service restart\` when you are ready to switch it to ${targetVersion}.`,
     );
   } else if (status.installed && status.installedBaseDir === undefined) {
     yield* Console.log(

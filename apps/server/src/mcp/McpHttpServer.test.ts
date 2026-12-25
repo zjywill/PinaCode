@@ -206,6 +206,7 @@ const client = McpSchema.McpServerClient.of({
   getClient: Effect.die("unused"),
 });
 const layerPullRequestsTest = McpHttpServer.layerPullRequestsToolkit.pipe(
+  Layer.provide(ServerConfig.layerTest(process.cwd(), { prefix: "pina-pr-" })),
   Layer.provideMerge(McpHttpServer.layerInProcessMcpServer),
   Layer.provideMerge(McpToolAccessTestkit.liveThreadsLayer),
   Layer.provide(
@@ -345,9 +346,10 @@ it.effect.each([
           Effect.withTracer(traced.tracer),
         );
       expect(result.isError).toBe(true);
-      expect(result.content).toEqual([{ type: "text", text: message }]);
+      const expected = open ? expect.stringContaining(message) : message;
+      expect(result.content).toEqual([{ type: "text", text: expected }]);
       expect(result.structuredContent).toMatchObject({
-        error: { message, operation: "screenshot" },
+        error: { message: expected, operation: "screenshot" },
       });
       expect(JSON.stringify(result)).not.toContain("private hub output");
       // The tool's span names it, never its arguments.
@@ -766,7 +768,9 @@ it.effect.each([
   const calls: Array<unknown> = [];
   return Effect.gen(function* () {
     const target = encode({ providerInstanceId: "antigravity", modelName: "claude-opus-5-5" });
-    const error = yield* Effect.flip(callTool("delegate_task", { task: "Inspect", target }));
+    const error = yield* Effect.flip(
+      callTool("pinacode_delegate_task", { task: "Inspect", target }),
+    );
     expect(error).toBeInstanceOf(McpSchema.InvalidParams);
     expect(error.message).toContain('Unknown argument "target.modelName"');
     expect(error.message).toContain("target.model,");
@@ -2200,6 +2204,15 @@ it.effect("tool_search for pull_request finds the tools that create and merge on
   }),
 );
 
+// regression: #64624 Qwen Code's own tool_search answers for T3's and only finds listed tools.
+it("lists pinacode_submit_output to a proxying client before any search", () => {
+  const exposure = McpToolExposure.make(
+    () => [],
+    () => Effect.void,
+  );
+  expect(exposure.isListed("session", "pinacode_submit_output", "deferred-proxy")).toBe(true);
+});
+
 it.effect(
   "lists optional tools to a deferring client only after pinacode_tool_search loads them",
   () =>
@@ -2711,14 +2724,14 @@ it.effect("serves schemas and calls for clients with a fixed tool list", () =>
       });
       expect(badArgs.result?.isError).toBe(true);
       expect(badArgs.result?.content?.[0]?.text).toContain("Expected inputSchema:");
-      const withToolSummary = yield* proxying.call("tool_call", {
-        name: "delegate_task",
+      const withToolSummary = yield* proxying.call("pinacode_tool_call", {
+        name: "pinacode_delegate_task",
         arguments: {},
         toolSummary: "Delegate a child task",
       });
       expect(withToolSummary.result?.structuredContent).toEqual({ ok: true });
-      const unknownToolCallArg = yield* proxying.call("tool_call", {
-        name: "schedule_task",
+      const unknownToolCallArg = yield* proxying.call("pinacode_tool_call", {
+        name: "pinacode_schedule_task",
         args: {},
       });
       expect(unknownToolCallArg.error?.message).toContain('Unknown argument "args"');

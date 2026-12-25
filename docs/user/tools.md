@@ -12,7 +12,7 @@ it to more environments. A server's saved secrets stay on the environment that h
 to another one asks for them again.
 
 **Found in your agents** lists the servers Claude, Codex, Grok Build, Kiro,
-Antigravity and fx load from their own config files on that environment. **Add** copies one
+GitHub Copilot, Antigravity and fx load from their own config files on that environment. **Add** copies one
 into PinaCode's list, so every agent gets it. `${NAME}` references come along; keys and other values
 written into the agent's config don't, so the form asks for them again. PinaCode never changes those
 files. A server that signs in with OAuth needs signing in again in PinaCode.
@@ -107,15 +107,16 @@ Set `"enabled": false` on a server to switch it off without removing it. The nam
 `pinacode-direct` are taken by PinaCode's own servers.
 
 These servers come on top of the ones each agent loads from its own config, which PinaCode never
-edits. Claude, Codex, Cursor, OpenCode and the ACP agents (such as Grok, Kiro and Antigravity) get
-them; an ACP agent that doesn't support URL servers gets only the command ones. OpenCode 1.x gets
+edits. Claude, Codex, Cursor, Grok, OpenCode, GitHub Copilot and the ACP agents (such as Kiro and Antigravity) get
+them. An ACP agent that doesn't support URL servers gets only the command ones, plus the servers
+PinaCode signed in to through the MCP gateway. OpenCode 1.x gets
 them only when PinaCode starts the OpenCode server, not on one set by URL. Muse Code and Pi aren't
 supported yet.
 
 ## Skills
 
 `"disabledSkills": ["grill-me"]` hides those skills from agents on the environment. Use each skill's
-exact name. Only Claude, Codex and OpenCode apply it; other agents have no way to hide one skill, so they
+exact name. Only Claude, Codex, OpenCode and GitHub Copilot apply it; other agents have no way to hide one skill, so they
 can still use it.
 
 ## Per project

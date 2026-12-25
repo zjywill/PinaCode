@@ -13,7 +13,12 @@ const DIRECT_TOOLS: ReadonlySet<string> = new Set([
   TOOL_SEARCH,
 ]);
 
-const PROXY_DIRECT_TOOLS: ReadonlySet<string> = new Set([...DIRECT_TOOLS, TOOL_CALL]);
+// Listed because output requests name it: an agent with its own `tool_search` only finds listed tools.
+const PROXY_DIRECT_TOOLS: ReadonlySet<string> = new Set([
+  ...DIRECT_TOOLS,
+  TOOL_CALL,
+  "pinacode_submit_output",
+]);
 
 export const PINA_COORDINATION_TOOLS: ReadonlySet<string> = new Set([
   "pinacode_thread_list",

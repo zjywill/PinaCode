@@ -253,13 +253,14 @@ it.layer(NodeServices.layer)("pinacode update under a managed policy", (it) => {
 
 it.layer(NodeServices.layer)("pinacode update launcher", (it) => {
   it.effect.each([
-    { home: "the physical PinaCode home", symlinked: false },
-    { home: "a symlink to the PinaCode home", symlinked: true },
-  ])("updates the version a legacy symlink runs using $home", ({ symlinked }) =>
+    { via: "the physical PinaCode home", symlinked: false },
+    { via: "a symlink to the PinaCode home", symlinked: true },
+    { via: "an alias to the launcher", symlinked: false, throughAlias: true },
+  ])("updates the version a legacy symlink runs using $via", ({ symlinked, throughAlias }) =>
     Effect.gen(function* () {
       const fs = yield* FileSystem.FileSystem;
       const path = yield* Path.Path;
-      const root = yield* fs.makeTempDirectoryScoped({ prefix: "t3-update-" });
+      const root = yield* fs.realPath(yield* fs.makeTempDirectoryScoped({ prefix: "t3-update-" }));
       const home = path.join(root, "home");
       const alias = path.join(root, "home-link");
       const baseDir = symlinked ? alias : home;
@@ -274,17 +275,20 @@ it.layer(NodeServices.layer)("pinacode update launcher", (it) => {
       }
       yield* fs.makeDirectory(path.dirname(launcher), { recursive: true });
       yield* fs.symlink(oldExe, launcher);
+      const command = throughAlias ? path.join(root, "t3") : launcher;
+      if (throughAlias) yield* fs.symlink("bin/pinacode", command);
       const script = path.join(root, "bin/t3-script");
       yield* fs.writeFileString(script, posixLauncherScript(oldExe), { mode: 0o755 });
       yield* fs.writeFileString(path.join(home, "runtime/launchers"), `${script}\n`);
 
       const repointed = yield* repointLauncher({
-        launchedAs: launcher,
+        launchedAs: command,
         baseDir,
         targetEntryPath: newExe,
       });
 
       assert.deepStrictEqual(Option.getOrUndefined(repointed), launcher);
+      if (throughAlias) assert.equal(yield* fs.readLink(command), "bin/pinacode");
       for (const file of [launcher, script]) {
         assert.equal(yield* fs.readFileString(file), posixLauncherScript(newExe));
       }
@@ -375,7 +379,7 @@ it.layer(NodeServices.layer)("pinacode update launcher", (it) => {
         yield* fs.symlink(physicalHome, linkedHome);
         const launchedAs = path.join(linkedHome, "runtime", "versions", "1.0.0", "t3.exe");
         const targetEntryPath = path.join(physicalVersions, "2.0.0", "t3.exe");
-        const shim = path.join(root, "bin", "t3.cmd");
+        const shim = path.join(root, "bin", "pinacode.cmd");
         yield* fs.makeDirectory(path.dirname(shim), { recursive: true });
         yield* fs.writeFileString(shim, `@echo off\r\n"${launchedAs}" %*`);
 
@@ -663,7 +667,11 @@ it.layer(NodeServices.layer)("pinacode update with a background service", (it) =
                   }),
                 })),
               )
-            : unrelatedLsof.run(input),
+            : input.command === "loginctl"
+              ? unrelatedLsof
+                  .run(input)
+                  .pipe(Effect.map((result) => ({ ...result, stdout: "yes\n" })))
+              : unrelatedLsof.run(input),
       });
 
       const output = yield* runUpdate({
@@ -676,6 +684,7 @@ it.layer(NodeServices.layer)("pinacode update with a background service", (it) =
         allowDowngrade: false,
         assumeYes: false,
       }).pipe(
+        Effect.provide(ConfigProvider.layer(ConfigProvider.fromEnv({ env: { HOME: baseDir } }))),
         Effect.andThen(TestConsole.logLines),
         Effect.map((lines) => lines.join("\n")),
         Effect.provide(
@@ -694,7 +703,7 @@ it.layer(NodeServices.layer)("pinacode update with a background service", (it) =
 
       assert.include(
         output,
-        `Background service still running the version before ${version}. Run \`t3 service restart\` when you are ready to switch it to ${version}.`,
+        `Background service still running the version before ${version}. Run \`pinacode service restart\` when you are ready to switch it to ${version}.`,
       );
       // The home holds a space, so the printed command is quoted to paste into a shell.
       assert.include(output, `  Run '${runtime.entryPath}'`);

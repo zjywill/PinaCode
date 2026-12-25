@@ -46,11 +46,17 @@ export const trialUnderLauncher = Effect.fn("cli.service_preflight.trial")(funct
   // PINACODE_HOME cannot redirect the update away from this service.
   const path = yield* Path.Path;
   const baseDir = path.dirname(path.dirname(databasePath));
+  const home = `--base-dir ${hostShellWord(platform, baseDir)}`;
   return {
-    updateCommand: `pinacode update ${packageJson.version} --yes --base-dir ${hostShellWord(platform, baseDir)}`,
+    updateCommand: `pinacode update ${packageJson.version} --yes ${home}`,
     platform,
     windowsTask: serviceTaskName(environment.USERDOMAIN ?? "", environment.USERNAME ?? ""),
+    restartCommand: `pinacode service restart ${home}`,
     runningLauncherVersion: running,
+    // A server whose launcher cannot be told may not run under the service at all.
+    nextLauncherVersion: running
+      ? yield* installedLauncherVersion(baseDir).pipe(Effect.provide(ProcessRunner.layer))
+      : undefined,
     launcherVersion:
       launcherProtocol === 3
         ? yield* installedLauncherVersion().pipe(Effect.provide(ProcessRunner.layer))

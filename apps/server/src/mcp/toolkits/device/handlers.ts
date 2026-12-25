@@ -162,7 +162,7 @@ const mapLocateErrors = <A, R>(
       DeviceListFailedError: (error) =>
         Effect.fail(
           new DeviceToolUnavailableError({
-            reason: `${error.message} Call device_list to retry.`,
+            reason: `${error.message} Call pinacode_device_list to retry.`,
           }),
         ),
       DeviceOnOtherHostError: (error) =>
@@ -325,7 +325,12 @@ const handlers = {
     Effect.gen(function* () {
       const scope = yield* requireDeviceAccess;
       const devices = yield* DeviceService.DeviceService;
-      const state = yield* devices.list;
+      const known = yield* devices.state;
+      // open checks the device itself; list only to find it, as listing waits on every host.
+      const listed = known.devices.some(
+        (device) => device.id === input.deviceId && device.hostId === input.hostId,
+      );
+      const state = listed ? known : yield* devices.list;
       if (state.hostStatus === "disabled") {
         return yield* new DeviceToolUnavailableError({
           reason:
@@ -355,7 +360,7 @@ const handlers = {
           Effect.mapError((error) =>
             error._tag === "DeviceOperationError" && error.operation === "list"
               ? new DeviceToolUnavailableError({
-                  reason: `${DeviceService.isDeviceListFailedError(error.cause) ? error.cause.message : error.message} Call device_list to retry.`,
+                  reason: `${DeviceService.isDeviceListFailedError(error.cause) ? error.cause.message : error.message} Call pinacode_device_list to retry.`,
                 })
               : error,
           ),

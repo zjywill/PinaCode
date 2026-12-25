@@ -635,7 +635,10 @@ describe("device targeting across hosts", () => {
       [],
       ({ call }) =>
         Effect.gen(function* () {
-          const result = yield* call("device_open", { platform: "android", hostId: "local" });
+          const result = yield* call("pinacode_device_open", {
+            platform: "android",
+            hostId: "local",
+          });
           const { quickStart } = result.structuredContent as { quickStart: string };
           expect(quickStart).toContain(
             "  & 'C:\\Users\\O''Neil\\T3 Code\\O’’Brien\\agent-device.cmd' snapshot -i  #",
@@ -734,6 +737,26 @@ describe("device targeting across hosts", () => {
         expect(byLabel.structuredContent).toMatchObject({ device: { hostId: "mac-mini" } });
       }),
     ),
+  );
+
+  it.effect.each(["request_failed", "hub_rejected"] as const)(
+    "points a %s screenshot at the bound agent-device command",
+    (reason) =>
+      run(
+        [session("mac-mini", "MAC-UDID", "ios")],
+        ({ call }) =>
+          Effect.gen(function* () {
+            const result = yield* call("pinacode_device_screenshot", { deviceId: "MAC-UDID" });
+            expect(result.isError).toBe(true);
+            expect(text(result)).toMatch(/agent-device.*screenshot/);
+          }),
+        {
+          screenshot: () =>
+            Effect.fail(
+              new DeviceOperationError({ operation: "screenshot", reason, cause: "hub failure" }),
+            ),
+        },
+      ),
   );
 
   it.effect("closes an open device on its host and treats an unopened one as closed", () =>
