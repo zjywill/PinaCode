@@ -70,6 +70,9 @@ interface ChatHeaderProps {
   originDescription: string | null;
   onOpenOrigin: () => void;
   onOpenThread: (threadId: ThreadId, environmentId?: EnvironmentId) => void;
+  /** The origin thread, for its own menu. Omitted when the thread came from a workflow run. */
+  originThreadEnvironmentId?: EnvironmentId | undefined;
+  originThreadId?: ThreadId | undefined;
   rightPanelOpen: boolean;
   /** Omitted where the project is a plain label: a thread pop-out starts no threads. */
   onNewThreadInProject?: (() => void) | undefined;
@@ -98,6 +101,8 @@ export const ChatHeader = memo(function ChatHeader({
   originDescription,
   onOpenOrigin,
   onOpenThread,
+  originThreadEnvironmentId,
+  originThreadId,
   rightPanelOpen,
   onNewThreadInProject,
   onOpenProjectSettings,
@@ -122,6 +127,13 @@ export const ChatHeader = memo(function ChatHeader({
     AuthOrchestrationOperateScope,
   );
   const canShareWithGuest = useAtomValue(canShareWithGuestAtom(activeThreadEnvironmentId));
+  const originThreadRef =
+    originThreadEnvironmentId !== undefined && originThreadId !== undefined
+      ? scopeThreadRef(originThreadEnvironmentId, originThreadId)
+      : null;
+  const canShareOriginWithGuest = useAtomValue(
+    canShareWithGuestAtom(originThreadEnvironmentId ?? activeThreadEnvironmentId),
+  );
   const keybindings = useAtomValue(primaryServerKeybindingsAtom);
   const updateThreadMetadata = useOrchestrationCommand(threadEnvironment.updateMetadata, {
     reportFailure: false,
@@ -188,10 +200,11 @@ export const ChatHeader = memo(function ChatHeader({
   ]);
   const renameCommittedRef = useRef(false);
   const titleButtonRef = useRef<HTMLButtonElement>(null);
+  const fixedTitle = isPinaThread(activeThreadId) && !isNamedPinaConversation(activeThreadId);
   const startRename = () => {
     if (
       !isServerThread ||
-      (isPinaThread(activeThreadId) && !isNamedPinaConversation(activeThreadId)) ||
+      fixedTitle ||
       !readEnvironmentScope(activeThreadEnvironmentId, AuthOrchestrationOperateScope)
     )
       return;
@@ -235,11 +248,23 @@ export const ChatHeader = memo(function ChatHeader({
   const { openMenu, closeMenu } = useThreadActionMenu({
     threadRef: isServerThread ? activeThreadRef : null,
     projectCwd: activeProjectCwd,
-    onStartRename: startRename,
+    onStartRename: fixedTitle ? undefined : startRename,
     onFind: onFindInThread,
     canShareWithGuest,
     shortcutLabel: (command) => shortcutLabelForCommand(keybindings, command),
   });
+  const { openMenu: openOriginMenu } = useThreadActionMenu({
+    threadRef: originThreadRef,
+    projectCwd: null,
+    canShareWithGuest: canShareOriginWithGuest,
+  });
+  const handleOriginContextMenu = (event: ReactMouseEvent) => {
+    // The header's own handler opens the current thread's menu.
+    event.stopPropagation();
+    if (originThreadRef === null) return;
+    event.preventDefault();
+    openOriginMenu({ x: event.clientX, y: event.clientY }, contextMenuSourceOf(event));
+  };
   const openMenuFromTitle = (event: ReactMouseEvent<HTMLButtonElement>) => {
     if (isTrailingDoubleClick(event.detail)) return;
     const rect = event.currentTarget.getBoundingClientRect();
@@ -362,6 +387,7 @@ export const ChatHeader = memo(function ChatHeader({
                     type="button"
                     aria-label={originDescription ?? originTitle}
                     onClick={onOpenOrigin}
+                    onContextMenu={handleOriginContextMenu}
                     className="inline-flex min-w-0 max-w-full cursor-pointer items-center rounded-sm text-muted-foreground transition-colors hover:text-foreground focus-visible:outline-hidden focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-ring"
                     data-abandons-rename
                   />

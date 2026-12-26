@@ -162,7 +162,8 @@ export function t3AcpPromptWithInstructions(input: {
 const T3_PROMPT_START = /^<pinacode_code(?:_orchestration)?_instructions>/;
 const T3_PROMPT_INSTRUCTIONS_ENVELOPE =
   /^<pinacode_code(?:_orchestration)?_instructions>[\s\S]*?<\/pinacode_code(?:_orchestration)?_instructions>\s*<user_request>(?:\r?\n([\s\S]*)\r?\n|([\s\S]*))<\/user_request>(?=\s*$|\s*<runtime_info>)/;
-const T3_RUNTIME_START = "<runtime_info>In case you're asked: you are running in T3 Code";
+const T3_RUNTIME_START = "<runtime_info>In case you're asked: you are running in ";
+const RUNTIME_APP = /^(?:PinaCode|T3 Code) through the /;
 
 /** Skips an optional `open...close` section; indexOf keeps the scan linear. */
 const skipSection = (text: string, open: string, close: string): string | null => {
@@ -173,6 +174,7 @@ const skipSection = (text: string, open: string, close: string): string | null =
 
 /** Whether `text` is exactly a buildRuntimeInstructions block; a quoted one with more text after is not. */
 function isT3RuntimeBlock(text: string): boolean {
+  if (!RUNTIME_APP.test(text.slice(T3_RUNTIME_START.length))) return false;
   const infoEnd = text.indexOf("</runtime_info>");
   if (infoEnd === -1 || /[\r\n]/.test(text.slice(0, infoEnd))) return false;
   const rest = skipSection(

@@ -1,8 +1,13 @@
+import type { ScopedProjectRef } from "@t3tools/contracts/environment";
+import type { ThreadGroup } from "@t3tools/contracts/orchestrationV2";
 import { isPinaThread } from "@t3tools/contracts/pina";
 import { activePinaConversations, parseScopedThreadKey } from "@t3tools/client-runtime/environment";
 import { usePinaRow, usePinaEnvironment } from "./usePinaRow";
 
-import { createListedThreadGroupsCache } from "@t3tools/client-runtime/state/thread-groups";
+import {
+  createListedThreadGroupsCache,
+  createThreadGroupDestinationsCache,
+} from "@t3tools/client-runtime/state/thread-groups";
 import { threadGroupHeadingPermissions } from "@t3tools/client-runtime/state/thread-list";
 import { useGT, useMessages } from "gt-react-native";
 import { useActiveNewTask } from "../../state/active-new-task";
@@ -144,6 +149,7 @@ interface ThreadNavigationSidebarProps {
   readonly onOpenEnvironmentSettings: () => void;
   readonly onNewThreadOnBranch: (thread: EnvironmentThreadShell) => void;
   readonly onNewThreadInProject: (project: EnvironmentProject) => void;
+  readonly onNewThreadInGroup: (group: ThreadGroup, projectRef: ScopedProjectRef) => void;
   readonly onOpenPendingTask: (pendingTask: PendingNewTask) => void;
   readonly onSearchQueryChange: (query: string) => void;
   readonly onSelectThread: (thread: EnvironmentThreadShell) => void;
@@ -391,6 +397,25 @@ function ThreadNavigationSidebarPane(props: ThreadNavigationSidebarProps) {
     titleRegenerationEnvironmentIds,
   } = listEnvironments;
   const rowPermissionsByEnvironmentId = useAtomValue(threadRowPermissionsAtom);
+  const [readGroupDestinations] = useState(createThreadGroupDestinationsCache);
+  const groupDestinationsOf = readGroupDestinations({
+    threads: threads,
+    projectLabel: (projectRef) => {
+      const key = scopedProjectKey(projectRef.environmentId, projectRef.projectId);
+      const project = projectByKey.get(key);
+      return project &&
+        project.archivedAt == null &&
+        environments.some(
+          (environment) =>
+            environment.environmentId === projectRef.environmentId &&
+            environment.connectionState === "connected",
+        ) &&
+        rowPermissionsByEnvironmentId.get(projectRef.environmentId)?.canGroupThreads === true
+        ? (projectDisplayNameByKey.get(key) ?? project.title)
+        : null;
+    },
+    environmentLabel: (environmentId) => environmentLabelsById.get(environmentId) ?? null,
+  });
   const {
     locale: snoozeMenuLocale,
     minute: snoozePresetMinute,
@@ -749,6 +774,8 @@ function ThreadNavigationSidebarPane(props: ThreadNavigationSidebarProps) {
             snoozePresets={resolvedSnoozePresets.get(item.heading.environmentIds[0]!)}
             snoozePresetSettings={snoozePresetsByEnvironmentId.get(item.heading.environmentIds[0]!)}
             actions={threadListActions}
+            newThreadDestinations={groupDestinationsOf(item.heading.group.id)}
+            onNewThreadInGroup={props.onNewThreadInGroup}
             onToggle={toggleThreadGroup}
             pane="sidebar"
           />

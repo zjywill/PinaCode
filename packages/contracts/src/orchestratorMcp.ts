@@ -712,6 +712,40 @@ export const OrchestratorMcpLaunchReportBack = Schema.Union([
 });
 export type OrchestratorMcpLaunchReportBack = typeof OrchestratorMcpLaunchReportBack.Type;
 
+/** A read item. An agent's leave out unset and default fields, and `text` that the command fields repeat. */
+export const OrchestratorMcpThreadReadItem = OrchestratorMcpThreadTimelineItem.mapFields(
+  Struct.mapPick(
+    [
+      "visibility",
+      "sourceThreadId",
+      "messageId",
+      "createdBy",
+      "creationSource",
+      "status",
+      "title",
+      "text",
+      "textTruncated",
+    ],
+    Schema.optional,
+  ),
+);
+export type OrchestratorMcpThreadReadItem = typeof OrchestratorMcpThreadReadItem.Type;
+
+/**
+ * What `pinacode_thread_read` returns. Clients outside a thread (the CLI, linked environments on other
+ * versions) get every `OrchestratorMcpThreadReadResult` field. An agent's items are short, and its
+ * later pages only identify the thread.
+ */
+export const OrchestratorMcpThreadReadPage = Schema.Struct({
+  ...OrchestratorMcpThreadReadResult.fields,
+  thread: Schema.Struct({
+    ...Struct.map(OrchestratorMcpThreadDetail.fields, Schema.optional),
+    ...Struct.pick(OrchestratorMcpThreadDetail.fields, ["threadId", "title", "link"]),
+  }),
+  items: Schema.Array(OrchestratorMcpThreadReadItem),
+});
+export type OrchestratorMcpThreadReadPage = typeof OrchestratorMcpThreadReadPage.Type;
+
 export const OrchestratorMcpThreadSendInput = Schema.Struct({
   environmentId: OrchestratorMcpEnvironmentTarget,
   threadId: ThreadId,

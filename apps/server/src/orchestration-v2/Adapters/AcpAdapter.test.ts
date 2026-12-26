@@ -335,6 +335,7 @@ interface OpenAcpOptions {
   readonly interactionMode?: "default" | "plan";
   readonly modelSelection?: ModelSelection;
   readonly initialNativeThreadId?: string;
+  readonly requireExistingSession?: boolean;
   readonly clientTerminals?: AcpAdapterOptions["clientTerminals"];
   readonly flavor?: Partial<AcpAdapterFlavor>;
   readonly testHooks?: AcpAdapterOptions["testHooks"];
@@ -415,6 +416,7 @@ const openAcpHarness = Effect.fn("openAcpHarness")(function* (options: OpenAcpOp
     ...(options.initialNativeThreadId === undefined
       ? {}
       : { initialNativeThreadId: options.initialNativeThreadId }),
+    ...(options.requireExistingSession === true ? { requireExistingSession: true } : {}),
   });
   const thread = options.ensureThread === false ? undefined : yield* harness.ensureThread();
 
@@ -727,7 +729,7 @@ describe("AcpAdapter", () => {
       assert.equal(t2.terminal.status, "completed");
       assert.deepEqual(promptRuntimes, [1, 2], "the next turn runs on a fresh runtime");
       assert.include(promptTexts[1] ?? "", "<runtime_info>");
-      assert.include(promptTexts[1] ?? "", "Pina Code interaction mode: Default");
+      assert.include(promptTexts[1] ?? "", "PinaCode interaction mode: Default");
       assert.equal(watchedSessions.length, 2);
       assert.equal(watchedSessions[0], watchedSessions[1]);
 
@@ -771,6 +773,8 @@ describe("AcpAdapter", () => {
       } as const;
       const promptTexts: Array<string> = [];
       let checks = 0;
+      let blankReply: { readonly blankReply?: true } = {};
+      let toolUpdates: ReadonlyArray<EffectAcpSchema.SessionUpdate> = [];
       const watchedChecks: Array<unknown> = [];
       const turnStarts: Array<unknown> = [];
       const acp = yield* openAcpHarness({
@@ -782,6 +786,7 @@ describe("AcpAdapter", () => {
                 ++checks === 2
                   ? undefined
                   : {
+                      ...blankReply,
                       failure: notFound,
                       threadDisposition: "reusable" as const,
                       resumeWith: "continue",
@@ -793,9 +798,10 @@ describe("AcpAdapter", () => {
             }),
         },
         runtime: {
-          onPrompt: (payload) =>
-            Effect.sync(() => {
+          onPrompt: (payload, _options, ctrl) =>
+            Effect.gen(function* () {
               promptTexts.push(promptText(payload));
+              if (promptText(payload) !== "continue") yield* emit(ctrl, ...toolUpdates);
               return END_TURN;
             }),
         },
@@ -811,6 +817,29 @@ describe("AcpAdapter", () => {
       assert.deepEqual(t2.terminal.failure, notFound);
       assert.deepEqual(promptTexts.slice(3), ["continue"], "a turn resumes only once");
       assert.deepEqual(turnStarts, [undefined, watchedChecks[0], undefined, watchedChecks[2]]);
+
+      // A blank reply keeps the runtime, and may follow a PinaCode tool that worked.
+      blankReply = { blankReply: true };
+      yield* acp.thread.turn("turn 3");
+      const spawned = acp.spawnCount();
+      for (const [toolStatus, status, resends] of [
+        ["completed", "completed", 0],
+        ["failed", "failed", 1],
+      ] as const) {
+        const sent = promptTexts.length;
+        toolUpdates = [
+          u.tcu(`t3-${toolStatus}`, {
+            title: "Run mcp_pinacode_pinacode_watch_pull_request",
+            status: toolStatus,
+            rawInput: { ServerName: "pinacode", ToolName: "pinacode_watch_pull_request" },
+          }),
+        ];
+        assert.equal((yield* acp.thread.turn(`${toolStatus} tool`)).terminal.status, status);
+        assert.equal(promptTexts.length - sent - 1, resends);
+      }
+      // A restart would only show when the next turn starts.
+      yield* acp.thread.turn("last turn");
+      assert.equal(acp.spawnCount(), spawned);
     }).pipe(Effect.provide(layerTest)),
   );
 
@@ -1019,7 +1048,7 @@ describe("AcpAdapter", () => {
 
         const cmd = yield* runTurn("/compact");
         assert.isTrue(cmd.prompt.startsWith("/compact"));
-        assert.notInclude(cmd.prompt, "<t3_code_instructions>");
+        assert.notInclude(cmd.prompt, "<pinacode_code_instructions>");
         assert.equal(cmd.textBlockCount, 1);
 
         const wsCmd = yield* runTurn("  /repro-skill");
@@ -1028,9 +1057,9 @@ describe("AcpAdapter", () => {
 
         const firstDef = yield* runTurn("/src/app.ts crashes on startup.");
         assert.equal(firstDef.textBlockCount, 2);
-        assert.include(firstDef.prompt, "Pina Code interaction mode: Default");
-        assert.notInclude(firstDef.prompt, "## Pina Code browser");
-        assert.include(firstDef.prompt, "Pina Code orchestration");
+        assert.include(firstDef.prompt, "PinaCode interaction mode: Default");
+        assert.notInclude(firstDef.prompt, "## PinaCode browser");
+        assert.include(firstDef.prompt, "PinaCode orchestration");
         assert.include(firstDef.prompt, "<runtime_info>");
         assert.equal(firstDef.configWriteCount, 0);
 
@@ -1041,7 +1070,7 @@ describe("AcpAdapter", () => {
         const firstPlan = yield* runTurn("Plan this change.", {
           runtimePolicy: { interactionMode: "plan" },
         });
-        assert.include(firstPlan.prompt, "Pina Code interaction mode: Plan");
+        assert.include(firstPlan.prompt, "PinaCode interaction mode: Plan");
         assert.deepEqual(firstPlan.modeSets, [planModeId]);
         assert.include(
           (yield* runTurn("Continue planning.", { runtimePolicy: { interactionMode: "plan" } }))
@@ -1052,7 +1081,7 @@ describe("AcpAdapter", () => {
         const restored = yield* runTurn("Implement the change.", {
           runtimePolicy: { interactionMode: "default" },
         });
-        assert.include(restored.prompt, "Pina Code interaction mode: Default");
+        assert.include(restored.prompt, "PinaCode interaction mode: Default");
         assert.deepEqual(restored.modeSets, [buildModeId]);
 
         const switched = yield* runTurn("Switch models.", {
@@ -1068,9 +1097,9 @@ describe("AcpAdapter", () => {
     request: string,
   ) => {
     const text = blocks[0]?.text ?? "";
-    assert.include(text, "Pina Code interaction mode: Default");
-    assert.include(text, "## Pina Code browser");
-    assert.include(text, "Pina Code orchestration");
+    assert.include(text, "PinaCode interaction mode: Default");
+    assert.include(text, "## PinaCode browser");
+    assert.include(text, "PinaCode orchestration");
     assert.include(text, `<user_request>\n${request}\n</user_request>`);
     assert.include(blocks[1]?.text ?? "", "<runtime_info>");
   };
@@ -3334,16 +3363,16 @@ describe("AcpAdapter", () => {
       });
       yield* Deferred.await(adopted);
       const thread = yield* acp.harness.ensureThread();
-      const writesBefore = acp.controller().configWrites().length;
       yield* thread.turn("go");
-      assert.isTrue(
+      assert.deepEqual(
         acp
           .controller()
           .configWrites()
-          .slice(writesBefore)
-          .some((w) => w.configId === "model" && w.value === "composer-2"),
+          .filter((write) => write.configId === "model"),
+        [{ configId: "model", value: "composer-2" }],
       );
-      assert.isTrue(published.at(-1)?.some((o) => o.category === "model"));
+      const picker = published.at(-1)?.find((option) => option.category === "model");
+      assert.equal(picker?.type === "select" && picker.currentValue, "composer-2");
     }).pipe(Effect.provide(layerTest)),
   );
 
@@ -3429,6 +3458,30 @@ describe("AcpAdapter", () => {
       yield* afterCompaction.harness.awaitEventOf("turn.terminal", (e) => e.runOrdinal === 3);
       const resent = promptText(afterCompaction.controller().prompts().at(-1));
       assert.include(resent, "<pinacode_code_instructions>");
+    }).pipe(Effect.provide(layerTest)),
+  );
+
+  it.effect("[#64835] opening a required session fails instead of starting another one", () =>
+    Effect.gen(function* () {
+      let starts = 0;
+      const opened = yield* openAcpHarness({
+        initialNativeThreadId: "missing-session",
+        requireExistingSession: true,
+        runtime: () => ({
+          onStart: () => {
+            starts += 1;
+            return Effect.fail(
+              acpRequestError({
+                code: -32602,
+                message: "session not found",
+                method: "session/load",
+              }),
+            );
+          },
+        }),
+      }).pipe(Effect.result);
+      assert.equal(opened._tag, "Failure");
+      assert.equal(starts, 1);
     }).pipe(Effect.provide(layerTest)),
   );
 
@@ -4241,7 +4294,17 @@ describe("AcpAdapter", () => {
           appRunOrdinal: 0,
         },
       });
-      assert.isString(rolledBack.providerThread.nativeThreadRef?.nativeId);
+      assert.isNull(rolledBack.providerThread.nativeThreadRef);
+      assert.deepEqual(
+        (yield* acp.harness.session.readThreadSnapshot({
+          providerThread: rolledBack.providerThread,
+        })).messages,
+        [],
+      );
+      const eventsBeforeSecond = sessionEventCount;
+      yield* acp.harness.session.startTurn(
+        yield* acp.turnInputFor(rolledBack.providerThread, "turn 2", 2, rollbackThreadId),
+      );
       assert.equal(
         acp.runtimeInputs[1]?.processEnvironment?.T3_ACP_MCP_AUTHORIZATION,
         "Bearer rollback-target-token",
@@ -4256,16 +4319,6 @@ describe("AcpAdapter", () => {
           (v) => v.name === "T3_ACP_MCP_AUTHORIZATION",
         )?.value,
         "Bearer rollback-target-token",
-      );
-      assert.deepEqual(
-        (yield* acp.harness.session.readThreadSnapshot({
-          providerThread: rolledBack.providerThread,
-        })).messages,
-        [],
-      );
-      const eventsBeforeSecond = sessionEventCount;
-      yield* acp.harness.session.startTurn(
-        yield* acp.turnInputFor(rolledBack.providerThread, "turn 2", 2, rollbackThreadId),
       );
       assert.equal(
         (yield* acp.harness.awaitEventOf("turn.terminal", (e) => e.runOrdinal === 2)).status,

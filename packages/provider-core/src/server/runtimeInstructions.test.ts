@@ -20,7 +20,9 @@ describe("buildRuntimeInstructions", () => {
   it("links PRs the agent creates, takes over, or pushes to, and no others", () => {
     const instructions = buildRuntimeInstructions({ harness: "Codex" });
 
-    assert.include(instructions, "Link each PR you create, take over, or push to");
+    assert.include(instructions, "pinacode_unlink_pull_request each PR you open");
+    assert.include(instructions, "pinacode_thread_organize unsettle before merging");
+    assert.include(instructions, "Otherwise link each PR you create, take over, or push to");
     assert.include(instructions, "every stack layer");
     assert.include(instructions, "pinacode_link_issue");
     assert.include(instructions, "Skip PRs you only read or review");
@@ -35,18 +37,15 @@ describe("buildRuntimeInstructions", () => {
     const instructions = buildRuntimeInstructions({ harness: "Codex" });
 
     assert.notInclude(instructions, "Creation, pending checks, or a merge ask alone is not enough");
-    assert.include(instructions, "Links and watches persist across pushes and turn endings.");
-    // The wake message itself carries the do-not-re-watch rule.
-    assert.notInclude(instructions, "On a wake");
+    assert.include(instructions, "never link it; watch only if asked");
     assert.include(
       instructions,
-      "Call pinacode_watch_pull_request when asked to monitor or babysit, or when work you were asked to do, such as a merge, still waits on checks or reviews",
+      "Call pinacode_watch_pull_request when asked to monitor or babysit",
     );
-    assert.notInclude(instructions, "merge it now");
+    assert.include(instructions, "waits on checks or reviews, even after an earlier unwatch");
+    assert.include(instructions, "Update and push the branch first, then watch and end your turn.");
     assert.include(instructions, "Otherwise act now or hand back.");
-    assert.include(instructions, "then watch while waiting");
-    assert.include(instructions, "Short-lived subagents never watch.");
-    assert.include(instructions, "Independent sessions may watch their own PR unless");
+    assert.include(instructions, "Delegated children never watch");
     assert.include(
       instructions,
       "After PR work, a child's last line is: PR <full URL>, head <SHA>, checks and reviews <state>.",
@@ -55,14 +54,7 @@ describe("buildRuntimeInstructions", () => {
       instructions,
       "For PR waits, no sleep, loops, gh --watch, Monitor or ScheduleWakeup.",
     );
-    assert.include(
-      instructions,
-      "For an ordinary watch, unwatch when the user's monitoring goal is met",
-    );
-    assert.include(
-      instructions,
-      "For a watch registered with followUp, progress reports and readiness keep monitoring active",
-    );
+    assert.include(instructions, "Before handback, pinacode_unwatch_pull_request any you watch.");
   });
 
   it("lists a multi-folder thread's folders and leaves single-folder text unchanged", () => {

@@ -162,8 +162,8 @@ pinacode thread list
 
 `.` means the project that contains the current folder, or a git worktree of
 its repository; a project id also works. A new thread uses the project's
-default model and permission mode, and runs in the project folder unless you
-pass `--worktree <base-branch>`. Its title is the message's first line, or
+default model and permission mode, and follows the project’s default workspace setting.
+Pass `--local` to run in the project folder or `--worktree <base-branch>` for a new worktree. Its title is the message's first line, or
 `--title`; add `--generate-title` to have it named from the message, as threads
 started in the app are. `send` never interrupts: a busy thread gets the message
 as its next turn. Pass `-` as the message to read it from stdin.

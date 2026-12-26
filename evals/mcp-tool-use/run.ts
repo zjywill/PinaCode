@@ -87,7 +87,9 @@ import { PreviewControlsToolkit } from "../../apps/server/src/mcp/toolkits/previ
 import { ProjectToolkit } from "../../apps/server/src/mcp/toolkits/project/tools.ts";
 import {
   CHILD_PULL_REQUEST_REPORT_NEXT,
+  OPENED_PULL_REQUEST_NEXT,
   PullRequestsToolkit,
+  UNLINKED_PULL_REQUEST_NEXT,
 } from "../../apps/server/src/mcp/toolkits/pullRequests/tools.ts";
 import { ThemeToolkit } from "../../apps/server/src/mcp/toolkits/theme/tools.ts";
 import { HomeWidgetToolkit } from "../../apps/server/src/mcp/toolkits/homeWidgets/tools.ts";
@@ -2143,8 +2145,11 @@ const withProductFields = (name: string, value: unknown, child: boolean): unknow
       return listed("matches");
     case "pinacode_link_pull_request":
     case "pinacode_link_pull_requests":
-    case "pinacode_pull_request_create":
       return child ? { ...value, next: CHILD_PULL_REQUEST_REPORT_NEXT } : value;
+    case "pinacode_unlink_pull_request":
+      return { ...value, next: UNLINKED_PULL_REQUEST_NEXT };
+    case "pinacode_pull_request_create":
+      return { ...value, next: child ? CHILD_PULL_REQUEST_REPORT_NEXT : OPENED_PULL_REQUEST_NEXT };
     default:
       return value;
   }

@@ -34,6 +34,9 @@ const SETTINGS_SEARCH_TERMS = {
     msg({ context: "settings search keyword" })`permissions`,
   ],
   SettingsAppearance: [
+    msg({
+      context: "settings row for the typeface of code, diffs, and the terminal",
+    })`Monospace font`,
     msg("Color scheme"),
     msg("Themes"),
     msg({ context: "settings search keyword" })`show usage consumed`,
@@ -97,6 +100,8 @@ const SETTINGS_SEARCH_TERMS = {
     msg({ context: "settings search keyword" })`hardware keyboard`,
   ],
   SettingsVoice: [
+    msg("Model memory"),
+    msg("Unload now"),
     msg("Raw audio"),
     msg({ context: "settings search keyword" })`microphone`,
     msg({ context: "settings search keyword" })`dictation`,
@@ -127,6 +132,7 @@ const SETTINGS_SEARCH_TERMS = {
     msg("Speech API key"),
   ],
   SettingsTools: [
+    msg("Found in your agents"),
     "mcp",
     msg({ context: "settings search keyword" })`MCP servers`,
     msg({ context: "settings search keyword" })`sign in`,
@@ -165,12 +171,14 @@ const SETTINGS_SEARCH_TERMS = {
     msg({ context: "settings search keyword" })`last project`,
   ],
   SettingsThreads: [
+    msg("Auto-settle"),
     msg({ context: "settings search keyword" })`new threads`,
     msg({ context: "settings search keyword" })`default workspace`,
     msg({ context: "settings search keyword" })`default permissions`,
     msg({ context: "settings search keyword" })`access`,
     msg({ context: "settings search keyword" })`response streaming`,
     msg({ context: "settings search keyword" })`preview browser`,
+    msg("Agent browser access"),
     msg({ context: "settings search keyword" })`browser access`,
     msg({ context: "settings search keyword" })`suggest next prompt`,
     msg({ context: "settings search keyword" })`tab complete`,
@@ -208,6 +216,11 @@ const SETTINGS_SEARCH_TERMS = {
     msg({ context: "settings search keyword" })`unarchive`,
   ],
   SettingsProviderAccounts: [
+    msg("Show in Usage"),
+    msg("Native sessions"),
+    msg({ context: "settings field, the program a provider runs" })`Command`,
+    msg("Display name"),
+    msg("Name"),
     msg({ context: "settings search keyword" })`provider accounts`,
     "codex",
     "claude",
@@ -234,6 +247,8 @@ const SETTINGS_SEARCH_TERMS = {
     "ghq",
   ],
   SettingsWorktrees: [
+    msg("Worktree branch naming"),
+    msg("Branch naming instructions"),
     msg({ context: "settings search keyword" })`worktree`,
     msg({ context: "settings search keyword" })`branch naming`,
     msg({ context: "settings search keyword" })`branch prefix`,

@@ -3,7 +3,7 @@
 Connect a phone, browser, or another desktop app to PinaCode running on a different
 machine. That machine must stay running and reachable while you work.
 
-PinaCode connects using a pairing link. Run `pinacode up --lan` on the host, then `pinacode pair` to pair another device. Existing T3 Connect hosts can still manage or unlink their tunnel with the CLI.
+PinaCode connects using a pairing link. Run `pinacode up --lan` on the host, then `pinacode pair` to pair another device. Existing T3 Connect hosts with a configured relay can still manage or unlink their tunnel with the CLI.
 
 ## Pair over a LAN or private network
 
@@ -11,20 +11,22 @@ Use direct pairing when the other device can reach the host's network address.
 
 On a desktop host, open **Settings → Sharing & access**, choose a reachable **Pairing address**, and create a link under **Authorized clients**. The desktop app listens on all IPv4 interfaces when remote clients are allowed.
 
-For a command-line host, choose the local network in `t3 up`, or run:
+On Windows and Linux, turn on **Settings → Labs → Keep running in tray** to keep the server and its agents running after the last window closes. Choose **Quit** from the tray icon to stop them. Linux requires a system tray. You can turn on desktop notifications next to this setting.
+
+For a command-line host, choose the local network in `pinacode up`, or run:
 
 ```bash
-t3 up --lan
+pinacode up --lan
 ```
 
-For a server in a terminal, run `t3 serve --lan`. Either way, PinaCode then
+For a server in a terminal, run `pinacode serve --lan`. Either way, PinaCode then
 accepts connections from your local network and tailnet, so a pairing code is
 all that keeps other devices on them out.
 
 If a server is already running, generate a fresh link without restarting it:
 
 ```bash
-t3 pair
+pinacode pair
 ```
 
 Scan the QR code on your phone or paste the pairing URL into **Add environment**
@@ -66,7 +68,7 @@ machine's current LAN and Tailscale addresses and adds them as routes, so
 pairing once through T3 Connect is enough to use the LAN at home. When the
 machine's LAN address changes, for example after it joins another Wi-Fi network,
 the learned route follows it. A command-line host must use the
-[local network](./background-service.md#local-network-access) choice in `t3 up` for its LAN address to be learned.
+[local network](./background-service.md#local-network-access) choice in `pinacode up` for its LAN address to be learned.
 You can reorder a learned route, but not remove it; it
 goes away with the route it was learned through, or when the machine stops
 reporting that address.
@@ -121,7 +123,7 @@ origin of a fresh pairing link with `http://<Tailscale IPv4 address>:4773`, keep
 To use this address in new pairing links automatically, set `T3CODE_DESKTOP_LAN_HOST`
 to the Mac’s Tailscale IPv4 address in the desktop app’s launch environment.
 
-Routes T3 Code finds for a machine you added through T3 Connect still sign in through T3 Connect, so they stop working if T3 Connect is unreachable. To make one independent, choose **Pair directly** on that route while you are connected through T3 Connect. The button appears only when the machine runs a T3 Code version that supports it; update the machine if you don't see it. The host then lists this device under **Sharing & access** like any paired device, and you can revoke it there. Signing out of T3 Connect, or switching accounts, removes these routes from the device.
+Routes PinaCode finds for a machine you added through T3 Connect still sign in through T3 Connect, so they stop working if T3 Connect is unreachable. To make one independent, choose **Pair directly** on that route while you are connected through T3 Connect. The button appears only when the machine runs a PinaCode version that supports it; update the machine if you don't see it. The host then lists this device under **Sharing & access** like any paired device, and you can revoke it there. Signing out of T3 Connect, or switching accounts, removes these routes from the device.
 
 ### Tailscale HTTPS
 
@@ -137,13 +139,13 @@ add the HTTPS route.
 To start a command-line server with Tailscale HTTPS:
 
 ```bash
-t3 serve --tailscale-serve
+pinacode serve --tailscale-serve
 ```
 
 For an already-running server:
 
 ```bash
-t3 pair --tailscale
+pinacode pair --tailscale
 ```
 
 The pairing link uses an address such as `https://machine.tailnet.ts.net/`.
@@ -155,7 +157,7 @@ tailscale serve --https=443 --set-path=/ off
 ```
 
 If that port is already in use, choose another with
-`--tailscale-serve-port`. See `t3 pair --help` for other pairing options.
+`--tailscale-serve-port`. See `pinacode pair --help` for other pairing options.
 
 ### Hosted web app
 
@@ -170,7 +172,7 @@ scheme uses HTTP, so include `https://` when your server uses HTTPS.
 
 ### Machines that are often offline
 
-T3 Code learns which machines stay online. A machine that is online less than 22 hours on most days, such as a laptop, counts as often offline after two days of use. While another machine is connected or connecting, mobile loads without waiting for it and does not report it as failing to connect. Load balancing picks it only when no other machine can take the thread, also while it is online. There is no setting.
+PinaCode learns which machines stay online. A machine that is online less than 22 hours on most days, such as a laptop, counts as often offline after two days of use. While another machine is connected or connecting, mobile loads without waiting for it and does not report it as failing to connect. Load balancing picks it only when no other machine can take the thread, also while it is online. There is no setting.
 
 ## Desktop-managed SSH
 
@@ -208,8 +210,8 @@ running is left alone.
 
 Each desktop app keeps one session on the host for its SSH connection and reuses
 it when it reconnects. Revoke sessions you no longer use in **Settings →
-Sharing & access** on the host, or on a headless host with `t3 auth session list` and
-`t3 auth session revoke <id>`. A desktop that can still sign in over SSH pairs
+Sharing & access** on the host, or on a headless host with `pinacode auth session list` and
+`pinacode auth session revoke <id>`. A desktop that can still sign in over SSH pairs
 again on its next connect.
 
 For Antigravity's Google callback on a remote host, see
@@ -324,14 +326,14 @@ without being loaded. Without `sudo`, it only reports what it would change.
 
 The browser runs in Chrome's sandbox by default. Chrome cannot start that sandbox
 as root. If your T3 server runs as root, run it as a nonroot user to keep
-sandboxing enabled. `t3 browser setup` does not fix this root restriction.
+sandboxing enabled. `pinacode browser setup` does not fix this root restriction.
 
 If you need to run as root, or cannot enable the sandbox on your host, set
 `T3CODE_SERVER_BROWSER_SANDBOX=0` in the **T3 server's environment** and restart
 the server. This disables Chrome's sandbox. For a manual launch:
 
 ```sh
-T3CODE_SERVER_BROWSER_SANDBOX=0 t3 serve
+T3CODE_SERVER_BROWSER_SANDBOX=0 pinacode serve
 ```
 
 For a systemd service, add `Environment=T3CODE_SERVER_BROWSER_SANDBOX=0` under
@@ -507,7 +509,7 @@ If the thread's branch is already checked out on the other machine, that checkou
 
 If the other machine's branch is not checked out there and has commits this one lacks, the move is refused and nothing changes on either side. Outside **No project**, the thread's folder must be a Git repository with at least one commit.
 
-Update T3 Code on both machines before moving a thread with Git LFS files or subagent branches. Stage any renames, copies or deletions of LFS files before moving. Commit and push new or changed LFS content first. LFS files inside a submodule cannot move.
+Update PinaCode on both machines before moving a thread with Git LFS files or subagent branches. Stage any renames, copies or deletions of LFS files before moving. Commit and push new or changed LFS content first. LFS files inside a submodule cannot move.
 
 Git LFS files arrive as pointers. To download their contents, the other machine needs Git LFS installed and a trusted LFS endpoint. If the agent cannot verify the endpoint, it will ask you to confirm it before downloading.
 
@@ -524,7 +526,7 @@ Over a link with less than full access, the thread arrives limited the way that 
 On the host, **Settings → Sharing & access** lets authorized administrators create
 pairing links and revoke client sessions. Revoking an unused link prevents new
 pairings; revoke a device's session to remove its existing access. Command-line
-management is available through `t3 auth --help`.
+management is available through `pinacode auth --help`.
 
 With several environments, **Clients** at the top of that page lists every client once, with when it last connected to each environment. Open a device to revoke it on every connected environment that lists it and that you can manage. The app names any environment where it may still have access, so you can try again there. Clients that only look alike stay separate sessions, because PinaCode can't tell whether they are the same device. If a device you revoke is also listed as a separate client, revoke that one too.
 
@@ -537,11 +539,11 @@ expires.
 To choose a token's permissions, pass `--scope` once for each scope you want:
 
 ```sh
-t3 pair --scope orchestration:read --scope relay:read
+pinacode pair --scope orchestration:read --scope relay:read
 ```
 
 The selected scopes replace the default permissions. The same option works with
-`t3 auth pairing create` and `t3 auth session issue`; each command's
+`pinacode auth pairing create` and `pinacode auth session issue`; each command's
 `--help` lists the available scopes. Without `--scope`, pairing tokens and issued
 bearer sessions get the standard client permissions, including managing access.
 Setting up or replacing a T3 Connect link requires the separate `relay:configure` permission.
@@ -604,9 +606,9 @@ already on, turn it off and on again. Either needs a client paired with
 `relay:read`, `relay:write`, and `relay:configure`. The desktop app's own session
 and the startup pairing link include all three; a pairing link created in
 **Settings → Sharing & access** needs `relay:configure` selected. You can also
-run `t3 connect link` on the host and then restart PinaCode there. A
+run `pinacode connect link` on the host and then restart PinaCode there. A
 command-line host that released its tunnel when it last stopped may link itself
-again on its next start; run `t3 connect unlink` on that host to keep it off.
+again on its next start; run `pinacode connect unlink` on that host to keep it off.
 Removing an environment from a device's connection settings only forgets it on
 that device and doesn't change your T3 Connect account. A device keeps a saved
 environment after it's deregistered until you remove it from that device.
@@ -622,8 +624,8 @@ PinaCode once it has been offline for seven days. That environment shows a messa
 asking you to update. Start PinaCode on that computer and update it to the latest
 version; it reconnects at the same address without pairing again.
 
-On a command-line host, `t3 connect unlink` disables exposure while retaining
-your login; `t3 connect logout` also clears that login. Background-service
+On a command-line host, `pinacode connect unlink` disables exposure while retaining
+your login; `pinacode connect logout` also clears that login. Background-service
 [removal](./background-service.md#manage-the-service) is separate.
 
 Treat pairing URLs and authorization codes as passwords. Do not include them in

@@ -8,7 +8,6 @@ import {
 } from "@t3tools/client-runtime/state/thread-groups";
 import { type M, mSource, msg, plural, part as gtPart } from "gt-react-native";
 import {
-  effectiveSnoozed,
   hasQueuedTurnStart,
   pickSnoozePreset,
   QUEUED_TURN_START_GRACE_MS,
@@ -27,11 +26,11 @@ import { foldSearchQuery } from "@t3tools/shared/paletteSearch";
 import { createInboxReturnTracker } from "@t3tools/client-runtime/state/thread-inbox";
 import {
   buildProjectFolderSections,
-  createMemoizedSectionThreadSorters,
+  getThreadListSectionSorters,
   createMemoizedSettledThreadSorter,
   createThreadListTimeLabelResolver,
   deriveThreadListShelves,
-  filterVisibleThreadListThreads,
+  getThreadListOrderedSection,
   layoutThreadGroupSection,
   layoutThreadListRowMenuActions,
   partitionThreadList,
@@ -42,7 +41,6 @@ import {
   type ThreadListGroupHeadingPlacement,
   type ThreadListGroupListItem,
   projectFolderListItemsAreEqual,
-  resolveThreadListSection,
   searchThreadList,
   spliceProjectFolderListItems,
   THREAD_LIST_SETTLED_INITIAL_COUNT,
@@ -91,7 +89,10 @@ export function resolveThreadListProviderStack(
 }
 
 export type { ThreadListStatus };
-export { threadListMinute } from "@t3tools/client-runtime/state/thread-list";
+export {
+  getThreadListOrderedSection,
+  threadListMinute,
+} from "@t3tools/client-runtime/state/thread-list";
 
 /**
  * Presets for a row's snooze menu, read at the list's minute instead of the
@@ -286,48 +287,6 @@ export function threadListRowAccessibilityLabel(
   ]
     .filter(Boolean)
     .join(", ");
-}
-
-// Shared by getThreadListOrderedSection and the layout so a shell update sorts each section once.
-const sortSectionsReusingLast = createMemoizedSectionThreadSorters<EnvironmentThreadShell>();
-
-export function getThreadListOrderedSection(input: {
-  readonly threads: readonly EnvironmentThreadShell[];
-  readonly section: "pinned" | "active";
-  readonly pendingOrder?: PendingThreadOrder | null;
-  readonly now: string;
-  readonly delegatedUnderParent?: ReadonlySet<string>;
-  readonly queuedThreadKeys?: ReadonlySet<string>;
-}): EnvironmentThreadShell[] {
-  const queuedThreadKeys = input.queuedThreadKeys?.size ? input.queuedThreadKeys : undefined;
-  const visible = filterVisibleThreadListThreads(input.threads, {
-    delegatedUnderParent: input.delegatedUnderParent,
-  });
-  const threads = visible.filter((thread) => {
-    const snoozed = effectiveSnoozed(thread, { now: input.now });
-    const settled =
-      thread.settledOverride === "settled" &&
-      queuedThreadKeys?.has(`${thread.environmentId}:${thread.id}`) !== true;
-    return (
-      resolveThreadListSection({ snoozed, settled, pinned: thread.pinnedAt != null }) ===
-      input.section
-    );
-  });
-  const ordered =
-    input.section === "pinned"
-      ? sortSectionsReusingLast.pinned(threads)
-      : sortSectionsReusingLast.active(threads, visible);
-  const pending =
-    input.pendingOrder?.section === input.section
-      ? reconcilePendingThreadOrder(input.pendingOrder, ordered)
-      : null;
-  // Moves plan against the visible order, which keeps group members together.
-  return [
-    ...adjacentGroupMembers(
-      applyPendingThreadOrder(ordered, input.section, pending),
-      input.section !== "pinned",
-    ),
-  ];
 }
 
 export interface ThreadListItem {
@@ -718,7 +677,7 @@ export function buildThreadListItems(input: {
     isWorking: input.isWorking,
     inboxReturnAt: input.inboxReturnAt,
     sortSettled: sortSettledThreadsReusingLast,
-    sortSections: sortSectionsReusingLast,
+    sortSections: getThreadListSectionSorters(),
   });
 
   if (foldSearchQuery(input.searchQuery).length > 0) {
