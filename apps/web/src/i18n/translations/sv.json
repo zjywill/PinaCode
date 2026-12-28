@@ -2756,7 +2756,6 @@
   "ae183d0f5f35342f": "Rutt",
   "bb65b41e1b95fb8b": "Direkt",
   "d9f6965d342cec70": "Appversion",
-  "575601234743a0b1": "Värdversion",
   "7ce5c72d71db3d27": "Fel",
   "66185fb44d236449": "Spårnings-ID",
   "1a0b465bc6ae14a6": [["host"], " svarade inte på någon sparad rutt."],
@@ -17139,7 +17138,6 @@
   "97c143e17621f8a1": "Standardmodellen sparades inte",
   "c64ab020a8d1c210": "Modell",
   "3ff3dc70aa94787d": "Modell för nya trådar i det här projektet.",
-  "d7aedaf2fd73c419": "Standardmodell för nya trådar, vald automatiskt. Projekt kan åsidosätta den.",
   "da6b32170d640ab8": "Standardmodell för nya trådar. Projekt kan åsidosätta den.",
   "7e128bf076790e29": "De automatiska standardvärdena skiljer sig åt. Välj en miljö eller en gemensam modell för att redigera ansträngning.",
   "fccf8a01b9edab46": "Standardvärdena skiljer sig åt. Välj en miljö eller en gemensam modell för att redigera ansträngning.",
@@ -23957,5 +23955,61 @@
     ["path"],
     ", som inte finns i din PATH än. Lägg till mappen i din PATH för att köra `pinacode`."
   ],
-  "b298a371fda5ec6b": "Pina Code kunde inte verifiera MCP-serverns TLS-certifikat när inloggningsalternativen kontrollerades. Om du använder en privat certifikatutfärdare anger du sökvägen till dess PEM-fil i NODE_EXTRA_CA_CERTS och startar om Pina Code-servern."
+  "b298a371fda5ec6b": "Pina Code kunde inte verifiera MCP-serverns TLS-certifikat när inloggningsalternativen kontrollerades. Om du använder en privat certifikatutfärdare anger du sökvägen till dess PEM-fil i NODE_EXTRA_CA_CERTS och startar om Pina Code-servern.",
+  "f8f6f073d678ce29": "Kontrollpunkten hoppades över: mer än 256 MB nya data i en projektmapp. Mappens ändringar under den här turen kan inte visas som diff, och den kanske inte återställs vid tillbakaspolning. Lägg till stora bygg- eller cachemappar i .gitignore för att spara kontrollpunkter igen.",
+  "89070b90c828c15d": [["changeRequest"], " #", ["number"], " redan mergad"],
+  "2241e48a05295b69": [["changeRequest"], " #", ["number"], " redan stängd"],
+  "c0d96bfefa386713": [
+    [
+      "watching",
+      "plural",
+      {
+        "one": ["Bevakar ", ["watching"], " pull request, ", ["unwatched"], " bevakas inte"],
+        "other": ["Bevakar ", ["watching"], " pull requests, ", ["unwatched"], " bevakas inte"]
+      }
+    ]
+  ],
+  "47941cb21442b684": [
+    [
+      "count",
+      "plural",
+      {
+        "one": ["Bevakade inte ", ["count"], " pull request"],
+        "other": ["Bevakade inte ", ["count"], " pull requests"]
+      }
+    ]
+  ],
+  "b75cd15ebeeef2b5": "Senast kända värdversion",
+  "850ba6fd38377f70": "Kunde inte sluta dela",
+  "75b83f2e72610e07": ["Senast kända värdversion ", ["version"]],
+  "5c77c39ac18de9b7": [
+    [
+      "count",
+      "plural",
+      {
+        "one": ["Försökte ändra ", ["count"], " fil"],
+        "other": ["Försökte ändra ", ["count"], " filer"]
+      }
+    ]
+  ],
+  "8d57cc63381c466a": [
+    [
+      "count",
+      "plural",
+      {
+        "one": ["Försökte köra ", ["count"], " kommando"],
+        "other": ["Försökte köra ", ["count"], " kommandon"]
+      }
+    ]
+  ],
+  "1cd8d919f66783f2": "Negera villkor",
+  "f644a73f0a47810d": "Nya trådar använder modellen från den aktuella tråden eller ditt senaste val. Annars används modellen som visas här. Projekt kan åsidosätta inställningen.",
+  "0408f69f10dfe816": "Den här datorn kunde inte slå upp den senaste versionen. Det kan finnas en nyare.",
+  "7e11663d5385e332": "Delade trådar",
+  "7281db75fc850ed0": "gästlänk sluta dela återkalla avsluta åtkomst",
+  "4e571ddcd370f1fc": "Frigör nu",
+  "8d657deca274c0d6": "Fäller ihop korta uppdateringar från subagenter och pull requests när ett nyare svar ersätter dem. Fäll ut arbetstiden för att se dem igen.",
+  "344b046f45cf423f": "Fäll ihop bakgrundsuppdateringar",
+  "d5bb83c5a9dc2b6a": "beta fäll ihop dölj subagent granskning pull request bevaka status svar chatt",
+  "b69a52f49e86a2bd": ["Kunde inte söka efter leverantörsuppdateringar: ", ["machines"]]
 }

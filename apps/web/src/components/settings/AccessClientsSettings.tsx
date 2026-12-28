@@ -10,6 +10,7 @@ import {
   buildAccessClientRows,
   clientPageNote,
   createAccessEnvironmentsAtom,
+  refreshAccessEnvironment,
   type DeviceRevocation,
   deviceRevocation,
   deviceRevocationCopy,
@@ -76,10 +77,14 @@ const CLIENT_ICONS: Record<AccessClientRow["deviceType"], LucideIcon> = {
   unknown: GlobeIcon,
 };
 
-const accessEnvironmentsAtom = createAccessEnvironmentsAtom({
-  presentationsAtom: environmentPresentations.presentationsAtom,
+const accessReads = {
   sessionStateAtom: environmentSession.sessionStateAtom,
   accessChanges: authEnvironment.accessChanges,
+};
+
+const accessEnvironmentsAtom = createAccessEnvironmentsAtom({
+  presentationsAtom: environmentPresentations.presentationsAtom,
+  ...accessReads,
 });
 
 function useAccessClients() {
@@ -150,9 +155,7 @@ export function AccessClientsSettings(props: {
                 variant="outline"
                 disabled={retrying}
                 onClick={() =>
-                  appAtomRegistry.refresh(
-                    authEnvironment.accessChanges({ environmentId, input: null }),
-                  )
+                  refreshAccessEnvironment(appAtomRegistry, accessReads, environmentId)
                 }
               >
                 {retrying ? gt`Checking…` : gt`Try again`}

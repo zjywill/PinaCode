@@ -7,7 +7,6 @@ import type {
   ThreadStructure,
   ThreadStructureVisibleTurnItem,
 } from "@t3tools/client-runtime/state/models";
-import type { EnvironmentThread } from "@t3tools/client-runtime/state/shell";
 import {
   EMPTY_ENVIRONMENT_THREAD_STATE,
   type EnvironmentThreadState,
@@ -21,9 +20,6 @@ import * as Atom from "effect/reactivity/Atom";
 import { environmentThreadDetails, useEnvironmentThread } from "./threads";
 import { useThreadSelection } from "./use-thread-selection";
 
-const EMPTY_THREAD_PROJECTION_ATOM = Atom.make<EnvironmentThread | null>(null).pipe(
-  Atom.withLabel("mobile-thread-projection:empty"),
-);
 const EMPTY_THREAD_STRUCTURE_ATOM = Atom.make<EnvironmentThreadStructure | null>(null).pipe(
   Atom.withLabel("mobile-thread-structure:empty"),
 );
@@ -90,17 +86,6 @@ export function useSelectedThreadDetailHistory(): EnvironmentThreadState["histor
   );
 }
 
-function useThreadProjection(target: ThreadDetailTarget): EnvironmentThread | null {
-  return useAtomValue(
-    target.environmentId === null || target.threadId === null
-      ? EMPTY_THREAD_PROJECTION_ATOM
-      : environmentThreadDetails.threadAtom({
-          environmentId: target.environmentId,
-          threadId: target.threadId,
-        }),
-  );
-}
-
 /** Keeps its value through streamed text; runs, sessions, and item status still update. */
 export function useQuietThreadStructure(
   ref: ScopedThreadRef | null,
@@ -144,14 +129,6 @@ export function useQuietVisibleTurnItemsValue<A>(
       : environmentThreadDetails.quietVisibleTurnItemsValueAtom(ref, select),
   );
   return ref === null ? select(EMPTY_QUIET_VISIBLE_TURN_ITEMS) : (value as A);
-}
-
-export function useSelectedThreadProjection(): EnvironmentThread | null {
-  const { selectedThreadDetailRef } = useThreadSelection();
-  return useThreadProjection({
-    environmentId: selectedThreadDetailRef?.environmentId ?? null,
-    threadId: selectedThreadDetailRef?.threadId ?? null,
-  });
 }
 
 function useThreadVisibleTurnItems(

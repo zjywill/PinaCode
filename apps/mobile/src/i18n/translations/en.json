@@ -6672,7 +6672,6 @@
   "ae183d0f5f35342f": "Route",
   "bb65b41e1b95fb8b": "Direct",
   "d9f6965d342cec70": "App version",
-  "575601234743a0b1": "Host version",
   "7ce5c72d71db3d27": "Error",
   "66185fb44d236449": "Trace ID",
   "1a0b465bc6ae14a6": [["host"], " did not answer on any saved route."],
@@ -14660,5 +14659,56 @@
   "dfddab07b97c4c8c": "Uses SSE, which Pina Code doesn't support.",
   "bdb67e1a30f2a2e3": "Pina Code signs out unless another configuration uses this sign-in.",
   "b60c81e27220a61e": "Agents stop getting it from Pina Code.",
-  "b298a371fda5ec6b": "Pina Code couldn't verify the MCP server's TLS certificate when checking for sign-in. If you use a private CA, set NODE_EXTRA_CA_CERTS to its PEM file and restart the Pina Code server."
+  "b298a371fda5ec6b": "Pina Code couldn't verify the MCP server's TLS certificate when checking for sign-in. If you use a private CA, set NODE_EXTRA_CA_CERTS to its PEM file and restart the Pina Code server.",
+  "75b83f2e72610e07": ["Last known host version ", ["version"]],
+  "8d657deca274c0d6": "Fold short subagent and pull request updates once a newer reply replaces them. Expand the work duration to see them again.",
+  "344b046f45cf423f": "Fold background updates",
+  "7e11663d5385e332": "Shared threads",
+  "f8f6f073d678ce29": "Checkpoint skipped: over 256 MB of new data in a project folder. Its changes in this turn can't be shown as a diff, and a rewind may not restore it. To save checkpoints again, add large build or cache folders to .gitignore.",
+  "89070b90c828c15d": [["changeRequest"], " #", ["number"], " already merged"],
+  "2241e48a05295b69": [["changeRequest"], " #", ["number"], " already closed"],
+  "47941cb21442b684": [
+    [
+      "count",
+      "plural",
+      {
+        "one": ["Did not watch ", ["count"], " pull request"],
+        "other": ["Did not watch ", ["count"], " pull requests"]
+      }
+    ]
+  ],
+  "c0d96bfefa386713": [
+    [
+      "watching",
+      "plural",
+      {
+        "one": ["Watching ", ["watching"], " pull request, ", ["unwatched"], " not watched"],
+        "other": ["Watching ", ["watching"], " pull requests, ", ["unwatched"], " not watched"]
+      }
+    ]
+  ],
+  "b75cd15ebeeef2b5": "Last known host version",
+  "5c77c39ac18de9b7": [
+    [
+      "count",
+      "plural",
+      {
+        "one": ["Tried to change ", ["count"], " file"],
+        "other": ["Tried to change ", ["count"], " files"]
+      }
+    ]
+  ],
+  "8d57cc63381c466a": [
+    [
+      "count",
+      "plural",
+      {
+        "one": ["Tried to run ", ["count"], " command"],
+        "other": ["Tried to run ", ["count"], " commands"]
+      }
+    ]
+  ],
+  "3ef224a6d1edb064": "Could not check for updates",
+  "0408f69f10dfe816": "This machine could not look up the latest version. A newer one may be out.",
+  "b69a52f49e86a2bd": ["Could not check for provider updates: ", ["machines"]]
 }

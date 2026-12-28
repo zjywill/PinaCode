@@ -110,6 +110,9 @@ device until you sign back into the same account.
 
 ## Custom models
 
+- **New thread model**: New threads use the project's default model, or the environment's if the project has none or its provider is turned off. Set either in **Settings → Threads** on web or desktop. With no default set, web and desktop reuse the current thread's model or your last pick, and mobile reuses the last model you picked for a new thread. If there is nothing to reuse, PinaCode chooses a model automatically.
+- **Remembered options**: PinaCode remembers the options you last used with a model. Leaving reasoning level or service tier unset uses the provider's default.
+
 On web and desktop, use Settings → Providers → **Models** to add an unlisted model with a custom
 name and options. Only options supported by the provider integration affect turns. Antigravity
 uses its account catalog and does not support custom models.
@@ -289,7 +292,7 @@ images. **Send now** sends a message right away, into the running turn if there 
 turn runs, a slash command moves to the front of the queue instead. You can also edit or
 remove it.
 
-If you stop the agent or the server restarts, queued messages keep their order and are held.
+If you stop the agent, the server restarts, or you use **Edit from here** on a turn that hit a usage limit, queued messages keep their order and are held.
 Press **Resume** in an empty composer to continue. For stopped runs and usage limits,
 this uses the provider's native continuation without sending a new prompt. If the provider
 does not support it, send a message to continue instead. If the original request never reached
@@ -297,6 +300,8 @@ the provider, Resume sends that request again.
 
 Sending a new message also resumes the queue, unless it steers a turn that is already
 running. You can edit or remove held messages without starting them.
+
+If a restart interrupts `/compact` and [**Continue threads after restarts**](./updating.md#continue-threads-after-restarts) is on, PinaCode retries the compaction. Once it succeeds, messages that were waiting for it send in order. Messages you had already paused stay paused.
 
 The pencil on a queued message opens it in the composer for editing. The original message
 stays in the queue until you save, and it is highlighted while you edit. The message's

@@ -7481,7 +7481,6 @@
   "ae183d0f5f35342f": "Trasa",
   "bb65b41e1b95fb8b": "Bezpośrednio",
   "d9f6965d342cec70": "Wersja aplikacji",
-  "575601234743a0b1": "Wersja hosta",
   "7ce5c72d71db3d27": "Błąd",
   "66185fb44d236449": "Identyfikator trace'a",
   "1a0b465bc6ae14a6": [["host"], " nie odpowiedział na żadnej zapisanej trasie."],
@@ -16022,5 +16021,64 @@
   "dfddab07b97c4c8c": "Używa SSE, którego Pina Code nie obsługuje.",
   "bdb67e1a30f2a2e3": "Pina Code wyloguje Cię, chyba że inna konfiguracja korzysta z tego logowania.",
   "b60c81e27220a61e": "Agenci przestają go dostawać od Pina Code.",
-  "b298a371fda5ec6b": "Podczas sprawdzania opcji logowania Pina Code nie mógł zweryfikować certyfikatu TLS serwera MCP. Jeśli korzystasz z prywatnego urzędu certyfikacji, ustaw NODE_EXTRA_CA_CERTS na ścieżkę do jego pliku PEM i uruchom ponownie serwer Pina Code."
+  "b298a371fda5ec6b": "Podczas sprawdzania opcji logowania Pina Code nie mógł zweryfikować certyfikatu TLS serwera MCP. Jeśli korzystasz z prywatnego urzędu certyfikacji, ustaw NODE_EXTRA_CA_CERTS na ścieżkę do jego pliku PEM i uruchom ponownie serwer Pina Code.",
+  "75b83f2e72610e07": ["Ostatnia znana wersja hosta: ", ["version"]],
+  "8d657deca274c0d6": "Zwija krótkie aktualizacje subagentów i pull requestów, gdy zastąpi je nowsza odpowiedź. Rozwiń czas pracy, aby zobaczyć je ponownie.",
+  "344b046f45cf423f": "Zwijaj aktualizacje w tle",
+  "7e11663d5385e332": "Udostępnione wątki",
+  "f8f6f073d678ce29": "Pominięto checkpoint: ponad 256 MB nowych danych w folderze projektu. Jego zmian z tej tury nie można wyświetlić jako diff, a cofnięcie może go nie przywrócić. Aby znów zapisywać checkpointy, dodaj duże foldery kompilacji lub pamięci podręcznej do .gitignore.",
+  "89070b90c828c15d": [["changeRequest"], " #", ["number"], " – już scalono"],
+  "2241e48a05295b69": [["changeRequest"], " #", ["number"], " – już zamknięto"],
+  "47941cb21442b684": [
+    [
+      "count",
+      "plural",
+      {
+        "one": ["Nie obserwowano ", ["count"], " pull requesta"],
+        "few": ["Nie obserwowano ", ["count"], " pull requestów"],
+        "many": ["Nie obserwowano ", ["count"], " pull requestów"],
+        "other": ["Nie obserwowano ", ["count"], " pull requestów"]
+      }
+    ]
+  ],
+  "c0d96bfefa386713": [
+    [
+      "watching",
+      "plural",
+      {
+        "one": ["Obserwowano ", ["watching"], " pull request, nie obserwowano ", ["unwatched"]],
+        "few": ["Obserwowano ", ["watching"], " pull requesty, nie obserwowano ", ["unwatched"]],
+        "many": ["Obserwowano ", ["watching"], " pull requestów, nie obserwowano ", ["unwatched"]],
+        "other": ["Obserwowano ", ["watching"], " pull requestów, nie obserwowano ", ["unwatched"]]
+      }
+    ]
+  ],
+  "b75cd15ebeeef2b5": "Ostatnia znana wersja hosta",
+  "5c77c39ac18de9b7": [
+    [
+      "count",
+      "plural",
+      {
+        "few": ["Próbowano zmienić ", ["count"], " pliki"],
+        "many": ["Próbowano zmienić ", ["count"], " plików"],
+        "one": ["Próbowano zmienić ", ["count"], " plik"],
+        "other": ["Próbowano zmienić ", ["count"], " plików"]
+      }
+    ]
+  ],
+  "8d57cc63381c466a": [
+    [
+      "count",
+      "plural",
+      {
+        "few": ["Próbowano wykonać ", ["count"], " polecenia"],
+        "many": ["Próbowano wykonać ", ["count"], " poleceń"],
+        "one": ["Próbowano wykonać ", ["count"], " polecenie"],
+        "other": ["Próbowano wykonać ", ["count"], " poleceń"]
+      }
+    ]
+  ],
+  "3ef224a6d1edb064": "Nie udało się sprawdzić aktualizacji",
+  "0408f69f10dfe816": "Ta maszyna nie mogła sprawdzić najnowszej wersji. Może być dostępna nowsza.",
+  "b69a52f49e86a2bd": ["Nie udało się sprawdzić aktualizacji dostawców: ", ["machines"]]
 }

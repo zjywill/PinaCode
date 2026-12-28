@@ -128,6 +128,12 @@ function decodeTerminalOutputChunk(
     : { text, pendingOutputBytes: Uint8Array.from(bytes.subarray(completeEnd)) };
 }
 
+/** The text a chunk adds to `previous`, without the bytes of an unfinished character. */
+export const decodeAcpAgentTerminalChunk = (
+  previous: AcpAgentTerminalState | undefined,
+  update: Extract<AcpAgentTerminalUpdate, { readonly sessionUpdate: "terminal_output_chunk" }>,
+): string => decodeTerminalOutputChunk(previous?.pendingOutputBytes, update.data)?.text ?? "";
+
 // Drop an extra batch at UTF-8 boundaries so flattening the retained string is amortized.
 function appendTerminalOutput(
   output: string,
@@ -1726,7 +1732,8 @@ export function sessionUpdateCountsAsLoadReplayActivity(
 export interface SessionLoadGate {
   readonly active: boolean;
   readonly sessionId: string;
-  readonly lastActivityAtMillis: number | undefined;
+  readonly lastActivityAtNanos: bigint;
+  readonly replayStarted: boolean;
   readonly idleGap: Duration.Duration;
   readonly initializeResult: EffectAcpSchema.InitializeResponse;
   readonly candidateConfigOptions?: ReadonlyArray<EffectAcpSchema.SessionConfigOption>;
@@ -1740,10 +1747,9 @@ export const waitForSessionLoadReplayIdle = Effect.fn(
   const pollInterval = Duration.millis(25);
   while (true) {
     const gate = yield* Ref.get(input.gateRef);
-    if (Option.isSome(gate) && gate.value.active && gate.value.lastActivityAtMillis !== undefined) {
-      const idleGapMillis = Duration.toMillis(gate.value.idleGap);
-      const nowMillis = yield* Clock.currentTimeMillis;
-      if (nowMillis - gate.value.lastActivityAtMillis >= idleGapMillis) {
+    if (Option.isSome(gate) && gate.value.active && gate.value.replayStarted) {
+      const now = yield* Clock.monotonicTimeNanos;
+      if (now - gate.value.lastActivityAtNanos >= Duration.toNanosUnsafe(gate.value.idleGap)) {
         return syntheticLoadSessionResponseFromInitialize(gate.value.initializeResult);
       }
     }

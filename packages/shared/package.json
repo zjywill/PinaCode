@@ -267,6 +267,14 @@
       "types": "./src/projectSettings.ts",
       "import": "./src/projectSettings.ts"
     },
+    "./repositoryProjects": {
+      "types": "./src/repositoryProjects.ts",
+      "import": "./src/repositoryProjects.ts"
+    },
+    "./listedModels": {
+      "types": "./src/listedModels.ts",
+      "import": "./src/listedModels.ts"
+    },
     "./t3ProjectFile": {
       "types": "./src/t3ProjectFile.ts",
       "import": "./src/t3ProjectFile.ts"
@@ -703,6 +711,10 @@
       "types": "./src/markdownNativeAutolinks.ts",
       "import": "./src/markdownNativeAutolinks.ts"
     },
+    "./markdownProseFileLinks": {
+      "types": "./src/markdownProseFileLinks.ts",
+      "import": "./src/markdownProseFileLinks.ts"
+    },
     "./markdownScriptPunctuationAutolinks": {
       "types": "./src/markdownScriptPunctuationAutolinks.ts",
       "import": "./src/markdownScriptPunctuationAutolinks.ts"
@@ -734,6 +746,10 @@
     "./markdownMath": {
       "types": "./src/markdownMath.ts",
       "import": "./src/markdownMath.ts"
+    },
+    "./markdownDisplayMath": {
+      "types": "./src/markdownDisplayMath.ts",
+      "import": "./src/markdownDisplayMath.ts"
     },
     "./url": {
       "types": "./src/url.ts",

@@ -6722,7 +6722,6 @@
   "ae183d0f5f35342f": "Rutt",
   "bb65b41e1b95fb8b": "Direkt",
   "d9f6965d342cec70": "Appversion",
-  "575601234743a0b1": "Värdversion",
   "7ce5c72d71db3d27": "Fel",
   "66185fb44d236449": "Spårnings-ID",
   "1a0b465bc6ae14a6": [["host"], " svarade inte på någon sparad rutt."],
@@ -14740,5 +14739,56 @@
   "dfddab07b97c4c8c": "Använder SSE, som Pina Code inte stöder.",
   "bdb67e1a30f2a2e3": "Pina Code loggar ut dig om ingen annan konfiguration använder inloggningen.",
   "b60c81e27220a61e": "Agenterna slutar få den från Pina Code.",
-  "b298a371fda5ec6b": "Pina Code kunde inte verifiera MCP-serverns TLS-certifikat när inloggningsalternativen kontrollerades. Om du använder en privat certifikatutfärdare anger du sökvägen till dess PEM-fil i NODE_EXTRA_CA_CERTS och startar om Pina Code-servern."
+  "b298a371fda5ec6b": "Pina Code kunde inte verifiera MCP-serverns TLS-certifikat när inloggningsalternativen kontrollerades. Om du använder en privat certifikatutfärdare anger du sökvägen till dess PEM-fil i NODE_EXTRA_CA_CERTS och startar om Pina Code-servern.",
+  "75b83f2e72610e07": ["Senast kända värdversion ", ["version"]],
+  "8d657deca274c0d6": "Fäller ihop korta uppdateringar från subagenter och pull requests när ett nyare svar ersätter dem. Fäll ut arbetstiden för att se dem igen.",
+  "344b046f45cf423f": "Fäll ihop bakgrundsuppdateringar",
+  "7e11663d5385e332": "Delade trådar",
+  "f8f6f073d678ce29": "Kontrollpunkten hoppades över: mer än 256 MB nya data i en projektmapp. Mappens ändringar under den här turen kan inte visas som diff, och den kanske inte återställs vid tillbakaspolning. Lägg till stora bygg- eller cachemappar i .gitignore för att spara kontrollpunkter igen.",
+  "89070b90c828c15d": [["changeRequest"], " #", ["number"], " redan mergad"],
+  "2241e48a05295b69": [["changeRequest"], " #", ["number"], " redan stängd"],
+  "47941cb21442b684": [
+    [
+      "count",
+      "plural",
+      {
+        "one": ["Bevakade inte ", ["count"], " pull request"],
+        "other": ["Bevakade inte ", ["count"], " pull requests"]
+      }
+    ]
+  ],
+  "c0d96bfefa386713": [
+    [
+      "watching",
+      "plural",
+      {
+        "one": ["Bevakar ", ["watching"], " pull request, ", ["unwatched"], " bevakas inte"],
+        "other": ["Bevakar ", ["watching"], " pull requests, ", ["unwatched"], " bevakas inte"]
+      }
+    ]
+  ],
+  "b75cd15ebeeef2b5": "Senast kända värdversion",
+  "5c77c39ac18de9b7": [
+    [
+      "count",
+      "plural",
+      {
+        "one": ["Försökte ändra ", ["count"], " fil"],
+        "other": ["Försökte ändra ", ["count"], " filer"]
+      }
+    ]
+  ],
+  "8d57cc63381c466a": [
+    [
+      "count",
+      "plural",
+      {
+        "one": ["Försökte köra ", ["count"], " kommando"],
+        "other": ["Försökte köra ", ["count"], " kommandon"]
+      }
+    ]
+  ],
+  "3ef224a6d1edb064": "Kunde inte söka efter uppdateringar",
+  "0408f69f10dfe816": "Den här datorn kunde inte slå upp den senaste versionen. Det kan finnas en nyare.",
+  "b69a52f49e86a2bd": ["Kunde inte söka efter leverantörsuppdateringar: ", ["machines"]]
 }

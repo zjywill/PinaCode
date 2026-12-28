@@ -5,6 +5,7 @@ import { refreshArchivedThreadsForEnvironment } from "~/lib/archivedThreadsState
 import { selectThreadDiffPanelSelection, useDiffPanelStore } from "~/diffPanelStore";
 import stylesheet from "~/index.css?inline";
 import { createMemoryHistory } from "@tanstack/react-router";
+import { recordServerClock } from "@t3tools/client-runtime/clock";
 import {
   scopeProjectRef,
   scopeThreadRef,
@@ -26,12 +27,14 @@ import {
   MessageId,
   NodeId,
   ProjectId,
+  ProviderThreadId,
   RunId,
   ThreadId,
   TurnItemId,
 } from "@t3tools/contracts/baseSchemas";
 import {
   ORCHESTRATION_V2_WS_METHODS,
+  type OrchestrationV2ProviderThread,
   type OrchestrationV2ThreadLaunchInput,
 } from "@t3tools/contracts/orchestrationV2";
 
@@ -41,6 +44,11 @@ import {
   COMPOSER_CONTEXT_CLIPBOARD_MIME,
   decodeComposerContextFragment,
 } from "@t3tools/shared/composerContextClipboard";
+import {
+  HTML_RENDER_SELECTION_SCRIPT,
+  injectHtmlRenderBootstrap,
+} from "@t3tools/shared/htmlRender";
+import { DEFAULT_RESOLVED_KEYBINDINGS } from "@t3tools/shared/keybindings";
 import { formatComposerContextReference } from "@t3tools/shared/composerContextReferences";
 import type * as Context from "effect/Context";
 import * as Schema from "effect/Schema";
@@ -85,16 +93,19 @@ import {
   PROJECT_ID,
   answerRpc,
   dispatchedCommands,
+  CLAUDE_PROVIDER,
+  CODEX_PROVIDER,
   installFakeEnvironment,
   pushThreadEvent,
   rejectPendingCommand,
   threadWithHistory,
   type FakeDriver,
 } from "../../test/fakeEnvironment";
-import { ProviderInstanceId } from "@t3tools/contracts/providerInstance";
+import * as DateTime from "effect/DateTime";
+import { ProviderDriverKind, ProviderInstanceId } from "@t3tools/contracts/providerInstance";
 import { openApp } from "../../test/openApp";
 import { trackPendingWorkspaceDefault } from "~/lib/draftWorkspaceDefaults";
-import { act, render, stubGlobal } from "../../test/render";
+import { act, fakeTimers, render, stubGlobal } from "../../test/render";
 
 const PNG = Uint8Array.from(
   atob(
@@ -200,6 +211,22 @@ it("a new draft does not load its reserved thread before the server lists it", a
   expect(threadRequests).toEqual([]);
 });
 
+function hostClockAhead(aheadMs: number): Disposable {
+  recordServerClock(ENVIRONMENT_ID, {
+    serverTimeMs: aheadMs,
+    requestedAtMs: 0,
+    receivedAtMs: 0,
+  });
+  return {
+    [Symbol.dispose]: () =>
+      recordServerClock(ENVIRONMENT_ID, {
+        serverTimeMs: undefined,
+        requestedAtMs: 0,
+        receivedAtMs: 0,
+      }),
+  };
+}
+
 it("a first New worktree send reaches launch while Git status is pending", async () => {
   using _environment = installFakeEnvironment([]);
   using _refs = answerRpc(WS_METHODS.vcsListRefs, () =>
@@ -236,6 +263,7 @@ it("a first New worktree send reaches launch while Git status is pending", async
   const editor = page.getByTestId("composer-editor");
   await expect.element(editor).toBeVisible();
   await expect.element(page.getByText("render", { exact: true }).first()).toBeVisible();
+  using _hostClock = hostClockAhead(120_000);
   await userEvent.click(editor);
   await insertText("Start without waiting for status");
   await userEvent.keyboard("{Enter}");
@@ -246,6 +274,7 @@ it("a first New worktree send reaches launch while Git status is pending", async
   const setup = page.getByRole("region", { name: "Worktree setup" });
   await expect.element(setup.getByText("Check out files")).toBeVisible();
   await expect.element(setup.getByText("Start agent")).toBeVisible();
+  await expect.element(setup.getByText(/^\d\.\ds$/).first()).toBeVisible();
   await userEvent.click(setup.getByRole("button", { name: "Details" }));
   await expect.element(setup.getByText("Project", { exact: true })).toBeVisible();
   launch.release();
@@ -1064,6 +1093,28 @@ it("a draft opened with a pull request chip starts with the caret after the chip
   await insertText("/");
   // Typed text belongs after the chip; before it, `/` touches the chip's link and reads as a path.
   await vi.waitFor(() => expect(editor.element().textContent?.trimEnd().endsWith("/")).toBe(true));
+});
+
+it("a message sends in browsers without Promise.withResolvers, such as Safari before 17.4", async () => {
+  const thread = threadWithHistory("send-old-safari", 1);
+  using _environment = installFakeEnvironment([thread], { acceptCommands: true });
+  await using _app = await openApp(`/${ENVIRONMENT_ID}/${thread.id}`);
+  await expect.element(page.getByText(`Answer 0 for ${thread.id}.`)).toBeVisible();
+  const editor = page.getByTestId("composer-editor");
+  await userEvent.click(editor);
+  await insertText("Hi?");
+
+  const withResolvers = Object.getOwnPropertyDescriptor(Promise, "withResolvers")!;
+  using _oldSafari = {
+    [Symbol.dispose]: () => Object.defineProperty(Promise, "withResolvers", withResolvers),
+  };
+  Reflect.deleteProperty(Promise, "withResolvers");
+  await userEvent.keyboard("{Enter}");
+
+  await vi.waitFor(() =>
+    expect(dispatchedCommands().map((command) => command.type)).toContain("message.dispatch"),
+  );
+  await expect.element(editor).not.toHaveTextContent("Hi?");
 });
 
 it("a rejected send leaves the timeline when a new draft was typed meanwhile", async () => {
@@ -2158,6 +2209,206 @@ it("/fork in an embedded side chat forks from its last completed response", asyn
   expect(readComposerDraftPrompt(sideChatRef)).toBe("");
 });
 
+it("a model picked for an existing thread reaches the server before any message is sent", async () => {
+  const stored = {
+    instanceId: ProviderInstanceId.make("codex"),
+    model: "gpt-5.4",
+    options: [{ id: "reasoningEffort", value: "high" }],
+  };
+  const thread = { ...threadWithHistory("thread-model-pick", 1), modelSelection: stored };
+  const aliasThread = {
+    ...threadWithHistory("thread-model-alias", 1),
+    modelSelection: { ...stored, model: "gpt-5-codex" },
+  };
+  using _environment = installFakeEnvironment([thread, aliasThread], { acceptCommands: true });
+  await using app = await openApp(`/${ENVIRONMENT_ID}/${thread.id}`);
+  await expect.element(page.getByText("Answer 0 for thread-model-pick.")).toBeVisible();
+
+  const modelSets = () =>
+    dispatchedCommands().filter((command) => command.type === "thread.model-selection.set");
+
+  await page.getByRole("button", { name: "GPT-5.4", exact: true }).click();
+  await page.getByRole("option", { name: /GPT-5\.5/ }).click();
+  await vi.waitFor(() =>
+    expect(modelSets()).toEqual([
+      expect.objectContaining({
+        threadId: thread.id,
+        modelSelection: { instanceId: "codex", model: "gpt-5.5" },
+      }),
+    ]),
+  );
+
+  // A thread stored under an alias keeps its options when its canonical model is picked.
+  await userEvent.keyboard("{Escape}");
+  await app.router.navigate({ href: `/${ENVIRONMENT_ID}/${aliasThread.id}` });
+  await expect.element(page.getByText("Answer 0 for thread-model-alias.")).toBeVisible();
+  await page.getByRole("button", { name: "GPT-5.4", exact: true }).click();
+  await page.getByRole("option", { name: /GPT-5\.4/ }).click();
+  await vi.waitFor(() =>
+    expect(modelSets().at(-1)).toEqual(
+      expect.objectContaining({ threadId: aliasThread.id, modelSelection: stored }),
+    ),
+  );
+});
+
+const CLAUDE = ProviderInstanceId.make("claudeAgent");
+const CLAUDE_DRIVER = ProviderDriverKind.make("claudeAgent");
+
+/** A Claude thread whose 250k-token context went cold long ago, with its native thread kept for handoff. */
+function coldClaudeThread(threadId = "thread-claude") {
+  const thread = threadWithHistory(threadId, 3, {
+    instanceId: CLAUDE,
+    model: "claude-opus-4-6",
+  });
+  const at = DateTime.makeUnsafe("2026-03-17T19:12:28.000Z");
+  const providerThread: OrchestrationV2ProviderThread = {
+    id: ProviderThreadId.make("provider-thread-claude"),
+    driver: CLAUDE_DRIVER,
+    providerInstanceId: CLAUDE,
+    providerSessionId: null,
+    appThreadId: thread.id,
+    ownerNodeId: null,
+    nativeThreadRef: { driver: CLAUDE_DRIVER, nativeId: "native-claude", strength: "strong" },
+    nativeConversationHeadRef: null,
+    status: "idle",
+    firstRunOrdinal: 1,
+    lastRunOrdinal: 3,
+    handoffIds: [],
+    forkedFrom: null,
+    pendingBackgroundTasks: [],
+    contextUsage: { usedTokens: 250_000, maxTokens: 1_000_000 },
+    nativeMetadata: null,
+    goal: null,
+    createdAt: at,
+    updatedAt: at,
+  };
+  return { ...thread, providerThreads: [providerThread] };
+}
+
+it("sends a Codex follow-up on a cold Claude thread without compacting first", async () => {
+  const thread = coldClaudeThread();
+  using _environment = installFakeEnvironment([thread], {
+    acceptCommands: true,
+    providers: [CLAUDE_PROVIDER, CODEX_PROVIDER],
+  });
+  await using _app = await openApp(`/${ENVIRONMENT_ID}/${thread.id}`);
+  await expect.element(page.getByText(`Answer 2 for ${thread.id}.`)).toBeVisible();
+  const compactAndSend = page.getByRole("button", { name: "Compact and send" });
+  await expect.element(compactAndSend).toBeVisible();
+
+  await page.getByRole("button", { name: "Claude Opus 4.6", exact: true }).click();
+  // The picker lists only the active provider's models until you search.
+  await userEvent.type(page.getByPlaceholder("Search models..."), "GPT-5.4");
+  await page.getByRole("option", { name: "GPT-5.4", exact: false }).click();
+  await expect.element(page.getByRole("button", { name: "GPT-5.4", exact: true })).toBeVisible();
+  await expect.element(compactAndSend).not.toBeInTheDocument();
+  // Picking a model leaves the composer's settings menu open.
+  await userEvent.keyboard("{Escape}");
+
+  const editor = page.getByTestId("composer-editor");
+  await userEvent.click(editor);
+  await userEvent.type(editor, "keep going");
+  await userEvent.keyboard("{Enter}");
+
+  const messages = () =>
+    dispatchedCommands().flatMap((command) =>
+      command.type === "message.dispatch"
+        ? [{ text: command.text, instanceId: command.modelSelection?.instanceId }]
+        : [],
+    );
+  const sent = { text: "keep going", instanceId: CODEX_PROVIDER.instanceId };
+  await vi.waitFor(() => expect(messages()).toContainEqual(sent));
+  expect(messages()).toEqual([sent]);
+});
+
+it("the context meter drops Claude's limit when Codex is picked, before any message is sent", async () => {
+  const thread = coldClaudeThread("thread-context-meter");
+  using _environment = installFakeEnvironment([thread], {
+    acceptCommands: true,
+    providers: [CLAUDE_PROVIDER, CODEX_PROVIDER],
+  });
+  await page.viewport(1400, 900);
+  await using _app = await openApp(`/${ENVIRONMENT_ID}/${thread.id}`, () =>
+    __setClientSettingsForTests({
+      ...DEFAULT_CLIENT_SETTINGS,
+      onboardingCompletedAt: "2026-01-01T00:00:00.000Z",
+      threadDetailsItems: { context: true },
+    }),
+  );
+  const toggleDetails = page.getByRole("button", { name: "Toggle thread details panel" });
+  await toggleDetails.click();
+  const claudeContext = page.getByText("250k / 1m", { exact: true });
+  await expect.element(claudeContext).toBeVisible();
+
+  await page.getByRole("button", { name: "Claude Opus 4.6", exact: true }).click();
+  await userEvent.type(page.getByPlaceholder("Search models..."), "GPT-5.4");
+  await page.getByRole("option", { name: "GPT-5.4", exact: false }).click();
+  await expect.element(page.getByText("Context handoff pending")).toBeVisible();
+  // Using the picker dismissed the details popover.
+  await userEvent.keyboard("{Escape}");
+  await expect.element(toggleDetails).toHaveAttribute("aria-pressed", "false");
+  await toggleDetails.click();
+  await expect.element(page.getByText("Local checkout", { exact: true })).toBeVisible();
+  await expect.element(claudeContext).not.toBeInTheDocument();
+});
+
+async function openBootstrapThread(codex: Record<string, unknown>) {
+  const thread = { ...threadWithHistory("thread-bootstrap", 0), title: "New thread" };
+  await using stack = new AsyncDisposableStack();
+  stack.use(
+    installFakeEnvironment([thread], { providers: [codex, CLAUDE_PROVIDER], acceptCommands: true }),
+  );
+  stack.use(await openApp(`/${ENVIRONMENT_ID}/${thread.id}`));
+  return stack.move();
+}
+
+// `t3` in a folder makes one empty thread there on Codex, whether or not Codex is installed.
+it("the empty thread the server made on Codex uses the agent that is set up", async () => {
+  await using _app = await openBootstrapThread({
+    ...CODEX_PROVIDER,
+    installed: false,
+    version: null,
+    status: "error",
+    auth: { status: "unknown" },
+    message: "Codex CLI (`codex`) is not installed or not on PATH.",
+    setup: { canAuthenticate: true, canInstall: true },
+  });
+
+  await expect.element(page.getByRole("button", { name: /Opus 4\.6/ })).toBeVisible();
+  await expect
+    .element(page.getByRole("button", { name: "GPT-5.4", exact: true }))
+    .not.toBeInTheDocument();
+  await expect.element(page.getByText(/Codex is not set up/)).not.toBeInTheDocument();
+
+  // The first message goes to the agent the composer shows.
+  const editor = page.getByTestId("composer-editor");
+  // The send needs the project, which arrives with the shell snapshot.
+  await expect.element(page.getByText("render", { exact: true }).first()).toBeVisible();
+  await userEvent.click(editor);
+  await userEvent.keyboard("hello{Enter}");
+  await vi.waitFor(() =>
+    expect(dispatchedCommands()).toContainEqual(
+      expect.objectContaining({
+        type: "message.dispatch",
+        modelSelection: expect.objectContaining({ instanceId: CLAUDE_PROVIDER.instanceId }),
+      }),
+    ),
+  );
+});
+
+it("keeps Codex while it is still being checked", async () => {
+  // The first status before a check reads as not installed, but is not known yet.
+  await using _app = await openBootstrapThread({
+    ...CODEX_PROVIDER,
+    installed: false,
+    version: null,
+    status: "warning",
+    auth: { status: "unknown" },
+  });
+
+  await expect.element(page.getByRole("button", { name: "GPT-5.4", exact: true })).toBeVisible();
+});
+
 it("folds large logs containing thread links in both focused and redirected pastes", async () => {
   const thread = threadWithHistory("paste-thread-link", 1);
   using _environment = installFakeEnvironment([thread]);
@@ -2278,4 +2529,118 @@ it("opening the sidebar sheet with its shortcut closes the composer model picker
     expect(document.querySelector('[data-mobile="true"][data-open]')).not.toBeNull(),
   );
   await expect.element(search).not.toBeInTheDocument();
+});
+
+it("the Cite shortcut quotes HTML preview text when the last input in the chat was a click", async () => {
+  await page.viewport(1400, 900);
+  const thread = threadWithHistory("cite-preview", 1);
+  const reply = thread.items[1]!;
+  const html =
+    injectHtmlRenderBootstrap(`<!doctype html><html><body style="margin:0;font:20px sans-serif"><span>Revenue</span><script>
+    parent.postMessage({ loaded: true }, "*");
+    addEventListener("message", ({ data }) => {
+      if (data.params?.shortcuts?.some(({ key }) => key === "u")) parent.postMessage({ canCite: true }, "*");
+    });
+  </script></body></html>`);
+  using _asset = answerRpc(WS_METHODS.assetsCreateUrl, () =>
+    Effect.succeed({
+      // The open comment swallows the query the app adds to the URL.
+      relativeUrl: `data:text/html,${encodeURIComponent(`${html}${HTML_RENDER_SELECTION_SCRIPT}<!--`)}`,
+      expiresAt: Number.MAX_SAFE_INTEGER,
+    }),
+  );
+  using _environment = installFakeEnvironment(
+    [
+      {
+        ...thread,
+        items: [
+          thread.items[0]!,
+          {
+            id: TurnItemId.make("cite-preview-render"),
+            threadId: thread.id,
+            runId: reply.runId,
+            nodeId: null,
+            providerThreadId: null,
+            providerTurnId: null,
+            nativeItemRef: null,
+            parentItemId: null,
+            ordinal: 1,
+            status: "completed",
+            title: null,
+            startedAt: reply.startedAt,
+            completedAt: reply.completedAt,
+            updatedAt: reply.updatedAt,
+            type: "dynamic_tool",
+            toolName: "mcp__pinacode__pinacode_html_render",
+            input: { title: "Chart", height: 200 },
+            output: {
+              structuredContent: {
+                htmlRender: { attachmentId: "cite-preview.html", title: "Chart", height: 200 },
+              },
+              content: [],
+            },
+          },
+          { ...reply, ordinal: 2 },
+        ],
+      },
+    ],
+    {
+      keybindings: [
+        ...DEFAULT_RESOLVED_KEYBINDINGS,
+        {
+          command: "chat.citeSelection",
+          shortcut: {
+            key: "u",
+            ctrlKey: true,
+            shiftKey: true,
+            altKey: false,
+            metaKey: false,
+            modKey: false,
+          },
+        },
+      ],
+    },
+  );
+  let loaded = false;
+  let canCite = false;
+  const listener = new AbortController();
+  using _listener = { [Symbol.dispose]: () => listener.abort() };
+  window.addEventListener(
+    "message",
+    ({ data }) => {
+      loaded ||= data?.loaded === true;
+      canCite ||= data?.canCite === true;
+    },
+    { signal: listener.signal },
+  );
+  await using _app = await openApp(`/${ENVIRONMENT_ID}/${thread.id}`);
+  const chart = page.getByTitle("Chart");
+  await expect.element(chart).toBeInTheDocument();
+  // The frame loads lazily, once it is on screen.
+  chart.element().scrollIntoView();
+  await vi.waitFor(() => expect(loaded).toBe(true));
+  await userEvent.click(page.getByText("ran the tests"));
+  await userEvent.dblClick(chart, { position: { x: 20, y: 10 } });
+  await expect
+    .element(page.getByRole("button", { name: "Cite selection in composer" }))
+    .toBeVisible();
+  await vi.waitFor(() => expect(canCite).toBe(true));
+
+  const windowFocused = new Promise((resolve) =>
+    window.addEventListener("focus", resolve, { once: true }),
+  );
+  const chord = { modifiers: 10, key: "U", code: "KeyU", windowsVirtualKeyCode: 85 };
+  {
+    using _timers = fakeTimers();
+    await cdp().send("Input.dispatchKeyEvent", { ...chord, type: "rawKeyDown" });
+    await windowFocused;
+    // ChatView refocuses the composer two frames after window focus.
+    await act(() => {
+      vi.advanceTimersToNextFrame();
+      vi.advanceTimersToNextFrame();
+    });
+    await cdp().send("Input.dispatchKeyEvent", { ...chord, type: "keyUp" });
+  }
+
+  await expect.element(page.getByTestId("composer-editor")).toHaveTextContent("Revenue");
 });

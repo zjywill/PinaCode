@@ -422,6 +422,12 @@ export const make = Effect.fn("EnvironmentSupervisor.make")(function* (
   // fresh by each attempt and check instead of being fixed at creation.
   const currentEntry = yield* Ref.make(entry);
   const currentRoutes = Ref.get(currentEntry).pipe(Effect.map(connectionRoutes));
+  const isUsableRoute = (routeId: string) =>
+    Ref.get(currentEntry).pipe(
+      Effect.map((latest) =>
+        usableRoutes(latest).some((route) => connectionRouteId(route.target) === routeId),
+      ),
+    );
   const preferredRouteId = yield* Ref.make(Option.none<string>());
   const startupRouteId = yield* Ref.make(
     routeOrder === "responsive"
@@ -1163,10 +1169,7 @@ export const make = Effect.fn("EnvironmentSupervisor.make")(function* (
       return "end" as const;
     }
     if (next._tag === "BetterRouteAvailable") {
-      const stillUsable = usableRoutes(yield* Ref.get(currentEntry)).some(
-        (route) => connectionRouteId(route.target) === next.routeId,
-      );
-      if (!stillUsable) return undefined;
+      if (!(yield* isUsableRoute(next.routeId))) return undefined;
       yield* Ref.set(preferredRouteId, Option.some(next.routeId));
       return "reset" as const;
     }
@@ -1638,8 +1641,19 @@ export const make = Effect.fn("EnvironmentSupervisor.make")(function* (
       } satisfies AttemptOutcome;
     }
 
-    const routes = yield* currentRoutes;
     const activeRouteId = connectionRouteId(active.lease.prepared.target);
+    // The route list can change while a replacement connects. Dial again at once, keeping
+    // this attempt's decision to ignore an offline report.
+    if (adopting !== undefined && !(yield* isUsableRoute(activeRouteId))) {
+      return {
+        _tag: "Interrupted",
+        established: false,
+        stable: false,
+        resetRetry: ignoreOffline,
+      } satisfies AttemptOutcome;
+    }
+
+    const routes = yield* currentRoutes;
     const activeRoute = routes.find((route) => connectionRouteId(route.target) === activeRouteId);
     const baseLease: ConnectedLease = {
       ...active.lease,

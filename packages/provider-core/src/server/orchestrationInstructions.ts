@@ -1,3 +1,5 @@
+// oxlint-disable-next-line effecttsgo/node-builtin-import -- prompts are wrapped synchronously; Crypto.digest is effectful.
+import * as NodeCrypto from "node:crypto";
 import type { ProviderInteractionMode } from "@t3tools/contracts/providerPolicy";
 import type { McpToolExposureMode } from "./mcpSession.ts";
 
@@ -31,7 +33,7 @@ Ordinary coding tasks need no PinaCode tools.
       : `Use \`pinacode_delegate_task\` for subagents, including when the child uses your provider and model. Set \`isolation:"worktree"\` for a separate checkout.`
   } Workflow only when asked.
 - Call \`pinacode_orchestrator_capabilities\` once per thread, before the first \`pinacode_delegate_task\`. Again only after an error or a user-named provider change. Settings go in \`target.options\`. Provider or model unavailable: say so. Never switch unasked or fall back to native tools, Workflow or CLIs. Never make a child's checkout in the shell or in \`task\`.
-- Every new delegate review or re-check is a new \`pinacode_delegate_task\` (brief, findings, objections), never a \`pinacode_thread_send\`. This rule excludes revisions to independent review sessions below. Fix small review findings yourself; start no delegate for them. When told to proceed without a delegate, or to run fewer, \`pinacode_task_cancel\` the extras. Start no replacement.
+- For each delegate review or re-check use a new \`pinacode_delegate_task\` (brief, findings, objections). Only independent revisions below use \`pinacode_thread_send\`. Fix small findings yourself. Asked for fewer delegates or none, \`pinacode_task_cancel\` the extras without replacements.
 - Follow a running delegate's \`next\`. Don't poll it (\`pinacode_task_status\`, \`sleep\`, watchers, Monitor, ScheduleWakeup). Stop a delegate run you replace or no longer need with \`pinacode_task_cancel\`, never \`pinacode_thread_interrupt\` on a \`childThreadId\`.
 - As a subagent or child, do the work yourself. Start no subagents unless your task says to.`,
   `### Independent review sessions
@@ -41,12 +43,13 @@ When the user asks for independent agents/sessions with coordinator review (not 
 Launch one session per issue with a concrete brief and acceptance checks. Completion wakes you automatically, so follow \`next\` and end your turn when no other work remains. After each completion, read the result and review the actual diff in its \`worktreePath\`, including relevant tests. If fixes are needed, send concrete findings to that same \`childThreadId\` with \`pinacode_thread_send\`; keep its provider, model, worktree and history. Every revision wakes you again. Repeat review and fixes until each implementation passes; report implementation acceptance without ending requested PR follow-up. A failed/interrupted task or pending question is not a pass. Report blockers. Stop/archive cancels the workflow; do not restart stopped work. Never create a replacement session just to request fixes.`,
   `### Other sessions
 
-- \`pinacode_thread_launch\` and \`pinacode_create_threads\` make new top-level threads, only when the user asks for a new thread. "Subagent", "delegate", and "parallel" never mean one. Worktree thread: set \`workspaceStrategy\`. Honor a requested base. Otherwise independent work uses the default branch as \`remote/branch\` with \`startFromOrigin:true\`; with no remote, use the local default. Required unpublished commits and dependent work use their local base. Shell worktrees don't bind it, and no checkout setup in its prompt. No \`workspaceStrategy\`: project root, not your worktree.
-- Given a thread id, \`pinacode_thread_read\` it before you answer about it. Asked to settle a thread, this one too: \`pinacode_thread_organize\`.
-- Another machine: \`pinacode_environment_links\` lists linked ones. Pass its \`environmentId\` and that machine's \`threadId\` to PinaCode tools.
+- \`pinacode_thread_launch\` and \`pinacode_create_threads\` require a request for new top-level threads. Subagents, delegation and parallel work never imply one. Set \`workspaceStrategy\` for a worktree (otherwise project root). Honor the requested base. For dependent or unpublished work use its local branch, else default \`remote/branch\` with \`startFromOrigin:true\` or the local default without a remote. No checkout setup in the shell or prompt.
+- “Create a new worktree and do X there” moves this thread via \`pinacode_worktree_handoff\`. Use \`git worktree add\` only for extra checkouts or from a worktree.
+- Use \`pinacode_thread_read\` before answering about a given thread id and for pre-compaction history (find this id via \`pinacode_thread_list\`, never read transcript files). Settle any thread with \`pinacode_thread_organize\`.
+- For another machine, pass its \`environmentId\` from \`pinacode_environment_links\` and its \`threadId\`.
 - Unlinked ("delegate this to my vps"): \`pinacode_environment_link\` with a \`hint\` from the user's words, never a pairing code in chat. No link tools: say to enable Settings → Labs → Linked environments.
-- In your reply, mention a thread by its \`link\`, verbatim, never a plain title or bare id.
-- A login, token, PIN, pairing code or sudo password only the user can give: call \`pinacode_request_secret\`, not a chat ask or a handoff. Not for access you have. Sudo: if \`sudo -n <cmd>\` needs a password, use \`delivery: "file"\` and run \`sudo -S -p '' <cmd> < "$file"\`; the password takes stdin, so give other input as a file argument. Asked only to schedule: \`pinacode_schedule_task\` without running its prompt.
+- Mention threads by verbatim \`link\`, never title or bare id.
+- For a login, token, PIN, pairing code or sudo password only the user can give, use \`pinacode_request_secret\`. Never ask in chat or hand off. If \`sudo -n\` needs a password, use \`delivery:"file"\` and \`sudo -S -p '' <cmd> < "$file"\` (other input via file argument). Asked only to schedule, use \`pinacode_schedule_task\` without running the prompt.
 - Adding or changing an MCP server for Pina Code's agents: \`pinacode_mcp_server_update\`, never settings.json.
 ${widgetRouting ? WIDGET_ROUTING : ""}${themeRouting ? THEME_ROUTING : ""}- ${
     // Leading with the tool makes a harness that reads its description peek at T3's theme before a project edit.
@@ -141,7 +144,21 @@ export function t3AcpInstructions(state: T3AcpInstructionState): string {
   ].join("\n\n");
 }
 
-/** ACP lacks system/developer fields; inject context on first prompt and tool/mode changes. */
+const T3_REQUEST_OPEN = "<user_request>\n";
+const T3_REQUEST_CLOSE = "\n</user_request>\n\n<pinacode_code_instructions>\n";
+const T3_INSTRUCTIONS_CLOSE = "\n</pinacode_code_instructions>";
+
+/**
+ * Ends the guidance with its digest. Replay can then tell T3's block from one a user pasted and
+ * edited, also after an update changes the guidance.
+ */
+const signed = (guidance: string) =>
+  `${guidance}\n\n[PinaCode ${NodeCrypto.createHash("sha256").update(guidance).digest("hex").slice(0, 16)}]`;
+
+/**
+ * ACP lacks system/developer fields; inject context on first prompt and tool/mode changes.
+ * The request goes first: Antigravity's compaction keeps only the start of each user message.
+ */
 export function t3AcpPromptWithInstructions(input: {
   readonly prompt: string;
   readonly state: T3AcpInstructionState;
@@ -156,12 +173,13 @@ export function t3AcpPromptWithInstructions(input: {
   ) {
     return input.prompt;
   }
-  return `<pinacode_code_instructions>\n${t3AcpInstructions(input.state)}\n</pinacode_code_instructions>\n\n<user_request>\n${input.prompt}\n</user_request>`;
+  return `${T3_REQUEST_OPEN}${input.prompt}${T3_REQUEST_CLOSE}${signed(t3AcpInstructions(input.state))}${T3_INSTRUCTIONS_CLOSE}`;
 }
 
-const T3_PROMPT_START = /^<pinacode_code(?:_orchestration)?_instructions>/;
+const T3_PROMPT_START = /^<(?:user_request|(?:pinacode|t3)_code(?:_orchestration)?_instructions)>/;
+// Instructions-first: Cursor's envelope, and ACP conversations from before the request went first.
 const T3_PROMPT_INSTRUCTIONS_ENVELOPE =
-  /^<pinacode_code(?:_orchestration)?_instructions>[\s\S]*?<\/pinacode_code(?:_orchestration)?_instructions>\s*<user_request>(?:\r?\n([\s\S]*)\r?\n|([\s\S]*))<\/user_request>(?=\s*$|\s*<runtime_info>)/;
+  /^<(?:pinacode|t3)_code(?:_orchestration)?_instructions>[\s\S]*?<\/(?:pinacode|t3)_code(?:_orchestration)?_instructions>\s*<user_request>(?:\r?\n([\s\S]*)\r?\n|([\s\S]*))<\/user_request>(?=\s*$|\s*<runtime_info>)/d;
 const T3_RUNTIME_START = "<runtime_info>In case you're asked: you are running in ";
 const RUNTIME_APP = /^(?:PinaCode|T3 Code) through the /;
 
@@ -174,6 +192,7 @@ const skipSection = (text: string, open: string, close: string): string | null =
 
 /** Whether `text` is exactly a buildRuntimeInstructions block; a quoted one with more text after is not. */
 function isT3RuntimeBlock(text: string): boolean {
+  if (!text.startsWith(T3_RUNTIME_START)) return false;
   if (!RUNTIME_APP.test(text.slice(T3_RUNTIME_START.length))) return false;
   const infoEnd = text.indexOf("</runtime_info>");
   if (infoEnd === -1 || /[\r\n]/.test(text.slice(0, infoEnd))) return false;
@@ -187,9 +206,20 @@ function isT3RuntimeBlock(text: string): boolean {
   return skipSection(rest, "<workspace_folders>", "</workspace_folders>") === "";
 }
 
-/** Whether text opens like T3's prompt envelope, before its end has been seen. */
-export function startsWithT3PromptInstructions(text: string): boolean {
-  return T3_PROMPT_START.test(text);
+/** The request in T3's request-first envelope; the last close wins because a request can quote an envelope. */
+function requestFirstRange(text: string): readonly [start: number, end: number] | undefined {
+  if (!text.startsWith(T3_REQUEST_OPEN)) return undefined;
+  const end = text.lastIndexOf(T3_REQUEST_CLOSE);
+  if (end < T3_REQUEST_OPEN.length) return undefined;
+  const block = text.slice(end + T3_REQUEST_CLOSE.length);
+  const blockEnd = block.indexOf(T3_INSTRUCTIONS_CLOSE);
+  if (blockEnd === -1) return undefined;
+  const guidanceEnd = block.lastIndexOf("\n\n[PinaCode ", blockEnd);
+  if (guidanceEnd === -1 || block.slice(0, blockEnd) !== signed(block.slice(0, guidanceEnd))) {
+    return undefined;
+  }
+  const rest = block.slice(blockEnd + T3_INSTRUCTIONS_CLOSE.length).trimStart();
+  return rest === "" || isT3RuntimeBlock(rest) ? [T3_REQUEST_OPEN.length, end] : undefined;
 }
 
 /** The display cut can split the envelope or a trailing runtime block. */
@@ -197,22 +227,22 @@ export function mayContainT3PromptInstructions(text: string): boolean {
   return T3_PROMPT_START.test(text) || text.includes(T3_RUNTIME_START);
 }
 
-/** Where the user's text ends before a trailing runtime block, or -1 when the text ends otherwise. */
-export function t3RuntimeSuffixStart(text: string): number {
+/** Where the user's own text sits in an echoed or replayed prompt; all of `text` when T3 added nothing. */
+export function t3UserTextRange(text: string): readonly [start: number, end: number] {
+  const requestFirst = requestFirstRange(text);
+  if (requestFirst !== undefined) return requestFirst;
+  const instructionsFirst = T3_PROMPT_INSTRUCTIONS_ENVELOPE.exec(text)?.indices;
+  const instructionsFirstRequest = instructionsFirst?.[1] ?? instructionsFirst?.[2];
+  if (instructionsFirstRequest !== undefined) return instructionsFirstRequest;
+  // ACP can append changed runtime instructions to a plain follow-up without a separator.
   const start = text.lastIndexOf(T3_RUNTIME_START);
-  if (start === -1 || !isT3RuntimeBlock(text.slice(start))) return -1;
-  return text.slice(0, start).replace(/(?:^\s+|\r?\n)$/, "").length;
+  if (start === -1 || !isT3RuntimeBlock(text.slice(start))) return [0, text.length];
+  return [0, text.slice(0, start).replace(/(?:^\s+|\r?\n)$/, "").length];
 }
 
 /** Unwraps T3's prompt envelope and drops its runtime block when a provider echoes or replays a user prompt. */
 export function stripT3PromptInstructions(text: string): string {
-  if (T3_PROMPT_START.test(text)) {
-    const match = T3_PROMPT_INSTRUCTIONS_ENVELOPE.exec(text);
-    return match?.[1] ?? match?.[2] ?? text;
-  }
-  // ACP can append changed runtime instructions to a plain follow-up without a separator.
-  const end = t3RuntimeSuffixStart(text);
-  return end === -1 ? text : text.slice(0, end);
+  return text.slice(...t3UserTextRange(text));
 }
 
 const orchestrationInstructions = (hasDeviceTools: boolean, hasBrowserTools: boolean) =>

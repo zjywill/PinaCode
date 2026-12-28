@@ -301,7 +301,7 @@ const ThreadUpdateTool = Tool.make("pinacode_thread_update", {
 
 const ThreadSendTool = Tool.make("pinacode_thread_send", {
   description:
-    "Message a thread whose modes are within yours; if `readOnly`, message its parent. `mode:'auto'` starts an idle thread, steers a running turn, or queues. `queue`: new turn. `steer`: read between tool calls. `restart`: interrupt, restart. A send to a finished child thread starts a new task; returns its `taskId`. In your reply, name it as its `link` verbatim.",
+    "Message a thread within your modes, its parent if `readOnly`. Default `auto` starts, steers or queues. `queue` for later work, `steer` between tool calls, `restart` to interrupt and restart. Messaging a finished child starts a task and returns its `taskId`. Reply with its verbatim `link`.",
   parameters: OrchestratorMcpThreadSendInput,
   success: OrchestratorMcpThreadSendResult,
   failure: OrchestratorMcpFailure,

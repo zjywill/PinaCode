@@ -2770,7 +2770,6 @@
   "ae183d0f5f35342f": "Route",
   "bb65b41e1b95fb8b": "Direkt",
   "d9f6965d342cec70": "App-Version",
-  "575601234743a0b1": "Host-Version",
   "7ce5c72d71db3d27": "Fehler",
   "66185fb44d236449": "Trace-ID",
   "1a0b465bc6ae14a6": [["host"], " hat auf keiner gespeicherten Route geantwortet."],
@@ -17283,7 +17282,6 @@
   "97c143e17621f8a1": "Standardmodell nicht gespeichert",
   "c64ab020a8d1c210": "Modell",
   "3ff3dc70aa94787d": "Modell für neue Threads in diesem Projekt.",
-  "d7aedaf2fd73c419": "Standardmodell für neue Threads, automatisch ausgewählt. Projekte können es überschreiben.",
   "da6b32170d640ab8": "Standardmodell für neue Threads. Projekte können es überschreiben.",
   "7e128bf076790e29": "Die automatischen Standards unterscheiden sich. Wähle eine Umgebung oder ein gemeinsames Modell, um den Aufwand zu bearbeiten.",
   "fccf8a01b9edab46": "Die Standards unterscheiden sich. Wähle eine Umgebung oder ein gemeinsames Modell, um den Aufwand zu bearbeiten.",
@@ -24173,5 +24171,67 @@
     ["path"],
     " installiert, das noch nicht in deinem PATH ist. Füge den Ordner zu deinem PATH hinzu, um `pinacode` auszuführen."
   ],
-  "b298a371fda5ec6b": "Pina Code konnte das TLS-Zertifikat des MCP-Servers beim Prüfen der Anmeldeoptionen nicht verifizieren. Wenn du eine private Zertifizierungsstelle verwendest, setze NODE_EXTRA_CA_CERTS auf den Pfad zu ihrer PEM-Datei und starte den Pina Code-Server neu."
+  "b298a371fda5ec6b": "Pina Code konnte das TLS-Zertifikat des MCP-Servers beim Prüfen der Anmeldeoptionen nicht verifizieren. Wenn du eine private Zertifizierungsstelle verwendest, setze NODE_EXTRA_CA_CERTS auf den Pfad zu ihrer PEM-Datei und starte den Pina Code-Server neu.",
+  "f8f6f073d678ce29": "Checkpoint übersprungen: über 256 MB neue Daten in einem Projektordner. Seine Änderungen aus diesem Turn können nicht als Diff angezeigt werden, und beim Zurückspulen wird er möglicherweise nicht wiederhergestellt. Füge große Build- oder Cache-Ordner zu .gitignore hinzu, damit wieder Checkpoints gespeichert werden.",
+  "89070b90c828c15d": [["changeRequest"], " #", ["number"], " bereits gemergt"],
+  "2241e48a05295b69": [["changeRequest"], " #", ["number"], " bereits geschlossen"],
+  "c0d96bfefa386713": [
+    [
+      "watching",
+      "plural",
+      {
+        "one": ["Beobachtet ", ["watching"], " Pull Request, ", ["unwatched"], " nicht beobachtet"],
+        "other": [
+          "Beobachtet ",
+          ["watching"],
+          " Pull Requests, ",
+          ["unwatched"],
+          " nicht beobachtet"
+        ]
+      }
+    ]
+  ],
+  "47941cb21442b684": [
+    [
+      "count",
+      "plural",
+      {
+        "one": [["count"], " Pull Request nicht beobachtet"],
+        "other": [["count"], " Pull Requests nicht beobachtet"]
+      }
+    ]
+  ],
+  "b75cd15ebeeef2b5": "Zuletzt bekannte Host-Version",
+  "850ba6fd38377f70": "Freigabe konnte nicht beendet werden",
+  "75b83f2e72610e07": ["Zuletzt bekannte Host-Version ", ["version"]],
+  "5c77c39ac18de9b7": [
+    [
+      "count",
+      "plural",
+      {
+        "one": ["Versucht, ", ["count"], " Datei zu ändern"],
+        "other": ["Versucht, ", ["count"], " Dateien zu ändern"]
+      }
+    ]
+  ],
+  "8d57cc63381c466a": [
+    [
+      "count",
+      "plural",
+      {
+        "one": ["Versucht, ", ["count"], " Befehl auszuführen"],
+        "other": ["Versucht, ", ["count"], " Befehle auszuführen"]
+      }
+    ]
+  ],
+  "1cd8d919f66783f2": "Bedingung negieren",
+  "f644a73f0a47810d": "Neue Threads verwenden das Modell des aktuellen Threads oder deine letzte Auswahl, sonst das hier angezeigte Modell. Projekte können diese Einstellung überschreiben.",
+  "0408f69f10dfe816": "Dieser Rechner konnte die neueste Version nicht abfragen. Möglicherweise gibt es eine neuere.",
+  "7e11663d5385e332": "Geteilte Threads",
+  "7281db75fc850ed0": "Gastlink Freigabe beenden widerrufen Zugriff entziehen",
+  "4e571ddcd370f1fc": "Jetzt entladen",
+  "8d657deca274c0d6": "Klappt kurze Updates von Subagenten und zu Pull Requests ein, sobald eine neuere Antwort sie ersetzt. Klappe die Arbeitszeit auf, um sie wieder zu sehen.",
+  "344b046f45cf423f": "Hintergrund-Updates einklappen",
+  "d5bb83c5a9dc2b6a": "beta einklappen ausblenden Subagent Review Pull Request beobachten Status Antworten Chat",
+  "b69a52f49e86a2bd": ["Anbieter-Updates konnten nicht geprüft werden: ", ["machines"]]
 }

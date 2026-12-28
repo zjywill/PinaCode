@@ -83,6 +83,7 @@ export type ComposerCommandItem =
       readonly option: ModelOption;
       readonly label: string;
       readonly description: string;
+      readonly modelSearchText: string;
     };
 
 type PopoverTriggerKind = ComposerTriggerKind | "pina" | null;

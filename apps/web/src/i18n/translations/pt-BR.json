@@ -2749,7 +2749,6 @@
   "ae183d0f5f35342f": "Rota",
   "bb65b41e1b95fb8b": "Direta",
   "d9f6965d342cec70": "Versão do app",
-  "575601234743a0b1": "Versão do host",
   "7ce5c72d71db3d27": "Erro",
   "66185fb44d236449": "ID de rastreamento",
   "1a0b465bc6ae14a6": [["host"], " não respondeu em nenhuma rota salva."],
@@ -17244,7 +17243,6 @@
   "97c143e17621f8a1": "Modelo padrão não salvo",
   "c64ab020a8d1c210": "Modelo",
   "3ff3dc70aa94787d": "Modelo para novas threads neste projeto.",
-  "d7aedaf2fd73c419": "Modelo padrão para novas threads, selecionado automaticamente. Os projetos podem substituí-lo.",
   "da6b32170d640ab8": "Modelo padrão para novas threads. Os projetos podem substituí-lo.",
   "7e128bf076790e29": "Os padrões automáticos diferem. Selecione um ambiente ou escolha um modelo compartilhado para editar o esforço.",
   "fccf8a01b9edab46": "Os padrões diferem. Selecione um ambiente ou escolha um modelo compartilhado para editar o esforço.",
@@ -24107,5 +24105,67 @@
     ["path"],
     ", que ainda não está no seu PATH. Adicione a pasta dele ao PATH para executar `pinacode`."
   ],
-  "b298a371fda5ec6b": "O Pina Code não conseguiu verificar o certificado TLS do servidor MCP ao consultar as opções de login. Se você usa uma autoridade certificadora privada, defina NODE_EXTRA_CA_CERTS com o caminho do arquivo PEM dessa autoridade e reinicie o servidor do Pina Code."
+  "b298a371fda5ec6b": "O Pina Code não conseguiu verificar o certificado TLS do servidor MCP ao consultar as opções de login. Se você usa uma autoridade certificadora privada, defina NODE_EXTRA_CA_CERTS com o caminho do arquivo PEM dessa autoridade e reinicie o servidor do Pina Code.",
+  "f8f6f073d678ce29": "Checkpoint ignorado: mais de 256 MB de dados novos em uma pasta do projeto. As alterações dela neste turno não podem ser exibidas como diff, e voltar a conversa pode não restaurá-la. Para voltar a salvar checkpoints, adicione pastas grandes de build ou cache ao .gitignore.",
+  "89070b90c828c15d": [["changeRequest"], " #", ["number"], " já foi mesclado"],
+  "2241e48a05295b69": [["changeRequest"], " #", ["number"], " já foi fechado"],
+  "c0d96bfefa386713": [
+    [
+      "watching",
+      "plural",
+      {
+        "one": ["Acompanhando ", ["watching"], " pull request, ", ["unwatched"], " sem acompanhar"],
+        "other": [
+          "Acompanhando ",
+          ["watching"],
+          " pull requests, ",
+          ["unwatched"],
+          " sem acompanhar"
+        ]
+      }
+    ]
+  ],
+  "47941cb21442b684": [
+    [
+      "count",
+      "plural",
+      {
+        "one": ["Não acompanhou ", ["count"], " pull request"],
+        "other": ["Não acompanhou ", ["count"], " pull requests"]
+      }
+    ]
+  ],
+  "b75cd15ebeeef2b5": "Última versão conhecida do host",
+  "850ba6fd38377f70": "Não foi possível parar de compartilhar",
+  "75b83f2e72610e07": ["Última versão conhecida do host: ", ["version"]],
+  "5c77c39ac18de9b7": [
+    [
+      "count",
+      "plural",
+      {
+        "one": ["Tentou alterar ", ["count"], " arquivo"],
+        "other": ["Tentou alterar ", ["count"], " arquivos"]
+      }
+    ]
+  ],
+  "8d57cc63381c466a": [
+    [
+      "count",
+      "plural",
+      {
+        "one": ["Tentou executar ", ["count"], " comando"],
+        "other": ["Tentou executar ", ["count"], " comandos"]
+      }
+    ]
+  ],
+  "1cd8d919f66783f2": "Negar condição",
+  "f644a73f0a47810d": "Novas threads usam o modelo da thread atual ou sua última escolha. Se nenhum estiver disponível, usam o modelo exibido aqui. Os projetos podem substituir essa configuração.",
+  "0408f69f10dfe816": "Esta máquina não conseguiu consultar a versão mais recente. Pode haver uma mais nova.",
+  "7e11663d5385e332": "Threads compartilhadas",
+  "7281db75fc850ed0": "link de convidado parar de compartilhar revogar encerrar acesso",
+  "4e571ddcd370f1fc": "Liberar agora",
+  "8d657deca274c0d6": "Recolhe atualizações curtas de subagentes e pull requests quando uma resposta mais recente as substitui. Expanda o tempo de trabalho para vê-las de novo.",
+  "344b046f45cf423f": "Recolher atualizações em segundo plano",
+  "d5bb83c5a9dc2b6a": "beta recolher ocultar subagente revisão pull request acompanhar status respostas chat",
+  "b69a52f49e86a2bd": ["Não foi possível verificar atualizações dos provedores: ", ["machines"]]
 }

@@ -6745,7 +6745,6 @@
   "ae183d0f5f35342f": "Rota",
   "bb65b41e1b95fb8b": "Direta",
   "d9f6965d342cec70": "Versão do app",
-  "575601234743a0b1": "Versão do host",
   "7ce5c72d71db3d27": "Erro",
   "66185fb44d236449": "ID de rastreamento",
   "1a0b465bc6ae14a6": [["host"], " não respondeu em nenhuma rota salva."],
@@ -14854,5 +14853,62 @@
   "dfddab07b97c4c8c": "Usa SSE, que o Pina Code não oferece suporte.",
   "bdb67e1a30f2a2e3": "O Pina Code encerra a sessão, a menos que outra configuração a utilize.",
   "b60c81e27220a61e": "Os agentes deixam de recebê-lo do Pina Code.",
-  "b298a371fda5ec6b": "O Pina Code não conseguiu verificar o certificado TLS do servidor MCP ao consultar as opções de login. Se você usa uma autoridade certificadora privada, defina NODE_EXTRA_CA_CERTS com o caminho do arquivo PEM dessa autoridade e reinicie o servidor do Pina Code."
+  "b298a371fda5ec6b": "O Pina Code não conseguiu verificar o certificado TLS do servidor MCP ao consultar as opções de login. Se você usa uma autoridade certificadora privada, defina NODE_EXTRA_CA_CERTS com o caminho do arquivo PEM dessa autoridade e reinicie o servidor do Pina Code.",
+  "75b83f2e72610e07": ["Última versão conhecida do host: ", ["version"]],
+  "8d657deca274c0d6": "Recolhe atualizações curtas de subagentes e pull requests quando uma resposta mais recente as substitui. Expanda o tempo de trabalho para vê-las de novo.",
+  "344b046f45cf423f": "Recolher atualizações em segundo plano",
+  "7e11663d5385e332": "Threads compartilhadas",
+  "f8f6f073d678ce29": "Checkpoint ignorado: mais de 256 MB de dados novos em uma pasta do projeto. As alterações dela neste turno não podem ser exibidas como diff, e voltar a conversa pode não restaurá-la. Para voltar a salvar checkpoints, adicione pastas grandes de build ou cache ao .gitignore.",
+  "89070b90c828c15d": [["changeRequest"], " #", ["number"], " já foi mesclado"],
+  "2241e48a05295b69": [["changeRequest"], " #", ["number"], " já foi fechado"],
+  "47941cb21442b684": [
+    [
+      "count",
+      "plural",
+      {
+        "one": ["Não acompanhou ", ["count"], " pull request"],
+        "other": ["Não acompanhou ", ["count"], " pull requests"]
+      }
+    ]
+  ],
+  "c0d96bfefa386713": [
+    [
+      "watching",
+      "plural",
+      {
+        "one": ["Acompanhando ", ["watching"], " pull request, ", ["unwatched"], " sem acompanhar"],
+        "other": [
+          "Acompanhando ",
+          ["watching"],
+          " pull requests, ",
+          ["unwatched"],
+          " sem acompanhar"
+        ]
+      }
+    ]
+  ],
+  "b75cd15ebeeef2b5": "Última versão conhecida do host",
+  "5c77c39ac18de9b7": [
+    [
+      "count",
+      "plural",
+      {
+        "one": ["Tentou alterar ", ["count"], " arquivo"],
+        "other": ["Tentou alterar ", ["count"], " arquivos"]
+      }
+    ]
+  ],
+  "8d57cc63381c466a": [
+    [
+      "count",
+      "plural",
+      {
+        "one": ["Tentou executar ", ["count"], " comando"],
+        "other": ["Tentou executar ", ["count"], " comandos"]
+      }
+    ]
+  ],
+  "3ef224a6d1edb064": "Não foi possível verificar atualizações",
+  "0408f69f10dfe816": "Esta máquina não conseguiu consultar a versão mais recente. Pode haver uma mais nova.",
+  "b69a52f49e86a2bd": ["Não foi possível verificar atualizações dos provedores: ", ["machines"]]
 }

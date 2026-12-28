@@ -25,7 +25,7 @@ The app remembers your choices on this device. New environments appear by defaul
 On web and desktop, **New thread** opens the project picker when you have more than one
 open project in the default or project-grouped sidebar. Archived projects don't count. **Shift-click** to start in
 the current project, or use a project's own new-thread action. A new thread carries
-your model and mode selections, unless the destination project has its own model default.
+your mode selection. See [how PinaCode chooses the model](composer.md#custom-models).
 Its branch and workspace mode come from your configured defaults. To continue in
 an existing worktree, use **New thread in this worktree** from the branch toolbar.
 While the sidebar is filtered to one project, the sidebar's **New thread** button

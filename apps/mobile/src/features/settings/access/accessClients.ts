@@ -6,6 +6,7 @@ import {
   createAccessEnvironmentsAtom,
   type DeviceRevocation,
   deviceRevocationFailure,
+  refreshAccessEnvironment,
   revokeDevice,
 } from "@t3tools/client-runtime/access-matrix";
 import { runAtomCommand } from "@t3tools/client-runtime/state/runtime";
@@ -29,10 +30,14 @@ export const CLIENT_ICONS: Record<AccessClientRow["deviceType"], AppSymbolName> 
   unknown: "globe",
 };
 
-const accessEnvironmentsAtom = createAccessEnvironmentsAtom({
-  presentationsAtom: environmentPresentations.presentationsAtom,
+const accessReads = {
   sessionStateAtom: environmentSession.sessionStateAtom,
   accessChanges: authEnvironment.accessChanges,
+};
+
+export const accessEnvironmentsAtom = createAccessEnvironmentsAtom({
+  presentationsAtom: environmentPresentations.presentationsAtom,
+  ...accessReads,
 });
 
 const useAccessEnvironments = () => useAtomValue(accessEnvironmentsAtom);
@@ -52,7 +57,7 @@ export function useAccessClients() {
 }
 
 export const refreshAccess = (environmentId: EnvironmentId) =>
-  appAtomRegistry.refresh(authEnvironment.accessChanges({ environmentId, input: null }));
+  refreshAccessEnvironment(appAtomRegistry, accessReads, environmentId);
 
 /** Revokes a device on `environments`, then offers to try again only where that failed. */
 export async function runDeviceRevoke(
