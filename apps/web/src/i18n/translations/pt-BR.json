@@ -7223,6 +7223,7 @@
   "c65de112b48a66ed": "Adicionar link de pareamento",
   "bc8ab792af1d656f": "Execute no seu computador:",
   "0ba14e4e920cfa00": "Ou baixe o app para desktop",
+  "6cb8c16144fb8721": "Instale a CLI nas configurações do aplicativo Pina Code para desktop e execute o comando abaixo.",
   "ba27e7c4e7a7e907": "Não foi possível abrir o arquivo de atalhos de teclado",
   "36c667ef3056f8c7": "Erro desconhecido ao abrir o arquivo.",
   "72a2da9567734e5e": [
@@ -11618,9 +11619,6 @@
   "fdf333d770d205eb": "Falha ao criar um fork desta resposta.",
   "9c6f5ea8d239c0b5": "O fork foi criado, mas os dados da thread não chegaram a este cliente. Reconecte e tente abri-la pela barra lateral.",
   "073385b60f0e5c2c": "Os limites de uso não estão disponíveis para este provedor",
-  "3012aa4f77a3c1cb": "Ambiente adicionado",
-  "2b8428279389cdb2": "Não foi possível conectar o ambiente",
-  "a96f5ab812199261": "Parece que você está offline.",
   "3f8d665962f5a2a4": "Não adicionado",
   "6b1268f8b7ceaff8": "Offline",
   "fb1e0a1a9e287b2d": "Precisa de login",
@@ -11630,28 +11628,11 @@
   "d0ffdce542456c62": "Verificando o status do relay…",
   "0ed43d49be8a8631": "Status do relay indisponível",
   "2972f2817ea47c52": "Conectando…",
-  "8ac7383058617d75": "Disponível",
-  "4e2581faaf504db5": "Verificando o status do relay",
   "26f1c8878ff5e122": "Adicionando…",
   "b7839c9072cf0aa7": "Adicionar rota",
-  "b807c0ec8ad11835": "Adicionar",
-  "c246e33dafd359cc": "Adicionar",
   "087be4f220cd9c0d": "Ativando…",
   "fb4516dffeebe159": "Concluído",
-  "1a8f76b3aee18b3c": "Verificando a instalação atual",
-  "eff1b91c43c2b398": "Aguardando o instalador",
-  "5e9af86ca862bfd6": "Baixando o cliente do relay",
-  "10380e725279d57a": "Verificando o download",
-  "a6d3f13cd3487e36": "Instalando o cliente do relay",
-  "cc1b93a186ef9ecd": "Validando o executável",
-  "3d8d39f959fa89d0": "Ativando a instalação",
-  "3b60fb128c3c1e17": "Instalar o cliente do relay?",
-  "6ea64dac7a097177": [["step"], " de ", ["total"]],
-  "8ad71d41ce8a808e": "Progresso da instalação do cliente do relay",
-  "0932e0330e2f409d": "Cliente do relay gerenciado",
-  "f042fc0f38af7e57": "Baixar e instalar",
   "923433741e1c10a2": "Conectado",
-  "55deb73d09aefc3a": "Aguardando aprovação…",
   "54749e4dbf685fcb": "Reconectando…",
   "98d972592024c01a": "Não foi possível abrir o link",
   "66c2203e8ec53f5e": "Não foi possível adicionar o backend",
@@ -18193,11 +18174,9 @@
   "ef20582ba8216c2d": "Remover deste dispositivo…",
   "f43cde9caafdd870": ["Forneça esta URL a um agente em execução nesta máquina: ", ["url"]],
   "b1c1013f48732aec": ["Forneça esta URL a um agente que possa acessar este ambiente: ", ["url"]],
-  "65bd4de1da736b95": "Clique em “Adicionar ambiente” para parear outro ambiente.",
   "579a261154e2db62": "Copiar URL do MCP",
   "4a1e6124e121d54f": "Copiar ID de rastreamento",
   "ffd3cdd328e21c9d": "Copiar",
-  "903d91cbbe864b52": "Nenhum ambiente remoto salvo",
   "b7ea7dfbb8ca647c": "Do",
   "eaa3e59bdbab5a0c": "Se",
   "e18b319fd0e2ab91": "Te",
@@ -23171,19 +23150,6 @@
       }
     ]
   ],
-  "9da2c420fd6b4f71": [
-    "Solicitado ",
-    [
-      "unit",
-      "select",
-      {
-        "hours": ["há ", ["count"], "h"],
-        "minutes": ["há ", ["count"], "min"],
-        "now": "agora mesmo",
-        "other": ["há ", ["count"], "d"]
-      }
-    ]
-  ],
   "6788f89a9d8b676d": [
     "perguntou ",
     [
@@ -23943,26 +23909,9 @@
   "ffcfc3d5389fdadb": "Abrir chat",
   "b07ac99ab9b7701d": "O agente lê os logs e o código-fonte do Pina Code aqui e pergunta antes de aplicar uma correção ou publicar qualquer coisa.",
   "bd6cff178130cb35": "servidor",
-  "5efac934a157c852": "Rota do Pina Connect adicionada",
   "b47c8d85d6dd5da4": [
     ["environment"],
     " usa o Pina Connect como alternativa quando as outras rotas estão inacessíveis."
-  ],
-  "1e46f69cacc211d7": ["Conectando a ", ["environment"], " pelo Pina Connect."],
-  "f2cb10248994a3ec": "Não foi possível conectar o ambiente do Pina Connect.",
-  "6ca6cdfb882dbb12": "Salvo sem o Pina Connect",
-  "e889a5a71d75e54d": "Não foi possível carregar os ambientes do Pina Connect",
-  "82a02afb8879d064": "O Pina Code está preparando este ambiente para acesso seguro pelo Pina Connect.",
-  "e4d49d8171a22350": "O Pina Code precisa do cliente do relay para disponibilizar este ambiente pelo Pina Connect.",
-  "ddffe4a177be3755": "Mantenha o Pina Code aberto enquanto o cliente do relay é instalado.",
-  "c21ea051aa3e3d81": [
-    "O Pina Code vai baixar e instalar a versão",
-    " ",
-    {
-      "i": 1,
-      "v": "v"
-    },
-    " localmente."
   ],
   "9c85da548cf50288": [
     "Informe a senha ou o código de verificação exigido por",

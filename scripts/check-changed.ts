@@ -26,6 +26,7 @@ import * as NodeOS from "node:os";
 import * as NodeRuntime from "@effect/platform-node/NodeRuntime";
 import * as NodeServices from "@effect/platform-node/NodeServices";
 import * as HostProcess from "@t3tools/shared/HostProcess";
+import * as Arr from "effect/Array";
 import * as Clock from "effect/Clock";
 import * as Config from "effect/Config";
 import * as Console from "effect/Console";
@@ -557,7 +558,8 @@ const checkChanged = Effect.fn("checkChanged")(function* (input: {
   }
   for (const test of docReaderTests(files)) tests.add(test);
   // It reads files other than the ones beside it, so no changed file selects it.
-  if (affected.includes("t3")) tests.add("apps/server/src/provider/AgentContextBudget.test.ts");
+  if (affected.includes("pinacode"))
+    tests.add("apps/server/src/provider/AgentContextBudget.test.ts");
   const { vitestTests, nodeTests } = splitTests(tests, platform);
 
   // React Compiler coverage compiles every client source file, so run only the
@@ -679,6 +681,8 @@ const checkChanged = Effect.fn("checkChanged")(function* (input: {
         ];
   const compilerFiles = compilerApps.reduce((count, app) => count + app.names.length, 0);
 
+  // Server tests run serially. Bound the files sharing a timeout on large syncs.
+  const testBatches = Arr.chunksOf(vitestTests, 50);
   const steps: Array<Step<never>> = [
     ...(runPatchCheck ? [{ name: "unused patches", run: checkPatches }] : []),
     ...(preResults.length === 0 && present.length > 0
@@ -713,19 +717,15 @@ const checkChanged = Effect.fn("checkChanged")(function* (input: {
       ? [command("astro check", ["run", "--filter", "@t3tools/marketing", "typecheck"])]
       : []),
     // From the repo root, the root vite.config.ts hands each file to its package's config.
-    ...(vitestTests.length > 0
-      ? [
-          {
-            ...command(`test (${vitestTests.length} files)`, [
-              "test",
-              "run",
-              "--passWithNoTests",
-              ...vitestTests,
-            ]),
-            serial: true,
-          },
-        ]
-      : []),
+    ...testBatches.map((batch, index) => ({
+      ...command(
+        testBatches.length === 1
+          ? `test (${batch.length} files)`
+          : `test ${index + 1}/${testBatches.length} (${batch.length} files)`,
+        ["test", "run", "--passWithNoTests", ...batch],
+      ),
+      serial: true,
+    })),
     ...(nodeTests.length > 0
       ? [
           command(`node --test (${nodeTests.length} files)`, [

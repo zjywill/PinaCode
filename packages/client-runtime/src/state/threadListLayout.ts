@@ -94,7 +94,7 @@ export type ThreadListMenuGroup<A> =
 
 export const threadListInboxReturns = createInboxReturnTracker();
 
-function resolveThreadListProviderStack(
+export function resolveThreadListProviderStack(
   thread: Pick<EnvironmentThreadShell, "providerInstanceHistory" | "modelSelection" | "runtime">,
   providers: ReadonlyArray<ThreadListProvider> | undefined,
 ): ReadonlyArray<ThreadListProvider> {
@@ -105,13 +105,6 @@ function resolveThreadListProviderStack(
   });
   const currentInstanceId = thread.runtime?.providerInstanceId ?? thread.modelSelection.instanceId;
   return stack.at(-1)?.instanceId === currentInstanceId ? stack : [];
-}
-
-export function resolveThreadListProviderDrivers(
-  thread: Pick<EnvironmentThreadShell, "providerInstanceHistory" | "modelSelection" | "runtime">,
-  providers: ReadonlyArray<ThreadListProvider> | undefined,
-): ReadonlyArray<string> {
-  return resolveThreadListProviderStack(thread, providers).map((provider) => provider.driver);
 }
 
 export type { ThreadListStatus };
@@ -404,7 +397,7 @@ export function threadListLayoutTime(input: {
 
 export { hasUnseenCompletion as threadHasUnseenCompletion };
 
-function resolveThreadListWokeAt(
+export function resolveThreadListWokeAt(
   thread: EnvironmentThreadShell,
   options: { readonly now: string },
 ): string | null {

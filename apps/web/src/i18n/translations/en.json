@@ -7092,6 +7092,7 @@
   "c65de112b48a66ed": "Add pairing link",
   "bc8ab792af1d656f": "Run on your computer:",
   "0ba14e4e920cfa00": "Or download the desktop app",
+  "6cb8c16144fb8721": "Install the CLI from Pina Code desktop Settings, then run:",
   "ba27e7c4e7a7e907": "Unable to open keybindings file",
   "36c667ef3056f8c7": "Unknown error opening file.",
   "72a2da9567734e5e": [
@@ -11365,9 +11366,6 @@
   "fdf333d770d205eb": "Failed to fork this response.",
   "9c6f5ea8d239c0b5": "The fork was created, but its thread data did not reach this client. Reconnect and try opening it from the sidebar.",
   "073385b60f0e5c2c": "Usage limits are unavailable for this provider",
-  "3012aa4f77a3c1cb": "Environment added",
-  "2b8428279389cdb2": "Could not connect environment",
-  "a96f5ab812199261": "You appear to be offline.",
   "3f8d665962f5a2a4": "Not added",
   "6b1268f8b7ceaff8": "Offline",
   "fb1e0a1a9e287b2d": "Needs sign-in",
@@ -11377,28 +11375,11 @@
   "d0ffdce542456c62": "Checking relay status…",
   "0ed43d49be8a8631": "Relay status unavailable",
   "2972f2817ea47c52": "Connecting…",
-  "8ac7383058617d75": "Available",
-  "4e2581faaf504db5": "Checking relay status",
   "26f1c8878ff5e122": "Adding…",
   "b7839c9072cf0aa7": "Add route",
-  "b807c0ec8ad11835": "Add",
-  "c246e33dafd359cc": "Add",
   "087be4f220cd9c0d": "Enabling…",
   "fb4516dffeebe159": "Done",
-  "1a8f76b3aee18b3c": "Checking current installation",
-  "eff1b91c43c2b398": "Waiting for installer",
-  "5e9af86ca862bfd6": "Downloading relay client",
-  "10380e725279d57a": "Verifying download",
-  "a6d3f13cd3487e36": "Installing relay client",
-  "cc1b93a186ef9ecd": "Validating executable",
-  "3d8d39f959fa89d0": "Activating installation",
-  "3b60fb128c3c1e17": "Install relay client?",
-  "6ea64dac7a097177": [["step"], " of ", ["total"]],
-  "8ad71d41ce8a808e": "Relay client installation progress",
-  "0932e0330e2f409d": "Managed relay client",
-  "f042fc0f38af7e57": "Download and install",
   "923433741e1c10a2": "Connected",
-  "55deb73d09aefc3a": "Waiting for approval…",
   "54749e4dbf685fcb": "Reconnecting…",
   "98d972592024c01a": "Could not open the link",
   "66c2203e8ec53f5e": "Could not add backend",
@@ -17927,11 +17908,9 @@
   "ef20582ba8216c2d": "Remove from this device…",
   "f43cde9caafdd870": ["Give this URL to an agent running on this machine: ", ["url"]],
   "b1c1013f48732aec": ["Give this URL to an agent that can reach this environment: ", ["url"]],
-  "65bd4de1da736b95": "Click “Add environment” to pair another environment.",
   "579a261154e2db62": "Copy MCP URL",
   "4a1e6124e121d54f": "Copy trace ID",
   "ffd3cdd328e21c9d": "Copy",
-  "903d91cbbe864b52": "No saved remote environments",
   "b7ea7dfbb8ca647c": "Su",
   "eaa3e59bdbab5a0c": "Mo",
   "e18b319fd0e2ab91": "Tu",
@@ -22830,19 +22809,6 @@
       }
     ]
   ],
-  "9da2c420fd6b4f71": [
-    "Requested ",
-    [
-      "unit",
-      "select",
-      {
-        "hours": [["count"], "h ago"],
-        "minutes": [["count"], "m ago"],
-        "now": "just now",
-        "other": [["count"], "d ago"]
-      }
-    ]
-  ],
   "6788f89a9d8b676d": [
     "asked ",
     [
@@ -23586,26 +23552,9 @@
   "ffcfc3d5389fdadb": "Open chat",
   "b07ac99ab9b7701d": "The agent reads Pina Code's logs and source here, and asks before it applies a fix or posts anything.",
   "bd6cff178130cb35": "server",
-  "5efac934a157c852": "Pina Connect route added",
   "b47c8d85d6dd5da4": [
     ["environment"],
     " falls back to Pina Connect when its other routes are unreachable."
-  ],
-  "1e46f69cacc211d7": ["Connecting to ", ["environment"], " through Pina Connect."],
-  "f2cb10248994a3ec": "Could not connect the Pina Connect environment.",
-  "6ca6cdfb882dbb12": "Saved without Pina Connect",
-  "e889a5a71d75e54d": "Could not load Pina Connect environments",
-  "82a02afb8879d064": "Pina Code is preparing this environment for secure access through Pina Connect.",
-  "e4d49d8171a22350": "Pina Code needs the relay client to make this environment available through Pina Connect.",
-  "ddffe4a177be3755": "Keep Pina Code open while the relay client is installed.",
-  "c21ea051aa3e3d81": [
-    "Pina Code will download and install version",
-    " ",
-    {
-      "i": 1,
-      "v": "v"
-    },
-    " locally."
   ],
   "9c85da548cf50288": [
     "Enter the password or verification code required by",

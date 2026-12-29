@@ -7225,6 +7225,7 @@
   "c65de112b48a66ed": "Kopplungslink hinzufügen",
   "bc8ab792af1d656f": "Auf deinem Computer ausführen:",
   "0ba14e4e920cfa00": "Oder lade die Desktop-App herunter",
+  "6cb8c16144fb8721": "Installiere die CLI in den Einstellungen der Pina Code-Desktop-App und führe dann diesen Befehl aus.",
   "ba27e7c4e7a7e907": "Tastenkürzel-Datei kann nicht geöffnet werden",
   "36c667ef3056f8c7": "Unbekannter Fehler beim Öffnen der Datei.",
   "72a2da9567734e5e": [
@@ -11602,9 +11603,6 @@
   "fdf333d770d205eb": "Diese Antwort konnte nicht geforkt werden.",
   "9c6f5ea8d239c0b5": "Der Fork wurde erstellt, aber seine Thread-Daten haben diesen Client nicht erreicht. Verbinde dich neu und versuche, ihn über die Seitenleiste zu öffnen.",
   "073385b60f0e5c2c": "Nutzungslimits sind für diesen Anbieter nicht verfügbar",
-  "3012aa4f77a3c1cb": "Umgebung hinzugefügt",
-  "2b8428279389cdb2": "Umgebung konnte nicht verbunden werden",
-  "a96f5ab812199261": "Du scheinst offline zu sein.",
   "3f8d665962f5a2a4": "Nicht hinzugefügt",
   "6b1268f8b7ceaff8": "Offline",
   "fb1e0a1a9e287b2d": "Anmeldung erforderlich",
@@ -11614,28 +11612,11 @@
   "d0ffdce542456c62": "Relay-Status wird geprüft…",
   "0ed43d49be8a8631": "Relay-Status nicht verfügbar",
   "2972f2817ea47c52": "Verbinde…",
-  "8ac7383058617d75": "Verfügbar",
-  "4e2581faaf504db5": "Relay-Status wird geprüft",
   "26f1c8878ff5e122": "Wird hinzugefügt…",
   "b7839c9072cf0aa7": "Route hinzufügen",
-  "b807c0ec8ad11835": "Hinzufügen",
-  "c246e33dafd359cc": "Hinzufügen",
   "087be4f220cd9c0d": "Wird aktiviert…",
   "fb4516dffeebe159": "Fertig",
-  "1a8f76b3aee18b3c": "Aktuelle Installation wird geprüft",
-  "eff1b91c43c2b398": "Warte auf das Installationsprogramm",
-  "5e9af86ca862bfd6": "Relay-Client wird heruntergeladen",
-  "10380e725279d57a": "Download wird überprüft",
-  "a6d3f13cd3487e36": "Relay-Client wird installiert",
-  "cc1b93a186ef9ecd": "Programmdatei wird geprüft",
-  "3d8d39f959fa89d0": "Installation wird aktiviert",
-  "3b60fb128c3c1e17": "Relay-Client installieren?",
-  "6ea64dac7a097177": [["step"], " von ", ["total"]],
-  "8ad71d41ce8a808e": "Installationsfortschritt des Relay-Clients",
-  "0932e0330e2f409d": "Verwalteter Relay-Client",
-  "f042fc0f38af7e57": "Herunterladen und installieren",
   "923433741e1c10a2": "Verbunden",
-  "55deb73d09aefc3a": "Warte auf Genehmigung…",
   "54749e4dbf685fcb": "Verbinde neu…",
   "98d972592024c01a": "Der Link konnte nicht geöffnet werden",
   "66c2203e8ec53f5e": "Backend konnte nicht hinzugefügt werden",
@@ -18119,11 +18100,9 @@
   "ef20582ba8216c2d": "Von diesem Gerät entfernen…",
   "f43cde9caafdd870": ["Gib diese URL einem Agenten, der auf diesem Rechner läuft: ", ["url"]],
   "b1c1013f48732aec": ["Gib diese URL einem Agenten, der diese Umgebung erreichen kann: ", ["url"]],
-  "65bd4de1da736b95": "Klicke auf „Umgebung hinzufügen“, um eine weitere Umgebung zu koppeln.",
   "579a261154e2db62": "MCP-URL kopieren",
   "4a1e6124e121d54f": "Trace-ID kopieren",
   "ffd3cdd328e21c9d": "Kopieren",
-  "903d91cbbe864b52": "Keine gespeicherten Remote-Umgebungen",
   "b7ea7dfbb8ca647c": "So",
   "eaa3e59bdbab5a0c": "Mo",
   "e18b319fd0e2ab91": "Di",
@@ -23095,19 +23074,6 @@
       }
     ]
   ],
-  "9da2c420fd6b4f71": [
-    "Angefragt ",
-    [
-      "unit",
-      "select",
-      {
-        "hours": ["vor ", ["count"], " Std."],
-        "minutes": ["vor ", ["count"], " Min."],
-        "now": "gerade eben",
-        "other": ["vor ", ["count"], " T."]
-      }
-    ]
-  ],
   "6788f89a9d8b676d": [
     "gefragt ",
     [
@@ -23875,26 +23841,9 @@
   "ffcfc3d5389fdadb": "Chat öffnen",
   "b07ac99ab9b7701d": "Der Agent liest hier die Logs und den Quellcode von Pina Code und fragt nach, bevor er eine Korrektur anwendet oder etwas veröffentlicht.",
   "bd6cff178130cb35": "Server",
-  "5efac934a157c852": "Pina Code-Connect-Route hinzugefügt",
   "b47c8d85d6dd5da4": [
     ["environment"],
     " weicht auf Pina Connect aus, wenn die anderen Routen nicht erreichbar sind."
-  ],
-  "1e46f69cacc211d7": ["Verbindung mit ", ["environment"], " über Pina Connect."],
-  "f2cb10248994a3ec": "Die Pina Code-Connect-Umgebung konnte nicht verbunden werden.",
-  "6ca6cdfb882dbb12": "Ohne Pina Connect gespeichert",
-  "e889a5a71d75e54d": "Pina Code-Connect-Umgebungen konnten nicht geladen werden",
-  "82a02afb8879d064": "Pina Code bereitet diese Umgebung für den sicheren Zugriff über Pina Connect vor.",
-  "e4d49d8171a22350": "Pina Code braucht den Relay-Client, um diese Umgebung über Pina Connect verfügbar zu machen.",
-  "ddffe4a177be3755": "Lass Pina Code geöffnet, während der Relay-Client installiert wird.",
-  "c21ea051aa3e3d81": [
-    "Pina Code lädt Version",
-    " ",
-    {
-      "i": 1,
-      "v": "v"
-    },
-    " herunter und installiert sie lokal."
   ],
   "9c85da548cf50288": [
     "Gib das Passwort oder den Verifizierungscode ein, den",

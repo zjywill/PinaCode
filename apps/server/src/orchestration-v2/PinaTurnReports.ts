@@ -120,6 +120,7 @@ export const layer = Layer.effectDiscard(
         Effect.tapError((error) =>
           Effect.logWarning("Pina turn report delivery will retry", { error }),
         ),
+        // oxlint-disable-next-line t3code/no-unbounded-retry -- this server-lifetime consumer must resume from its durable cursor after an outage
         Effect.retry(Schedule.spaced("5 seconds")),
       ),
     );

@@ -1,5 +1,5 @@
 import { ProviderInstanceId } from "@t3tools/contracts/providerInstance";
-// @effect-diagnostics nodeBuiltinImport:off
+// oxlint-disable effecttsgo/node-builtin-import -- the test launches the ACP script from an isolated temporary directory.
 import * as NodePath from "node:path";
 import * as NodeOS from "node:os";
 import * as NodeURL from "node:url";

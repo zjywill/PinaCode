@@ -7254,6 +7254,7 @@
   "c65de112b48a66ed": "Ajouter un lien d’appairage",
   "bc8ab792af1d656f": "Exécutez sur votre ordinateur :",
   "0ba14e4e920cfa00": "Ou téléchargez l’app desktop",
+  "6cb8c16144fb8721": "Installez la CLI dans les paramètres de l’application de bureau Pina Code, puis exécutez cette commande.",
   "ba27e7c4e7a7e907": "Impossible d’ouvrir le fichier des raccourcis clavier",
   "36c667ef3056f8c7": "Erreur inconnue à l’ouverture du fichier.",
   "72a2da9567734e5e": [
@@ -11646,9 +11647,6 @@
   "fdf333d770d205eb": "Impossible de créer un fork depuis cette réponse.",
   "9c6f5ea8d239c0b5": "Le fork a été créé, mais les données de son fil ne sont pas parvenues à ce client. Reconnectez-vous et essayez de l’ouvrir depuis la barre latérale.",
   "073385b60f0e5c2c": "Les limites d’utilisation ne sont pas disponibles pour ce fournisseur",
-  "3012aa4f77a3c1cb": "Environnement ajouté",
-  "2b8428279389cdb2": "Impossible de connecter l’environnement",
-  "a96f5ab812199261": "Vous semblez hors ligne.",
   "3f8d665962f5a2a4": "Non ajouté",
   "6b1268f8b7ceaff8": "Hors ligne",
   "fb1e0a1a9e287b2d": "Connexion requise",
@@ -11658,28 +11656,11 @@
   "d0ffdce542456c62": "Vérification de l’état du relais…",
   "0ed43d49be8a8631": "État du relais indisponible",
   "2972f2817ea47c52": "Connexion…",
-  "8ac7383058617d75": "Disponible",
-  "4e2581faaf504db5": "Vérification de l’état du relais",
   "26f1c8878ff5e122": "Ajout…",
   "b7839c9072cf0aa7": "Ajouter une route",
-  "b807c0ec8ad11835": "Ajouter",
-  "c246e33dafd359cc": "Ajouter",
   "087be4f220cd9c0d": "Activation…",
   "fb4516dffeebe159": "Terminé",
-  "1a8f76b3aee18b3c": "Vérification de l’installation actuelle",
-  "eff1b91c43c2b398": "En attente de l’installateur",
-  "5e9af86ca862bfd6": "Téléchargement du client relais",
-  "10380e725279d57a": "Vérification du téléchargement",
-  "a6d3f13cd3487e36": "Installation du client relais",
-  "cc1b93a186ef9ecd": "Validation de l’exécutable",
-  "3d8d39f959fa89d0": "Activation de l’installation",
-  "3b60fb128c3c1e17": "Installer le client relais ?",
-  "6ea64dac7a097177": [["step"], " sur ", ["total"]],
-  "8ad71d41ce8a808e": "Progression de l’installation du client relais",
-  "0932e0330e2f409d": "Client relais géré",
-  "f042fc0f38af7e57": "Télécharger et installer",
   "923433741e1c10a2": "Connecté",
-  "55deb73d09aefc3a": "En attente d’approbation…",
   "54749e4dbf685fcb": "Reconnexion…",
   "98d972592024c01a": "Impossible d’ouvrir le lien",
   "66c2203e8ec53f5e": "Impossible d’ajouter le backend",
@@ -18251,11 +18232,9 @@
     "Donnez cette URL à un agent pouvant accéder à cet environnement : ",
     ["url"]
   ],
-  "65bd4de1da736b95": "Cliquez sur « Ajouter un environnement » pour appairer un autre environnement.",
   "579a261154e2db62": "Copier l’URL MCP",
   "4a1e6124e121d54f": "Copier l’ID de trace",
   "ffd3cdd328e21c9d": "Copier",
-  "903d91cbbe864b52": "Aucun environnement distant enregistré",
   "b7ea7dfbb8ca647c": "Di",
   "eaa3e59bdbab5a0c": "Lu",
   "e18b319fd0e2ab91": "Ma",
@@ -23242,19 +23221,6 @@
       }
     ]
   ],
-  "9da2c420fd6b4f71": [
-    "Demandé ",
-    [
-      "unit",
-      "select",
-      {
-        "hours": ["il y a ", ["count"], " h"],
-        "minutes": ["il y a ", ["count"], " min"],
-        "now": "à l’instant",
-        "other": ["il y a ", ["count"], " j"]
-      }
-    ]
-  ],
   "6788f89a9d8b676d": [
     "demandé ",
     [
@@ -24018,26 +23984,9 @@
   "ffcfc3d5389fdadb": "Ouvrir la discussion",
   "b07ac99ab9b7701d": "L’agent lit ici les journaux et le code source de Pina Code, et demande avant d’appliquer un correctif ou de publier quoi que ce soit.",
   "bd6cff178130cb35": "serveur",
-  "5efac934a157c852": "Route Pina Connect ajoutée",
   "b47c8d85d6dd5da4": [
     ["environment"],
     " se rabat sur Pina Connect quand ses autres routes sont injoignables."
-  ],
-  "1e46f69cacc211d7": ["Connexion à ", ["environment"], " via Pina Connect."],
-  "f2cb10248994a3ec": "Impossible de connecter l’environnement Pina Connect.",
-  "6ca6cdfb882dbb12": "Enregistré sans Pina Connect",
-  "e889a5a71d75e54d": "Impossible de charger les environnements Pina Connect",
-  "82a02afb8879d064": "Pina Code prépare cet environnement pour un accès sécurisé via Pina Connect.",
-  "e4d49d8171a22350": "Pina Code a besoin du client relais pour rendre cet environnement disponible via Pina Connect.",
-  "ddffe4a177be3755": "Gardez Pina Code ouvert pendant l’installation du client relais.",
-  "c21ea051aa3e3d81": [
-    "Pina Code va télécharger et installer la version",
-    " ",
-    {
-      "i": 1,
-      "v": "v"
-    },
-    " en local."
   ],
   "9c85da548cf50288": [
     "Saisissez le mot de passe ou le code de vérification demandé par",

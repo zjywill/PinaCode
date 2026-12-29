@@ -7976,6 +7976,7 @@
   "c65de112b48a66ed": "Dodaj link parowania",
   "bc8ab792af1d656f": "Uruchom na swoim komputerze:",
   "0ba14e4e920cfa00": "Albo pobierz aplikację desktopową",
+  "6cb8c16144fb8721": "Zainstaluj CLI w ustawieniach aplikacji komputerowej Pina Code, a następnie uruchom poniższe polecenie.",
   "ba27e7c4e7a7e907": "Nie udało się otworzyć pliku skrótów klawiszowych",
   "36c667ef3056f8c7": "Nieznany błąd podczas otwierania pliku.",
   "72a2da9567734e5e": [
@@ -12638,9 +12639,6 @@
   "fdf333d770d205eb": "Nie udało się sforkować tej odpowiedzi.",
   "9c6f5ea8d239c0b5": "Fork został utworzony, ale jego dane wątku nie dotarły do tego klienta. Połącz się ponownie i spróbuj otworzyć go z paska bocznego.",
   "073385b60f0e5c2c": "Limity użycia są niedostępne dla tego dostawcy",
-  "3012aa4f77a3c1cb": "Środowisko dodane",
-  "2b8428279389cdb2": "Nie udało się połączyć środowiska",
-  "a96f5ab812199261": "Wygląda na to, że jesteś offline.",
   "3f8d665962f5a2a4": "Nie dodano",
   "6b1268f8b7ceaff8": "Offline",
   "fb1e0a1a9e287b2d": "Wymaga logowania",
@@ -12650,28 +12648,11 @@
   "d0ffdce542456c62": "Sprawdzanie statusu Relay…",
   "0ed43d49be8a8631": "Status Relay niedostępny",
   "2972f2817ea47c52": "Łączenie…",
-  "8ac7383058617d75": "Dostępne",
-  "4e2581faaf504db5": "Sprawdzanie statusu Relay",
   "26f1c8878ff5e122": "Dodawanie…",
   "b7839c9072cf0aa7": "Dodaj trasę",
-  "b807c0ec8ad11835": "Dodaj",
-  "c246e33dafd359cc": "Dodaj",
   "087be4f220cd9c0d": "Włączanie…",
   "fb4516dffeebe159": "Gotowe",
-  "1a8f76b3aee18b3c": "Sprawdzanie bieżącej instalacji",
-  "eff1b91c43c2b398": "Oczekiwanie na instalator",
-  "5e9af86ca862bfd6": "Pobieranie klienta relay",
-  "10380e725279d57a": "Weryfikowanie pobrania",
-  "a6d3f13cd3487e36": "Instalowanie klienta relay",
-  "cc1b93a186ef9ecd": "Walidowanie pliku wykonywalnego",
-  "3d8d39f959fa89d0": "Aktywowanie instalacji",
-  "3b60fb128c3c1e17": "Zainstalować klienta relay?",
-  "6ea64dac7a097177": [["step"], " z ", ["total"]],
-  "8ad71d41ce8a808e": "Postęp instalacji klienta relay",
-  "0932e0330e2f409d": "Zarządzany klient relay",
-  "f042fc0f38af7e57": "Pobierz i zainstaluj",
   "923433741e1c10a2": "Połączono",
-  "55deb73d09aefc3a": "Oczekiwanie na zatwierdzenie…",
   "54749e4dbf685fcb": "Ponowne łączenie…",
   "98d972592024c01a": "Nie udało się otworzyć linku",
   "66c2203e8ec53f5e": "Nie udało się dodać backendu",
@@ -19674,11 +19655,9 @@
   "ef20582ba8216c2d": "Usuń z tego urządzenia…",
   "f43cde9caafdd870": ["Przekaż ten URL agentowi działającemu na tym komputerze: ", ["url"]],
   "b1c1013f48732aec": ["Przekaż ten URL agentowi, który ma dostęp do tego środowiska: ", ["url"]],
-  "65bd4de1da736b95": "Kliknij „Dodaj środowisko”, aby sparować inne środowisko.",
   "579a261154e2db62": "Skopiuj adres URL MCP",
   "4a1e6124e121d54f": "Skopiuj Trace ID",
   "ffd3cdd328e21c9d": "Kopiuj",
-  "903d91cbbe864b52": "Brak zapisanych zdalnych środowisk",
   "b7ea7dfbb8ca647c": "Nd",
   "eaa3e59bdbab5a0c": "Pn",
   "e18b319fd0e2ab91": "Wt",
@@ -24886,19 +24865,6 @@
       }
     ]
   ],
-  "9da2c420fd6b4f71": [
-    "Żądanie ",
-    [
-      "unit",
-      "select",
-      {
-        "hours": [["count"], "h temu"],
-        "minutes": [["count"], "m temu"],
-        "now": "właśnie teraz",
-        "other": [["count"], "d temu"]
-      }
-    ]
-  ],
   "6788f89a9d8b676d": [
     "zapytano ",
     [
@@ -25668,26 +25634,9 @@
   "ffcfc3d5389fdadb": "Otwórz czat",
   "b07ac99ab9b7701d": "Agent czyta tutaj logi i kod Pina Code i pyta, zanim zastosuje poprawkę albo coś opublikuje.",
   "bd6cff178130cb35": "serwer",
-  "5efac934a157c852": "Trasa Pina Connect dodana",
   "b47c8d85d6dd5da4": [
     ["environment"],
     " przechodzi na Pina Connect, gdy jego pozostałe trasy są nieosiągalne."
-  ],
-  "1e46f69cacc211d7": ["Łączenie z ", ["environment"], " przez Pina Connect."],
-  "f2cb10248994a3ec": "Nie udało się połączyć środowiska Pina Connect.",
-  "6ca6cdfb882dbb12": "Zapisano bez Pina Connect",
-  "e889a5a71d75e54d": "Nie udało się wczytać środowisk Pina Connect",
-  "82a02afb8879d064": "Pina Code przygotowuje to środowisko do bezpiecznego dostępu przez Pina Connect.",
-  "e4d49d8171a22350": "Pina Code potrzebuje klienta relay, aby udostępnić to środowisko przez Pina Connect.",
-  "ddffe4a177be3755": "Trzymaj Pina Code otwarte podczas instalacji klienta relay.",
-  "c21ea051aa3e3d81": [
-    "Pina Code pobierze i zainstaluje wersję",
-    " ",
-    {
-      "i": 1,
-      "v": "v"
-    },
-    " lokalnie."
   ],
   "9c85da548cf50288": [
     "Wpisz hasło lub kod weryfikacyjny wymagany przez",

@@ -39,18 +39,6 @@ const SAVED_SERVICE_TARGET = {
   wsBaseUrl: "ws://127.0.0.1:3773",
 };
 
-const relayClientInstallDialog = vi.hoisted(() => ({
-  requestConfirmation: vi.fn(),
-  reportProgress: vi.fn(),
-  finish: vi.fn(),
-}));
-
-vi.mock("./relayClientInstallDialog", () => ({
-  requestRelayClientInstallConfirmation: relayClientInstallDialog.requestConfirmation,
-  reportRelayClientInstallProgress: relayClientInstallDialog.reportProgress,
-  finishRelayClientInstall: relayClientInstallDialog.finish,
-}));
-
 const createProof = vi.fn(() => Effect.succeed("dpop-proof"));
 const layerDpopSigner = Layer.succeed(
   ManagedRelay.ManagedRelayDpopSigner,
@@ -187,7 +175,6 @@ function withServices<A, E>(
 beforeEach(() => {
   vi.clearAllMocks();
   vi.stubEnv("VITE_T3CODE_RELAY_URL", "https://relay.example.test");
-  relayClientInstallDialog.requestConfirmation.mockResolvedValue(true);
 });
 
 afterEach(() => {

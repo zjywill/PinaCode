@@ -609,6 +609,21 @@ export default defineConfig({
         excludeFiles: legacyMockSoupAllowlist,
         rules: { "t3code/no-mock-soup-in-tests": "error" },
       },
+      // Cap the existing PinaCode test doubles at their current counts, so new ones still fail.
+      ...Object.entries({
+        "apps/mobile/src/features/threads/NewTaskRouteScreen.test.tsx": 27,
+        "apps/mobile/src/features/voice-input/pinaVoicePlayback.test.ts": 2,
+        "apps/server/src/project/RepositoryProjectSetup.test.ts": 8,
+        "apps/server/src/provider/DimSessionManagement.test.ts": 11,
+      }).map(([file, maxOccurrences]) => ({
+        files: [file],
+        rules: {
+          "t3code/no-mock-soup-in-tests": ["error", { maxOccurrences }] satisfies [
+            "error",
+            { maxOccurrences: number },
+          ],
+        },
+      })),
       {
         files: ["apps/web/src/**", "apps/mobile/src/**", "apps/desktop/src/**"],
         // Users still pick their own project icon from the full Lucide set.

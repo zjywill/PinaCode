@@ -13127,19 +13127,6 @@
       }
     ]
   ],
-  "9da2c420fd6b4f71": [
-    "Solicitado ",
-    [
-      "unit",
-      "select",
-      {
-        "hours": ["há ", ["count"], "h"],
-        "minutes": ["há ", ["count"], "min"],
-        "now": "agora mesmo",
-        "other": ["há ", ["count"], "d"]
-      }
-    ]
-  ],
   "6788f89a9d8b676d": [
     "perguntou ",
     [

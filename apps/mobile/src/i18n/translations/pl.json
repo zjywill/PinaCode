@@ -14211,19 +14211,6 @@
       }
     ]
   ],
-  "9da2c420fd6b4f71": [
-    "Żądanie ",
-    [
-      "unit",
-      "select",
-      {
-        "hours": [["count"], "h temu"],
-        "minutes": [["count"], "m temu"],
-        "now": "właśnie teraz",
-        "other": [["count"], "d temu"]
-      }
-    ]
-  ],
   "6788f89a9d8b676d": [
     "zapytano ",
     [

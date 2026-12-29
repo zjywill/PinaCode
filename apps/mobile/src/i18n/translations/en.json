@@ -12942,19 +12942,6 @@
       }
     ]
   ],
-  "9da2c420fd6b4f71": [
-    "Requested ",
-    [
-      "unit",
-      "select",
-      {
-        "hours": [["count"], "h ago"],
-        "minutes": [["count"], "m ago"],
-        "now": "just now",
-        "other": [["count"], "d ago"]
-      }
-    ]
-  ],
   "6788f89a9d8b676d": [
     "asked ",
     [

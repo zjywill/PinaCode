@@ -13154,19 +13154,6 @@
       }
     ]
   ],
-  "9da2c420fd6b4f71": [
-    "Angefragt ",
-    [
-      "unit",
-      "select",
-      {
-        "hours": ["vor ", ["count"], " Std."],
-        "minutes": ["vor ", ["count"], " Min."],
-        "now": "gerade eben",
-        "other": ["vor ", ["count"], " T."]
-      }
-    ]
-  ],
   "6788f89a9d8b676d": [
     "gefragt ",
     [

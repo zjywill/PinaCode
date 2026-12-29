@@ -13009,19 +13009,6 @@
       }
     ]
   ],
-  "9da2c420fd6b4f71": [
-    "Begärd ",
-    [
-      "unit",
-      "select",
-      {
-        "hours": ["för ", ["count"], " h sedan"],
-        "minutes": ["för ", ["count"], " min sedan"],
-        "now": "nyss",
-        "other": ["för ", ["count"], " d sedan"]
-      }
-    ]
-  ],
   "6788f89a9d8b676d": [
     "frågade ",
     [

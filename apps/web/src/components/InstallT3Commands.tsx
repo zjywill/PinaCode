@@ -1,3 +1,4 @@
+import { T } from "gt-react";
 import { cn } from "~/lib/utils";
 
 import { CommandBlock } from "./CommandBlock";
@@ -12,7 +13,7 @@ export function InstallT3Commands({
   return (
     <div className={cn("space-y-2", className)}>
       <p className="text-xs text-muted-foreground">
-        Install the CLI from Pina Code desktop Settings, then run:
+        <T>Install the CLI from Pina Code desktop Settings, then run:</T>
       </p>
       <CommandBlock command={command} />
     </div>

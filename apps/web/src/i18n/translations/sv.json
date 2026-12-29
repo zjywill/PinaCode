@@ -7146,6 +7146,7 @@
   "c65de112b48a66ed": "Lägg till parkopplingslänk",
   "bc8ab792af1d656f": "Kör på din dator:",
   "0ba14e4e920cfa00": "Eller ladda ned skrivbordsappen",
+  "6cb8c16144fb8721": "Installera CLI i inställningarna för Pina Codes skrivbordsapp och kör sedan följande kommando.",
   "ba27e7c4e7a7e907": "Det gick inte att öppna filen med kortkommandon",
   "36c667ef3056f8c7": "Okänt fel när filen öppnades.",
   "72a2da9567734e5e": [
@@ -11518,9 +11519,6 @@
   "fdf333d770d205eb": "Det gick inte att forka det här svaret.",
   "9c6f5ea8d239c0b5": "Forken skapades, men dess tråddata nådde inte den här klienten. Återanslut och försök öppna den från sidofältet.",
   "073385b60f0e5c2c": "Användningsgränser är inte tillgängliga för den här leverantören",
-  "3012aa4f77a3c1cb": "Miljön lades till",
-  "2b8428279389cdb2": "Kunde inte ansluta miljön",
-  "a96f5ab812199261": "Du verkar vara offline.",
   "3f8d665962f5a2a4": "Inte tillagd",
   "6b1268f8b7ceaff8": "Offline",
   "fb1e0a1a9e287b2d": "Kräver inloggning",
@@ -11530,28 +11528,11 @@
   "d0ffdce542456c62": "Kontrollerar reläets status…",
   "0ed43d49be8a8631": "Reläets status är inte tillgänglig",
   "2972f2817ea47c52": "Ansluter…",
-  "8ac7383058617d75": "Tillgänglig",
-  "4e2581faaf504db5": "Kontrollerar reläets status",
   "26f1c8878ff5e122": "Lägger till…",
   "b7839c9072cf0aa7": "Lägg till rutt",
-  "b807c0ec8ad11835": "Lägg till",
-  "c246e33dafd359cc": "Lägg till",
   "087be4f220cd9c0d": "Aktiverar…",
   "fb4516dffeebe159": "Klar",
-  "1a8f76b3aee18b3c": "Kontrollerar aktuell installation",
-  "eff1b91c43c2b398": "Väntar på installationsprogrammet",
-  "5e9af86ca862bfd6": "Laddar ned reläklienten",
-  "10380e725279d57a": "Verifierar nedladdningen",
-  "a6d3f13cd3487e36": "Installerar reläklienten",
-  "cc1b93a186ef9ecd": "Validerar den körbara filen",
-  "3d8d39f959fa89d0": "Aktiverar installationen",
-  "3b60fb128c3c1e17": "Installera reläklienten?",
-  "6ea64dac7a097177": [["step"], " av ", ["total"]],
-  "8ad71d41ce8a808e": "Förlopp för installationen av reläklienten",
-  "0932e0330e2f409d": "Hanterad reläklient",
-  "f042fc0f38af7e57": "Ladda ned och installera",
   "923433741e1c10a2": "Ansluten",
-  "55deb73d09aefc3a": "Väntar på godkännande…",
   "54749e4dbf685fcb": "Återansluter…",
   "98d972592024c01a": "Kunde inte öppna länken",
   "66c2203e8ec53f5e": "Kunde inte lägga till backend",
@@ -18065,11 +18046,9 @@
   "ef20582ba8216c2d": "Ta bort från den här enheten…",
   "f43cde9caafdd870": ["Ge denna URL till en agent som körs på den här datorn: ", ["url"]],
   "b1c1013f48732aec": ["Ge denna URL till en agent som kan nå den här miljön: ", ["url"]],
-  "65bd4de1da736b95": "Klicka på ”Lägg till miljö” för att parkoppla en annan miljö.",
   "579a261154e2db62": "Kopiera MCP-URL",
   "4a1e6124e121d54f": "Kopiera spårnings-ID",
   "ffd3cdd328e21c9d": "Kopiera",
-  "903d91cbbe864b52": "Inga sparade fjärrmiljöer",
   "b7ea7dfbb8ca647c": "Sö",
   "eaa3e59bdbab5a0c": "Må",
   "e18b319fd0e2ab91": "Ti",
@@ -23019,19 +22998,6 @@
       }
     ]
   ],
-  "9da2c420fd6b4f71": [
-    "Begärd ",
-    [
-      "unit",
-      "select",
-      {
-        "hours": ["för ", ["count"], " h sedan"],
-        "minutes": ["för ", ["count"], " min sedan"],
-        "now": "nyss",
-        "other": ["för ", ["count"], " d sedan"]
-      }
-    ]
-  ],
   "6788f89a9d8b676d": [
     "frågade ",
     [
@@ -23783,26 +23749,9 @@
   "ffcfc3d5389fdadb": "Öppna chatt",
   "b07ac99ab9b7701d": "Agenten läser Pina Codes loggar och källkod här och frågar innan den tillämpar en åtgärd eller publicerar något.",
   "bd6cff178130cb35": "server",
-  "5efac934a157c852": "Pina Connect-rutt tillagd",
   "b47c8d85d6dd5da4": [
     ["environment"],
     " faller tillbaka på Pina Connect när dess andra rutter inte kan nås."
-  ],
-  "1e46f69cacc211d7": ["Ansluter till ", ["environment"], " via Pina Connect."],
-  "f2cb10248994a3ec": "Kunde inte ansluta Pina Connect-miljön.",
-  "6ca6cdfb882dbb12": "Sparad utan Pina Connect",
-  "e889a5a71d75e54d": "Kunde inte läsa in Pina Connect-miljöer",
-  "82a02afb8879d064": "Pina Code förbereder den här miljön för säker åtkomst via Pina Connect.",
-  "e4d49d8171a22350": "Pina Code behöver reläklienten för att göra den här miljön tillgänglig via Pina Connect.",
-  "ddffe4a177be3755": "Håll Pina Code öppet medan reläklienten installeras.",
-  "c21ea051aa3e3d81": [
-    "Pina Code laddar ned och installerar version",
-    " ",
-    {
-      "i": 1,
-      "v": "v"
-    },
-    " lokalt."
   ],
   "9c85da548cf50288": [
     "Ange lösenordet eller verifieringskoden som krävs av",

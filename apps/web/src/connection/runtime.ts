@@ -20,11 +20,11 @@ import * as BackgroundActivityReporter from "../lib/backgroundActivityReporter";
 import * as ConnectionPlatform from "./platform";
 
 /** Only the local machine's environment feeds theme palettes; skip remote theme streams unless local is off and host lookup runs asynchronously. */
-export function shouldSubscribeEnvironmentThemes(target: ConnectionTarget): boolean {
+function shouldSubscribeEnvironmentThemes(target: ConnectionTarget): boolean {
   return target._tag === "PrimaryConnectionTarget" || isLocalEnvironmentDisabled();
 }
 
-export const WEB_SERVER_CONFIG_SUBSCRIPTION_OPTIONS = {
+const WEB_SERVER_CONFIG_SUBSCRIPTION_OPTIONS = {
   keybindingsOverridesOnly: true,
   sparseSettings: true,
   environmentThemes: shouldSubscribeEnvironmentThemes,

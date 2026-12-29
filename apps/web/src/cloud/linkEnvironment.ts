@@ -13,14 +13,7 @@ import * as Schema from "effect/Schema";
 import type * as HttpClient from "effect/http/HttpClient";
 
 import { EnvironmentRegistry } from "@t3tools/client-runtime/connection";
-import { ManagedRelay, relayRequestFailureDetail } from "@t3tools/client-runtime/relay";
 import { executeConnectedEnvironmentHttpRequest } from "@t3tools/client-runtime/state/environmentHttpAuth";
-
-import { resolveCloudPublicConfig } from "./publicConfig";
-
-function relayUrl(): string | null {
-  return resolveCloudPublicConfig().relayUrl;
-}
 
 export class CloudEnvironmentLinkError extends Schema.TaggedError<CloudEnvironmentLinkError>()(
   "CloudEnvironmentLinkError",
@@ -41,19 +34,6 @@ const isEnvironmentCloudApiError = Schema.is(
     EnvironmentCloudEndpointUnavailableError,
   ]),
 );
-
-function decodedRelayClientError(message: string) {
-  return (cause: ManagedRelay.ManagedRelayClientError) => {
-    const failed = cause._tag === "ManagedRelayRequestFailedError" ? cause : undefined;
-    const traceId = "traceId" in cause ? cause.traceId : undefined;
-    const detail = (failed && relayRequestFailureDetail(failed)) ?? cause.message;
-    return new CloudEnvironmentLinkError({
-      message: detail ? `${message}: ${detail}` : message,
-      cause,
-      ...(traceId ? { traceId } : {}),
-    });
-  };
-}
 
 function findEnvironmentCloudApiError(cause: unknown): { readonly message: string } | null {
   if (isEnvironmentCloudApiError(cause)) {
@@ -123,44 +103,5 @@ export const readCloudLinkState: (input: {
       "Could not read environment cloud link state.",
     );
   });
-
-export const unlinkEnvironmentFromCloud: (input: {
-  readonly target: CloudLinkTarget;
-  readonly clerkToken: string | null;
-}) => Effect.Effect<
-  void,
-  CloudEnvironmentLinkError,
-  CloudLinkServices | ManagedRelay.ManagedRelayClient
-> = Effect.fn("linkEnvironment.unlinkEnvironmentFromCloud")(function* (input: {
-  readonly target: CloudLinkTarget;
-  readonly clerkToken: string | null;
-}) {
-  yield* connectRequest(
-    input.target,
-    {
-      method: "POST",
-      url: (urls) => urls.unlink(),
-      request: ({ client, headers }) => client.unlink({ headers }),
-    },
-    "Could not unlink the environment from cloud.",
-  );
-
-  const configuredRelayUrl = relayUrl();
-  if (configuredRelayUrl && input.clerkToken) {
-    const relayClient = yield* ManagedRelay.ManagedRelayClient;
-    yield* relayClient
-      .unlinkEnvironment({
-        clerkToken: input.clerkToken,
-        environmentId: input.target.environmentId,
-      })
-      .pipe(
-        Effect.mapError(
-          decodedRelayClientError(
-            "Disconnected locally, but Pina Connect did not confirm it removed this environment",
-          ),
-        ),
-      );
-  }
-});
 
 export type CloudLinkMode = "managed" | "publish_only";

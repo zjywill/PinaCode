@@ -1220,7 +1220,7 @@ describe("CodexAdapter model, approvals, MCP & steering", () => {
         projectId: first.thread.appThread.projectId,
         instanceId: CODEX_DEFAULT_INSTANCE_ID,
         server: "pinacode-direct",
-        tool: "delegate_task",
+        tool: "pinacode_delegate_task",
       } as const;
       assert.deepEqual((yield* serverSettings.getSettings).codexMcpToolApprovals, [saved]);
       const second = yield* open("mcp-approval-second");

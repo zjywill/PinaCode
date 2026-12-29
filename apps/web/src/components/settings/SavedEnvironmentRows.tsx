@@ -7,7 +7,6 @@ import { useSearchableSetting } from "./settingsSearch";
 import { isLoopbackHostname } from "~/environments/primary/target";
 import {
   ChevronRightIcon,
-  ChevronsLeftRightEllipsisIcon,
   EllipsisIcon,
   PencilIcon,
   PinIcon,
@@ -48,7 +47,6 @@ import { stackedThreadToast, toastManager } from "../ui/toast";
 import { Tooltip, TooltipPopup, TooltipTrigger } from "../ui/tooltip";
 import { SharedTooltipTrigger } from "../ui/shared-tooltip";
 import { Button } from "../ui/button";
-import { Empty, EmptyDescription, EmptyHeader, EmptyMedia, EmptyTitle } from "../ui/empty";
 import {
   resolveServerConfigVersionMismatch,
   resolveServerSelfUpdateCapability,
@@ -547,24 +545,5 @@ export function LocalEnvironmentMcpUrlRow({ entry }: { readonly entry: Connectio
         </Button>
       }
     />
-  );
-}
-
-export function EmptyRemoteEnvironments() {
-  const gt = useGT();
-  return (
-    <Empty className="min-h-52">
-      <EmptyMedia variant="icon">
-        <ChevronsLeftRightEllipsisIcon />
-      </EmptyMedia>
-      <EmptyHeader>
-        <EmptyTitle>
-          <T>No saved remote environments</T>
-        </EmptyTitle>
-        <EmptyDescription>
-          {gt`Click “Add environment” to pair another environment.`}
-        </EmptyDescription>
-      </EmptyHeader>
-    </Empty>
   );
 }

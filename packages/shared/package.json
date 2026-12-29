@@ -712,10 +712,6 @@
       "types": "./src/markdownNativeAutolinks.ts",
       "import": "./src/markdownNativeAutolinks.ts"
     },
-    "./markdownProseFileLinks": {
-      "types": "./src/markdownProseFileLinks.ts",
-      "import": "./src/markdownProseFileLinks.ts"
-    },
     "./markdownScriptPunctuationAutolinks": {
       "types": "./src/markdownScriptPunctuationAutolinks.ts",
       "import": "./src/markdownScriptPunctuationAutolinks.ts"

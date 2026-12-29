@@ -12383,19 +12383,6 @@
       }
     ]
   ],
-  "9da2c420fd6b4f71": [
-    "요청 ",
-    [
-      "unit",
-      "select",
-      {
-        "hours": [["count"], "시간 전"],
-        "minutes": [["count"], "분 전"],
-        "now": "방금",
-        "other": [["count"], "일 전"]
-      }
-    ]
-  ],
   "6788f89a9d8b676d": [
     [
       "unit",

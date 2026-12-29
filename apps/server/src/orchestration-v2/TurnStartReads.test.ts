@@ -534,7 +534,7 @@ it.effect(
       assert.isBelow(largeInput.input.length, 10_000);
       const tool = switchItems.find((entry) => entry.id === "attachment:recording");
       assert.ok(tool && "type" in tool && tool.type === "dynamic_tool");
-      assert.equal(tool.toolName, "mcp__t3-code__preview_recording_stop");
+      assert.equal(tool.toolName, "mcp__pinacode__pinacode_preview_recording_stop");
       assert.isUndefined(tool.output);
       const fetch = switchItems.find((entry) => entry.id === "attachment:fetch");
       assert.ok(fetch && "type" in fetch && fetch.type === "web_search");
@@ -685,7 +685,7 @@ it.effect(
         (ordinal) => putTool(ordinal, "Read", { type: "text", file: { content } }),
         { discard: true },
       );
-      yield* putTool(201, "mcp__t3-code__html_render", {
+      yield* putTool(201, "mcp__pinacode__pinacode_html_render", {
         htmlRender: { attachmentId: pageId, title: "Page", height: 400 },
       });
 
