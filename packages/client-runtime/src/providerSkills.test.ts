@@ -181,7 +181,9 @@ describe("workspace provider snapshots", () => {
     expect(resolveProviderMentionSkillsForCwd(perFolder, "/workspace/project-b", retained)).toEqual(
       [{ name: "land" }],
     );
-    expect(resolveProviderSkillsForCwd(perFolder, "/workspace/project-b")).toEqual([]);
+    expect(resolveProviderSkillsForCwd(perFolder, "/workspace/project-b")).toEqual([
+      PINACODE_PR_WORKFLOW_SKILL,
+    ]);
     expect(resolveProviderMentionSkillsForCwd(perFolder, "/workspace/project-a", retained)).toBe(
       provider.workspaceSnapshots[0]?.skills,
     );

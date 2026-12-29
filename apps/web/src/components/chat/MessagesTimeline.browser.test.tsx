@@ -1061,37 +1061,6 @@ describe("MessagesTimeline work rows", () => {
     expect(screen.text()).not.toContain("Retrying in 30s");
   });
 
-  it("toggles an answered feedback report from the keyboard", async () => {
-    setup();
-    using consoleError = vi.spyOn(console, "error");
-    await using screen = await renderTimeline(
-      deriveTimelineEntriesFromVisibleTurnItems({
-        visibleTurnItems: [
-          v2Item("feedback_request", {
-            feedbackStatus: "sent",
-            updatedAt: DateTime.makeUnsafe(CREATED_AT),
-            preview: {
-              kind: "bug",
-              subject: "Sample subject",
-              expected: "",
-              actual: "",
-              workaround: "",
-              trace: null,
-            },
-          }),
-        ],
-        optimisticMessages: [],
-      }),
-    );
-    const toggle = screen.getByRole("button", { name: /Feedback for the T3 team/ });
-    toggle.element().focus();
-    await userEvent.keyboard("{Enter}");
-    await expect.element(toggle).toHaveAttribute("aria-expanded", "true");
-    await userEvent.keyboard(" ");
-    await expect.element(toggle).toHaveAttribute("aria-expanded", "false");
-    expect(consoleError).not.toHaveBeenCalled();
-  });
-
   it("shows empty answers to a question in the row and its details", async () => {
     setup();
     await using screen = await renderTimeline(
@@ -1128,8 +1097,12 @@ describe("MessagesTimeline work rows", () => {
     );
     const row = screen.button(/Which target\?/);
     expect(row.textContent).toContain("Submit empty value · None selected");
-    await click(row);
+    row.focus();
+    await userEvent.keyboard("{Enter}");
     await vi.waitFor(() => expect(screen.text()).toContain("Which extras?None selected"));
+    expect(row.getAttribute("aria-expanded")).toBe("true");
+    await userEvent.keyboard(" ");
+    await vi.waitFor(() => expect(row.getAttribute("aria-expanded")).toBe("false"));
   });
 });
 

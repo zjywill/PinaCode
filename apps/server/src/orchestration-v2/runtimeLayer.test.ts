@@ -3161,7 +3161,7 @@ const writeHtmlRenderRun = Effect.fn("test.writeHtmlRenderRun")(function* (input
           startedAt: now,
           completedAt: now,
           updatedAt: now,
-          toolName: "mcp__pinacode__html_render",
+          toolName: "mcp__pinacode__pinacode_html_render",
           input: {},
           output: [
             {

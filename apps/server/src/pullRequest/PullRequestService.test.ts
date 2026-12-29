@@ -262,7 +262,7 @@ it.effect("reads the linked GitHub PR and its current checks without a project",
           getChangeRequest: (input) =>
             Effect.sync(() => {
               expect(input).toEqual({
-                cwd: expect.stringContaining("pina-pr-service-"),
+                cwd: "/tmp",
                 host: "github.com",
                 repository: "acme/app",
                 number: 42,

@@ -38,7 +38,7 @@ describe("Spec: Thread Lifecycle (Settle and Archive)", () => {
     { name: "a native subagent", work: "subagent" as const, settles: false },
     { name: "an awaited background command", work: "awaited-command" as const, settles: false },
     { name: "an unmarked background command", work: "command" as const, settles: true },
-    { name: "a task delegated to another thread", work: "delegated" as const, settles: true },
+    { name: "a task delegated to another thread", work: "delegated" as const, settles: false },
   ])("settling a completed turn with $name running settles: $settles", ({ work, settles }) => {
     const story = Story.make({ name: `lifecycle-settle-bg-${work}` });
     const t1 = Thread.ref(`settle-bg-${work}`);
@@ -96,7 +96,9 @@ describe("Spec: Thread Lifecycle (Settle and Archive)", () => {
         : [
             Story.rejected(
               "OrchestratorDispatchError",
-              /still running background agents or commands/,
+              work === "delegated"
+                ? /waiting for a delegated task to finish/
+                : /still running background agents or commands/,
             ),
             Story.projection(t1, (p) => {
               assert.isNull(p.thread.settledOverride);

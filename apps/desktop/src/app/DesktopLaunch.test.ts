@@ -147,7 +147,6 @@ describe("DesktopLaunch", () => {
         "on:second-instance",
         "on:open-url",
         "on:open-file",
-        "createClerkBridge",
       ]);
     },
   );
@@ -240,7 +239,7 @@ describe("DesktopLaunch", () => {
   });
 
   it.effect.each(["darwin"] as const)(
-    "quits a second launch before initializing Clerk or the application runtime on %s",
+    "quits a second launch before initializing the application runtime on %s",
     (platform) =>
       Effect.gen(function* () {
         requestSingleInstanceLockMock.mockReturnValueOnce(false);

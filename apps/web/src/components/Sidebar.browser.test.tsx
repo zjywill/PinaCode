@@ -1997,6 +1997,10 @@ describe("sidebar thread group collapse", () => {
       screen.container.querySelector<HTMLButtonElement>(
         `button[data-sidebar-row="group:${section}:shared-group"]`,
       )!;
+    expect(heading("snoozed").getAttribute("aria-expanded")).toBe("false");
+    await userEvent.click(heading("snoozed"));
+    await expect.element(heading("snoozed")).toHaveAttribute("aria-expanded", "true");
+    expect(heading("active").getAttribute("aria-expanded")).toBe("true");
     await userEvent.click(heading("snoozed"));
     await expect.element(heading("snoozed")).toHaveAttribute("aria-expanded", "false");
     expect(heading("active").getAttribute("aria-expanded")).toBe("true");

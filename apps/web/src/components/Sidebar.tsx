@@ -1038,6 +1038,72 @@ function readRouteThreadKey(router: AnyRouter): string | null {
   return ref === null ? null : scopedThreadKey(ref);
 }
 
+function useSidebarDelegations({
+  sidebarListItems,
+  projectFolders,
+  threadByKey,
+  threads,
+}: Pick<ReturnType<typeof useSidebarThreads>, "projectFolders" | "threadByKey"> & {
+  readonly sidebarListItems: readonly SidebarListItem[];
+  readonly threads: readonly EnvironmentThreadShell[];
+}) {
+  const [collapsedDelegations, setCollapsedDelegations] = useState<ReadonlySet<string>>(new Set());
+  const toggleDelegation = useStableCallback((key: string) => {
+    setCollapsedDelegations((previous) => {
+      const next = new Set(previous);
+      if (next.has(key)) next.delete(key);
+      else next.add(key);
+      return next;
+    });
+  });
+  const delegationList = groupDelegationList({
+    items:
+      projectFolders === null
+        ? sidebarListItems
+        : sidebarListItems.filter((item) => item.kind === "marker" || item.section !== "active"),
+    threadOf: (item) =>
+      item.kind === "thread" && !item.hidden ? threadByKey.get(item.key) : undefined,
+    threads,
+    collapsed: collapsedDelegations,
+  });
+  const delegationThreadsByProject = new Map<string, EnvironmentThreadShell[]>();
+  if (projectFolders !== null) {
+    for (const thread of threads) {
+      const key = `${thread.environmentId}:${thread.projectId}`;
+      const projectThreads = delegationThreadsByProject.get(key) ?? [];
+      projectThreads.push(thread);
+      delegationThreadsByProject.set(key, projectThreads);
+    }
+  }
+  const delegationFolders = projectFolders?.map((folder) => ({
+    ...folder,
+    delegation: groupDelegationList({
+      items: folder.threads,
+      threadOf: (thread) => thread,
+      threads: folder.group.memberProjectRefs.flatMap(
+        (ref) => delegationThreadsByProject.get(`${ref.environmentId}:${ref.projectId}`) ?? [],
+      ),
+      collapsed: collapsedDelegations,
+    }),
+  }));
+  const delegationRows = new Map([
+    ...delegationList.rows,
+    ...(delegationFolders?.flatMap((folder) => [...folder.delegation.rows]) ?? []),
+  ]);
+  const orderedThreadKeys = delegationList.items.flatMap((item) =>
+    item.kind === "thread"
+      ? item.hidden
+        ? []
+        : [item.key]
+      : item.kind === "marker" && item.marker === "active-placeholder"
+        ? (delegationFolders?.flatMap((folder) => folder.delegation.items.map(threadShellKey)) ??
+          [])
+        : [],
+  );
+
+  return { delegationList, delegationFolders, delegationRows, orderedThreadKeys, toggleDelegation };
+}
+
 export default function Sidebar({ routeReveal }: { routeReveal: SidebarRouteReveal }) {
   const gt = useGT();
   const messages = useMessages();
@@ -1521,15 +1587,6 @@ export default function Sidebar({ routeReveal }: { routeReveal: SidebarRouteReve
     },
   );
 
-  const [collapsedDelegations, setCollapsedDelegations] = useState<ReadonlySet<string>>(new Set());
-  const toggleDelegation = useStableCallback((key: string) => {
-    setCollapsedDelegations((previous) => {
-      const next = new Set(previous);
-      if (next.has(key)) next.delete(key);
-      else next.add(key);
-      return next;
-    });
-  });
   const {
     pinnedThreads,
     draggableThreadKeys,
@@ -1702,50 +1759,8 @@ export default function Sidebar({ routeReveal }: { routeReveal: SidebarRouteReve
     // Update the local list too; threadByKey already omits rows moved into collapsed shelves.
     sidebarListItems = sidebarListItemsFresh;
   }
-  const delegationList = groupDelegationList({
-    items:
-      projectFolders === null
-        ? sidebarListItems
-        : sidebarListItems.filter((item) => item.kind === "marker" || item.section !== "active"),
-    threadOf: (item) =>
-      item.kind === "thread" && !item.hidden ? threadByKey.get(item.key) : undefined,
-    threads,
-    collapsed: collapsedDelegations,
-  });
-  const delegationThreadsByProject = new Map<string, EnvironmentThreadShell[]>();
-  if (projectFolders !== null) {
-    for (const thread of threads) {
-      const key = `${thread.environmentId}:${thread.projectId}`;
-      const projectThreads = delegationThreadsByProject.get(key) ?? [];
-      projectThreads.push(thread);
-      delegationThreadsByProject.set(key, projectThreads);
-    }
-  }
-  const delegationFolders = projectFolders?.map((folder) => ({
-    ...folder,
-    delegation: groupDelegationList({
-      items: folder.threads,
-      threadOf: (thread) => thread,
-      threads: folder.group.memberProjectRefs.flatMap(
-        (ref) => delegationThreadsByProject.get(`${ref.environmentId}:${ref.projectId}`) ?? [],
-      ),
-      collapsed: collapsedDelegations,
-    }),
-  }));
-  const delegationRows = new Map([
-    ...delegationList.rows,
-    ...(delegationFolders?.flatMap((folder) => [...folder.delegation.rows]) ?? []),
-  ]);
-  const orderedThreadKeys = delegationList.items.flatMap((item) =>
-    item.kind === "thread"
-      ? item.hidden
-        ? []
-        : [item.key]
-      : item.kind === "marker" && item.marker === "active-placeholder"
-        ? (delegationFolders?.flatMap((folder) => folder.delegation.items.map(threadShellKey)) ??
-          [])
-        : [],
-  );
+  const { delegationList, delegationFolders, delegationRows, orderedThreadKeys, toggleDelegation } =
+    useSidebarDelegations({ sidebarListItems, projectFolders, threadByKey, threads });
 
   if (renamingThreadKey !== null && !orderedThreadKeys.includes(renamingThreadKey)) {
     setRenamingThreadRef(null);
@@ -2747,8 +2762,8 @@ export default function Sidebar({ routeReveal }: { routeReveal: SidebarRouteReve
     // Expanding a shelf or hiding the empty state shifts offsets even for stationary rows.
     const shelvesUnchanged = previousShelfLayoutKeyRef.current === shelfLayoutKey;
     previousShelfLayoutKeyRef.current = shelfLayoutKey;
-    // oxlint-disable-next-line react/exhaustive-effect-dependencies -- layout key changes require fresh DOM measurements
     listMotionRef.current?.update(listMotionAnimate && shelvesUnchanged);
+    // oxlint-disable-next-line react/exhaustive-effect-dependencies -- layout key changes require fresh DOM measurements
   }, [listMotionAnimate, listMotionLayoutKey, shelfLayoutKey]);
   const handleThreadDragOver = (event: DragOverEvent) => {
     const target = event.over

@@ -461,7 +461,7 @@ describe("tailscale", () => {
               return Effect.succeed(mockHandle({ code: 1, stderr: "connection refused" }));
             }
             state.routeNames = [...new Set([...state.routeNames, state.machineName])];
-            state.currentRoot = "http://127.0.0.1:3773";
+            state.currentRoot = args.at(-1) ?? null;
           }
           if (args[args.length - 1] === "off") {
             if (input.stallOnShutdown === "off") return Effect.never;

@@ -15,6 +15,7 @@ import * as HostProcess from "@t3tools/shared/HostProcess";
 import * as ElectronApp from "../electron/ElectronApp.ts";
 import * as ElectronProtocol from "../electron/ElectronProtocol.ts";
 import * as ElectronWindow from "../electron/ElectronWindow.ts";
+import * as DesktopPreReadyPlatform from "./DesktopPreReadyPlatform.ts";
 import * as DesktopUserData from "./DesktopUserData.ts";
 import * as DesktopEnvironment from "./DesktopEnvironment.ts";
 import * as DesktopWebLinks from "./DesktopWebLinks.ts";
@@ -43,6 +44,8 @@ export const make = Effect.gen(function* () {
   yield* electronApp.setPath("userData", userDataPath);
 
   if (!(yield* electronApp.requestSingleInstanceLock({}))) {
+    const options = yield* DesktopPreReadyPlatform.DesktopPreReadyElectronOptions;
+    yield* options.completeForwardedLaunch;
     yield* electronApp.quit;
     return yield* Effect.interrupt;
   }
@@ -59,14 +62,19 @@ export const make = Effect.gen(function* () {
   yield* electronApp.on("second-instance", (_event: unknown, argv: readonly string[]) => {
     handleSecondInstance(argv);
   });
-  // macOS hands a launch link to open-url, which can fire before configure runs.
-  const pendingOpenUrls: Array<string> = [];
-  let handleOpenUrl = (url: string) => {
-    pendingOpenUrls.push(url);
+  // macOS can deliver both events before configure runs. Preserve their arrival order.
+  const pendingLinks: Array<{ url: string; source: "open-url" | "open-file" }> = [];
+  let handleLink = (url: string, source: "open-url" | "open-file") => {
+    pendingLinks.push({ url, source });
     return true;
   };
   yield* electronApp.on("open-url", (event: { preventDefault: () => void }, url: string) => {
-    if (handleOpenUrl(url)) event.preventDefault();
+    if (handleLink(url, "open-url")) event.preventDefault();
+  });
+  yield* electronApp.on("open-file", (event: { preventDefault: () => void }, path: string) => {
+    if (!DesktopWebLinks.isWebPageFile(path)) return;
+    event.preventDefault();
+    handleLink(NodeURL.pathToFileURL(path).href, "open-file");
   });
 
   return DesktopLaunch.of({
@@ -130,22 +138,14 @@ export const make = Effect.gen(function* () {
       };
       const args = yield* HostProcess.Arguments;
       args.some((value) => startProviderAuthHandoff(value) || openAppLink(value));
-      const openWebLink = (url: string) => {
-        if (!DesktopWebLinks.isWebLink(url)) return false;
-        void runPromise(webLinks.receive(url));
-        return true;
+      handleLink = (url, source) => {
+        if (source === "open-file" || DesktopWebLinks.isWebLink(url)) {
+          void runPromise(webLinks.receive(url));
+          return true;
+        }
+        return startProviderAuthHandoff(url) || resumeProviderAuth(url) || openAppLink(url);
       };
-      handleOpenUrl = (url) =>
-        startProviderAuthHandoff(url) ||
-        resumeProviderAuth(url) ||
-        openWebLink(url) ||
-        openAppLink(url);
-      for (const url of pendingOpenUrls.splice(0)) handleOpenUrl(url);
-      yield* electronApp.on("open-file", (event: { preventDefault: () => void }, path: string) => {
-        if (!DesktopWebLinks.isWebPageFile(path)) return;
-        event.preventDefault();
-        void runPromise(webLinks.receive(NodeURL.pathToFileURL(path).href));
-      });
+      for (const { url, source } of pendingLinks.splice(0)) handleLink(url, source);
       handleSecondInstance = (argv) => {
         if (argv?.includes("--pinacode-dev-supervised")) return;
         if (

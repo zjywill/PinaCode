@@ -224,7 +224,7 @@ describe("link proof over a non-loopback transport", () => {
           audience: proofRequest.relayIssuer,
         });
         expect(verified).toMatchObject({
-          origin: { localHttpHost: "127.0.0.1", localHttpPort: 3773 },
+          origin: { localHttpHost: "127.0.0.1", localHttpPort: 4773 },
           endpoint: proofRequest.endpoint,
           challenge: proofRequest.challenge,
         });

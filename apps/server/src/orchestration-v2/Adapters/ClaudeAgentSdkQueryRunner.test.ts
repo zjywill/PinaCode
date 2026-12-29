@@ -179,7 +179,7 @@ const resumedMcpQueryInput = {
     tools: [],
     permissionMode: "default",
     mcpServers: {
-      "t3-code": {
+      pinacode: {
         type: "http",
         url: "http://localhost:3773/mcp",
         headers: { Authorization: "Bearer test-mcp-credential" },
@@ -253,7 +253,7 @@ it.effect(
       const secondRegistration = async (servers: Record<string, ClaudeSdk.McpServerConfig>) => {
         secondRegistrationCalls.push(servers);
         return {
-          added: ["tracker", "offline", "t3-code"],
+          added: ["tracker", "offline", "pinacode"],
           removed: [],
           errors: { offline: "connection timed out" },
         };
@@ -340,7 +340,7 @@ it.effect("drops the user's MCP servers when registration stalls on the retry to
               setMcpServers: (servers: Record<string, ClaudeSdk.McpServerConfig>) => {
                 registrations.push(servers);
                 if (attempt === 2) {
-                  return Promise.resolve({ added: ["t3-code"], removed: [], errors: {} });
+                  return Promise.resolve({ added: ["pinacode"], removed: [], errors: {} });
                 }
                 stalled[attempt]!.resolve();
                 return new Promise<ClaudeSdk.McpSetServersResult>(() => {});
@@ -506,7 +506,7 @@ it.effect("times out a CLI that never boots", () =>
               setMcpServers: async () => {
                 waiting.resolve();
                 await booted.promise;
-                return { added: ["t3-code"], removed: [], errors: {} };
+                return { added: ["pinacode"], removed: [], errors: {} };
               },
               close: () => {},
               [Symbol.asyncDispose]: async () => {},

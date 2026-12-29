@@ -4615,7 +4615,7 @@ it.layer(testLayer)("OpenCode2 adapter", (it) => {
       const mcp = yield* McpProviderSessions.McpProviderSessions;
       yield* Effect.addFinalizer(() => mcp.clear(threadId));
       yield* setMcpSession(mcp);
-      const target = { server: "t3-code-c26f2f1fb6fbbcc2", "location[directory]": WORK };
+      const target = { server: "pinacode-c26f2f1fb6fbbcc", "location[directory]": WORK };
       const { thread } = yield* openResumed(
         [
           // OpenCode ignores an unchanged config, so the add succeeds and the server stays failed.
@@ -4652,7 +4652,7 @@ it.layer(testLayer)("OpenCode2 adapter", (it) => {
       const mcp = yield* McpProviderSessions.McpProviderSessions;
       yield* Effect.addFinalizer(() => mcp.clear(threadId));
       yield* setMcpSession(mcp);
-      const server = "t3-code-c26f2f1fb6fbbcc2";
+      const server = "pinacode-c26f2f1fb6fbbcc";
       const moved = "/work/opencode2-moved";
       const addT3 = (directory: string) => [
         ...req("mcp.add", { server, "location[directory]": directory, config: "<any>" }),
@@ -4686,7 +4686,7 @@ it.layer(testLayer)("OpenCode2 adapter", (it) => {
       const mcp = yield* McpProviderSessions.McpProviderSessions;
       yield* Effect.addFinalizer(() => mcp.clear(threadId));
       yield* setMcpSession(mcp);
-      const server = "t3-code-c26f2f1fb6fbbcc2";
+      const server = "pinacode-c26f2f1fb6fbbcc";
       const moved = "/work/opencode2-moved";
       const addT3 = (directory: string) => [
         ...req("mcp.add", { server, "location[directory]": directory, config: "<any>" }),

@@ -25,7 +25,7 @@ describe("htmlRenderFrameHeight", () => {
 
   it("preserves tall measurements through tool output while keeping scrolling frames capped", () => {
     const render = htmlRenderFromToolItem({
-      toolName: "html_render",
+      toolName: "pinacode_html_render",
       output: {
         htmlRender: {
           ...reference,

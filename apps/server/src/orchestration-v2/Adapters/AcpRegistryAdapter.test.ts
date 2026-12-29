@@ -309,7 +309,7 @@ const openRegistryHarness = Effect.fn("openRegistryHarness")(function* (
       }).pipe(Effect.andThen(Queue.offer(offered, undefined)), Effect.asVoid),
   };
 
-  let published: AcpRegistryLiveConfiguration | undefined;
+  const publications: AcpRegistryLiveConfiguration[] = [];
   const coordinatorLayer = Layer.effect(
     AcpRegistryRuntimeCoordinator.AcpRegistryRuntimeCoordinator,
     Effect.gen(function* () {
@@ -323,7 +323,7 @@ const openRegistryHarness = Effect.fn("openRegistryHarness")(function* (
           base.publishLiveConfiguration(targetId, config).pipe(
             Effect.tap(() =>
               Effect.sync(() => {
-                published = config;
+                publications.push(config);
               }),
             ),
           ),
@@ -406,7 +406,8 @@ const openRegistryHarness = Effect.fn("openRegistryHarness")(function* (
     retiredRuntimes: () => retiredRuntimes,
     offers,
     offered,
-    latestPublished: () => published,
+    latestPublished: () => publications.at(-1),
+    publications,
     awaitMarker,
     continuation: { createdBy: "agent" as const, creationSource: "provider" as const },
   };
@@ -566,6 +567,7 @@ describe("AcpRegistryAdapter", () => {
       readonly rejectedModel?: string;
     }) {
       const configurations: Array<AcpRegistryLiveConfiguration | undefined> = [];
+      let initialCatalog: AcpRegistryLiveConfiguration | undefined;
       let controller: FakeAcpRuntimeController | undefined;
       let modelChanges: ReadonlyArray<unknown> = [];
       yield* Effect.gen(function* () {
@@ -597,6 +599,7 @@ describe("AcpRegistryAdapter", () => {
           ensureThread: input.turnModels !== undefined,
         });
         controller = reg.controller();
+        initialCatalog = reg.publications.find((config) => config.models.length > 0);
         configurations.push(reg.latestPublished());
         if (input.turnModels === undefined) return;
         let current = reg.modelSelection;
@@ -629,7 +632,7 @@ describe("AcpRegistryAdapter", () => {
         }),
         Effect.scoped,
       );
-      return { configurations, controller: controller!, modelChanges };
+      return { configurations, initialCatalog, controller: controller!, modelChanges };
     });
 
     it.effect.each([
@@ -698,7 +701,7 @@ describe("AcpRegistryAdapter", () => {
           const flat = (v: string) => modelOpt("live-model", v);
           const grouped = (v: string) => modelOpt("replacement-model", v, true);
           let turn = 0;
-          const { configurations, controller } = yield* openPicks({
+          const { configurations, initialCatalog, controller } = yield* openPicks({
             runtime: {
               models: {
                 currentModelId: "hermes",
@@ -761,10 +764,15 @@ describe("AcpRegistryAdapter", () => {
             { configId: "replacement-model", value: "custom-model" },
             { configId: "replacement-model", value: "default" },
           ]);
+          // The catalog is published before applying the stored model. Its selection update omits unchanged models.
+          assert.deepEqual(
+            initialCatalog?.models.map((model) => model.id),
+            ["hermes", "auto", "default"],
+          );
           assert.deepEqual(
             configurations.map((c) => [c?.models.map((m) => m.id), c?.currentModelId]),
             [
-              [["hermes", "auto", "default"], "default"],
+              [[], "default"],
               [[], "hermes"],
               [[], null],
               [[], "auto"],

@@ -56,6 +56,7 @@ const harness = vi.hoisted(() => ({
 
 vi.mock("react-native", () => ({
   Platform: { OS: "ios" },
+  ActivityIndicator: () => null,
   View: ({ children }: { children?: ReactNode }) => <div>{children}</div>,
   Pressable: (props: {
     accessibilityLabel: string;
@@ -96,7 +97,9 @@ vi.mock("../../components/ui/NavigationRow", () => ({
   ),
 }));
 vi.mock("../../components/ui/Dialog", () => ({ alert: vi.fn() }));
-vi.mock("../../components/ui/AppActivityIndicator", () => ({ AppActivityIndicator: () => null }));
+vi.mock("../../state/new-thread-project", () => ({
+  readNewThreadProject: (project: EnvironmentProject) => project,
+}));
 vi.mock("../../components/ui/AppBar", () => ({
   AppBar: ({
     actions,

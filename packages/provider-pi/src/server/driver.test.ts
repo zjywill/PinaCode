@@ -61,7 +61,6 @@ const makePiSpawner = Effect.fnUntraced(function* (
       launches.push(command);
       const version = command.args.includes("--version");
       const rpc = command.args.includes("rpc");
-      if (!version && !rpc) console.warn("probe", command.command.split("/").at(-1),command.args.slice(0,2));
       const code = ChildProcessSpawner.ExitCode(version ? 0 : 1);
       const stdout = yield* Queue.unbounded<Uint8Array>();
       const cwd = command.options.cwd;
@@ -111,7 +110,11 @@ const makePiSpawner = Effect.fnUntraced(function* (
             ),
           ).pipe(Effect.asVoid);
         }),
-        stdout: version ? Stream.succeed(encoder.encode("pi 1.0.2\n")) : rpc ? Stream.fromQueue(stdout) : Stream.empty,
+        stdout: version
+          ? Stream.succeed(encoder.encode("pi 1.0.2\n"))
+          : rpc
+            ? Stream.fromQueue(stdout)
+            : Stream.empty,
         stderr: Stream.empty,
         all: Stream.empty,
         getInputFd: () => Sink.drain,
