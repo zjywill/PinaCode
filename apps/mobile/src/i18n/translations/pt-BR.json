@@ -1,4 +1,37 @@
 {
+  "1d2712edba0b66f1": "Padrão",
+  "49bebc42afdc9546": "O nome desta pasta termina com um caractere em branco que os caminhos de projeto não podem manter. Renomeie a pasta e selecione-a novamente.",
+  "e48dba0e71d104c4": [
+    [
+      "minutes",
+      "plural",
+      {
+        "one": ["Adiada, falta ", ["remaining"]],
+        "other": ["Adiada, faltam ", ["remaining"]]
+      }
+    ]
+  ],
+  "1b43172eb12c288d": [
+    [
+      "hours",
+      "plural",
+      {
+        "one": ["Adiada, falta ", ["remaining"]],
+        "other": ["Adiada, faltam ", ["remaining"]]
+      }
+    ]
+  ],
+  "fcc134741bd4606a": [
+    [
+      "days",
+      "plural",
+      {
+        "one": ["Adiada, falta ", ["remaining"]],
+        "other": ["Adiada, faltam ", ["remaining"]]
+      }
+    ]
+  ],
+  "b63d4751811bce1d": "Ele já foi removido ou vinculado novamente. Confira a lista atualizada e tente de novo.",
   "50b334d6f70f8d11": "Áudio original",
   "e5b62c3f63ffccc9": "Anexe a gravação sem transcrevê-la quando o modelo aceitar áudio.",
   "a412efdadf33bfca": "Este modelo aceita áudio. Você pode ativar o áudio original nas configurações de voz.",
@@ -2062,6 +2095,7 @@
   "54d2358efdae8e57": "ID do modelo",
   "be53fcb88a74fd09": "Editar",
   "a68b246164e32833": "Nome, ex.: Trabalho",
+  "92dc35c84197a455": "Accent color",
   "819a868b666b7c22": "Remover deste dispositivo?",
   "5cdc1ca17324be8e": [["mark"], "  ", ["hop"], " · Falhou"],
   "d3e9f11d91301868": [["mark"], "  ", ["hop"], " · Não verificado"],
@@ -6868,6 +6902,7 @@
   "ced6b5dc74e91b82": "O relay retornou o status de outro ambiente.",
   "283d4534fc9560c4": "O relay retornou o status de outro endpoint de ambiente.",
   "5363258747067212": "O relay retornou um descritor de outro ambiente.",
+  "1bcf7896f0d3d60e": "A sessão do Pina Connect não está disponível.",
   "324e032b346e5dd0": "A URL DPoP é inválida.",
   "bebb7714dd6b1312": "Dica: verifique se data e hora automáticas estão ativadas nos dois dispositivos e tente novamente.",
   "a0d101eb315155fe": "Dica: tente novamente. Se ainda falhar, a causa pode ser diferença de relógio; verifique se data e hora automáticas estão ativadas nos dois dispositivos.",
@@ -12158,7 +12193,6 @@
   "4ae5ac137a95b084": "Não foi possível atualizar a meta",
   "8464aaadfb90bbfd": "Parar trabalho em segundo plano",
   "21e816caa15266ba": "Adiada",
-  "c92b6506debbe40f": ["Adiada, faltam ", ["time"]],
   "26eefc67379c4b39": "Concluída",
   "a94e98bb5f6ae323": "Despertada após o adiamento",
   "4a837115df4980bb": "Despertando...",
@@ -13295,7 +13329,19 @@
   "b94750dcbef2bb4d": ["Desafixar (", ["count"], ")"],
   "d5c00487eb087c4c": ["Gerar títulos novamente (", ["count"], ")"],
   "d16419640330f989": "Gerar títulos novamente",
-  "0dd9c50df357f591": ["Marcar como não lida (", ["count"], ")"],
+  "0dd9c50df357f591": [
+    [
+      "count",
+      "plural",
+      {
+        "=1": "Marcar como não lida",
+        "other": "Marcar como não lidas"
+      }
+    ],
+    " (",
+    ["count"],
+    ")"
+  ],
   "fc5b2a4b55f5fcc0": ["Excluir (", ["count"], ")"],
   "8738fbeb3a1cf5db": [
     [
@@ -13761,7 +13807,6 @@
   "f3f28e2408689268": "personalizado",
   "f96e428a9455fea1": "Redefinir",
   "414fa5c5df73621c": "Nenhum provedor configurado.",
-  "09455633d6d8eb3a": "Cor de destaque",
   "f817505ada9990ba": "As configurações abaixo se aplicam a todo o ambiente. Selecione Todos os projetos para alterá-las.",
   "c2beebce85252a36": "Nome de exibição",
   "612826ff2fa83b90": "Opções mostradas no editor de mensagens",
@@ -14076,8 +14121,6 @@
   ],
   "e99d1c1b9af739ef": "Ao adicionar, o agente é baixado para cada ambiente que você escolheu, o que pode levar alguns minutos.",
   "96e93f6b3214eaaf": "Origem",
-  "340fc68974240080": "Cor de destaque hexadecimal personalizada",
-  "0c2070457f10893f": "Limpar cor",
   "d625821545e3ae43": "Sessões nativas",
   "fc45acbd69f5f629": "Use a CLI existente para definir você mesmo o caminho e a pasta inicial.",
   "69e76525c4ea77a0": ["Remover argumento ", ["number"]],
@@ -14542,6 +14585,7 @@
   ],
   "4b95811192870c40": [["host"], " não voltou em uma versão compatível do Pina Code."],
   "061a1fe1e5161187": "Seu DNS ou firewall pode estar bloqueando o Pina Connect. Tente outra rede, como outro Wi-Fi ou dados móveis.",
+  "34b9fbae5531e302": "O Pina Connect pode estar lento agora, ou sua rede pode estar bloqueando-o. Tente novamente em alguns minutos ou tente outra rede.",
   "83e14604748a639e": "O relay não tem vínculo ativo para este ambiente. Se ele foi removido do Pina Connect, vincule-o novamente naquela máquina.",
   "615a562c58d1a48d": "O túnel do Pina Connect do ambiente ainda está sendo configurado.",
   "b38f352a8a05e51c": "Este ambiente está vinculado apenas para publicar a atividade dos agentes, então não aceita conexões. Naquele computador, abra Configurações > Compartilhamento e acesso e ative o Pina Connect.",

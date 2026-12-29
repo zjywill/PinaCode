@@ -11,7 +11,13 @@ import * as HttpClientError from "effect/http/HttpClientError";
 export class RelayRequestError extends Schema.TaggedError<RelayRequestError>()(
   "RelayRequestError",
   {
-    rejection: Schema.Literals(["unauthorized", "forbidden", "rejected", "unavailable"]),
+    rejection: Schema.Literals([
+      "unauthorized",
+      "forbidden",
+      "link_removed",
+      "rejected",
+      "unavailable",
+    ]),
     description: Schema.String,
     /** How long the relay asked callers to wait (`Retry-After`) before retrying. */
     retryAfterMillis: Schema.optionalKey(Schema.Number),
@@ -77,6 +83,9 @@ function recoveryHint(error: RelayProtectedError): string {
       if (error.reason === "environment_key_mismatch") {
         return "The relay already has this environment linked with a different key. Use a pairing link for direct access.";
       }
+      if (error.reason === "link_removed") {
+        return "This machine is no longer linked to the relay. Use a pairing link for direct access.";
+      }
       return "Check this machine's date and time, update Pina Code, then restart it.";
     case "RelayEnvironmentLinkProofExpiredError":
       return "Check this machine's date and time, update Pina Code, then restart it.";
@@ -111,6 +120,13 @@ export const filterRelayResponse = Effect.fn("cloud.filter_relay_response")(func
   }
   if (response.status === 403) {
     return yield* new RelayRequestError({ rejection: "forbidden", description });
+  }
+  if (
+    Option.isSome(decoded) &&
+    decoded.value._tag === "RelayEnvironmentLinkProofInvalidError" &&
+    decoded.value.reason === "link_removed"
+  ) {
+    return yield* new RelayRequestError({ rejection: "link_removed", description });
   }
   if (
     response.status >= 400 &&

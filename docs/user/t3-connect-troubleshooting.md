@@ -89,9 +89,9 @@ Fix:
 
 ## This device can't reach T3 Connect
 
-The problem is on this device's network, not on the host. This device could
-not reach T3 Connect, or it reached T3 Connect but not the host's tunnel
-address.
+If the app says **T3 Connect did not answer in time**, T3 Connect itself may be slow. Wait a few minutes while Pina Code retries.
+
+If it keeps failing, or the app says **This device can't reach T3 Connect**, check the client device's network:
 
 Fix:
 

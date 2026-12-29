@@ -44,7 +44,7 @@ import {
   type ThreadGroup,
 } from "@t3tools/contracts/orchestrationV2";
 import { type ThreadToolOverrides } from "@t3tools/contracts/agentTools";
-import { type GitCommandError } from "@t3tools/contracts/git";
+import { GitCommandError } from "@t3tools/contracts/git";
 import type { ResolvedTarget } from "../pullRequest/pullRequestTarget.ts";
 import * as WorktreeSetupTracker from "../project/WorktreeSetupTracker.ts";
 import * as ProjectCloneTracker from "../project/ProjectCloneTracker.ts";
@@ -369,6 +369,17 @@ export class ThreadLaunchService extends Context.Service<
 >()("pinacode/orchestration-v2/ThreadLaunchService") {}
 
 const isThreadLaunchError = Schema.is(ThreadLaunchError);
+const isGitCommandError = Schema.is(GitCommandError);
+
+/** Whether the Git driver marked the failure behind a preparation as temporary. */
+function isRetryableGitFailure(error: unknown): boolean {
+  for (let cause = error, depth = 0; depth < 4; depth++) {
+    if (isGitCommandError(cause)) return cause.retryable === true;
+    if (typeof cause !== "object" || cause === null || !("cause" in cause)) return false;
+    cause = cause.cause;
+  }
+  return false;
+}
 
 function failureDetail(error: unknown): string {
   if (isThreadLaunchError(error)) {
@@ -1497,7 +1508,7 @@ const make = Effect.gen(function* () {
         cause,
         message: failureDetail(cause),
         class: "validation_error",
-        retryable: false,
+        retryable: isRetryableGitFailure(cause),
       }),
     });
     const runIsPreparing = threads.getThreadRecords(threadId, ["runs"], { runIds: [runId] }).pipe(

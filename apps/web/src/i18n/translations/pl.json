@@ -1,4 +1,149 @@
 {
+  "e48dba0e71d104c4": [
+    [
+      "minutes",
+      "plural",
+      {
+        "few": ["Uśpione, pozostały ", ["remaining"]],
+        "one": ["Uśpione, pozostała ", ["remaining"]],
+        "other": ["Uśpione, pozostało ", ["remaining"]]
+      }
+    ]
+  ],
+  "1b43172eb12c288d": [
+    [
+      "hours",
+      "plural",
+      {
+        "few": ["Uśpione, pozostały ", ["remaining"]],
+        "one": ["Uśpione, pozostała ", ["remaining"]],
+        "other": ["Uśpione, pozostało ", ["remaining"]]
+      }
+    ]
+  ],
+  "fcc134741bd4606a": [
+    [
+      "days",
+      "plural",
+      {
+        "few": ["Uśpione, pozostały ", ["remaining"]],
+        "one": ["Uśpione, pozostał ", ["remaining"]],
+        "other": ["Uśpione, pozostało ", ["remaining"]]
+      }
+    ]
+  ],
+  "5c23379d2645fdf4": [["shortcut"], ", aby dodać do przeglądu"],
+  "308d63ff319ecd7c": [["shortcut"], ", aby dodać do wersji roboczej"],
+  "ad7e13b5449c0e58": "Połącz zamiast tego konto ChatGPT",
+  "830c0e56ada88a49": "Użyj zamiast tego Codex CLI",
+  "13b3c0ee758b4be2": "W przypadku konta ChatGPT Pina Code instaluje własną kopię Codex i loguje ją przez przeglądarkę.",
+  "a797bb542d5b28e5": "Użyj Codex CLI",
+  "3708304792474780": [
+    [
+      "failed",
+      "plural",
+      {
+        "other": [["failed"], " z ", ["total"], " nie powiodło się"]
+      }
+    ]
+  ],
+  "8e69856c7c280228": "Przełącznik dotyczy tego projektu. Wszystko poniżej dotyczy całego środowiska.",
+  "b3c6ab2fa61bd270": ["Elementy nawigacji: ", ["views"]],
+  "951641cc8515a07a": [["enabled"], " z ", ["total"], " włączonych"],
+  "99c7db649ad351d3": [
+    [
+      "removed",
+      "plural",
+      {
+        "few": [["removed"], " usunięte"],
+        "many": [["removed"], " usuniętych"],
+        "one": [["removed"], " usunięty"],
+        "other": [["removed"], " usuniętych"]
+      }
+    ],
+    ", ",
+    [
+      "kept",
+      "plural",
+      {
+        "few": [["kept"], " zachowane"],
+        "many": [["kept"], " zachowanych"],
+        "one": [["kept"], " zachowany"],
+        "other": [["kept"], " zachowanych"]
+      }
+    ],
+    ", ",
+    [
+      "failed",
+      "plural",
+      {
+        "few": [["failed"], " nieudane"],
+        "many": [["failed"], " nieudanych"],
+        "one": [["failed"], " nieudany"],
+        "other": [["failed"], " nieudanych"]
+      }
+    ]
+  ],
+  "4005eb60365acc88": [
+    [
+      "removed",
+      "plural",
+      {
+        "few": [["removed"], " usunięte"],
+        "many": [["removed"], " usuniętych"],
+        "one": [["removed"], " usunięty"],
+        "other": [["removed"], " usuniętych"]
+      }
+    ],
+    ", ",
+    [
+      "kept",
+      "plural",
+      {
+        "few": [["kept"], " zachowane"],
+        "many": [["kept"], " zachowanych"],
+        "one": [["kept"], " zachowany"],
+        "other": [["kept"], " zachowanych"]
+      }
+    ]
+  ],
+  "d22a13ba4fc16aaf": [
+    [
+      "reviewed",
+      "plural",
+      {
+        "few": ["przeczytano ", ["reviewed"], " z ", ["total"]],
+        "many": ["przeczytano ", ["reviewed"], " z ", ["total"]],
+        "one": ["przeczytano ", ["reviewed"], " z ", ["total"]],
+        "other": ["przeczytano ", ["reviewed"], " z ", ["total"]]
+      }
+    ]
+  ],
+  "b63d4751811bce1d": "Został już usunięty lub połączony ponownie. Sprawdź zaktualizowaną listę i spróbuj jeszcze raz.",
+  "029063c683ffe8dd": "Zamknij powiadomienie o Codex CLI",
+  "aeb5f9326a233356": "Zaktualizuj Pina Code w tym środowisku, aby przełączyć na Codex CLI.",
+  "40215cd776297d87": "Przełącz na Codex CLI",
+  "7227016328e58d3a": "Przełącz w kilka kliknięć i korzystaj z tego samego konta.",
+  "cce0734cafc2cf92": "Połączenie ChatGPT",
+  "1450872c6fa58d25": "Przełącz z powrotem, jeśli logowanie do Codex CLI się nie uda lub użyje niewłaściwego konta.",
+  "8f9036e4b9277d0d": "Przełącz z powrotem",
+  "8d8c9dea9a8009dd": "Działające teraz wątki zostaną zatrzymane. Historia wątków zostanie zachowana, a Codex będzie kontynuować każdy wątek na podstawie podsumowania.",
+  "50cd3d540ba78f8e": ["Przełączyć ", ["provider"], " na CLI?"],
+  "c8c7e5736a19a3d7": [
+    "Codex użyje logowania Codex CLI na ",
+    ["environment"],
+    ". Może to nie być ",
+    ["email"],
+    " albo może to być klucz API. Po przełączeniu sprawdź konto i w razie potrzeby zaloguj się."
+  ],
+  "bae809ffe29d4294": [
+    "Codex użyje logowania Codex CLI na ",
+    ["environment"],
+    ". Może to być inne konto lub klucz API. Po przełączeniu sprawdź konto i w razie potrzeby zaloguj się."
+  ],
+  "75d24dfc61fcfbae": "Możesz przełączyć z powrotem na tej stronie.",
+  "2da3572558e5c856": "Przełącz",
+  "eba18fc603437205": ["Przełączyć ", ["provider"], " z powrotem na połączenie ChatGPT?"],
   "aba00bc39c08e837": ["Już dodano w: ", ["environments"]],
   "6b938dd7b55e7e27": ["Niedostępne w: ", ["environments"]],
   "a412efdadf33bfca": "Ten model obsługuje dźwięk. W ustawieniach głosu możesz włączyć oryginalne audio.",
@@ -12479,7 +12624,6 @@
   "47858a23ae75e538": "Checkout przełączony, ale nie udało się zaktualizować wątku",
   "61538f025c25d18f": "Nie udało się zatrzymać pracy w tle.",
   "7675677d0e0f3d4d": "Ten wątek nie jest już dostępny",
-  "28b9ab2fb372233a": ["Uśpione, pozostało ", ["remaining"]],
   "5d941e754e3b1b2f": "Uśpione",
   "4a837115df4980bb": "Wybudzanie...",
   "623ede11df14bf5a": ["Dokończone ", ["time"]],
@@ -12809,7 +12953,6 @@
   "f3722f25e8b86480": "Usuń komentarz",
   "af7899e312a4e8a6": "Dodaj komentarz…",
   "2460963f1dc69e20": ["Skomentuj wiersze ", ["rangeLabel"]],
-  "be7ff035ead03fdb": [["shortcut"], ", aby wysłać"],
   "e0148ba13fb4142d": "Komentarz",
   "fb7f161a96a63695": "Wczytywanie różnic…",
   "b69b7d542a6b90d3": "Ponów wczytywanie różnic",
@@ -16723,10 +16866,7 @@
   "f625bc5e4ff61842": "Port",
   "c062521c475d6cf9": "Dodaj środowisko",
   "1b623443ebf74d30": "Dostawca",
-  "bb51cc638d157ff8": "Codex CLI",
   "fc4d2ea1ab923309": ["Używa Codex CLI na ", ["environment"], " i jego logowania."],
-  "f683927d91da479b": "Pina Code instaluje własną kopię Codex i loguje ją przez przeglądarkę.",
-  "8c82b755603a9f0b": "Jak uruchamiać Codex",
   "169e08ba80f5ac2b": "Ta sesja może wyświetlać dostawców, ale nie może zmieniać ich ustawień.",
   "20fb9b2fa519d081": "Już dodano",
   "f2d17df44c89ca5c": [
@@ -16928,6 +17068,14 @@
   "83415d81aad5dbb9": "Tworzenie…",
   "568aae4a722512f5": "Nadane zakresy",
   "95e792b0c8b0121a": "Utwórz nowy link do udostępnienia z tego klienta.",
+  "f871d7c26adc85a7": [
+    "Dostęp sieciowy jest wyłączony, więc ten link nie ma kodu QR. Aby sparować przez sieć lokalną, włącz „Dostęp sieciowy” w sekcji „Udostępnianie i dostęp”. Po ponownym uruchomieniu ",
+    {
+      "i": 1,
+      "v": "v"
+    },
+    " utwórz nowy link."
+  ],
   "c70997735272aa6c": "Skopiuj token i sparuj z innego klienta, używając osiągalnego hosta tego backendu.",
   "13488d9b83ff07dc": "Udostępnij",
   "5adbfd44f824ee4e": "Można dotrzeć do tego komputera przez",
@@ -17400,7 +17548,6 @@
   ],
   "90f46dbf8782cfde": "Połącz",
   "ee07cdc25d1562d0": "Zaktualizuj Codex",
-  "ad6392ce4488c5dc": "Użyj istniejącego CLI",
   "485d8d60c22f0aaa": [
     "Oczekiwanie na zatwierdzenie ·",
     " ",
@@ -17599,7 +17746,6 @@
   ],
   "c56b618d212bf018": "Uruchom ponownie i odzyskaj",
   "2f712bd044f73b7d": "Sprawdzanie środowisk…",
-  "3da1c6c4ef6f1238": [["failed"], " z ", ["total"], " nie powiodło się"],
   "9687446be04c134d": "Sprawdzenia połączenia powiodły się",
   "2c451ef753d87b29": "Sprawdź dostęp przed zapisaniem",
   "64513ec98c90736a": "Dodaj host urządzenia",
@@ -19358,6 +19504,7 @@
   "ede60430012b40b4": ["Szczyt CPU ", ["percent"], "%"],
   "01b253117b8dcb05": ["Odczyt ", ["bytes"]],
   "0c7c6c3323a52183": ["Zapis ", ["bytes"]],
+  "e086ef00e085eddf": "Ten proces nie jest procesem potomnym Pina Code server. Mógł już zakończyć działanie.",
   "535cb487d450fe34": ["Nie udało się wysłać ", ["signal"], " do procesu ", ["pid"], "."],
   "d040286bf20644ef": "Nie udało się ponownie uruchomić monitora zasobów",
   "f94c2d5136c941af": "Ponowna próba monitora zasobów nie powiodła się.",
@@ -19813,7 +19960,6 @@
   ],
   "0d5b3b39f92c04e4": "Usuń dostawcę",
   "1730d6b8786f9dd9": "Przywróć ustawienia domyślne",
-  "c9f2ac30cb3c05f3": "Przełącznik dotyczy tego projektu. Wszystko poniżej dotyczy całego środowiska.",
   "b55c4d86905fe4d2": "Zaloguj się, aby kontynuować",
   "7702fc857b2ebb7c": [
     "Nic nie odczytuje z ",
@@ -20354,20 +20500,7 @@
   "df39fd80b3b9e7e7": "Wyniki wyszukiwania ustawień",
   "be82bbfef472ab44": "Nie znaleziono ustawień",
   "6dc60d2bf74253b3": "Pokaż wszystkie elementy nawigacji",
-  "4ffc7bec32e0b867": ["Elementy nawigacji: włączone ", ["enabled"], " z ", ["total"]],
   "e164e8883d084536": "Wybierz linki widoczne na pasku bocznym. Ustawienia są zawsze widoczne. Zapisano na tym urządzeniu.",
-  "7d79f3ae32610465": [
-    {
-      "i": 1,
-      "v": "v"
-    },
-    " z ",
-    {
-      "i": 2,
-      "v": "v"
-    },
-    " włączonych"
-  ],
   "f9f538bd9cc68303": "Wybierz, co i gdzie pokazują karty wątków na pasku bocznym.",
   "333f3ccf5decfe2b": "Przywróć domyślny układ wierszy wątków na pasku bocznym",
   "5493cf82a84deb83": ["Usunięto: ", ["item"], "."],
@@ -21052,15 +21185,6 @@
       }
     ]
   ],
-  "6281b40ab653c771": [
-    ["removed"],
-    " usunięte, ",
-    ["kept"],
-    " zachowane, ",
-    ["failed"],
-    " nieudane"
-  ],
-  "4892f236ea587340": [["removed"], " usunięte, ", ["kept"], " zachowane"],
   "a34c210fdd0ac8e8": [
     [
       "count",
@@ -21594,7 +21718,19 @@
   "86fd18fbe466175a": ["Usunąć „", ["label"], "”?"],
   "46f452f48c809231": "Wybierz warianty do usunięcia. Możesz je przywrócić, importując rozszerzenie ponownie.",
   "fb599b0210c389e2": "Możesz go przywrócić w każdej chwili, importując jego plik JSON.",
-  "1f359038826418ff": ["Usuń zaznaczone (", ["count"], ")"],
+  "1f359038826418ff": [
+    [
+      "count",
+      "plural",
+      {
+        "=1": "Usuń zaznaczony",
+        "other": "Usuń zaznaczone"
+      }
+    ],
+    " (",
+    ["count"],
+    ")"
+  ],
   "e5d2c41a59c3848f": "Usuń zaznaczone",
   "ca8b75a7d7d7ce7e": "Duplikuj motyw",
   "f2043e87a10cb831": "Edytuj motyw",
@@ -24058,18 +24194,6 @@
   ],
   "00e01016036ec853": "Notatki do tego przystanku",
   "21f01eabc7b5096e": "Przegląd z przewodnikiem",
-  "16d94435a8c5fa70": [
-    [
-      "total",
-      "plural",
-      {
-        "few": ["przeczytano ", ["reviewed"], " z ", ["total"]],
-        "many": ["przeczytano ", ["reviewed"], " z ", ["total"]],
-        "one": ["przeczytano ", ["reviewed"], " z ", ["total"]],
-        "other": ["przeczytano ", ["reviewed"], " z ", ["total"]]
-      }
-    ]
-  ],
   "a4d53f024fc1fa78": ["Przystanek ", ["number"], ", przeczytane"],
   "3c1b7cb5b0ae0669": "Przyjrzyj się uważnie",
   "b4c1ea2f33787ddd": "Kompromis do rozważenia",
@@ -25282,6 +25406,7 @@
   ],
   "4b95811192870c40": [["host"], " nie wrócił na zgodną wersję Pina Code."],
   "061a1fe1e5161187": "Twoje DNS lub zapora sieciowa może blokować Pina Connect. Spróbuj innej sieci, na przykład innego Wi-Fi lub danych komórkowych.",
+  "34b9fbae5531e302": "Pina Connect może teraz działać wolno albo Twoja sieć może go blokować. Spróbuj ponownie za kilka minut lub użyj innej sieci.",
   "83e14604748a639e": "Relay nie ma aktywnego powiązania dla tego środowiska. Jeśli zostało wyrejestrowane z Pina Connect, powiąż je ponownie na tej maszynie.",
   "615a562c58d1a48d": "Tunel Pina Connect tego środowiska jest nadal konfigurowany.",
   "b38f352a8a05e51c": "To środowisko jest powiązane tylko do publikowania aktywności agenta, więc nie może przyjmować połączeń. Na tym komputerze otwórz Ustawienia > Udostępnianie i dostęp i włącz Pina Connect.",

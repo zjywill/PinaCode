@@ -1,4 +1,137 @@
 {
+  "e48dba0e71d104c4": [
+    [
+      "minutes",
+      "plural",
+      {
+        "other": ["Reporté, encore ", ["remaining"]]
+      }
+    ]
+  ],
+  "1b43172eb12c288d": [
+    [
+      "hours",
+      "plural",
+      {
+        "other": ["Reporté, encore ", ["remaining"]]
+      }
+    ]
+  ],
+  "fcc134741bd4606a": [
+    [
+      "days",
+      "plural",
+      {
+        "other": ["Reporté, encore ", ["remaining"]]
+      }
+    ]
+  ],
+  "5c23379d2645fdf4": [["shortcut"], " pour ajouter à la revue"],
+  "308d63ff319ecd7c": [["shortcut"], " pour ajouter au brouillon"],
+  "ad7e13b5449c0e58": "Connecter plutôt un compte ChatGPT",
+  "830c0e56ada88a49": "Utiliser plutôt la CLI Codex",
+  "13b3c0ee758b4be2": "Avec un compte ChatGPT, Pina Code installe sa propre copie de Codex et la connecte via votre navigateur.",
+  "a797bb542d5b28e5": "Utiliser la CLI Codex",
+  "3708304792474780": [
+    [
+      "failed",
+      "plural",
+      {
+        "other": [["failed"], " sur ", ["total"], " en échec"]
+      }
+    ]
+  ],
+  "8e69856c7c280228": "L’interrupteur s’applique à ce projet. Tout ce qui suit s’applique à l’ensemble de l’environnement.",
+  "b3c6ab2fa61bd270": ["Éléments de navigation : ", ["views"]],
+  "951641cc8515a07a": [
+    ["enabled"],
+    " sur ",
+    ["total"],
+    [
+      "enabled",
+      "plural",
+      {
+        "one": " activé",
+        "other": " activés"
+      }
+    ]
+  ],
+  "99c7db649ad351d3": [
+    [
+      "removed",
+      "plural",
+      {
+        "one": [["removed"], " supprimé"],
+        "other": [["removed"], " supprimés"]
+      }
+    ],
+    ", ",
+    [
+      "kept",
+      "plural",
+      {
+        "one": [["kept"], " conservé"],
+        "other": [["kept"], " conservés"]
+      }
+    ],
+    ", ",
+    ["failed"],
+    " en échec"
+  ],
+  "4005eb60365acc88": [
+    [
+      "removed",
+      "plural",
+      {
+        "one": [["removed"], " supprimé"],
+        "other": [["removed"], " supprimés"]
+      }
+    ],
+    ", ",
+    [
+      "kept",
+      "plural",
+      {
+        "one": [["kept"], " conservé"],
+        "other": [["kept"], " conservés"]
+      }
+    ]
+  ],
+  "d22a13ba4fc16aaf": [
+    [
+      "reviewed",
+      "plural",
+      {
+        "one": [["reviewed"], " lu sur ", ["total"]],
+        "other": [["reviewed"], " lus sur ", ["total"]]
+      }
+    ]
+  ],
+  "b63d4751811bce1d": "Il a déjà été retiré ou associé à nouveau. Vérifiez la liste mise à jour et réessayez.",
+  "029063c683ffe8dd": "Masquer l’avis sur la CLI Codex",
+  "aeb5f9326a233356": "Mettez à jour Pina Code dans cet environnement pour passer à la CLI Codex.",
+  "40215cd776297d87": "Passer à la CLI Codex",
+  "7227016328e58d3a": "Changez en quelques clics et gardez le même compte.",
+  "cce0734cafc2cf92": "Connexion ChatGPT",
+  "1450872c6fa58d25": "Revenez en arrière si la connexion à la CLI Codex échoue ou utilise le mauvais compte.",
+  "8f9036e4b9277d0d": "Revenir",
+  "8d8c9dea9a8009dd": "Les fils en cours s’arrêtent. L’historique des fils est conservé, et Codex reprend chaque fil à partir d’un résumé.",
+  "50cd3d540ba78f8e": ["Passer ", ["provider"], " à la CLI ?"],
+  "c8c7e5736a19a3d7": [
+    "Codex utilisera la connexion de la CLI Codex sur ",
+    ["environment"],
+    ", qui peut ne pas être ",
+    ["email"],
+    " ou être une clé d’API. Vérifiez le compte après le changement et connectez-vous si nécessaire."
+  ],
+  "bae809ffe29d4294": [
+    "Codex utilisera la connexion de la CLI Codex sur ",
+    ["environment"],
+    ", qui peut être un autre compte ou une clé d’API. Vérifiez le compte après le changement et connectez-vous si nécessaire."
+  ],
+  "75d24dfc61fcfbae": "Vous pouvez revenir en arrière depuis cette page.",
+  "2da3572558e5c856": "Changer",
+  "eba18fc603437205": ["Rétablir la connexion ChatGPT pour ", ["provider"], " ?"],
   "aba00bc39c08e837": ["Déjà ajouté sur ", ["environments"]],
   "6b938dd7b55e7e27": ["Non disponible sur ", ["environments"]],
   "a412efdadf33bfca": "Ce modèle accepte les fichiers audio. Vous pouvez activer l’audio brut dans les paramètres vocaux.",
@@ -7621,7 +7754,19 @@
   "4155b76a259950e4": ["Clore (", ["count"], ")"],
   "09c559484f1464e3": ["Reporter (", ["count"], ")"],
   "bc5ec5a92e253965": "Personnalisé…",
-  "0dd9c50df357f591": ["Marquer comme non lu (", ["count"], ")"],
+  "0dd9c50df357f591": [
+    [
+      "count",
+      "plural",
+      {
+        "=1": "Marquer comme non lu",
+        "other": "Marquer comme non lus"
+      }
+    ],
+    " (",
+    ["count"],
+    ")"
+  ],
   "fc5b2a4b55f5fcc0": ["Supprimer (", ["count"], ")"],
   "0deb66c028bd202e": [
     [
@@ -10455,8 +10600,34 @@
   "8e87a705b94895b2": "En cours",
   "923f23c203c37117": "Tâches",
   "4cfac1a091aae90a": "Tout est terminé",
-  "89ff0ce41685e2e8": ["Replier les tâches, ", ["done"], " sur ", ["total"], " terminées"],
-  "fded5ecafb4a8e2c": ["Déplier les tâches, ", ["done"], " sur ", ["total"], " terminées"],
+  "89ff0ce41685e2e8": [
+    "Replier les tâches, ",
+    ["done"],
+    " sur ",
+    ["total"],
+    [
+      "done",
+      "plural",
+      {
+        "=1": " terminée",
+        "other": " terminées"
+      }
+    ]
+  ],
+  "fded5ecafb4a8e2c": [
+    "Déplier les tâches, ",
+    ["done"],
+    " sur ",
+    ["total"],
+    [
+      "done",
+      "plural",
+      {
+        "=1": " terminée",
+        "other": " terminées"
+      }
+    ]
+  ],
   "b00acc791a8e0a29": "En avance sur le rythme",
   "552e139c0166cffe": "Dans le rythme",
   "e9a32d3bc6c4b17d": "En dessous du rythme",
@@ -11457,7 +11628,6 @@
   "47858a23ae75e538": "Checkout changé, mais le fil n’a pas pu être mis à jour",
   "61538f025c25d18f": "Échec de l’arrêt du travail en arrière-plan.",
   "7675677d0e0f3d4d": "Ce fil n’est plus disponible",
-  "28b9ab2fb372233a": ["Reporté, encore ", ["remaining"]],
   "5d941e754e3b1b2f": "Reporté",
   "4a837115df4980bb": "Réveil...",
   "623ede11df14bf5a": ["Clos ", ["time"]],
@@ -11794,7 +11964,6 @@
   "f3722f25e8b86480": "Supprimer le commentaire",
   "af7899e312a4e8a6": "Ajouter un commentaire…",
   "2460963f1dc69e20": ["Commenter les lignes ", ["rangeLabel"]],
-  "be7ff035ead03fdb": [["shortcut"], " pour envoyer"],
   "e0148ba13fb4142d": "Commenter",
   "fb7f161a96a63695": "Chargement du diff…",
   "b69b7d542a6b90d3": "Réessayer de charger le diff",
@@ -15331,10 +15500,7 @@
   "f625bc5e4ff61842": "Port",
   "c062521c475d6cf9": "Ajouter un environnement",
   "1b623443ebf74d30": "Fournisseur",
-  "bb51cc638d157ff8": "CLI Codex",
   "fc4d2ea1ab923309": ["Utilise la CLI Codex installée sur ", ["environment"], " et sa connexion."],
-  "f683927d91da479b": "Pina Code installe sa propre copie de Codex et la connecte via votre navigateur.",
-  "8c82b755603a9f0b": "Comment exécuter Codex",
   "169e08ba80f5ac2b": "Cette session peut afficher les fournisseurs, mais pas modifier leurs paramètres.",
   "20fb9b2fa519d081": "Déjà ajouté",
   "f2d17df44c89ca5c": [
@@ -15535,6 +15701,14 @@
   "83415d81aad5dbb9": "Création…",
   "568aae4a722512f5": "Portées accordées",
   "95e792b0c8b0121a": "Créez un nouveau lien à partager depuis ce client.",
+  "f871d7c26adc85a7": [
+    "L’accès réseau est désactivé, ce lien n’a donc pas de QR code. Pour appairer via votre réseau local, activez « Accès réseau » dans « Partage et accès ». Après le redémarrage de ",
+    {
+      "i": 1,
+      "v": "v"
+    },
+    ", créez un nouveau lien."
+  ],
   "c70997735272aa6c": "Copiez le jeton et appairez-vous depuis un autre client avec l’hôte joignable de ce backend.",
   "13488d9b83ff07dc": "Partager",
   "5adbfd44f824ee4e": "Joindre cette machine via",
@@ -15977,7 +16151,6 @@
   ],
   "90f46dbf8782cfde": "Se connecter",
   "ee07cdc25d1562d0": "Mettre à jour Codex",
-  "ad6392ce4488c5dc": "Utiliser la CLI existante",
   "485d8d60c22f0aaa": [
     "En attente d’approbation ·",
     " ",
@@ -16177,7 +16350,6 @@
   ],
   "c56b618d212bf018": "Redémarrer et récupérer",
   "2f712bd044f73b7d": "Vérification des environnements…",
-  "3da1c6c4ef6f1238": [["failed"], " sur ", ["total"], " en échec"],
   "9687446be04c134d": "Vérifications de connexion réussies",
   "2c451ef753d87b29": "Vérifier l’accès avant d’enregistrer",
   "64513ec98c90736a": "Ajouter un hôte d’appareils",
@@ -16666,7 +16838,19 @@
   "e8d82adfda357fd2": "Filtrer par nom",
   "636887a1984f3fcf": [["shown"], " sur ", ["count"]],
   "a8407ad2baaf4575": "Associer",
-  "97fbdbbff412a096": [["connected"], " sur ", ["total"], " connectés"],
+  "97fbdbbff412a096": [
+    ["connected"],
+    " sur ",
+    ["total"],
+    [
+      "connected",
+      "plural",
+      {
+        "=1": " connecté",
+        "other": " connectés"
+      }
+    ]
+  ],
   "d4c276eefad167a3": "Chaque ligne partant d’ici est une route enregistrée vers un environnement.",
   "c1352e0a5ec0144f": [
     [
@@ -17902,6 +18086,7 @@
   "ede60430012b40b4": ["Pic CPU ", ["percent"], " %"],
   "01b253117b8dcb05": ["Lecture ", ["bytes"]],
   "0c7c6c3323a52183": ["Écriture ", ["bytes"]],
+  "e086ef00e085eddf": "Le processus n’est pas un enfant du serveur T3. Il est peut-être déjà terminé.",
   "535cb487d450fe34": ["Échec de l’envoi de ", ["signal"], " au processus ", ["pid"], "."],
   "d040286bf20644ef": "Impossible de redémarrer le moniteur de ressources",
   "f94c2d5136c941af": "La nouvelle tentative du moniteur de ressources a échoué.",
@@ -18348,7 +18533,6 @@
   ],
   "0d5b3b39f92c04e4": "Supprimer le fournisseur",
   "1730d6b8786f9dd9": "Rétablir les valeurs par défaut",
-  "c9f2ac30cb3c05f3": "L’interrupteur s’applique à ce projet. Tout ce qui suit s’applique à l’ensemble de l’environnement.",
   "b55c4d86905fe4d2": "Connectez-vous pour continuer",
   "7702fc857b2ebb7c": [
     "Rien ne lit depuis ",
@@ -18881,20 +19065,7 @@
   "df39fd80b3b9e7e7": "Résultats de la recherche dans les paramètres",
   "be82bbfef472ab44": "Aucun paramètre trouvé",
   "6dc60d2bf74253b3": "Afficher tous les éléments de navigation",
-  "4ffc7bec32e0b867": ["Éléments de navigation : ", ["enabled"], " sur ", ["total"], " activés"],
   "e164e8883d084536": "Choisissez les liens de la barre latérale. Les paramètres restent toujours visibles. Enregistré sur cet appareil.",
-  "7d79f3ae32610465": [
-    {
-      "i": 1,
-      "v": "v"
-    },
-    " sur ",
-    {
-      "i": 2,
-      "v": "v"
-    },
-    " activés"
-  ],
   "f9f538bd9cc68303": "Choisissez ce qu’affichent les cartes de fil de la barre latérale, et où.",
   "333f3ccf5decfe2b": "Réinitialiser les lignes de fil de la barre latérale",
   "5493cf82a84deb83": [["item"], " retiré."],
@@ -19570,15 +19741,6 @@
       }
     ]
   ],
-  "6281b40ab653c771": [
-    ["removed"],
-    " supprimés, ",
-    ["kept"],
-    " conservés, ",
-    ["failed"],
-    " en échec"
-  ],
-  "4892f236ea587340": [["removed"], " supprimés, ", ["kept"], " conservés"],
   "a34c210fdd0ac8e8": [
     [
       "count",
@@ -20091,7 +20253,20 @@
   "595bdeefcdc9bf31": "Exporter le fichier de thème",
   "fa7d4ad3c25e571f": "Choisissez ce qu’affiche la carte des détails du fil. Sur la carte, faites un clic droit pour cette liste ou faites glisser un élément pour le déplacer.",
   "924e03e2b25540c1": "Réinitialiser les détails du fil à la valeur par défaut",
-  "6376ba05eace0f70": ["Détails du fil : ", ["enabled"], " sur ", ["total"], " activés"],
+  "6376ba05eace0f70": [
+    "Détails du fil : ",
+    ["enabled"],
+    " sur ",
+    ["total"],
+    [
+      "enabled",
+      "plural",
+      {
+        "one": " activé",
+        "other": " activés"
+      }
+    ]
+  ],
   "101fae6e491fcc9e": "Ajouté au prompt pour les titres de fil nouveaux ou régénérés.",
   "c8d5543577ecec87": "Réinitialiser les instructions de titre des fils à la valeur par défaut",
   "4a1a459e284d0d3e": "Limiter les titres à quelques mots. Commencer par le sujet principal.",
@@ -22323,7 +22498,7 @@
   "36e79f10e316305e": "Aperçu limité à 1 000 pages.",
   "54be3592ceac7c09": [
     [
-      "total",
+      "shown",
       "plural",
       {
         "one": ["code supprimé, ", ["shown"], " ligne de diff affichée sur ", ["total"]],
@@ -22333,7 +22508,7 @@
   ],
   "e76447cde59a33dc": [
     [
-      "total",
+      "shown",
       "plural",
       {
         "one": [["shown"], " ligne de diff affichée sur ", ["total"]],
@@ -22388,16 +22563,6 @@
   ],
   "00e01016036ec853": "Notes sur cette étape",
   "21f01eabc7b5096e": "Visite de revue",
-  "16d94435a8c5fa70": [
-    [
-      "total",
-      "plural",
-      {
-        "one": [["reviewed"], " lu sur ", ["total"]],
-        "other": [["reviewed"], " lus sur ", ["total"]]
-      }
-    ]
-  ],
   "a4d53f024fc1fa78": ["Étape ", ["number"], ", lue"],
   "3c1b7cb5b0ae0669": "À regarder de près",
   "b4c1ea2f33787ddd": "Un compromis à évaluer",
@@ -23591,6 +23756,7 @@
   ],
   "4b95811192870c40": [["host"], " n’est pas revenu sur une version compatible de Pina Code."],
   "061a1fe1e5161187": "Votre DNS ou votre pare-feu bloque peut-être Pina Connect. Essayez un autre réseau, comme un autre Wi-Fi ou les données mobiles.",
+  "34b9fbae5531e302": "Pina Connect est peut-être lent en ce moment, ou votre réseau le bloque peut-être. Réessayez dans quelques minutes ou essayez un autre réseau.",
   "83e14604748a639e": "Le relais n’a aucune association active pour cet environnement. S’il a été désinscrit de Pina Connect, associez-le à nouveau sur cette machine.",
   "615a562c58d1a48d": "Le tunnel Pina Connect de l’environnement est encore en cours de configuration.",
   "b38f352a8a05e51c": "Cet environnement est associé uniquement pour publier l’activité des agents ; il ne peut donc pas accepter de connexions. Sur cet ordinateur, ouvrez Paramètres > Partage et accès et activez Pina Connect.",

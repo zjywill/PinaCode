@@ -2452,7 +2452,17 @@ vi.mock(import("~/components/ChatView.logic"), async (original) => {
 it("a tool call's start and finish reach the timeline without rendering the chat screen", async () => {
   const history = threadWithHistory("tools", 1);
   const run = { ...history.runs[0]!, status: "running" as const, completedAt: null };
-  const thread = { ...history, runs: [run] };
+  const thread = {
+    ...history,
+    runs: [run],
+    pendingBackgroundTasks: [
+      {
+        kind: "monitor" as const,
+        taskId: "pull-request-watch:github.com/example/repo#1",
+        description: "Watching pull request #1",
+      },
+    ],
+  };
   using _environment = installFakeEnvironment([thread]);
   __setClientSettingsForTests({
     ...DEFAULT_CLIENT_SETTINGS,
@@ -2464,6 +2474,7 @@ it("a tool call's start and finish reach the timeline without rendering the chat
   await router.load();
   await using _app = await render(<AppRoot router={router} />, { router: false });
   await expect.element(page.getByRole("button", { name: "Stop generation" })).toBeVisible();
+  await expect.element(page.getByText(/Watching pull request #1/)).toBeVisible();
   const command = (id: string, ordinal: number, status: "running" | "completed") =>
     pushThreadEvent({
       id: EventId.make(`event-${id}-${status}`),
@@ -2643,4 +2654,6 @@ it("the Cite shortcut quotes HTML preview text when the last input in the chat w
   }
 
   await expect.element(page.getByTestId("composer-editor")).toHaveTextContent("Revenue");
+  // regression: #67468
+  await expect.element(page.getByPlaceholder("Add an optional comment...")).toBeVisible();
 });

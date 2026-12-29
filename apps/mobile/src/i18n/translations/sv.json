@@ -1,4 +1,34 @@
 {
+  "1d2712edba0b66f1": "Standard",
+  "49bebc42afdc9546": "Mappnamnet slutar med ett blanktecken som inte kan bevaras i en projektsökväg. Byt namn på mappen och välj den igen.",
+  "e48dba0e71d104c4": [
+    [
+      "minutes",
+      "plural",
+      {
+        "other": ["Snoozad, ", ["remaining"], " kvar"]
+      }
+    ]
+  ],
+  "1b43172eb12c288d": [
+    [
+      "hours",
+      "plural",
+      {
+        "other": ["Snoozad, ", ["remaining"], " kvar"]
+      }
+    ]
+  ],
+  "fcc134741bd4606a": [
+    [
+      "days",
+      "plural",
+      {
+        "other": ["Snoozad, ", ["remaining"], " kvar"]
+      }
+    ]
+  ],
+  "b63d4751811bce1d": "Den har redan tagits bort eller länkats igen. Kontrollera den uppdaterade listan och försök igen.",
   "50b334d6f70f8d11": "Originalljud",
   "e5b62c3f63ffccc9": "Bifoga inspelningen utan att transkribera den när modellen stöder ljud.",
   "a412efdadf33bfca": "Den här modellen stöder ljud. Du kan aktivera originalljud i röstinställningarna.",
@@ -2049,6 +2079,7 @@
   "54d2358efdae8e57": "Modell-id",
   "be53fcb88a74fd09": "Redigera",
   "a68b246164e32833": "Namn, t.ex. Jobb",
+  "92dc35c84197a455": "Accent color",
   "819a868b666b7c22": "Ta bort från den här enheten?",
   "5cdc1ca17324be8e": [["mark"], "  ", ["hop"], " · Misslyckades"],
   "d3e9f11d91301868": [["mark"], "  ", ["hop"], " · Inte kontrollerad"],
@@ -6587,8 +6618,8 @@
       "count",
       "plural",
       {
-        "one": ["Varje minut"],
-        "other": ["Var ", ["count"], ":e minut"]
+        "one": "Varje minut",
+        "other": ["Med ", ["count"], " minuters mellanrum"]
       }
     ]
   ],
@@ -6597,8 +6628,8 @@
       "count",
       "plural",
       {
-        "one": ["Varje sekund"],
-        "other": ["Var ", ["count"], ":e sekund"]
+        "one": "Varje sekund",
+        "other": ["Med ", ["count"], " sekunders mellanrum"]
       }
     ]
   ],
@@ -6841,6 +6872,7 @@
   "ced6b5dc74e91b82": "Reläet returnerade status för en annan miljö.",
   "283d4534fc9560c4": "Reläet returnerade status för en annan miljöslutpunkt.",
   "5363258747067212": "Reläet returnerade en beskrivning för en annan miljö.",
+  "1bcf7896f0d3d60e": "Pina Connect-sessionen är inte tillgänglig.",
   "324e032b346e5dd0": "DPoP-URL:en är ogiltig.",
   "bebb7714dd6b1312": "Tips: Kontrollera att automatiskt datum och tid är aktiverat på båda enheterna och försök sedan igen.",
   "a0d101eb315155fe": "Tips: Försök igen. Om det fortfarande misslyckas kan klockavvikelse vara orsaken; kontrollera att automatiskt datum och tid är aktiverat på båda enheterna.",
@@ -12054,7 +12086,6 @@
   "4ae5ac137a95b084": "Det gick inte att uppdatera målet",
   "8464aaadfb90bbfd": "Stoppa bakgrundsarbete",
   "21e816caa15266ba": "Snoozad",
-  "c92b6506debbe40f": ["Snoozad, ", ["time"], " kvar"],
   "26eefc67379c4b39": "Klar",
   "a94e98bb5f6ae323": "Vaknade från snooze",
   "4a837115df4980bb": "Väcker...",
@@ -13180,7 +13211,19 @@
   "b94750dcbef2bb4d": ["Lossa (", ["count"], ")"],
   "d5c00487eb087c4c": ["Generera om titlar (", ["count"], ")"],
   "d16419640330f989": "Generera om titlar",
-  "0dd9c50df357f591": ["Markera som oläst (", ["count"], ")"],
+  "0dd9c50df357f591": [
+    [
+      "count",
+      "plural",
+      {
+        "=1": "Markera som oläst",
+        "other": "Markera som olästa"
+      }
+    ],
+    " (",
+    ["count"],
+    ")"
+  ],
   "fc5b2a4b55f5fcc0": ["Ta bort (", ["count"], ")"],
   "8738fbeb3a1cf5db": [
     [
@@ -13644,7 +13687,6 @@
   "f3f28e2408689268": "anpassad",
   "f96e428a9455fea1": "Återställ",
   "414fa5c5df73621c": "Inga leverantörer konfigurerade.",
-  "09455633d6d8eb3a": "Accentfärg",
   "f817505ada9990ba": "Inställningarna nedan gäller hela miljön. Välj Alla projekt för att ändra dem.",
   "c2beebce85252a36": "Visningsnamn",
   "612826ff2fa83b90": "Alternativ som visas i inmatningsfältet",
@@ -13963,8 +14005,6 @@
   ],
   "e99d1c1b9af739ef": "När du lägger till agenten laddas den ned till varje miljö du valt, vilket kan ta några minuter.",
   "96e93f6b3214eaaf": "Källa",
-  "340fc68974240080": "Anpassad hexadecimal accentfärg",
-  "0c2070457f10893f": "Rensa färg",
   "d625821545e3ae43": "Inbyggda sessioner",
   "fc45acbd69f5f629": "Använd befintlig CLI för att själv ange sökväg och hemmapp.",
   "69e76525c4ea77a0": ["Ta bort argument ", ["number"]],
@@ -14429,6 +14469,7 @@
   ],
   "4b95811192870c40": [["host"], " kom inte tillbaka med en kompatibel version av Pina Code."],
   "061a1fe1e5161187": "Din DNS eller brandvägg kanske blockerar Pina Connect. Prova ett annat nätverk, till exempel ett annat wifi eller mobildata.",
+  "34b9fbae5531e302": "Pina Connect kan vara långsamt just nu, eller så kanske ditt nätverk blockerar det. Försök igen om några minuter eller prova ett annat nätverk.",
   "83e14604748a639e": "Reläet har ingen aktiv länk för den här miljön. Om den avregistrerades från Pina Connect, länka den igen på den datorn.",
   "615a562c58d1a48d": "Miljöns Pina Connect-tunnel håller fortfarande på att konfigureras.",
   "b38f352a8a05e51c": "Den här miljön är bara länkad för att publicera agentaktivitet, så den kan inte ta emot anslutningar. Öppna Inställningar > Delning och åtkomst på den datorn och aktivera Pina Connect.",

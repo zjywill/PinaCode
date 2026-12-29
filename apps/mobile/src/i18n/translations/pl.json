@@ -1,4 +1,40 @@
 {
+  "1d2712edba0b66f1": "Domyślny",
+  "49bebc42afdc9546": "Nazwa tego folderu kończy się białym znakiem, którego nie można zachować w ścieżce projektu. Zmień nazwę folderu i wybierz go ponownie.",
+  "e48dba0e71d104c4": [
+    [
+      "minutes",
+      "plural",
+      {
+        "few": ["Uśpione, pozostały ", ["remaining"]],
+        "one": ["Uśpione, pozostała ", ["remaining"]],
+        "other": ["Uśpione, pozostało ", ["remaining"]]
+      }
+    ]
+  ],
+  "1b43172eb12c288d": [
+    [
+      "hours",
+      "plural",
+      {
+        "few": ["Uśpione, pozostały ", ["remaining"]],
+        "one": ["Uśpione, pozostała ", ["remaining"]],
+        "other": ["Uśpione, pozostało ", ["remaining"]]
+      }
+    ]
+  ],
+  "fcc134741bd4606a": [
+    [
+      "days",
+      "plural",
+      {
+        "few": ["Uśpione, pozostały ", ["remaining"]],
+        "one": ["Uśpione, pozostał ", ["remaining"]],
+        "other": ["Uśpione, pozostało ", ["remaining"]]
+      }
+    ]
+  ],
+  "b63d4751811bce1d": "Został już usunięty lub połączony ponownie. Sprawdź zaktualizowaną listę i spróbuj jeszcze raz.",
   "50b334d6f70f8d11": "Oryginalne audio",
   "e5b62c3f63ffccc9": "Jeśli model obsługuje dźwięk, załącz nagranie zamiast je transkrybować.",
   "a412efdadf33bfca": "Ten model obsługuje dźwięk. W ustawieniach głosu możesz włączyć oryginalne audio.",
@@ -2165,6 +2201,7 @@
   "54d2358efdae8e57": "Identyfikator modelu",
   "be53fcb88a74fd09": "Edytuj",
   "a68b246164e32833": "Nazwa, np. Praca",
+  "92dc35c84197a455": "Accent color",
   "819a868b666b7c22": "Usunąć z tego urządzenia?",
   "5cdc1ca17324be8e": [["mark"], "  ", ["hop"], " · Niepowodzenie"],
   "d3e9f11d91301868": [["mark"], "  ", ["hop"], " · Nie sprawdzono"],
@@ -7610,6 +7647,7 @@
   "ced6b5dc74e91b82": "Relay zwrócił status innego środowiska.",
   "283d4534fc9560c4": "Relay zwrócił status innego punktu końcowego środowiska.",
   "5363258747067212": "Relay zwrócił deskryptor innego środowiska.",
+  "1bcf7896f0d3d60e": "Sesja Pina Connect jest niedostępna.",
   "324e032b346e5dd0": "URL DPoP jest nieprawidłowy.",
   "bebb7714dd6b1312": "Podpowiedź: sprawdź, że na obu urządzeniach włączono automatyczną datę i godzinę, a potem spróbuj ponownie.",
   "a0d101eb315155fe": "Podpowiedź: spróbuj ponownie. Jeśli nadal się nie uda, przyczyną może być rozjechany zegar; sprawdź, że na obu urządzeniach włączono automatyczną datę i godzinę.",
@@ -13205,7 +13243,6 @@
   "4ae5ac137a95b084": "Nie udało się zaktualizować celu",
   "8464aaadfb90bbfd": "Zatrzymaj pracę w tle",
   "21e816caa15266ba": "Uśpione",
-  "c92b6506debbe40f": ["Uśpione, pozostało ", ["time"]],
   "26eefc67379c4b39": "Dokończone",
   "a94e98bb5f6ae323": "Obudzone z uśpienia",
   "4a837115df4980bb": "Budzenie...",
@@ -13397,6 +13434,7 @@
       "count",
       "plural",
       {
+        "one": ["Otwórz kolejkę, ", ["count"], " wiadomość"],
         "other": ["Otwórz kolejkę, ", ["count"], " wiadomości"]
       }
     ]
@@ -14893,7 +14931,6 @@
   "f3f28e2408689268": "niestandardowy",
   "f96e428a9455fea1": "Resetuj",
   "414fa5c5df73621c": "Brak skonfigurowanych dostawców.",
-  "09455633d6d8eb3a": "Kolor akcentu",
   "f817505ada9990ba": "Poniższe ustawienia dotyczą całego środowiska. Wybierz Wszystkie projekty, aby je zmienić.",
   "c2beebce85252a36": "Nazwa wyświetlana",
   "612826ff2fa83b90": "Opcje pokazywane w composerze",
@@ -15229,8 +15266,6 @@
   ],
   "e99d1c1b9af739ef": "Dodanie pobiera agenta do każdego wybranego środowiska, co może potrwać kilka minut.",
   "96e93f6b3214eaaf": "Źródło",
-  "340fc68974240080": "Niestandardowy kolor akcentu (hex)",
-  "0c2070457f10893f": "Wyczyść kolor",
   "d625821545e3ae43": "Sesje natywne",
   "fc45acbd69f5f629": "Użyj istniejącego CLI, aby samodzielnie ustawić ścieżkę i folder domowy.",
   "69e76525c4ea77a0": ["Usuń argument ", ["number"]],
@@ -15710,6 +15745,7 @@
   ],
   "4b95811192870c40": [["host"], " nie wrócił na zgodnej wersji Pina Code."],
   "061a1fe1e5161187": "Twój DNS lub firewall może blokować Pina Connect. Spróbuj innej sieci, np. innego Wi-Fi lub danych komórkowych.",
+  "34b9fbae5531e302": "Pina Connect może teraz działać wolno albo Twoja sieć może go blokować. Spróbuj ponownie za kilka minut lub użyj innej sieci.",
   "83e14604748a639e": "Relay nie ma aktywnego linku dla tego środowiska. Jeśli został wyrejestrowany z Pina Connect, połącz go ponownie na tej maszynie.",
   "615a562c58d1a48d": "Tunel Pina Connect tego środowiska jest nadal konfigurowany.",
   "b38f352a8a05e51c": "To środowisko jest połączone tylko do publikowania aktywności agentów, więc nie może przyjmować połączeń. Na tym komputerze otwórz Ustawienia > Udostępnianie i dostęp i włącz Pina Connect.",

@@ -1,4 +1,37 @@
 {
+  "1d2712edba0b66f1": "Default",
+  "49bebc42afdc9546": "This folder's name ends in whitespace, which project paths cannot keep. Rename the folder, then choose it again.",
+  "e48dba0e71d104c4": [
+    "Snoozed, ",
+    [
+      "minutes",
+      "plural",
+      {
+        "other": [["remaining"], " left"]
+      }
+    ]
+  ],
+  "1b43172eb12c288d": [
+    "Snoozed, ",
+    [
+      "hours",
+      "plural",
+      {
+        "other": [["remaining"], " left"]
+      }
+    ]
+  ],
+  "fcc134741bd4606a": [
+    "Snoozed, ",
+    [
+      "days",
+      "plural",
+      {
+        "other": [["remaining"], " left"]
+      }
+    ]
+  ],
+  "b63d4751811bce1d": "It was already removed or linked again. Check the updated list and try again.",
   "50b334d6f70f8d11": "Raw audio",
   "e5b62c3f63ffccc9": "Attach a recording instead of transcribing it when the model supports audio.",
   "a412efdadf33bfca": "This model accepts audio. You can turn on raw audio in Voice settings.",
@@ -2048,6 +2081,7 @@
   "54d2358efdae8e57": "Model ID",
   "be53fcb88a74fd09": "Edit",
   "a68b246164e32833": "Name, e.g. Work",
+  "92dc35c84197a455": "Accent color",
   "819a868b666b7c22": "Remove from this device?",
   "5cdc1ca17324be8e": [["mark"], "  ", ["hop"], " · Failed"],
   "d3e9f11d91301868": [["mark"], "  ", ["hop"], " · Not checked"],
@@ -6783,6 +6817,7 @@
   "ced6b5dc74e91b82": "Relay returned status for a different environment.",
   "283d4534fc9560c4": "Relay returned status for a different environment endpoint.",
   "5363258747067212": "Relay returned a descriptor for a different environment.",
+  "1bcf7896f0d3d60e": "The Pina Connect session is unavailable.",
   "324e032b346e5dd0": "DPoP URL is invalid.",
   "bebb7714dd6b1312": "Hint: Check that automatic date and time is enabled on both devices, then try again.",
   "a0d101eb315155fe": "Hint: Try again. If it still fails, clock skew may be the cause; check that automatic date and time is enabled on both devices.",
@@ -11983,7 +12018,6 @@
   "4ae5ac137a95b084": "Could not update goal",
   "8464aaadfb90bbfd": "Stop background work",
   "21e816caa15266ba": "Snoozed",
-  "c92b6506debbe40f": ["Snoozed, ", ["time"], " left"],
   "26eefc67379c4b39": "Settled",
   "a94e98bb5f6ae323": "Woke from snooze",
   "4a837115df4980bb": "Waking...",
@@ -13582,7 +13616,6 @@
   "f3f28e2408689268": "custom",
   "f96e428a9455fea1": "Reset",
   "414fa5c5df73621c": "No providers configured.",
-  "09455633d6d8eb3a": "Accent color",
   "f817505ada9990ba": "The settings below apply to the whole environment. Select All projects to change them.",
   "c2beebce85252a36": "Display name",
   "612826ff2fa83b90": "Options shown in the composer",
@@ -13896,8 +13929,6 @@
   ],
   "e99d1c1b9af739ef": "Adding it downloads the agent onto each environment you chose, which can take a few minutes.",
   "96e93f6b3214eaaf": "Source",
-  "340fc68974240080": "Custom hex accent color",
-  "0c2070457f10893f": "Clear color",
   "d625821545e3ae43": "Native sessions",
   "fc45acbd69f5f629": "Use the existing CLI to set its path and home folder yourself.",
   "69e76525c4ea77a0": ["Remove argument ", ["number"]],
@@ -14353,6 +14384,7 @@
   "ff305564cd8b2150": ["Update Pina Code on ", ["host"], " manually; it cannot update itself."],
   "4b95811192870c40": [["host"], " did not come back on a compatible Pina Code version."],
   "061a1fe1e5161187": "Your DNS or firewall may be blocking Pina Connect. Try another network, such as a different Wi-Fi or mobile data.",
+  "34b9fbae5531e302": "Pina Connect may be slow right now, or your network may be blocking it. Try again in a few minutes, or try another network.",
   "83e14604748a639e": "Relay has no active link for this environment. If it was deregistered from Pina Connect, link it again on that machine.",
   "615a562c58d1a48d": "The environment's Pina Connect tunnel is still being set up.",
   "b38f352a8a05e51c": "This environment is linked only to publish agent activity, so it cannot accept connections. On that computer, open Settings > Sharing & access and turn Pina Connect on.",

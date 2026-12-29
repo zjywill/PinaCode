@@ -1,4 +1,147 @@
 {
+  "e48dba0e71d104c4": [
+    [
+      "minutes",
+      "plural",
+      {
+        "one": ["Adiada, falta ", ["remaining"]],
+        "other": ["Adiada, faltam ", ["remaining"]]
+      }
+    ]
+  ],
+  "1b43172eb12c288d": [
+    [
+      "hours",
+      "plural",
+      {
+        "one": ["Adiada, falta ", ["remaining"]],
+        "other": ["Adiada, faltam ", ["remaining"]]
+      }
+    ]
+  ],
+  "fcc134741bd4606a": [
+    [
+      "days",
+      "plural",
+      {
+        "one": ["Adiada, falta ", ["remaining"]],
+        "other": ["Adiada, faltam ", ["remaining"]]
+      }
+    ]
+  ],
+  "5c23379d2645fdf4": [["shortcut"], " para adicionar à revisão"],
+  "308d63ff319ecd7c": [["shortcut"], " para adicionar ao rascunho"],
+  "ad7e13b5449c0e58": "Conectar uma conta do ChatGPT em vez disso",
+  "830c0e56ada88a49": "Usar a CLI do Codex em vez disso",
+  "13b3c0ee758b4be2": "Com uma conta do ChatGPT, o Pina Code instala a própria cópia do Codex e faz login nela pelo seu navegador.",
+  "a797bb542d5b28e5": "Usar a CLI do Codex",
+  "3708304792474780": [
+    [
+      "failed",
+      "plural",
+      {
+        "one": [["failed"], " de ", ["total"], " falhou"],
+        "other": [["failed"], " de ", ["total"], " falharam"]
+      }
+    ]
+  ],
+  "8e69856c7c280228": "O interruptor vale para este projeto. Tudo abaixo vale para o ambiente inteiro.",
+  "b3c6ab2fa61bd270": ["Itens de navegação: ", ["views"]],
+  "951641cc8515a07a": [
+    ["enabled"],
+    " de ",
+    ["total"],
+    [
+      "enabled",
+      "plural",
+      {
+        "=1": " ativado",
+        "other": " ativados"
+      }
+    ]
+  ],
+  "99c7db649ad351d3": [
+    [
+      "removed",
+      "plural",
+      {
+        "one": [["removed"], " removido"],
+        "other": [["removed"], " removidos"]
+      }
+    ],
+    ", ",
+    [
+      "kept",
+      "plural",
+      {
+        "one": [["kept"], " mantido"],
+        "other": [["kept"], " mantidos"]
+      }
+    ],
+    ", ",
+    [
+      "failed",
+      "plural",
+      {
+        "one": [["failed"], " falhou"],
+        "other": [["failed"], " falharam"]
+      }
+    ]
+  ],
+  "4005eb60365acc88": [
+    [
+      "removed",
+      "plural",
+      {
+        "one": [["removed"], " removido"],
+        "other": [["removed"], " removidos"]
+      }
+    ],
+    ", ",
+    [
+      "kept",
+      "plural",
+      {
+        "one": [["kept"], " mantido"],
+        "other": [["kept"], " mantidos"]
+      }
+    ]
+  ],
+  "d22a13ba4fc16aaf": [
+    [
+      "reviewed",
+      "plural",
+      {
+        "one": [["reviewed"], " de ", ["total"], " lido"],
+        "other": [["reviewed"], " de ", ["total"], " lidos"]
+      }
+    ]
+  ],
+  "b63d4751811bce1d": "Ele já foi removido ou vinculado novamente. Confira a lista atualizada e tente de novo.",
+  "029063c683ffe8dd": "Dispensar o aviso da CLI do Codex",
+  "aeb5f9326a233356": "Atualize o Pina Code neste ambiente para mudar para a CLI do Codex.",
+  "40215cd776297d87": "Mudar para a CLI do Codex",
+  "7227016328e58d3a": "Mude em poucos cliques e use a mesma conta.",
+  "cce0734cafc2cf92": "Conexão do ChatGPT",
+  "1450872c6fa58d25": "Volte se o login da CLI do Codex falhar ou usar a conta errada.",
+  "8f9036e4b9277d0d": "Voltar à conexão",
+  "8d8c9dea9a8009dd": "As threads em execução agora são interrompidas. O histórico das threads é mantido, e o Codex continua cada thread a partir de um resumo.",
+  "50cd3d540ba78f8e": ["Mudar ", ["provider"], " para a CLI?"],
+  "c8c7e5736a19a3d7": [
+    "O Codex usará o login da CLI do Codex em ",
+    ["environment"],
+    ", que pode não ser ",
+    ["email"],
+    " ou pode ser uma chave de API. Confira a conta após a mudança e faça login se necessário."
+  ],
+  "bae809ffe29d4294": [
+    "O Codex usará o login da CLI do Codex em ",
+    ["environment"],
+    ", que pode ser outra conta ou uma chave de API. Confira a conta após a mudança e faça login se necessário."
+  ],
+  "75d24dfc61fcfbae": "Você pode voltar por esta página.",
+  "2da3572558e5c856": "Mudar",
+  "eba18fc603437205": ["Voltar ", ["provider"], " para a conexão do ChatGPT?"],
   "aba00bc39c08e837": ["Já adicionado em ", ["environments"]],
   "6b938dd7b55e7e27": ["Não disponível em ", ["environments"]],
   "a412efdadf33bfca": "Este modelo aceita áudio. Você pode ativar o áudio original nas configurações de voz.",
@@ -7580,7 +7723,19 @@
   "4155b76a259950e4": ["Concluir (", ["count"], ")"],
   "09c559484f1464e3": ["Adiar (", ["count"], ")"],
   "bc5ec5a92e253965": "Personalizado…",
-  "0dd9c50df357f591": ["Marcar como não lida (", ["count"], ")"],
+  "0dd9c50df357f591": [
+    [
+      "count",
+      "plural",
+      {
+        "=1": "Marcar como não lida",
+        "other": "Marcar como não lidas"
+      }
+    ],
+    " (",
+    ["count"],
+    ")"
+  ],
   "fc5b2a4b55f5fcc0": ["Excluir (", ["count"], ")"],
   "0deb66c028bd202e": [
     [
@@ -10424,8 +10579,34 @@
   "8e87a705b94895b2": "Em andamento",
   "923f23c203c37117": "Tarefas",
   "4cfac1a091aae90a": "Tudo concluído",
-  "89ff0ce41685e2e8": ["Recolher tarefas, ", ["done"], " de ", ["total"], " concluídas"],
-  "fded5ecafb4a8e2c": ["Expandir tarefas, ", ["done"], " de ", ["total"], " concluídas"],
+  "89ff0ce41685e2e8": [
+    "Recolher tarefas, ",
+    ["done"],
+    " de ",
+    ["total"],
+    [
+      "done",
+      "plural",
+      {
+        "=1": " concluída",
+        "other": " concluídas"
+      }
+    ]
+  ],
+  "fded5ecafb4a8e2c": [
+    "Expandir tarefas, ",
+    ["done"],
+    " de ",
+    ["total"],
+    [
+      "done",
+      "plural",
+      {
+        "=1": " concluída",
+        "other": " concluídas"
+      }
+    ]
+  ],
   "b00acc791a8e0a29": "Acima do ritmo",
   "552e139c0166cffe": "No ritmo",
   "e9a32d3bc6c4b17d": "Abaixo do ritmo",
@@ -11423,7 +11604,6 @@
   "47858a23ae75e538": "Checkout trocado, mas não foi possível atualizar a thread",
   "61538f025c25d18f": "Falha ao parar o trabalho em segundo plano.",
   "7675677d0e0f3d4d": "Esta thread não está mais disponível",
-  "28b9ab2fb372233a": ["Adiada, faltam ", ["remaining"]],
   "5d941e754e3b1b2f": "Adiada",
   "4a837115df4980bb": "Despertando...",
   "623ede11df14bf5a": ["Concluída ", ["time"]],
@@ -11750,7 +11930,6 @@
   "f3722f25e8b86480": "Excluir comentário",
   "af7899e312a4e8a6": "Adicione um comentário…",
   "2460963f1dc69e20": ["Comentar as linhas ", ["rangeLabel"]],
-  "be7ff035ead03fdb": [["shortcut"], " para enviar"],
   "e0148ba13fb4142d": "Comentar",
   "fb7f161a96a63695": "Carregando o diff…",
   "b69b7d542a6b90d3": "Tentar carregar o diff novamente",
@@ -15296,10 +15475,7 @@
   "f625bc5e4ff61842": "Porta",
   "c062521c475d6cf9": "Adicionar ambiente",
   "1b623443ebf74d30": "Provedor",
-  "bb51cc638d157ff8": "CLI do Codex",
   "fc4d2ea1ab923309": ["Usa a CLI do Codex em ", ["environment"], " e o login dela."],
-  "f683927d91da479b": "O Pina Code instala a própria cópia do Codex e faz login nela pelo seu navegador.",
-  "8c82b755603a9f0b": "Como executar o Codex",
   "169e08ba80f5ac2b": "Esta sessão pode ver os provedores, mas não pode alterar as configurações deles.",
   "20fb9b2fa519d081": "Já adicionado",
   "f2d17df44c89ca5c": [["provider"], " não está instalado. Você pode instalá-lo ao entrar."],
@@ -15497,6 +15673,14 @@
   "83415d81aad5dbb9": "Criando…",
   "568aae4a722512f5": "Escopos concedidos",
   "95e792b0c8b0121a": "Crie um novo link para compartilhar a partir deste cliente.",
+  "f871d7c26adc85a7": [
+    "O acesso à rede está desativado, então este link não tem QR code. Para parear pela sua rede local, ative “Acesso à rede” em “Compartilhamento e acesso”. Depois que o ",
+    {
+      "i": 1,
+      "v": "v"
+    },
+    " reiniciar, crie um novo link."
+  ],
   "c70997735272aa6c": "Copie o token e faça o pareamento em outro cliente usando o host acessível deste backend.",
   "13488d9b83ff07dc": "Compartilhar",
   "5adbfd44f824ee4e": "Acessar esta máquina via",
@@ -15931,7 +16115,6 @@
   ],
   "90f46dbf8782cfde": "Conectar",
   "ee07cdc25d1562d0": "Atualizar o Codex",
-  "ad6392ce4488c5dc": "Usar o CLI existente",
   "485d8d60c22f0aaa": [
     "Aguardando aprovação ·",
     " ",
@@ -16131,7 +16314,6 @@
   ],
   "c56b618d212bf018": "Reiniciar e recuperar",
   "2f712bd044f73b7d": "Verificando ambientes…",
-  "3da1c6c4ef6f1238": [["failed"], " de ", ["total"], " falharam"],
   "9687446be04c134d": "Verificações de conexão aprovadas",
   "2c451ef753d87b29": "Verificar acesso antes de salvar",
   "64513ec98c90736a": "Adicionar host de dispositivos",
@@ -16612,7 +16794,19 @@
   "e8d82adfda357fd2": "Filtrar por nome",
   "636887a1984f3fcf": [["shown"], " de ", ["count"]],
   "a8407ad2baaf4575": "Vincular",
-  "97fbdbbff412a096": [["connected"], " de ", ["total"], " conectados"],
+  "97fbdbbff412a096": [
+    ["connected"],
+    " de ",
+    ["total"],
+    [
+      "connected",
+      "plural",
+      {
+        "=1": " conectado",
+        "other": " conectados"
+      }
+    ]
+  ],
   "d4c276eefad167a3": "Cada linha que sai daqui é uma rota salva para um ambiente.",
   "c1352e0a5ec0144f": [
     [
@@ -17837,6 +18031,7 @@
   "ede60430012b40b4": ["Pico de CPU ", ["percent"], "%"],
   "01b253117b8dcb05": ["Leitura ", ["bytes"]],
   "0c7c6c3323a52183": ["Gravação ", ["bytes"]],
+  "e086ef00e085eddf": "O processo não é filho do Pina Code server. Ele pode já ter sido encerrado.",
   "535cb487d450fe34": ["Falha ao enviar ", ["signal"], " ao processo ", ["pid"], "."],
   "d040286bf20644ef": "Não foi possível reiniciar o monitor de recursos",
   "f94c2d5136c941af": "A nova tentativa do monitor de recursos falhou.",
@@ -18280,7 +18475,6 @@
   ],
   "0d5b3b39f92c04e4": "Remover provedor",
   "1730d6b8786f9dd9": "Redefinir para o padrão",
-  "c9f2ac30cb3c05f3": "O interruptor vale para este projeto. Tudo abaixo vale para o ambiente inteiro.",
   "b55c4d86905fe4d2": "Entre para continuar",
   "7702fc857b2ebb7c": [
     "Nada lê de ",
@@ -18813,20 +19007,7 @@
   "df39fd80b3b9e7e7": "Resultados da pesquisa de configurações",
   "be82bbfef472ab44": "Nenhuma configuração encontrada",
   "6dc60d2bf74253b3": "Mostrar todos os itens de navegação",
-  "4ffc7bec32e0b867": ["Itens de navegação: ", ["enabled"], " de ", ["total"], " ativados"],
   "e164e8883d084536": "Escolha os links da barra lateral. Configurações fica sempre visível. Salvo neste dispositivo.",
-  "7d79f3ae32610465": [
-    {
-      "i": 1,
-      "v": "v"
-    },
-    " de ",
-    {
-      "i": 2,
-      "v": "v"
-    },
-    " ativados"
-  ],
   "f9f538bd9cc68303": "Escolha o que os cartões de thread da barra lateral mostram e onde.",
   "333f3ccf5decfe2b": "Redefinir as linhas de thread da barra lateral para o padrão",
   "5493cf82a84deb83": [["item"], " removido."],
@@ -19502,15 +19683,6 @@
       }
     ]
   ],
-  "6281b40ab653c771": [
-    ["removed"],
-    " removidos, ",
-    ["kept"],
-    " mantidos, ",
-    ["failed"],
-    " falharam"
-  ],
-  "4892f236ea587340": [["removed"], " removidos, ", ["kept"], " mantidos"],
   "a34c210fdd0ac8e8": [
     [
       "count",
@@ -19996,14 +20168,39 @@
   "86fd18fbe466175a": ["Remover “", ["label"], "”?"],
   "46f452f48c809231": "Selecione as variantes que deseja remover. Você pode restaurá-las importando a extensão novamente.",
   "fb599b0210c389e2": "Você pode trazê-lo de volta a qualquer momento importando o arquivo JSON dele.",
-  "1f359038826418ff": ["Remover selecionados (", ["count"], ")"],
+  "1f359038826418ff": [
+    [
+      "count",
+      "plural",
+      {
+        "=1": "Remover selecionado",
+        "other": "Remover selecionados"
+      }
+    ],
+    " (",
+    ["count"],
+    ")"
+  ],
   "e5d2c41a59c3848f": "Remover selecionados",
   "ca8b75a7d7d7ce7e": "Duplicar tema",
   "f2043e87a10cb831": "Editar tema",
   "595bdeefcdc9bf31": "Exportar arquivo de tema",
   "fa7d4ad3c25e571f": "Escolha o que o cartão de detalhes da conversa mostra. No cartão, clique com o botão direito para ver esta lista ou arraste um item para movê-lo.",
   "924e03e2b25540c1": "Redefinir os detalhes da thread para o padrão",
-  "6376ba05eace0f70": ["Detalhes da thread: ", ["enabled"], " de ", ["total"], " ativados"],
+  "6376ba05eace0f70": [
+    "Detalhes da thread: ",
+    ["enabled"],
+    " de ",
+    ["total"],
+    [
+      "enabled",
+      "plural",
+      {
+        "=1": " ativado",
+        "other": " ativados"
+      }
+    ]
+  ],
   "101fae6e491fcc9e": "Acrescentado ao prompt de títulos de threads novos e regenerados.",
   "c8d5543577ecec87": "Redefinir as instruções de título da thread para o padrão",
   "4a1a459e284d0d3e": "Mantenha os títulos com poucas palavras. Comece pelo assunto principal.",
@@ -22295,16 +22492,6 @@
   ],
   "00e01016036ec853": "Notas desta parada",
   "21f01eabc7b5096e": "Tour de revisão",
-  "16d94435a8c5fa70": [
-    [
-      "total",
-      "plural",
-      {
-        "one": [["reviewed"], " de ", ["total"], " lido"],
-        "other": [["reviewed"], " de ", ["total"], " lidos"]
-      }
-    ]
-  ],
   "a4d53f024fc1fa78": ["Parada ", ["number"], ", lida"],
   "3c1b7cb5b0ae0669": "Olhe com atenção",
   "b4c1ea2f33787ddd": "Um tradeoff a ponderar",
@@ -23494,6 +23681,7 @@
   ],
   "4b95811192870c40": [["host"], " não voltou em uma versão compatível do Pina Code."],
   "061a1fe1e5161187": "Seu DNS ou firewall pode estar bloqueando o Pina Connect. Tente outra rede, como outro Wi-Fi ou dados móveis.",
+  "34b9fbae5531e302": "O Pina Connect pode estar lento agora, ou sua rede pode estar bloqueando-o. Tente novamente em alguns minutos ou tente outra rede.",
   "83e14604748a639e": "O relay não tem vínculo ativo para este ambiente. Se ele foi removido do Pina Connect, vincule-o novamente naquela máquina.",
   "615a562c58d1a48d": "O túnel do Pina Connect do ambiente ainda está sendo configurado.",
   "b38f352a8a05e51c": "Este ambiente está vinculado apenas para publicar a atividade dos agentes, então não aceita conexões. Naquele computador, abra Configurações > Compartilhamento e acesso e ative o Pina Connect.",

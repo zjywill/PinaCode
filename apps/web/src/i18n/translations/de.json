@@ -1,4 +1,93 @@
 {
+  "e48dba0e71d104c4": [
+    [
+      "minutes",
+      "plural",
+      {
+        "other": ["Zurückgestellt, noch ", ["remaining"]]
+      }
+    ]
+  ],
+  "1b43172eb12c288d": [
+    [
+      "hours",
+      "plural",
+      {
+        "other": ["Zurückgestellt, noch ", ["remaining"]]
+      }
+    ]
+  ],
+  "fcc134741bd4606a": [
+    [
+      "days",
+      "plural",
+      {
+        "other": ["Zurückgestellt, noch ", ["remaining"]]
+      }
+    ]
+  ],
+  "5c23379d2645fdf4": [["shortcut"], ", um zum Review hinzuzufügen"],
+  "308d63ff319ecd7c": [["shortcut"], ", um zum Entwurf hinzuzufügen"],
+  "ad7e13b5449c0e58": "Stattdessen ein ChatGPT-Konto verbinden",
+  "830c0e56ada88a49": "Stattdessen Codex CLI verwenden",
+  "13b3c0ee758b4be2": "Mit einem ChatGPT-Konto installiert Pina Code eine eigene Kopie von Codex und meldet sie über deinen Browser an.",
+  "a797bb542d5b28e5": "Codex CLI verwenden",
+  "3708304792474780": [
+    [
+      "failed",
+      "plural",
+      {
+        "other": [["failed"], " von ", ["total"], " fehlgeschlagen"]
+      }
+    ]
+  ],
+  "8e69856c7c280228": "Der Schalter gilt für dieses Projekt. Alles darunter gilt für die gesamte Umgebung.",
+  "b3c6ab2fa61bd270": ["Navigationseinträge: ", ["views"]],
+  "951641cc8515a07a": [["enabled"], " von ", ["total"], " an"],
+  "99c7db649ad351d3": [
+    ["removed"],
+    " entfernt, ",
+    ["kept"],
+    " behalten, ",
+    ["failed"],
+    " fehlgeschlagen"
+  ],
+  "4005eb60365acc88": [["removed"], " entfernt, ", ["kept"], " behalten"],
+  "d22a13ba4fc16aaf": [
+    [
+      "reviewed",
+      "plural",
+      {
+        "one": [["reviewed"], " von ", ["total"], " gelesen"],
+        "other": [["reviewed"], " von ", ["total"], " gelesen"]
+      }
+    ]
+  ],
+  "b63d4751811bce1d": "Er wurde bereits entfernt oder neu verknüpft. Prüfe die aktualisierte Liste und versuche es noch einmal.",
+  "029063c683ffe8dd": "Hinweis zur Codex CLI schließen",
+  "aeb5f9326a233356": "Aktualisiere Pina Code in dieser Umgebung, um zur Codex CLI zu wechseln.",
+  "40215cd776297d87": "Zur Codex CLI wechseln",
+  "7227016328e58d3a": "Mit wenigen Klicks wechseln und dasselbe Konto weiterverwenden.",
+  "cce0734cafc2cf92": "ChatGPT-Verbindung",
+  "1450872c6fa58d25": "Wechsle zurück, wenn die Anmeldung in der Codex CLI fehlschlägt oder das falsche Konto verwendet.",
+  "8f9036e4b9277d0d": "Zurückwechseln",
+  "8d8c9dea9a8009dd": "Gerade laufende Threads werden beendet. Der Thread-Verlauf bleibt erhalten, und Codex setzt jeden Thread anhand einer Zusammenfassung fort.",
+  "50cd3d540ba78f8e": [["provider"], " auf die CLI umstellen?"],
+  "c8c7e5736a19a3d7": [
+    "Codex verwendet dann die Anmeldung der Codex CLI auf ",
+    ["environment"],
+    ". Das ist möglicherweise nicht ",
+    ["email"],
+    " oder es ist ein API-Schlüssel. Prüfe nach dem Wechsel das Konto und melde dich bei Bedarf an."
+  ],
+  "bae809ffe29d4294": [
+    "Codex verwendet dann die Anmeldung der Codex CLI auf ",
+    ["environment"],
+    ". Das kann ein anderes Konto oder ein API-Schlüssel sein. Prüfe nach dem Wechsel das Konto und melde dich bei Bedarf an."
+  ],
+  "75d24dfc61fcfbae": "Du kannst auf dieser Seite wieder zurückwechseln.",
+  "2da3572558e5c856": "Wechseln",
+  "eba18fc603437205": [["provider"], " wieder auf die ChatGPT-Verbindung umstellen?"],
   "aba00bc39c08e837": ["Bereits hinzugefügt auf ", ["environments"]],
   "6b938dd7b55e7e27": ["Nicht verfügbar auf ", ["environments"]],
   "a412efdadf33bfca": "Dieses Modell unterstützt Audio. Du kannst Originalaudio in den Spracheinstellungen aktivieren.",
@@ -11499,7 +11588,6 @@
   "47858a23ae75e538": "Checkout gewechselt, aber der Thread konnte nicht aktualisiert werden",
   "61538f025c25d18f": "Hintergrundarbeit konnte nicht gestoppt werden.",
   "7675677d0e0f3d4d": "Dieser Thread ist nicht mehr verfügbar",
-  "28b9ab2fb372233a": ["Zurückgestellt, noch ", ["remaining"]],
   "5d941e754e3b1b2f": "Zurückgestellt",
   "4a837115df4980bb": "Wird geweckt...",
   "623ede11df14bf5a": ["Erledigt ", ["time"]],
@@ -11831,7 +11919,6 @@
   "f3722f25e8b86480": "Kommentar löschen",
   "af7899e312a4e8a6": "Kommentar hinzufügen…",
   "2460963f1dc69e20": ["Zeilen ", ["rangeLabel"], " kommentieren"],
-  "be7ff035ead03fdb": [["shortcut"], " zum Senden"],
   "e0148ba13fb4142d": "Kommentieren",
   "fb7f161a96a63695": "Diff wird geladen…",
   "b69b7d542a6b90d3": "Laden des Diffs wiederholen",
@@ -15308,10 +15395,7 @@
   "f625bc5e4ff61842": "Port",
   "c062521c475d6cf9": "Umgebung hinzufügen",
   "1b623443ebf74d30": "Anbieter",
-  "bb51cc638d157ff8": "Codex CLI",
   "fc4d2ea1ab923309": ["Verwendet die Codex CLI auf ", ["environment"], " und deren Anmeldung."],
-  "f683927d91da479b": "Pina Code installiert eine eigene Kopie von Codex und meldet sie über deinen Browser an.",
-  "8c82b755603a9f0b": "Wie Codex ausgeführt wird",
   "169e08ba80f5ac2b": "Diese Sitzung kann Anbieter anzeigen, aber ihre Einstellungen nicht ändern.",
   "20fb9b2fa519d081": "Bereits hinzugefügt",
   "f2d17df44c89ca5c": [
@@ -15512,6 +15596,14 @@
   "83415d81aad5dbb9": "Wird erstellt…",
   "568aae4a722512f5": "Erteilte Berechtigungen",
   "95e792b0c8b0121a": "Erstelle einen neuen Link, den du von diesem Client aus teilen kannst.",
+  "f871d7c26adc85a7": [
+    "Der Netzwerkzugriff ist deaktiviert, daher hat dieser Link keinen QR-Code. Um über dein lokales Netzwerk zu koppeln, aktiviere „Netzwerkzugriff“ unter „Freigabe & Zugriff“. Erstelle nach dem Neustart von ",
+    {
+      "i": 1,
+      "v": "v"
+    },
+    " einen neuen Link."
+  ],
   "c70997735272aa6c": "Kopiere das Token und kopple von einem anderen Client über den erreichbaren Host dieses Backends.",
   "13488d9b83ff07dc": "Teilen",
   "5adbfd44f824ee4e": "Diesen Rechner erreichen über",
@@ -15959,7 +16051,6 @@
   ],
   "90f46dbf8782cfde": "Verbinden",
   "ee07cdc25d1562d0": "Codex aktualisieren",
-  "ad6392ce4488c5dc": "Vorhandene CLI verwenden",
   "485d8d60c22f0aaa": [
     "Wartet auf Genehmigung ·",
     " ",
@@ -16157,7 +16248,6 @@
   ],
   "c56b618d212bf018": "Neu starten und zurückgewinnen",
   "2f712bd044f73b7d": "Umgebungen werden geprüft…",
-  "3da1c6c4ef6f1238": [["failed"], " von ", ["total"], " fehlgeschlagen"],
   "9687446be04c134d": "Verbindungsprüfungen erfolgreich",
   "2c451ef753d87b29": "Zugriff vor dem Speichern prüfen",
   "64513ec98c90736a": "Geräte-Host hinzufügen",
@@ -17883,6 +17973,7 @@
   "ede60430012b40b4": ["CPU-Spitze ", ["percent"], " %"],
   "01b253117b8dcb05": ["Gelesen ", ["bytes"]],
   "0c7c6c3323a52183": ["Geschrieben ", ["bytes"]],
+  "e086ef00e085eddf": "Der Prozess ist kein Unterprozess des T3-Servers. Er wurde möglicherweise bereits beendet.",
   "535cb487d450fe34": [["signal"], " konnte nicht an Prozess ", ["pid"], " gesendet werden."],
   "d040286bf20644ef": "Ressourcenmonitor konnte nicht neu gestartet werden",
   "f94c2d5136c941af": "Der erneute Versuch des Ressourcenmonitors ist fehlgeschlagen.",
@@ -18309,7 +18400,6 @@
   ],
   "0d5b3b39f92c04e4": "Anbieter entfernen",
   "1730d6b8786f9dd9": "Auf Standardwerte zurücksetzen",
-  "c9f2ac30cb3c05f3": "Der Schalter gilt für dieses Projekt. Alles darunter gilt für die gesamte Umgebung.",
   "b55c4d86905fe4d2": "Zum Fortfahren anmelden",
   "7702fc857b2ebb7c": [
     "Nichts liest aus ",
@@ -18842,20 +18932,7 @@
   "df39fd80b3b9e7e7": "Suchergebnisse in den Einstellungen",
   "be82bbfef472ab44": "Keine Einstellungen gefunden",
   "6dc60d2bf74253b3": "Alle Navigationseinträge anzeigen",
-  "4ffc7bec32e0b867": ["Navigationseinträge: ", ["enabled"], " von ", ["total"], " an"],
   "e164e8883d084536": "Wähle die Links für die Seitenleiste. Einstellungen bleibt immer sichtbar. Auf diesem Gerät gespeichert.",
-  "7d79f3ae32610465": [
-    {
-      "i": 1,
-      "v": "v"
-    },
-    " von ",
-    {
-      "i": 2,
-      "v": "v"
-    },
-    " an"
-  ],
   "f9f538bd9cc68303": "Lege fest, was Thread-Karten in der Seitenleiste zeigen und wo.",
   "333f3ccf5decfe2b": "Thread-Zeilen der Seitenleiste auf Standard zurücksetzen",
   "5493cf82a84deb83": [["item"], " entfernt."],
@@ -19535,15 +19612,6 @@
       }
     ]
   ],
-  "6281b40ab653c771": [
-    ["removed"],
-    " entfernt, ",
-    ["kept"],
-    " behalten, ",
-    ["failed"],
-    " fehlgeschlagen"
-  ],
-  "4892f236ea587340": [["removed"], " entfernt, ", ["kept"], " behalten"],
   "a34c210fdd0ac8e8": [
     [
       "count",
@@ -20189,7 +20257,7 @@
       "count",
       "plural",
       {
-        "one": ["Jede Minute"],
+        "one": "Jede Minute",
         "other": ["Alle ", ["count"], " Minuten"]
       }
     ]
@@ -20199,7 +20267,7 @@
       "count",
       "plural",
       {
-        "one": ["Jede Sekunde"],
+        "one": "Jede Sekunde",
         "other": ["Alle ", ["count"], " Sekunden"]
       }
     ]
@@ -22348,16 +22416,6 @@
   ],
   "00e01016036ec853": "Notizen zu diesem Halt",
   "21f01eabc7b5096e": "Review-Tour",
-  "16d94435a8c5fa70": [
-    [
-      "total",
-      "plural",
-      {
-        "one": [["reviewed"], " von ", ["total"], " gelesen"],
-        "other": [["reviewed"], " von ", ["total"], " gelesen"]
-      }
-    ]
-  ],
   "a4d53f024fc1fa78": ["Halt ", ["number"], ", gelesen"],
   "3c1b7cb5b0ae0669": "Genau hinsehen",
   "b4c1ea2f33787ddd": "Ein Zielkonflikt zum Abwägen",
@@ -23555,6 +23613,7 @@
     " ist nicht mit einer kompatiblen Pina Code-Code-Version zurückgekommen."
   ],
   "061a1fe1e5161187": "Dein DNS oder deine Firewall blockiert möglicherweise Pina Connect. Versuche ein anderes Netzwerk, etwa ein anderes WLAN oder mobile Daten.",
+  "34b9fbae5531e302": "Pina Connect ist gerade möglicherweise langsam, oder dein Netzwerk blockiert es möglicherweise. Versuche es in ein paar Minuten erneut oder probiere ein anderes Netzwerk.",
   "83e14604748a639e": "Das Relay hat keine aktive Verknüpfung für diese Umgebung. Falls sie bei Pina Connect abgemeldet wurde, verknüpfe sie auf diesem Rechner erneut.",
   "615a562c58d1a48d": "Der Pina Code-Connect-Tunnel der Umgebung wird noch eingerichtet.",
   "b38f352a8a05e51c": "Diese Umgebung ist nur zum Veröffentlichen von Agentenaktivität verknüpft und kann daher keine Verbindungen annehmen. Öffne auf diesem Computer Einstellungen > Freigabe & Zugriff und aktiviere Pina Connect.",

@@ -175,4 +175,23 @@ describe("DesktopAppIdentity", () => {
       },
     ),
   );
+
+  it.effect("uses the Beta runtime name and About panel title", () => {
+    const calls: ElectronAppCalls = {
+      setAboutPanelOptions: [],
+      setDockIcon: [],
+      setName: [],
+    };
+
+    return withIdentity(
+      Effect.gen(function* () {
+        const identity = yield* DesktopAppIdentity.DesktopAppIdentity;
+        yield* identity.configure;
+
+        assert.strictEqual(calls.setName[0], "Pina Code Beta");
+        assert.strictEqual(calls.setAboutPanelOptions[0]?.applicationName, "Pina Code (Beta)");
+      }),
+      { calls },
+    );
+  });
 });

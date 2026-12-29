@@ -1,4 +1,34 @@
 {
+  "1d2712edba0b66f1": "Standard",
+  "49bebc42afdc9546": "Der Ordnername endet mit einem Leerzeichen oder einem anderen Leerraumzeichen. Projektpfade können diese Zeichen am Ende nicht beibehalten. Benenne den Ordner um und wähle ihn erneut aus.",
+  "e48dba0e71d104c4": [
+    [
+      "minutes",
+      "plural",
+      {
+        "other": ["Zurückgestellt, noch ", ["remaining"]]
+      }
+    ]
+  ],
+  "1b43172eb12c288d": [
+    [
+      "hours",
+      "plural",
+      {
+        "other": ["Zurückgestellt, noch ", ["remaining"]]
+      }
+    ]
+  ],
+  "fcc134741bd4606a": [
+    [
+      "days",
+      "plural",
+      {
+        "other": ["Zurückgestellt, noch ", ["remaining"]]
+      }
+    ]
+  ],
+  "b63d4751811bce1d": "Er wurde bereits entfernt oder neu verknüpft. Prüfe die aktualisierte Liste und versuche es noch einmal.",
   "50b334d6f70f8d11": "Originalaudio",
   "e5b62c3f63ffccc9": "Wenn das Modell Audio unterstützt, wird die Aufnahme angehängt statt transkribiert.",
   "a412efdadf33bfca": "Dieses Modell unterstützt Audio. Du kannst Originalaudio in den Spracheinstellungen aktivieren.",
@@ -2022,6 +2052,7 @@
   "54d2358efdae8e57": "Modell-ID",
   "be53fcb88a74fd09": "Bearbeiten",
   "a68b246164e32833": "Name, z. B. Arbeit",
+  "92dc35c84197a455": "Accent color",
   "819a868b666b7c22": "Von diesem Gerät entfernen?",
   "5cdc1ca17324be8e": [["mark"], "  ", ["hop"], " · Fehlgeschlagen"],
   "d3e9f11d91301868": [["mark"], "  ", ["hop"], " · Nicht geprüft"],
@@ -6606,7 +6637,7 @@
       "count",
       "plural",
       {
-        "one": ["Jede Minute"],
+        "one": "Jede Minute",
         "other": ["Alle ", ["count"], " Minuten"]
       }
     ]
@@ -6616,7 +6647,7 @@
       "count",
       "plural",
       {
-        "one": ["Jede Sekunde"],
+        "one": "Jede Sekunde",
         "other": ["Alle ", ["count"], " Sekunden"]
       }
     ]
@@ -6864,6 +6895,7 @@
   "ced6b5dc74e91b82": "Das Relay hat den Status einer anderen Umgebung zurückgegeben.",
   "283d4534fc9560c4": "Das Relay hat den Status eines anderen Umgebungsendpunkts zurückgegeben.",
   "5363258747067212": "Das Relay hat einen Deskriptor für eine andere Umgebung zurückgegeben.",
+  "1bcf7896f0d3d60e": "Die T3-Connect-Sitzung ist nicht verfügbar.",
   "324e032b346e5dd0": "Die DPoP-URL ist ungültig.",
   "bebb7714dd6b1312": "Tipp: Prüfe, ob auf beiden Geräten automatisches Datum und Uhrzeit aktiviert ist, und versuche es dann erneut.",
   "a0d101eb315155fe": "Tipp: Versuche es erneut. Wenn es weiter fehlschlägt, kann eine abweichende Uhrzeit die Ursache sein. Prüfe, ob auf beiden Geräten automatisches Datum und Uhrzeit aktiviert ist.",
@@ -12188,7 +12220,6 @@
   "4ae5ac137a95b084": "Ziel konnte nicht aktualisiert werden",
   "8464aaadfb90bbfd": "Hintergrundarbeit stoppen",
   "21e816caa15266ba": "Zurückgestellt",
-  "c92b6506debbe40f": ["Zurückgestellt, noch ", ["time"]],
   "26eefc67379c4b39": "Erledigt",
   "a94e98bb5f6ae323": "Aus dem Zurückstellen geweckt",
   "4a837115df4980bb": "Wird geweckt...",
@@ -13801,7 +13832,6 @@
   "f3f28e2408689268": "benutzerdefiniert",
   "f96e428a9455fea1": "Zurücksetzen",
   "414fa5c5df73621c": "Keine Anbieter konfiguriert.",
-  "09455633d6d8eb3a": "Akzentfarbe",
   "f817505ada9990ba": "Die folgenden Einstellungen gelten für die gesamte Umgebung. Wähle „Alle Projekte“, um sie zu ändern.",
   "c2beebce85252a36": "Anzeigename",
   "612826ff2fa83b90": "Im Eingabefeld angezeigte Optionen",
@@ -14120,8 +14150,6 @@
   ],
   "e99d1c1b9af739ef": "Beim Hinzufügen wird der Agent auf jede ausgewählte Umgebung heruntergeladen. Das kann einige Minuten dauern.",
   "96e93f6b3214eaaf": "Quelle",
-  "340fc68974240080": "Eigene Akzentfarbe als Hex-Wert",
-  "0c2070457f10893f": "Farbe entfernen",
   "d625821545e3ae43": "Native Sitzungen",
   "fc45acbd69f5f629": "Verwende die vorhandene CLI, um Pfad und Home-Ordner selbst festzulegen.",
   "69e76525c4ea77a0": ["Argument ", ["number"], " entfernen"],
@@ -14601,6 +14629,7 @@
     " ist nicht mit einer kompatiblen Pina Code-Code-Version zurückgekommen."
   ],
   "061a1fe1e5161187": "Dein DNS oder deine Firewall blockiert möglicherweise Pina Connect. Versuche ein anderes Netzwerk, etwa ein anderes WLAN oder mobile Daten.",
+  "34b9fbae5531e302": "Pina Connect ist gerade möglicherweise langsam, oder dein Netzwerk blockiert es möglicherweise. Versuche es in ein paar Minuten erneut oder probiere ein anderes Netzwerk.",
   "83e14604748a639e": "Das Relay hat keine aktive Verknüpfung für diese Umgebung. Falls sie bei Pina Connect abgemeldet wurde, verknüpfe sie auf diesem Rechner erneut.",
   "615a562c58d1a48d": "Der Pina Code-Connect-Tunnel der Umgebung wird noch eingerichtet.",
   "b38f352a8a05e51c": "Diese Umgebung ist nur zum Veröffentlichen von Agentenaktivität verknüpft und kann daher keine Verbindungen annehmen. Öffne auf diesem Computer Einstellungen > Freigabe & Zugriff und aktiviere Pina Connect.",

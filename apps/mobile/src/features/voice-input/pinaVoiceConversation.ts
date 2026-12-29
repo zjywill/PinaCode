@@ -179,7 +179,6 @@ export function listenForPina(
   if (voiceInputBlocksSubmission(session.getSnapshot().state)) {
     return Promise.reject(new Error("Another voice recording is active."));
   }
-  // Updating focus publishes the previous utterance's idle state for this same owner.
   session.setOwnerFocused(ownerKey, true);
   return new Promise((resolve, reject) => {
     let transcript: string | null = null;
@@ -194,9 +193,12 @@ export function listenForPina(
       finish();
       session.cancel(ownerKey);
     };
+    // Starting another recording publishes draft metadata while the previous utterance is still idle.
+    let previousState = session.getSnapshot().state;
     const unsubscribe = session.subscribe(() => {
       const { state, ownerKey: activeOwner } = session.getSnapshot();
-      if (activeOwner !== ownerKey) return;
+      if (activeOwner !== ownerKey || state === previousState) return;
+      previousState = state;
       if (state.phase === "transcribing" || state.phase === "post-processing") onTranscribing();
       if (state.phase === "idle") finish();
       if (state.phase === "error") {

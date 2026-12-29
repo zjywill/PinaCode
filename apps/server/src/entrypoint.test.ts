@@ -7,7 +7,7 @@ import * as NodeSqlite from "node:sqlite";
 import * as NodeURL from "node:url";
 
 import * as HostProcess from "@t3tools/shared/HostProcess";
-import { describe, expect, it } from "vite-plus/test";
+import { describe, expect, it, onTestFinished } from "vite-plus/test";
 
 import { renderBootServiceUnit } from "./cloud/bootService.ts";
 import { isEntrypoint } from "./entrypoint.ts";
@@ -16,7 +16,11 @@ import { symlinksSupported } from "@t3tools/shared/testing/symlinks";
 const binPath = NodeURL.fileURLToPath(new URL("./bin.ts", import.meta.url));
 const isLinux = HostProcess.Platform.defaultValue() === "linux";
 
-const makeTempDir = () => NodeFS.mkdtempSync(NodePath.join(NodeOS.tmpdir(), "t3-entrypoint-test-"));
+const makeTempDir = () => {
+  const dir = NodeFS.mkdtempSync(NodePath.join(NodeOS.tmpdir(), "t3-entrypoint-test-"));
+  onTestFinished(() => NodeFS.rmSync(dir, { recursive: true, force: true }));
+  return dir;
+};
 
 describe("isEntrypoint", () => {
   it("matches the entrypoint path when the runtime has no import.meta.main", () => {
@@ -39,7 +43,7 @@ describe("isEntrypoint", () => {
     () => {
       const dir = makeTempDir();
       const real = NodePath.join(dir, "bin.mjs");
-      const link = NodePath.join(dir, "t3");
+      const link = NodePath.join(dir, "pinacode");
       NodeFS.writeFileSync(real, "");
       NodeFS.symlinkSync(real, link);
 
@@ -54,9 +58,10 @@ describe("isEntrypoint", () => {
     },
   );
 
-  it.skipIf(!isLinux)("sets /proc/<pid>/comm to t3 without overwriting /proc/<pid>/cmdline", () => {
-    const dir = makeTempDir();
-    try {
+  it.skipIf(!isLinux)(
+    "sets /proc/<pid>/comm to pinacode without overwriting /proc/<pid>/cmdline",
+    () => {
+      const dir = makeTempDir();
       const probePath = NodePath.join(dir, "probe.mjs");
       const outputPath = NodePath.join(dir, "proc.json");
       NodeFS.writeFileSync(
@@ -77,7 +82,7 @@ describe("isEntrypoint", () => {
         ].join("\n"),
       );
 
-      const cliArgs = ["serve", "--host", "127.0.0.1", "--port", "3773", "--help"];
+      const cliArgs = ["serve", "--host", "127.0.0.1", "--port", "4773", "--help"];
       const result = NodeChildProcess.spawnSync(
         process.execPath,
         ["--import", NodeURL.pathToFileURL(probePath).href, binPath, ...cliArgs],
@@ -95,81 +100,71 @@ describe("isEntrypoint", () => {
         comm: string;
         cmdline: string[];
       };
-      expect(proc.comm).toBe("t3");
+      expect(proc.comm).toBe("pinacode");
       expect(proc.cmdline.slice(-cliArgs.length - 1)).toEqual([binPath, ...cliArgs]);
       expect(proc.cmdline.join(" ")).toMatch(/ serve --host 127\.0\.0\.1 --port \d+/);
-    } finally {
-      NodeFS.rmSync(dir, { recursive: true, force: true });
-    }
-  });
+    },
+  );
 });
 
-describe("t3 CLI", () => {
+describe("pinacode CLI", () => {
   // regression: #62813
   it.skipIf(!isLinux)("doctor restarts the service when its terminal hangs up", () => {
     const dir = makeTempDir();
-    try {
-      const baseDir = NodePath.join(dir, "t3-home");
-      const stateDir = NodePath.join(baseDir, "userdata");
-      const binDir = NodePath.join(dir, "bin");
-      const unitPath = NodePath.join(dir, ".config", "systemd", "user", "t3code.service");
-      const calls = NodePath.join(dir, "calls.log");
-      for (const path of [stateDir, binDir, NodePath.dirname(unitPath)]) {
-        NodeFS.mkdirSync(path, { recursive: true });
-      }
-      const database = new NodeSqlite.DatabaseSync(NodePath.join(stateDir, "statev2.sqlite"));
-      database.exec("CREATE TABLE fixture (id INTEGER)");
-      database.close();
-      NodeFS.writeFileSync(
-        unitPath,
-        renderBootServiceUnit({
-          program: ["/usr/bin/t3", "__service-launcher"],
-          baseDir,
-          logPath: NodePath.join(dir, "boot-service.log"),
-          unitPath,
-        }),
-      );
-      // Closing an SSH session sends SIGHUP; sending it from the stop step needs no timing.
-      NodeFS.writeFileSync(
-        NodePath.join(binDir, "systemctl"),
-        `#!/bin/sh\necho "$2" >> "${calls}"\nif [ "$2" = stop ]; then kill -HUP "$PPID"; fi\n`,
-        { mode: 0o755 },
-      );
-      NodeFS.writeFileSync(NodePath.join(binDir, "busctl"), "#!/bin/sh\nexit 1\n", {
-        mode: 0o755,
-      });
-
-      const result = NodeChildProcess.spawnSync(
-        process.execPath,
-        [binPath, "doctor", "--fix", "--base-dir", baseDir],
-        { encoding: "utf8", env: { HOME: dir, PATH: `${binDir}:/usr/bin:/bin` } },
-      );
-
-      const steps = NodeFS.readFileSync(calls, "utf8").trim().split("\n");
-      expect(steps, `${result.stdout}\n${result.stderr}`).toContain("stop");
-      expect(steps.slice(steps.indexOf("stop"))).toContain("restart");
-    } finally {
-      NodeFS.rmSync(dir, { recursive: true, force: true });
+    const baseDir = NodePath.join(dir, "pinacode-home");
+    const stateDir = NodePath.join(baseDir, "userdata");
+    const binDir = NodePath.join(dir, "bin");
+    const unitPath = NodePath.join(dir, ".config", "systemd", "user", "pinacode.service");
+    const calls = NodePath.join(dir, "calls.log");
+    for (const path of [stateDir, binDir, NodePath.dirname(unitPath)]) {
+      NodeFS.mkdirSync(path, { recursive: true });
     }
+    const database = new NodeSqlite.DatabaseSync(NodePath.join(stateDir, "statev2.sqlite"));
+    database.exec("CREATE TABLE fixture (id INTEGER)");
+    database.close();
+    NodeFS.writeFileSync(
+      unitPath,
+      renderBootServiceUnit({
+        program: ["/usr/bin/pinacode", "__service-launcher"],
+        baseDir,
+        logPath: NodePath.join(dir, "boot-service.log"),
+        unitPath,
+      }),
+    );
+    // Closing an SSH session sends SIGHUP; sending it from the stop step needs no timing.
+    NodeFS.writeFileSync(
+      NodePath.join(binDir, "systemctl"),
+      `#!/bin/sh\necho "$2" >> "${calls}"\nif [ "$2" = stop ]; then kill -HUP "$PPID"; fi\n`,
+      { mode: 0o755 },
+    );
+    NodeFS.writeFileSync(NodePath.join(binDir, "busctl"), "#!/bin/sh\nexit 1\n", {
+      mode: 0o755,
+    });
+
+    const result = NodeChildProcess.spawnSync(
+      process.execPath,
+      [binPath, "doctor", "--fix", "--base-dir", baseDir],
+      { encoding: "utf8", env: { HOME: dir, PATH: `${binDir}:/usr/bin:/bin` } },
+    );
+
+    const steps = NodeFS.readFileSync(calls, "utf8").trim().split("\n");
+    expect(steps, `${result.stdout}\n${result.stderr}`).toContain("stop");
+    expect(steps.slice(steps.indexOf("stop"))).toContain("restart");
   });
 
   it("reports an unexpected failure on stderr, so --json stdout stays empty", () => {
     const dir = makeTempDir();
-    try {
-      const baseDir = NodePath.join(dir, "not-a-directory");
-      NodeFS.writeFileSync(baseDir, "");
+    const baseDir = NodePath.join(dir, "not-a-directory");
+    NodeFS.writeFileSync(baseDir, "");
 
-      const result = NodeChildProcess.spawnSync(
-        process.execPath,
-        [binPath, "thread", "list", "--json", "--base-dir", baseDir],
-        { encoding: "utf8" },
-      );
+    const result = NodeChildProcess.spawnSync(
+      process.execPath,
+      [binPath, "thread", "list", "--json", "--base-dir", baseDir],
+      { encoding: "utf8" },
+    );
 
-      expect(result.status, `${result.stdout}\n${result.stderr}`).toBe(1);
-      expect(result.stdout).toBe("");
-      expect(result.stderr).toContain("ERROR");
-    } finally {
-      NodeFS.rmSync(dir, { recursive: true, force: true });
-    }
+    expect(result.status, `${result.stdout}\n${result.stderr}`).toBe(1);
+    expect(result.stdout).toBe("");
+    expect(result.stderr).toContain("ERROR");
   });
 });

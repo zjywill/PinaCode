@@ -343,7 +343,7 @@ export const createDevRunnerEnv = Effect.fn("dev-runner.createDevRunnerEnv")(fun
   // The server stores an explicit home's state in userdata, which can be a live install.
   const home = yield* HostProcess.HomeDirectory;
   const isLiveHome = [".t3", ".pinacode"].some(
-    (directory) => resolvedBaseDir === path.join(home, directory),
+    (directory) => path.resolve(resolvedBaseDir) === path.resolve(home, directory),
   );
   if (configuredBaseDir !== undefined && !isLiveHome) {
     output.PINACODE_HOME = resolvedBaseDir;

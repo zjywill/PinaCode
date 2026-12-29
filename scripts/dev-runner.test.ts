@@ -218,6 +218,7 @@ it.layer(NodeServices.layer)("dev-runner", (it) => {
         assert.equal(yield* homeFor("/tmp/t3-dev"), path.resolve("/tmp/t3-dev"));
         // Leave live homes implicit so the server selects the development state.
         assert.equal(yield* homeFor("~/.t3"), undefined);
+        assert.equal(yield* homeFor("~/.t3/"), undefined);
         assert.equal(yield* homeFor("/home/dev/.t3/"), undefined);
         assert.equal(yield* homeFor("~/.pinacode"), undefined);
       }),

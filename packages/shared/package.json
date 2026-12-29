@@ -391,6 +391,7 @@
       "types": "./src/pullRequestComposerTrigger.ts",
       "import": "./src/pullRequestComposerTrigger.ts"
     },
+    "./composerCodeFence": "./src/composerCodeFence.ts",
     "./composerInlineTokens": {
       "types": "./src/composerInlineTokens.ts",
       "import": "./src/composerInlineTokens.ts"
@@ -803,6 +804,7 @@
       "types": "./src/codexArtifactTemplatesCopy.ts",
       "import": "./src/codexArtifactTemplatesCopy.ts"
     },
+    "./codexArtifactTemplatesMarkdown": "./src/codexArtifactTemplatesMarkdown.ts",
     "./toolActivityCopy": {
       "types": "./src/toolActivityCopy.ts",
       "import": "./src/toolActivityCopy.ts"

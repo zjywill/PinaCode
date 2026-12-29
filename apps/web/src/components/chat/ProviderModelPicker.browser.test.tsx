@@ -1,9 +1,12 @@
+import type { ServerConfig } from "@t3tools/contracts/server";
 import { DEFAULT_CLIENT_SETTINGS } from "@t3tools/contracts/settings";
 import { EnvironmentId } from "@t3tools/contracts/baseSchemas";
 import { ProviderDriverKind, ProviderInstanceId } from "@t3tools/contracts/providerInstance";
 import { type ModelSelection } from "@t3tools/contracts/modelSelection";
 
 import { compileResolvedKeybindingsConfig } from "@t3tools/shared/keybindings";
+import * as Effect from "effect/Effect";
+import * as Atom from "effect/reactivity/Atom";
 import { useState } from "react";
 import { expect, it, vi } from "vite-plus/test";
 import { page, userEvent } from "vite-plus/test/browser";
@@ -13,26 +16,19 @@ import "~/index.css";
 import { act, fakeTimers, render } from "../../../test/render";
 import { __setClientSettingsForTests } from "../../hooks/useSettings";
 import { deriveProviderInstanceEntries } from "../../providerInstances";
+import { serverEnvironment } from "../../state/server";
 import { ProviderModelPicker } from "./ProviderModelPicker";
 
-const refreshRequests = vi.hoisted(() => vi.fn(async (_target: unknown) => undefined));
-vi.mock(import("../../state/use-atom-command"), () => ({
-  useAtomCommand: (() => refreshRequests) as never,
-}));
-vi.mock(import("../../state/server"), async (original) => {
-  const actual = await original();
-  const { Atom } = await import("effect/reactivity");
-  const config = Atom.make({ environment: { capabilities: { modelCatalogRefresh: true } } });
-  return {
-    ...actual,
-    serverEnvironment: { ...actual.serverEnvironment, configValueAtom: () => config } as never,
-  };
-});
-
 it("prefetches Dim effort before opening and refreshes only its catalog on open", async () => {
-  refreshRequests.mockClear();
   const environmentId = EnvironmentId.make("dim-environment");
   const instanceId = ProviderInstanceId.make("acpRegistry_dimcode_alpha");
+  const config = Atom.make({
+    environment: { capabilities: { modelCatalogRefresh: true } },
+  } as ServerConfig);
+  using _config = vi.spyOn(serverEnvironment, "configValueAtom").mockReturnValue(config);
+  using refreshRequests = vi
+    .spyOn(serverEnvironment.refreshProviders, "run")
+    .mockReturnValue(Effect.succeed({ providers: [] }));
   const entries = deriveProviderInstanceEntries([
     {
       instanceId,
@@ -69,14 +65,16 @@ it("prefetches Dim effort before opening and refreshes only its catalog on open"
     />,
   );
   await vi.waitFor(() =>
-    expect(refreshRequests).toHaveBeenCalledExactlyOnceWith({
-      environmentId,
-      input: { instanceId, probeModelOptions: "deepseek-v4.1-flash" },
-    }),
+    expect(refreshRequests.mock.calls.map(([, target]) => target)).toEqual([
+      {
+        environmentId,
+        input: { instanceId, probeModelOptions: "deepseek-v4.1-flash" },
+      },
+    ]),
   );
   await screen.getByRole("button", { name: "DeepSeek V4.1 Flash", exact: true }).click();
   await vi.waitFor(() =>
-    expect(refreshRequests).toHaveBeenCalledWith({
+    expect(refreshRequests).toHaveBeenCalledWith(expect.anything(), {
       environmentId,
       input: { modelCatalogOnly: true, instanceId },
     }),
@@ -87,9 +85,7 @@ it("prefetches Dim effort before opening and refreshes only its catalog on open"
   await page.getByRole("button", { name: "DimCode Alpha", exact: true }).click();
   await vi.waitFor(() =>
     expect(
-      refreshRequests.mock.calls.filter(
-        ([target]) => (target as { input: { modelCatalogOnly?: boolean } }).input.modelCatalogOnly,
-      ),
+      refreshRequests.mock.calls.filter(([, target]) => target.input.modelCatalogOnly),
     ).toHaveLength(2),
   );
   await userEvent.keyboard("{Escape}");
@@ -219,7 +215,7 @@ it("keeps a docked picker open after a pick and hands focus to that model's effo
         lockedProvider={null}
         instanceEntries={entries}
         modelOptionsByInstance={options}
-        triggerAriaLabel="Choose model"
+        settingLabel="Choose model"
         onInstanceModelChange={(_, selected) => setModel(selected)}
         effortColumn={(levels[model] ?? []).map((level, index, all) => (
           <button
@@ -238,7 +234,7 @@ it("keeps a docked picker open after a pick and hands focus to that model's effo
   }
 
   await using screen = await render(<Picker />);
-  await screen.getByRole("button", { name: "Choose model" }).click();
+  await screen.getByRole("button", { name: "Choose model: Original model" }).click();
   const search = page.getByPlaceholder("Search models...");
   await expect.element(search).toHaveFocus();
   await userEvent.keyboard("{ArrowRight}");
@@ -299,11 +295,11 @@ it("lists a model reported twice by one provider once, with contiguous jump shor
       instanceEntries={entries}
       modelOptionsByInstance={options}
       keybindings={keybindings}
-      triggerAriaLabel="Choose model"
+      settingLabel="Choose model"
       onInstanceModelChange={() => {}}
     />,
   );
-  await screen.getByRole("button", { name: "Choose model" }).click();
+  await screen.getByRole("button", { name: "Choose model: Model A" }).click();
   await expect.element(page.getByRole("option", { name: /Model A/ })).toBeVisible();
   await vi.waitFor(() =>
     expect(
@@ -358,11 +354,11 @@ it("opens on the active provider when every favorite belongs to a disabled provi
       lockedProvider={null}
       instanceEntries={entries}
       modelOptionsByInstance={new Map(entries.map((entry) => [entry.instanceId, entry.models]))}
-      triggerAriaLabel="Choose model"
+      settingLabel="Choose model"
       onInstanceModelChange={() => {}}
     />,
   );
-  await screen.getByRole("button", { name: "Choose model" }).click();
+  await screen.getByRole("button", { name: "Choose model: Codex model" }).click();
   await expect.element(page.getByRole("option", { name: /Codex model/ })).toBeVisible();
 });
 
@@ -409,11 +405,11 @@ it("keeps the touch keyboard down while choosing a provider", async () => {
       lockedProvider={null}
       instanceEntries={entries}
       modelOptionsByInstance={new Map(entries.map((entry) => [entry.instanceId, entry.models]))}
-      triggerAriaLabel="Choose model"
+      settingLabel="Choose model"
       onInstanceModelChange={() => {}}
     />,
   );
-  await screen.getByRole("button", { name: "Choose model" }).click();
+  await screen.getByRole("button", { name: "Choose model: Codex model" }).click();
   const search = page.getByPlaceholder("Search models...");
   const popup = search.element().closest('[data-slot="popover-popup"]');
   await vi.waitFor(() => expect(document.activeElement).toBe(popup));
@@ -450,11 +446,11 @@ it("opens the next provider's tooltip at once while moving down the picker sideb
       lockedProvider={null}
       instanceEntries={entries}
       modelOptionsByInstance={new Map(entries.map((entry) => [entry.instanceId, entry.models]))}
-      triggerAriaLabel="Choose model"
+      settingLabel="Choose model"
       onInstanceModelChange={() => {}}
     />,
   );
-  await screen.getByRole("button", { name: "Choose model" }).click();
+  await screen.getByRole("button", { name: "Choose model: Codex model" }).click();
   const first = page.getByRole("button", { name: "Codex", exact: true });
   const second = page.getByRole("button", { name: "Claude", exact: true });
   await expect.element(second).toBeVisible();

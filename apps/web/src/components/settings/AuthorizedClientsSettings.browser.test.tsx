@@ -135,6 +135,7 @@ describe("PairingClientsList", () => {
       endpointUrl={options.endpointUrl}
       endpoints={[]}
       defaultEndpointKey={null}
+      canEnableNetworkAccess={false}
       isLoading={false}
       pairingLinks={[pairingLink]}
       createdPairingCredentials={new Map([[pairingLink.id, "PAIRCODE"]])}

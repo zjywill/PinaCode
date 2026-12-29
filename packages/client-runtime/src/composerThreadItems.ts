@@ -19,7 +19,11 @@ import { fileBasename } from "@t3tools/shared/path";
 import { scopedProjectKey } from "./environment/scoped.ts";
 import { sortThreads } from "./state/threadSort.ts";
 import type { EnvironmentProject, EnvironmentThreadShell } from "./state/models.ts";
-import type { ThreadOpenLedger, ThreadSearchShell } from "./state/threadSearch.ts";
+import {
+  filterWithoutMovedCopies,
+  type ThreadOpenLedger,
+  type ThreadSearchShell,
+} from "./state/threadSearch.ts";
 import { mSource, msg } from "gt-i18n";
 import type { M } from "gt-i18n";
 
@@ -62,7 +66,7 @@ export function matchComposerProjectItems(input: {
 
 export type ComposerThreadCandidate = ThreadSearchShell &
   Pick<EnvironmentThreadShell, "archivedAt" | "lineage" | "projectId" | "settledOverride"> &
-  Partial<Pick<EnvironmentThreadShell, "delegatedFrom" | "handoff">>;
+  Partial<Pick<EnvironmentThreadShell, "delegatedFrom" | "handoff" | "movedFrom">>;
 
 export interface ComposerThreadItem {
   readonly id: string;
@@ -70,6 +74,8 @@ export interface ComposerThreadItem {
   readonly thread: ScopedThreadRef;
   readonly label: string;
   readonly description: string;
+  /** Found only by allowing for a typo in the query. */
+  readonly matchedByTypo: boolean;
 }
 
 /**
@@ -116,13 +122,13 @@ export function matchComposerThreadItems(
     shell.environmentId === input.environmentId &&
     shell.lineage.parentThreadId === input.excludeThreadId &&
     shell.latestUserMessageAt !== null;
-  const candidates = input.shells.filter(
+  const candidates = filterWithoutMovedCopies(
+    input.shells,
     (shell) =>
       (shell.environmentId === input.environmentId ||
         input.linkedEnvironments.has(shell.environmentId)) &&
       !(shell.environmentId === input.environmentId && shell.id === input.excludeThreadId) &&
       shell.archivedAt === null &&
-      shell.handoff?.state !== "departed" &&
       shell.delegatedFrom == null &&
       (!pinaProjects ||
         (!isPinaThread(shell.id) &&
@@ -130,20 +136,15 @@ export function matchComposerThreadItems(
           (query.length > 0 || shell.settledOverride !== "settled"))) &&
       (isListedThreadLineage(shell.lineage) || (!pinaProjects && isOwnSideChat(shell))),
   );
+  const score = (shell: ComposerThreadCandidate, options: { readonly typos: boolean }) =>
+    scoreThreadSearch(query, input.threadOpens.subject(shell, projectTitle(shell)), input.now, {
+      ...options,
+      picks: false,
+    });
   const matches =
     query.length === 0
       ? sortThreads(candidates, "updated_at")
-      : rankSearchItems(candidates, (shell, options) =>
-          scoreThreadSearch(
-            query,
-            input.threadOpens.subject(shell, projectTitle(shell)),
-            input.now,
-            {
-              ...options,
-              picks: false,
-            },
-          ),
-        ).map(({ item }) => item);
+      : rankSearchItems(candidates, score).map(({ item }) => item);
   if (pinaProjects && query) {
     matches.sort(
       (a, b) =>
@@ -170,6 +171,7 @@ export function matchComposerThreadItems(
           : machine === undefined
             ? resolve(msg({ context: "noun, search result type" })`Thread`)
             : resolve(msg`Thread on ${{ machine }}`),
+      matchedByTypo: query.length > 0 && score(shell, { typos: false }) === null,
     };
   });
 }
