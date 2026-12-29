@@ -391,7 +391,7 @@ describe("DesktopShellEnvironment", () => {
   );
 
   it.effect.each(["not json"])(
-    "ignores an unusable cache and still starts before discovery: %s",
+    "waits for a fresh provider environment when the cache is unusable: %s",
     (contents) =>
       Effect.gen(function* () {
         const fs = yield* FileSystem.FileSystem;
@@ -415,9 +415,10 @@ describe("DesktopShellEnvironment", () => {
             Effect.gen(function* () {
               const startup = yield* service.installIntoProcess.pipe(Effect.forkChild);
               yield* Deferred.await(started);
-              assert.isDefined(startup.pollUnsafe());
+              assert.isUndefined(startup.pollUnsafe());
               assert.equal(env.PATH, "/usr/bin");
               yield* Deferred.succeed(release, undefined);
+              yield* Fiber.join(startup);
               return yield* service.awaitDiscovery;
             }),
         });
@@ -737,8 +738,10 @@ describe("DesktopShellEnvironment", () => {
         }),
         use: (service) =>
           Effect.gen(function* () {
-            yield* service.installIntoProcess;
+            const startup = yield* service.installIntoProcess.pipe(Effect.forkChild);
+            yield* Deferred.await(started);
             yield* TestClock.adjust("10 seconds");
+            yield* Fiber.join(startup);
             assert.isTrue(yield* service.awaitUserShellDiscovery);
             return true;
           }),
@@ -893,6 +896,7 @@ describe("DesktopShellEnvironment", () => {
         const env: NodeJS.ProcessEnv = { PATH: "C:\\Windows" };
         let pwshProbes = 0;
         let failedProfile = false;
+        const started = yield* Deferred.make<void>();
         yield* runShellEnvironment({
           env,
           platform: "win32",
@@ -916,18 +920,22 @@ describe("DesktopShellEnvironment", () => {
             pwshProbes += 1;
             // Both startup probes outlast their timeouts.
             if (failure === "timeout" && pwshProbes <= 2)
-              return Effect.succeed(makeSlowProcess("", "1 hour"));
+              return Deferred.succeed(started, undefined).pipe(
+                Effect.as(makeSlowProcess("", "1 hour")),
+              );
             return Effect.succeed(
               makeProcess(envOutput({ PATH: "C:\\mise\\installs\\node\\bin;C:\\Windows" })),
             );
           }),
           use: (service) =>
             Effect.gen(function* () {
-              yield* service.installIntoProcess;
+              const startup = yield* service.installIntoProcess.pipe(Effect.forkChild);
               if (failure === "timeout") {
+                yield* Deferred.await(started);
                 yield* TestClock.adjust("25 seconds");
                 assert.isFalse(yield* service.awaitUserShellDiscovery);
               }
+              yield* Fiber.join(startup);
               // Windows PowerShell's PATH serves until PowerShell 7 answers.
               assert.isTrue(yield* service.awaitDiscovery);
               assert.include(env.PATH, "C:\\mise\\shims");

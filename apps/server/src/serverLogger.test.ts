@@ -198,7 +198,7 @@ describe("ServerLoggerLive", () => {
         );
 
         // Another OS account can read a launcher's command line, so the token stays off it.
-        assert.deepStrictEqual(launched, ["http://localhost:3773"]);
+        assert.deepStrictEqual(launched, ["http://localhost:4773"]);
         assert.isDefined(issuedPairingUrl);
         assert.isTrue(issuedPairingUrl.startsWith("http://localhost:4773/pair#token="));
         const printed = yield* printedLines;

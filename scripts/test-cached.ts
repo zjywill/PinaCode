@@ -83,7 +83,13 @@ function runCachedTests(requestFile: string) {
   const started = performance.now();
   const result = NodeChildProcess.spawnSync(
     NodePath.join(root, "node_modules/.bin/vp"),
-    ["run", "--concurrency-limit", String(concurrency), "test-cache"],
+    [
+      "run",
+      ...(process.env.GITHUB_ACTIONS ? ["--no-bail"] : []),
+      "--concurrency-limit",
+      String(concurrency),
+      "test-cache",
+    ],
     {
       cwd: root,
       env,
