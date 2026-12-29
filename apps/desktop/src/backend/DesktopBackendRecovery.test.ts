@@ -26,6 +26,8 @@ const childCode = `
     listener.listen(0, "127.0.0.1", () => process.send(listener.address().port));
     setTimeout(() => listener.close(), 30_000).unref();
   });
+  // The task runner can exec a wrapper before Node. Only Node can confirm its identity is ready.
+  process.send("ready");
 `;
 
 const launcherCode = `
@@ -45,7 +47,7 @@ const launcherCode = `
     stdio: ["ignore", "ignore", "inherit", "ipc"],
     detached: true,
   });
-  await once(backend, "spawn");
+  await once(backend, "message");
   const record = await recovery.track(backend.pid);
   if (!record) throw new Error("Backend fixture was not recorded");
   const listening = once(backend, "message");

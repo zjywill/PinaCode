@@ -1227,7 +1227,7 @@ export function extractMcpToolCallIdentity(
       return { server: "pinacode", tool: deviceTool, ...(input === undefined ? {} : { input }) };
     }
   }
-  // Agents may expose MCP tools as shell commands named after the tool (`mcp__t3_code_<tool> args`);
+  // Agents may expose MCP tools as shell commands named after the tool (`mcp__pinacode_<tool> args`);
   // checked before titles so a `__` inside an argument cannot pass for a foreign server name.
   const commandCall = T3_MCP_COMMAND_CALL.exec(toolCall.command ?? "")?.groups;
   if (commandCall?.program !== undefined && !/^\s*(?:--help|-h)\s*$/.test(commandCall.args ?? "")) {
@@ -1236,7 +1236,7 @@ export function extractMcpToolCallIdentity(
       const proxied = T3_MCP_COMMAND_PROXY_ARGS.exec(commandCall.args ?? "")?.groups;
       const input = acpMcpFallbackInput(proxied?.arguments);
       return unwrapT3ToolCallProxy(
-        { server: "t3-code", tool: T3_MCP_TOOL_CALL_PROXY },
+        { server: "pinacode", tool: T3_MCP_TOOL_CALL_PROXY },
         { name: proxied?.name, ...(input === undefined ? {} : { arguments: input }) },
       );
     }

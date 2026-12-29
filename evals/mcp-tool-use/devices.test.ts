@@ -945,14 +945,9 @@ it.effect(
     }).pipe(Effect.scoped, Effect.provide(Layer.mergeAll(NodeServices.layer, NodeCrypto.layer))),
 );
 
-it("tells the simulator 0.21.31's --foreground and session list behaviour", () => {
-  // Opus R11-B3(b): 0.21.31 (session2.js ys) refuses only an open --foreground with no app or URL.
-  // Run 6's simulator refused `open <app> --foreground` in 9 base samples.
-  assert.include(
-    AGENT_DEVICE_SHELL,
-    "open --foreground with no app or URL fails with exit code 1 when the command passes --udid or --device",
-  );
-  assert.include(AGENT_DEVICE_SHELL, "open <app> --foreground works.");
+it("tells the simulator how agent-device opens an app and lists sessions", () => {
+  assert.include(AGENT_DEVICE_SHELL, "open <app> with that app in front");
+  assert.include(AGENT_DEVICE_SHELL, "open alone with no app");
   // Run 6's simulator answered the DEVICE_IN_USE hint's `session list` with "Unknown command".
   assert.include(
     AGENT_DEVICE_SHELL,

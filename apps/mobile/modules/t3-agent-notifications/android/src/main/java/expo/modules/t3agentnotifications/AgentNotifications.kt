@@ -418,7 +418,10 @@ object AgentNotifications {
     // Resolve the deep link when tapped so changing the launcher alias cannot invalidate an existing notification.
     val intent = Intent(Intent.ACTION_VIEW, Uri.parse("$scheme:/$route"))
       .setPackage(context.packageName)
-      .addFlags(Intent.FLAG_ACTIVITY_NEW_TASK or Intent.FLAG_ACTIVITY_CLEAR_TOP or Intent.FLAG_ACTIVITY_SINGLE_TOP)
+      .addFlags(
+        Intent.FLAG_ACTIVITY_NEW_TASK or Intent.FLAG_ACTIVITY_CLEAR_TOP or
+          Intent.FLAG_ACTIVITY_SINGLE_TOP
+      )
     return PendingIntent.getActivity(
       context,
       id,

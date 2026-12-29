@@ -886,30 +886,29 @@ jobs:
             /infra/relay/package.json
           sparse-checkout-cone-mode: false
 
-      # Runs in the background while Vite+ installs; the step before linting waits for it.
-      - name: Start installing mobile native static analysis tools
-        run: |
-          (
-            set +e
-            brew bundle install --file apps/mobile/Brewfile
-            echo "$?" > "$RUNNER_TEMP/brew-status"
-          ) > "$RUNNER_TEMP/brew.log" 2>&1 < /dev/null &
-
       - name: Setup Vite+
         uses: ./.github/actions/setup-ci-deps
         with:
           install-args: --filter=@t3tools/scripts...
-          # The uncached install finishes while brew runs, so a save adds ~9s for nothing.
-          save-pnpm-store: false
 
-      - name: Finish installing mobile native static analysis tools
-        timeout-minutes: 5
+      # The runner includes SwiftLint and Java. Homebrew can build a second JDK from source on Intel.
+      - name: Install Kotlin linters
+        working-directory: ${{ runner.temp }}
         run: |
-          # Give up before the step timeout so a stuck install still prints its log.
-          for _ in $(seq 280); do test -s "$RUNNER_TEMP/brew-status" && break; sleep 1; done
-          cat "$RUNNER_TEMP/brew.log"
-          test -s "$RUNNER_TEMP/brew-status" || { echo "::error::brew bundle install did not finish in 280s"; exit 1; }
-          exit "$(cat "$RUNNER_TEMP/brew-status")"
+          swiftlint version
+          mkdir kotlin-lint
+          cd kotlin-lint
+          curl -fsSL --retry 3 -o ktlint https://github.com/ktlint/ktlint/releases/download/2.0.0/ktlint
+          curl -fsSL --retry 3 -o detekt.jar https://github.com/detekt/detekt/releases/download/v1.23.8/detekt-cli-1.23.8-all.jar
+          shasum -a 256 -c - <<'SHA256'
+          863fb449dff3d682a28eef9d00efec86e7da80228a413a11d235eda7472478e5  ktlint
+          2ce2ff952e150baf28a29cda70a363b0340b3e81a55f43e51ec5edffc3d066c1  detekt.jar
+          SHA256
+          printf '%s\n' '#!/bin/sh' 'exec java -jar "$(dirname "$0")/detekt.jar" "$@"' > detekt
+          chmod +x ktlint detekt
+          echo "$PWD" >> "$GITHUB_PATH"
+          echo "$JAVA_HOME_21_X64/bin" >> "$GITHUB_PATH"
+          echo "JAVA_HOME=$JAVA_HOME_21_X64" >> "$GITHUB_ENV"
 
       - name: Lint mobile native sources
         run: vp run lint:mobile

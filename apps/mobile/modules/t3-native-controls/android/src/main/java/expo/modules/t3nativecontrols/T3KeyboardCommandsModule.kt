@@ -82,14 +82,15 @@ class T3KeyboardCommandsView(
       return null
     }
     return when {
-      event.keyCode == KeyEvent.KEYCODE_P && event.isAltPressed && !event.isShiftPressed ->
-        "openPina"
-      event.keyCode == KeyEvent.KEYCODE_C && event.isShiftPressed && !event.isAltPressed ->
-        "copyThreadReference"
-      event.keyCode == KeyEvent.KEYCODE_H && event.isShiftPressed && !event.isAltPressed ->
-        "cycleHost"
-      event.keyCode in KeyEvent.KEYCODE_1..KeyEvent.KEYCODE_9 &&
-        !event.isShiftPressed && !event.isAltPressed ->
+      event.isAltPressed && event.isShiftPressed -> null
+      event.isAltPressed -> if (event.keyCode == KeyEvent.KEYCODE_P) "openPina" else null
+      event.isShiftPressed ->
+        when (event.keyCode) {
+          KeyEvent.KEYCODE_C -> "copyThreadReference"
+          KeyEvent.KEYCODE_H -> "cycleHost"
+          else -> null
+        }
+      event.keyCode in KeyEvent.KEYCODE_1..KeyEvent.KEYCODE_9 ->
         "thread.jump.${event.keyCode - KeyEvent.KEYCODE_1 + 1}"
       else -> null
     }

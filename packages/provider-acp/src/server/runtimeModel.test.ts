@@ -1375,7 +1375,7 @@ describe("extractMcpToolCallIdentity", () => {
 
   // regression: #61476 omp runs the deferred tool_call proxy as a bash command.
   it("unwraps the tool_call proxy when omp runs it as a shell command", () => {
-    const command = `mcp__t3_code_tool_call html_render --arguments '{"title":"GenUI test card","height":97,"html":"<div>hi</div>"}'`;
+    const command = `mcp__pinacode_pinacode_tool_call pinacode_html_render --arguments '{"title":"GenUI test card","height":97,"html":"<div>hi</div>"}'`;
     const toolCall = toolCallFromUpdate({
       sessionUpdate: "tool_call",
       toolCallId: "toolu_omp_proxy",
@@ -1386,8 +1386,8 @@ describe("extractMcpToolCallIdentity", () => {
     });
 
     expect(extractMcpToolCallIdentity(toolCall)).toEqual({
-      server: "t3-code",
-      tool: "html_render",
+      server: "pinacode",
+      tool: "pinacode_html_render",
       input: { title: "GenUI test card", height: 97, html: "<div>hi</div>" },
     });
   });
