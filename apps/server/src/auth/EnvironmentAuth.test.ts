@@ -4,6 +4,7 @@ import {
   AuthAdministrativeClientScopes,
   connectDeviceVerificationCode,
 } from "@t3tools/contracts/auth";
+import type { ManagedPolicyDocument } from "@t3tools/contracts/managedPolicy";
 import { expect, it } from "@effect/vitest";
 import * as DateTime from "effect/DateTime";
 import * as Effect from "effect/Effect";
@@ -37,9 +38,12 @@ const layerServerConfig = (overrides?: Partial<ServerConfig.ServerConfig["Servic
     }),
   ).pipe(Layer.provide(ServerConfig.layerTest(process.cwd(), { prefix: "t3-auth-server-test-" })));
 
-const layerEnvironmentAuth = (overrides?: Partial<ServerConfig.ServerConfig["Service"]>) =>
+const layerEnvironmentAuth = (
+  overrides?: Partial<ServerConfig.ServerConfig["Service"]>,
+  policy?: ManagedPolicyDocument,
+) =>
   EnvironmentAuth.layer.pipe(
-    Layer.provide(ManagedPolicy.layerTest()),
+    Layer.provide(ManagedPolicy.layerTest(policy)),
     Layer.provideMerge(SqlitePersistence.layerMemory),
     Layer.provide(ServerSecretStore.layer),
     Layer.provide(ServerEnvironment.layerIdentity),
@@ -475,6 +479,29 @@ it.layer(Layer.mergeAll(NodeServices.layer, NodePlatformCrypto.layer))(
           .pipe(Effect.flip);
         expect(refused._tag).toBe("ServerAuthInvalidCredentialError");
       }).pipe(Effect.provide(layerEnvironmentAuth({ mode: "web", host: "192.168.1.50" }))),
+    );
+
+    it.effect("checks the policy ceiling and caller revocation before issuing an MCP key", () =>
+      Effect.gen(function* () {
+        const auth = yield* EnvironmentAuth.EnvironmentAuth;
+        const owner = yield* auth.issueSession();
+        const issue = (access: "read-only" | "auto") =>
+          auth.issueMcpApiKey({ access, label: "MCP" }, owner.sessionId);
+        expect((yield* Effect.flip(issue("auto")))._tag).toBe("ManagedPolicyRefusedError");
+        yield* issue("read-only");
+        yield* auth.revokeSession(owner.sessionId);
+        expect((yield* Effect.flip(issue("read-only")))._tag).toBe(
+          "ServerAuthInvalidCredentialError",
+        );
+      }).pipe(
+        Effect.provide(
+          layerEnvironmentAuth(undefined, {
+            schemaVersion: 1,
+            organization: "Example",
+            limits: { maxRuntimeMode: "approval-required" },
+          }),
+        ),
+      ),
     );
 
     it.effect("renews a peer link's session while it is used, and no other MCP client's", () =>

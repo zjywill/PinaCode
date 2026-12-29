@@ -11,7 +11,7 @@ model.
   narrow a grant, never widen it. Client labels and device metadata have no authorization role.
 - **`access:write` hands out what the session holds and revokes anything.** Every route that
   returns a credential to the caller requires `access:write` and every scope that credential
-  carries: a pairing link, an MCP sign-in approval, a link code from a linked environment, and a
+  carries: a pairing link, an MCP sign-in approval or API key, a link code from a linked environment, and a
   guest link (which reads a thread). Revoking is not capped by the caller's scopes. Admitting a
   T3 Connect device is not delegation; see [T3 Connect](./06_t3-connect.md).
 - **Why the default grant includes management scopes.** `terminal:operate` and
@@ -57,9 +57,10 @@ model.
   RPC, WebSocket, or MCP route can accept one. Closing, replacing, or archiving the share revokes
   every token. Guest routes also require T3 Connect to still serve the link's hostname (never rely
   on the request `Host` header alone).
-- **MCP clients (`mcp-client`) are a separate audience.** Outside agents authenticate on `/mcp` via
-  PKCE OAuth ([McpOAuth](../../apps/server/src/auth/McpOAuth.ts)), with stateless client
-  registration so unauthenticated callers cannot grow server state. Users grant read-only access or
+- **MCP clients (`mcp-client`) are a separate audience.** Outside agents authenticate on `/mcp` with
+  the same scoped bearer session whether issued directly as an API key or through
+  PKCE OAuth ([McpOAuth](../../apps/server/src/auth/McpOAuth.ts)). OAuth client registration is
+  stateless so unauthenticated callers cannot grow server state. Users grant read-only access or
   a runtime-mode ceiling rather than raw scopes. Every non-`/mcp` HTTP and WebSocket route rejects
   `mcp-client` sessions (except the read-only thread relay and client-pairing routes restricted to
   [peer links](./05_remote.md#peer-links)). Every MCP tool must statically declare its access level in

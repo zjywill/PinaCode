@@ -14296,6 +14296,14 @@
   "ba804d5da65a41af": "Er wird jetzt getrennt. Ist es ein anderes Gerät, muss es hier genehmigt werden, bevor es sich erneut verbinden kann.",
   "8d9150851ebc6c50": "Andere gekoppelte Clients brauchen einen neuen Kopplungslink, bevor sie sich wieder verbinden.",
   "5bb21a819caa40da": "Die Genehmigung neuer Geräte ist aus, daher kann sich ein widerrufenes Gerät, das bei deinem T3-Connect-Konto angemeldet ist, von selbst wieder verbinden.",
+  "a41bb0385ed2ab75": "Dieses Gerät kann diese Zugriffsstufe nicht gewähren.",
+  "4e18f3a24f32a11f": "MCP-API-Schlüssel",
+  "49abbdb784ce827c": "Für Apps ohne OAuth. Füge das kopierte Bearer-Token in den Authorization-Header ein.",
+  "4a25e22f5bda8b3a": [
+    "Läuft am ",
+    ["date"],
+    " ab. Kopiere den Wert für Authorization, bevor du diese Ansicht verlässt."
+  ],
   "a6f846052b290492": [
     "Wir raten davon ab, mehrere ",
     ["provider"],
@@ -14453,6 +14461,14 @@
   "760204a47c7d40fd": "Diese Verbindung kann Zugriffslinks erstellen, aber keine autorisierten Clients anzeigen.",
   "298626ac75c60f72": "Keine Kopplungslinks.",
   "21a479a4e2ae9e93": ["Link erstellt um ", ["time"]],
+  "f17140b650358166": "Wähle eine Zugriffsstufe für eine App mit Authorization-Header. Unter „Autorisierte Clients“ kannst du den Schlüssel widerrufen.",
+  "d3f2d7c283fd0151": "API-Schlüssel konnte nicht erstellt werden. Versuche es erneut.",
+  "dda2ef87b67e26c9": "Authorization konnte nicht kopiert werden. Versuche es erneut.",
+  "0010f5e691c73936": "Zugriff",
+  "cbd886a9eb4918dc": "MCP-URL",
+  "4364e1ed046abcb5": "Erstellt",
+  "bcb5e16258de0cfa": "API-Schlüssel erstellen",
+  "7a02c005fcf180bc": "Authorization kopieren",
   "fc16bd10975f3208": [
     "Wird mit der Zeit von selbst kleiner. Wenn du den Speicher jetzt zurückgewinnst, startet Pina Code dort neu. Es ist etwa ",
     ["minutes"],

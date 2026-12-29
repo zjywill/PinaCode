@@ -4,6 +4,7 @@ import type {
   AuthRevokeConnectDeviceInput,
   AuthAccessStreamEvent,
   AuthAccessStreamSnapshotEvent,
+  AuthCreateMcpApiKeyInput,
   AuthCreatePairingCredentialInput,
   AuthRevokeClientSessionInput,
   AuthRevokePairingLinkInput,
@@ -130,6 +131,17 @@ export function createAuthEnvironmentAtoms<R, E>(
           url: (urls) => urls.pairingCredential(),
           timeoutMs: ACCESS_REQUEST_TIMEOUT_MS,
           request: ({ client, headers }) => client.pairingCredential({ headers, payload: input }),
+        }),
+    }),
+    createMcpApiKey: createEnvironmentCommand(runtime, {
+      label: "environment-data:server:auth-create-mcp-api-key",
+      execute: (input: AuthCreateMcpApiKeyInput) =>
+        executeConnectedEnvironmentHttpRequest({
+          group: "auth",
+          method: "POST",
+          url: (urls) => urls.createMcpApiKey(),
+          timeoutMs: ACCESS_REQUEST_TIMEOUT_MS,
+          request: ({ client, headers }) => client.createMcpApiKey({ headers, payload: input }),
         }),
     }),
     revokePairingLink: createEnvironmentCommand(runtime, {

@@ -14074,6 +14074,14 @@
   "ba804d5da65a41af": "It disconnects now. If it is another device, it has to be approved here before it can connect again.",
   "8d9150851ebc6c50": "Other paired clients will need a new pairing link before reconnecting.",
   "5bb21a819caa40da": "Approval for new devices is off, so a revoked device signed in to your Pina Connect account can connect again on its own.",
+  "a41bb0385ed2ab75": "This device cannot grant this access level.",
+  "4e18f3a24f32a11f": "MCP API Key",
+  "49abbdb784ce827c": "For apps without OAuth. Paste the copied Bearer token into the Authorization header.",
+  "4a25e22f5bda8b3a": [
+    "Expires ",
+    ["date"],
+    ". Copy the Authorization value before leaving this screen."
+  ],
   "a6f846052b290492": [
     "We do not recommend managing multiple ",
     ["provider"],
@@ -14223,6 +14231,14 @@
   "760204a47c7d40fd": "This connection can create access links but cannot view authorized clients.",
   "298626ac75c60f72": "No pairing links.",
   "21a479a4e2ae9e93": ["Link created at ", ["time"]],
+  "f17140b650358166": "Choose an access level for an app that uses an Authorization header. Revoke its key under Authorized clients.",
+  "d3f2d7c283fd0151": "Could not generate the API key. Try again.",
+  "dda2ef87b67e26c9": "Could not copy Authorization. Try again.",
+  "0010f5e691c73936": "Access",
+  "cbd886a9eb4918dc": "MCP URL",
+  "4364e1ed046abcb5": "Generated",
+  "bcb5e16258de0cfa": "Generate API Key",
+  "7a02c005fcf180bc": "Copy Authorization",
   "fc16bd10975f3208": [
     "Shrinks on its own over time. Reclaiming it now restarts Pina Code there. It will be offline for about ",
     ["minutes"],

@@ -10,6 +10,8 @@ import {
   type AuthEnvironmentScope,
   AuthFilesystemReadScope,
   type AuthGrantScope,
+  type AuthMcpApiKeyResult,
+  AuthMcpClientAccess,
   AuthOrchestrationReadScope,
   type AuthPairingLink,
   AuthRelayConfigureScope,
@@ -18,9 +20,11 @@ import {
   AuthTerminalOperateScope,
   AuthTerminalReadScope,
   type ServerAuthSessionMethod,
+  mcpClientScopes,
   sessionGrantsScope,
 } from "@t3tools/contracts/auth";
 import type { AuthSessionId, EnvironmentId } from "@t3tools/contracts/baseSchemas";
+import type { ManagedPolicySummary } from "@t3tools/contracts/managedPolicy";
 import type { AdvertisedEndpoint } from "@t3tools/contracts/remoteAccess";
 import type { ServerDirectEndpoint } from "@t3tools/contracts/server";
 import { createAdvertisedEndpoint } from "@t3tools/shared/advertisedEndpoint";
@@ -29,6 +33,7 @@ import { setPairingTokenOnUrl } from "@t3tools/shared/remote";
 import { parseUrl } from "@t3tools/shared/url";
 import { sessionPermissionsUnavailableMessage } from "@t3tools/shared/authScopeOptions";
 import * as DateTime from "effect/DateTime";
+import * as Redacted from "effect/Redacted";
 import { mSource, msg, part as gtPart, plural, type M, type Msg } from "gt-i18n";
 
 import type { ConnectionCatalogEntry } from "./connection/catalog.ts";
@@ -41,6 +46,7 @@ import {
   routeHttpBaseUrl,
   T3_CONNECT_NAME,
 } from "./connection/routes.ts";
+import { managedCapabilityDenial, managedRuntimeModeDenial } from "./contractLabels.ts";
 import { formatExpiresInLabel } from "./relativeTime.ts";
 
 // Sessions Pina Connect minted for a device signed in to the linked account.
@@ -421,6 +427,45 @@ export function accessUnavailableMessage(
     sessionGrantsScope(session, AuthAccessWriteScope)
     ? null
     : resolve(msg("This connection does not have permission to manage access."));
+}
+
+export function mcpAccessDenials(
+  session: AuthSessionState | null,
+  policy: ManagedPolicySummary | undefined,
+  resolve: M = mSource,
+) {
+  const remoteDenial = managedCapabilityDenial(policy, "remoteClients", resolve);
+  const denied = new Map<AuthMcpClientAccess, string>();
+  for (const level of AuthMcpClientAccess.literals) {
+    const reason =
+      remoteDenial ??
+      (!session || !sessionGrantsScope(session, AuthAccessWriteScope)
+        ? resolve(msg("This connection does not have permission to manage access."))
+        : !mcpClientScopes(level).every((scope) => sessionGrantsScope(session, scope))
+          ? resolve(msg("This device cannot grant this access level."))
+          : level === "read-only"
+            ? undefined
+            : managedRuntimeModeDenial(policy, level, resolve));
+    if (reason !== undefined) denied.set(level, reason);
+  }
+  return denied;
+}
+
+export const mcpAuthorizationValue = (key: AuthMcpApiKeyResult) =>
+  `Bearer ${Redacted.value(key.token)}`;
+
+export const mcpApiKeyLabel = (level: string, resolve: M, appName?: string) =>
+  [appName, resolve(msg("MCP API Key")), level].filter(Boolean).join(" · ");
+
+export function mcpApiKeyHint(key: AuthMcpApiKeyResult | null, resolve: M = mSource) {
+  if (!key)
+    return resolve(
+      msg("For apps without OAuth. Paste the copied Bearer token into the Authorization header."),
+    );
+  const date = DateTime.toDateUtc(key.expiresAt).toLocaleDateString();
+  return resolve(
+    msg`Expires ${{ date }}. Copy the Authorization value before leaving this screen.`,
+  );
 }
 
 /** Why a pairing link cannot be created from here, or null when it can. */

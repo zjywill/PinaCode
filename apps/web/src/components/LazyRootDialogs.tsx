@@ -34,7 +34,10 @@ export function UseInAnotherAppDialogHost() {
   if (request === null) return null;
   return (
     <Suspense fallback={null}>
-      <LazyUseInAnotherAppDialog requested={request.environmentId} />
+      <LazyUseInAnotherAppDialog
+        requested={request.environmentId}
+        apiKeyOnly={request.apiKeyOnly}
+      />
     </Suspense>
   );
 }

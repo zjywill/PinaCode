@@ -10,7 +10,9 @@ in once, and you choose what it may do.
 
 Open the command palette (`Cmd/Ctrl+K`) and choose **Use T3 Code in another
 app (MCP)**, or use the button in **Settings → Sharing & access**. Pick the
-app and follow the step for that app. The assistant must be able to reach the environment URL. Pick an access level and use the one-time code on the environment’s approval page.
+app and follow the step for that app. The assistant must be able to reach the environment URL.
+Pick an access level. For OAuth, use the one-time code on the environment’s approval page.
+For an app that needs a static HTTP header, [generate an API key](#connect-with-an-api-key).
 
 - Cloud assistants (like ChatGPT or Claude) require **PinaCode Connect** enabled on the environment.
 - To also reach other machines through the same connection, [link them](./remote-access.md#link-another-environment).
@@ -44,6 +46,20 @@ device is connected over, so an agent on the same device can reach it.
 - **A hosted agent**, such as ChatGPT or a bot running in the cloud, must reach
   the environment from the internet. Use the T3 Connect address. A Tailscale
   address only works from your own tailnet.
+
+## Connect with an API key
+
+In **Settings → Sharing & access → MCP API Key**, choose the access level for the
+app. If you already chose an app and access level in the MCP setup wizard, stay
+on **Connect**. The key uses the access level you selected.
+
+1. Set the app’s MCP server URL. Use HTTPS or a localhost address on the same computer.
+2. Select **Generate API Key**, then **Copy Authorization** before leaving the screen.
+3. In the app’s HTTP header settings, set the name to `Authorization` and paste the
+   copied value. It already includes the `Bearer` prefix. Keep it out of chat and the URL.
+
+The key lasts 30 days. You can revoke it under **Sharing & access → Authorized clients**.
+If you lose the key or need different permissions, revoke it and generate a new one.
 
 ## Approve a sign-in
 
@@ -128,7 +144,7 @@ Add the environment as a custom MCP app in ChatGPT's apps settings:
 
 Any agent that supports remote MCP servers over HTTP with OAuth can connect. Give
 it the MCP URL and choose OAuth, and the agent finds the sign-in settings itself.
-Agents without OAuth support cannot connect.
+Apps that accept static HTTP headers can also [connect with an API key](#connect-with-an-api-key).
 
 A bot that supports MCP Events (`io.modelcontextprotocol/events`) can learn
 when something happens without reading threads over and over: a turn ended, an

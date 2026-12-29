@@ -5,6 +5,8 @@ import {
   AuthTokenExchangeGrantType,
   AuthEnvironmentBootstrapTokenType,
   AuthAccessTokenType,
+  AuthMcpApiKeyResult,
+  AuthMcpClientAccess,
 } from "@t3tools/contracts/auth";
 import { EnvironmentHttpApi } from "@t3tools/contracts/environmentHttp";
 import { expect, it } from "@effect/vitest";
@@ -19,6 +21,7 @@ import * as TestClock from "effect/testing/TestClock";
 import * as Etag from "effect/http/Etag";
 import * as HttpClient from "effect/http/HttpClient";
 import * as HttpClientRequest from "effect/http/HttpClientRequest";
+import * as HttpServerRequest from "effect/http/HttpServerRequest";
 import * as HttpPlatform from "effect/http/HttpPlatform";
 import * as HttpApiBuilder from "effect/http-api/HttpApiBuilder";
 import * as HttpApi from "effect/http-api/HttpApi";
@@ -71,6 +74,7 @@ const layerRoutes = HttpApiBuilder.layer(AuthTestApi).pipe(
 );
 
 const encodeJson = Schema.encodeSync(Schema.fromJsonString(Schema.Unknown));
+const decodeMcpApiKey = Schema.decodeEffect(Schema.toCodecJson(AuthMcpApiKeyResult));
 const postJson = (path: string, body: unknown, headers?: Readonly<Record<string, string>>) =>
   new Request(`http://127.0.0.1${path}`, {
     method: "POST",
@@ -257,17 +261,57 @@ it.live("checks token-endpoint DPoP proofs without writing replay state", () =>
   ),
 );
 
+const layerAuthServer = HttpRouter.serve(layerRoutes, {
+  disableListenLog: true,
+  disableLogger: true,
+}).pipe(
+  Layer.provideMerge(layerEnvironmentAuth),
+  Layer.provide(ServerSecretStore.layer.pipe(Layer.provide(layerConfig))),
+  Layer.provideMerge(NodeHttpServer.layerTest),
+  Layer.provide(Layer.mergeAll(NodeServices.layer, NodeCrypto.layer)),
+);
+
+it.effect("issues revocable MCP-only keys at the selected level within the caller's grant", () =>
+  Effect.gen(function* () {
+    const serverAuth = yield* EnvironmentAuth.EnvironmentAuth;
+    const client = yield* HttpClient.HttpClient;
+    const issue = (token: string, access: AuthMcpClientAccess) =>
+      client.execute(
+        HttpClientRequest.post("/api/auth/mcp-key").pipe(
+          HttpClientRequest.bearerToken(token),
+          HttpClientRequest.bodyJsonUnsafe({ access, label: "Grok Bot" }),
+        ),
+      );
+    const reader = yield* serverAuth.issueSession({ scopes: ["orchestration:read"] });
+    expect((yield* issue(reader.token, "read-only")).status).toBe(403);
+    const limited = yield* serverAuth.issueSession({
+      scopes: ["access:write", "orchestration:read", "orchestration:operate"],
+    });
+    expect((yield* issue(limited.token, "full-access")).status).toBe(403);
+    const owner = yield* serverAuth.issueSession();
+    for (const access of AuthMcpClientAccess.literals) {
+      const response = yield* issue(access === "full-access" ? owner.token : limited.token, access);
+      expect(response.status).toBe(200);
+      expect(response.headers["cache-control"]).toBe("no-store");
+      const key = yield* decodeMcpApiKey(yield* response.json);
+      const request = HttpServerRequest.fromWeb(
+        new Request("http://localhost/mcp", {
+          headers: { authorization: `Bearer ${Redacted.value(key.token)}` },
+        }),
+      );
+      const session = yield* serverAuth.authenticateMcpClient(request);
+      expect(session).toMatchObject({ access, label: "Grok Bot", peerLink: false });
+      expect(yield* serverAuth.authenticateHttpRequest(request).pipe(Effect.isFailure)).toBe(true);
+      expect(yield* serverAuth.revokeClientSession(owner.sessionId, session.sessionId)).toBe(true);
+      expect(yield* serverAuth.authenticateMcpClient(request).pipe(Effect.isFailure)).toBe(true);
+    }
+  }).pipe(Effect.provide(layerAuthServer)),
+);
+
 it.effect("reports expired and revoked sessions on 401 without revealing unverified tokens", () =>
   Effect.gen(function* () {
-    const services = yield* Layer.build(
-      HttpRouter.serve(layerRoutes, { disableListenLog: true, disableLogger: true }).pipe(
-        Layer.provideMerge(layerEnvironmentAuth),
-        Layer.provide(ServerSecretStore.layer.pipe(Layer.provide(layerConfig))),
-        Layer.provideMerge(NodeHttpServer.layerTest),
-      ),
-    );
-    const serverAuth = Context.get(services, EnvironmentAuth.EnvironmentAuth);
-    const client = Context.get(services, HttpClient.HttpClient);
+    const serverAuth = yield* EnvironmentAuth.EnvironmentAuth;
+    const client = yield* HttpClient.HttpClient;
 
     const expired = yield* serverAuth.issueSession();
     const revoked = yield* serverAuth.issueSession();
@@ -310,5 +354,5 @@ it.effect("reports expired and revoked sessions on 401 without revealing unverif
       reason: "invalid_credential",
     });
     expect(forgedReply.body).not.toHaveProperty("credentialFailureReason");
-  }).pipe(Effect.provide(Layer.mergeAll(NodeServices.layer, NodeCrypto.layer))),
+  }).pipe(Effect.provide(layerAuthServer)),
 );

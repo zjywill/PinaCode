@@ -45,6 +45,7 @@ import { SettingsSection } from "../components/SettingsSection";
 import { reviewWaitingConnectDevice } from "../../connection/ConnectDeviceApprovalCoordinator";
 import { MatrixListRow } from "../components/EnvironmentMatrix";
 import { AccessRow } from "./AccessRow";
+import { McpApiKeySection } from "./McpApiKeySection";
 import { CLIENT_ICONS } from "./accessClients";
 import { SessionPermissions } from "./SessionPermissions";
 import { useEnvironmentAccess } from "./useEnvironmentAccess";
@@ -220,6 +221,10 @@ export function EnvironmentAccess({
               )
             ) : null}
           </SettingsSection>
+          {access.canWrite &&
+          access.presentation.serverConfig?.environment.capabilities.mcpApiKeys ? (
+            <McpApiKeySection key={environmentId} environmentId={environmentId} access={access} />
+          ) : null}
           <SettingsSection title={gt`Authorized clients`}>
             {!access.canRead ? (
               <SectionNote>

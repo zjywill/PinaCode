@@ -571,6 +571,34 @@ export const layer = HttpApiBuilder.group(
         ),
       )
       .handle(
+        "createMcpApiKey",
+        Effect.fn("environment.auth.createMcpApiKey")(
+          function* (args) {
+            yield* annotateEnvironmentRequest(args.endpoint.identifier);
+            const session = yield* requireEnvironmentScope(AuthAccessWriteScope);
+            for (const scope of mcpClientScopes(args.payload.access)) {
+              yield* requireEnvironmentScope(scope);
+            }
+            yield* appendCredentialResponseHeaders;
+            return yield* serverAuth.issueMcpApiKey(args.payload, session.sessionId);
+          },
+          Effect.catchIf(EnvironmentAuth.isServerAuthCredentialError, (error) =>
+            failEnvironmentAuthInvalid(
+              EnvironmentAuth.serverAuthCredentialReason(error),
+              EnvironmentAuth.serverAuthDpopFailureReason(error),
+              EnvironmentAuth.serverAuthCredentialFailureReason(error),
+            ),
+          ),
+          Effect.catchIf(EnvironmentAuth.isServerAuthInternalError, (error) =>
+            failEnvironmentInternal("mcp_api_key_issuance_failed", error),
+          ),
+          Effect.catchTags({
+            ManagedPolicyRefusedError: (error) =>
+              Effect.fail(new EnvironmentHttpForbiddenError({ message: error.message })),
+          }),
+        ),
+      )
+      .handle(
         "revokePairingLink",
         Effect.fn("environment.auth.revokePairingLink")(
           function* (args) {

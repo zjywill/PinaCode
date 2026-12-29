@@ -1688,6 +1688,13 @@ const SETTINGS_ROWS = [
     ],
   },
   {
+    id: "mcp-api-key",
+    title: msg("MCP API Key"),
+    to: "/settings/access",
+    targetId: "connections-environment",
+    searchTerms: ["Authorization", "Bearer"],
+  },
+  {
     id: "mcp-url",
     localEnvironmentOnly: true,
     title: msg("MCP URL"),

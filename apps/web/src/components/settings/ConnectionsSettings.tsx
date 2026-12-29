@@ -22,6 +22,7 @@ import {
 import { errorDisplayMessage, thrownErrorMessage } from "@t3tools/client-runtime/errors";
 import { managedCapabilityDenial } from "@t3tools/client-runtime/contract-labels";
 import { SessionPermissions } from "./SessionPermissions";
+import { openUseInAnotherApp } from "../mcp/useInAnotherAppDialogStore";
 import { useLocation, useNavigate, useSearch } from "@tanstack/react-router";
 import { ChevronRightIcon, EllipsisIcon, PencilIcon, PinIcon, PinOffIcon } from "lucide-react";
 import { useAtom, useAtomValue } from "@effect/atom-react";
@@ -1318,6 +1319,29 @@ This forgets its pairing, credentials, and cached threads here. Switch it off in
             {canManageLocalBackend && desktopBridge ? renderWslRow() : null}
             {isPrimaryAccess && accessEnvironment ? (
               <LocalEnvironmentMcpUrlRow entry={accessEnvironment.entry} />
+            ) : null}
+            {accessEnvironment &&
+            accessServerConfig?.environment.capabilities.mcpApiKeys &&
+            canWriteAccess ? (
+              <SettingsRow
+                title={gt`MCP API Key`}
+                description={gt`Choose an access level for an app that uses an Authorization header. Revoke its key under Authorized clients.`}
+                managed={managedCapabilityDenial(
+                  accessServerConfig.managedPolicy,
+                  "remoteClients",
+                  m,
+                )}
+                control={
+                  <Button
+                    size="sm"
+                    variant="outline"
+                    disabled={accessEnvironment.connection.phase !== "connected"}
+                    onClick={() => openUseInAnotherApp(accessEnvironment.environmentId, true)}
+                  >
+                    <T>Set up…</T>
+                  </Button>
+                }
+              />
             ) : null}
             {accessServerConfig?.environment.capabilities.previewTunnelSetting ? (
               <SettingsRow

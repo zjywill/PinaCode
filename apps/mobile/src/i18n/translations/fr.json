@@ -14341,6 +14341,14 @@
   "ba804d5da65a41af": "Il est déconnecté immédiatement. S’il s’agit d’un autre appareil, il doit être approuvé ici avant de pouvoir se reconnecter.",
   "8d9150851ebc6c50": "Les autres clients appairés auront besoin d’un nouveau lien d’appairage avant de se reconnecter.",
   "5bb21a819caa40da": "L’approbation des nouveaux appareils est désactivée : un appareil révoqué connecté à votre compte Pina Connect peut donc se reconnecter de lui-même.",
+  "a41bb0385ed2ab75": "Cet appareil ne peut pas accorder ce niveau d’accès.",
+  "4e18f3a24f32a11f": "Clé API MCP",
+  "49abbdb784ce827c": "Pour les applications sans OAuth. Collez le jeton Bearer copié dans l’en-tête Authorization.",
+  "4a25e22f5bda8b3a": [
+    "Expire le ",
+    ["date"],
+    ". Copiez la valeur d’Authorization avant de quitter cet écran."
+  ],
   "a6f846052b290492": [
     "Nous déconseillons de gérer plusieurs comptes ",
     ["provider"],
@@ -14494,6 +14502,14 @@
   "760204a47c7d40fd": "Cette connexion peut créer des liens d’accès, mais ne peut pas voir les clients autorisés.",
   "298626ac75c60f72": "Aucun lien d’appairage.",
   "21a479a4e2ae9e93": ["Lien créé à ", ["time"]],
+  "f17140b650358166": "Choisissez le niveau d’accès de l’application qui utilise l’en-tête Authorization. Révoquez sa clé dans « Clients autorisés ».",
+  "d3f2d7c283fd0151": "Impossible de générer la clé API. Réessayez.",
+  "dda2ef87b67e26c9": "Impossible de copier Authorization. Réessayez.",
+  "0010f5e691c73936": "Accès",
+  "cbd886a9eb4918dc": "URL MCP",
+  "4364e1ed046abcb5": "Générée",
+  "bcb5e16258de0cfa": "Générer une clé API",
+  "7a02c005fcf180bc": "Copier Authorization",
   "fc16bd10975f3208": [
     "Elle se réduit d’elle-même avec le temps. Récupérer l’espace maintenant redémarre Pina Code sur cette machine. Il sera hors ligne pendant environ ",
     ["minutes"],

@@ -14151,6 +14151,14 @@
   "ba804d5da65a41af": "Den kopplas från nu. Om det är en annan enhet måste den godkännas här innan den kan ansluta igen.",
   "8d9150851ebc6c50": "Andra parkopplade klienter behöver en ny parkopplingslänk innan de kan återansluta.",
   "5bb21a819caa40da": "Godkännande för nya enheter är avstängt, så en återkallad enhet som är inloggad på ditt Pina Connect-konto kan ansluta igen på egen hand.",
+  "a41bb0385ed2ab75": "Den här enheten kan inte bevilja den här åtkomstnivån.",
+  "4e18f3a24f32a11f": "MCP-API-nyckel",
+  "49abbdb784ce827c": "För appar utan OAuth. Klistra in den kopierade Bearer-token i Authorization-rubriken.",
+  "4a25e22f5bda8b3a": [
+    "Upphör att gälla ",
+    ["date"],
+    ". Kopiera värdet för Authorization innan du lämnar den här vyn."
+  ],
   "a6f846052b290492": [
     "Vi rekommenderar inte att du hanterar flera ",
     ["provider"],
@@ -14308,6 +14316,14 @@
   "760204a47c7d40fd": "Den här anslutningen kan skapa åtkomstlänkar men kan inte visa auktoriserade klienter.",
   "298626ac75c60f72": "Inga parkopplingslänkar.",
   "21a479a4e2ae9e93": ["Länken skapades ", ["time"]],
+  "f17140b650358166": "Välj åtkomstnivå för en app som använder Authorization-rubriken. Återkalla nyckeln under Auktoriserade klienter.",
+  "d3f2d7c283fd0151": "Det gick inte att skapa API-nyckeln. Försök igen.",
+  "dda2ef87b67e26c9": "Det gick inte att kopiera Authorization. Försök igen.",
+  "0010f5e691c73936": "Åtkomst",
+  "cbd886a9eb4918dc": "MCP-URL",
+  "4364e1ed046abcb5": "Skapad",
+  "bcb5e16258de0cfa": "Skapa API-nyckel",
+  "7a02c005fcf180bc": "Kopiera Authorization",
   "fc16bd10975f3208": [
     "Krymper av sig själv med tiden. Om du återtar utrymmet nu startas Pina Code om där. Det är offline i cirka ",
     ["minutes"],

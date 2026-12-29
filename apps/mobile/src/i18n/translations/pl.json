@@ -15417,6 +15417,14 @@
   "ba804d5da65a41af": "Zostanie teraz rozłączony. Jeśli to inne urządzenie, musi zostać tu zatwierdzone, zanim będzie mogło połączyć się ponownie.",
   "8d9150851ebc6c50": "Inni sparowani klienci przed ponownym połączeniem będą potrzebowali nowego linku parowania.",
   "5bb21a819caa40da": "Zatwierdzanie nowych urządzeń jest wyłączone, więc odwołane urządzenie zalogowane do Twojego konta Pina Connect może połączyć się ponownie samodzielnie.",
+  "a41bb0385ed2ab75": "To urządzenie nie może przyznać tego poziomu dostępu.",
+  "4e18f3a24f32a11f": "Klucz API MCP",
+  "49abbdb784ce827c": "W aplikacjach bez obsługi OAuth wklej skopiowany token Bearer do nagłówka Authorization.",
+  "4a25e22f5bda8b3a": [
+    "Wygasa ",
+    ["date"],
+    ". Przed opuszczeniem tego ekranu skopiuj wartość nagłówka Authorization."
+  ],
   "a6f846052b290492": [
     "Nie zalecamy zarządzania wieloma kontami ",
     ["provider"],
@@ -15576,6 +15584,14 @@
   "760204a47c7d40fd": "To połączenie może tworzyć linki dostępu, ale nie może wyświetlać autoryzowanych klientów.",
   "298626ac75c60f72": "Brak linków parowania.",
   "21a479a4e2ae9e93": ["Link utworzony ", ["time"]],
+  "f17140b650358166": "Wybierz poziom dostępu dla aplikacji używającej nagłówka Authorization. Klucz możesz unieważnić w sekcji „Autoryzowani klienci”.",
+  "d3f2d7c283fd0151": "Nie udało się wygenerować klucza API. Spróbuj ponownie.",
+  "dda2ef87b67e26c9": "Nie udało się skopiować wartości Authorization. Spróbuj ponownie.",
+  "0010f5e691c73936": "Dostęp",
+  "cbd886a9eb4918dc": "Adres URL MCP",
+  "4364e1ed046abcb5": "Wygenerowano",
+  "bcb5e16258de0cfa": "Wygeneruj klucz API",
+  "7a02c005fcf180bc": "Kopiuj Authorization",
   "fc16bd10975f3208": [
     "Z czasem zmniejsza się sama. Odzyskanie przestrzeni teraz uruchamia Pina Code tam ponownie. Będzie offline przez około ",
     ["minutes"],

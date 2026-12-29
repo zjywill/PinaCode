@@ -330,6 +330,7 @@ export const make = Effect.gen(function* () {
       threadImport: true,
       runScopedThreadWait: true,
       mcpApprovalCodes: true,
+      mcpApiKeys: true,
       peerLinkPairingCodes: true,
       shellThreadFamilies: true,
       shellOlderSettled: true,

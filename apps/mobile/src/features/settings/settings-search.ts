@@ -25,6 +25,9 @@ const SETTINGS_SEARCH_TERMS = {
     "tailscale",
   ],
   SettingsAccess: [
+    msg("MCP API Key"),
+    "Authorization",
+    "Bearer",
     msg({ context: "settings search keyword" })`pair`,
     msg({ context: "settings search keyword" })`pairing link`,
     msg({ context: "settings search keyword" })`QR code`,

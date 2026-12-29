@@ -276,6 +276,18 @@ export const AuthMcpClientAccess = Schema.Literals([
 ]);
 export type AuthMcpClientAccess = typeof AuthMcpClientAccess.Type;
 
+export const AuthCreateMcpApiKeyInput = Schema.Struct({
+  access: AuthMcpClientAccess,
+  label: TrimmedNonEmptyString.check(Schema.isMaxLength(128)),
+});
+export type AuthCreateMcpApiKeyInput = typeof AuthCreateMcpApiKeyInput.Type;
+
+export const AuthMcpApiKeyResult = Schema.Struct({
+  token: Schema.RedactedFromValue(TrimmedNonEmptyString),
+  expiresAt: Schema.DateTimeUtc,
+});
+export type AuthMcpApiKeyResult = typeof AuthMcpApiKeyResult.Type;
+
 /** The scopes an agent session gets for an access level, and a pairing code must carry. */
 export const mcpClientScopes = (access: AuthMcpClientAccess): ReadonlyArray<AuthGrantScope> =>
   access === "read-only"

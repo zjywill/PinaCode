@@ -1,16 +1,12 @@
-import {
-  AuthAccessWriteScope,
-  AuthMcpClientAccess,
-  mcpClientScopes,
-  sessionGrantsScope,
-} from "@t3tools/contracts/auth";
+import { AuthMcpClientAccess, type AuthMcpApiKeyResult } from "@t3tools/contracts/auth";
 import { type EnvironmentId } from "@t3tools/contracts/baseSchemas";
 import {
-  managedCapabilityDenial,
-  managedRuntimeModeDenial,
-} from "@t3tools/contracts/managedPolicy";
+  mcpAccessDenials,
+  mcpApiKeyHint,
+  mcpApiKeyLabel,
+  mcpAuthorizationValue,
+} from "@t3tools/client-runtime/environment-access";
 import { environmentMcpUrl } from "@t3tools/client-runtime/connection";
-import { usePreparedConnection } from "~/state/session";
 import { offersLinkedEnvironments } from "@t3tools/client-runtime/link-request";
 
 import { useNavigate } from "@tanstack/react-router";
@@ -33,7 +29,9 @@ import { useManagedPolicy } from "~/state/managedPolicy";
 import { mintMcpApprovalCodeOn } from "~/state/peerPairingCode";
 import { peerLinkEnvironment } from "~/state/peerLinks";
 import { useEnvironmentQuery } from "~/state/query";
-import { useEnvironmentScope, useEnvironmentSessionState } from "~/state/session";
+import { authEnvironment } from "~/state/auth";
+import { useEnvironmentSessionState, usePreparedConnection } from "~/state/session";
+import { useAtomCommand } from "~/state/use-atom-command";
 import { CommandBlock } from "../CommandBlock";
 import { AccessOption, accessConfig } from "../auth/ConnectAgentSurface";
 import { useAccessEnvironment } from "../settings/useAccessEnvironment";
@@ -45,15 +43,28 @@ import { WizardFooter, WizardHeader, WizardPanel, WizardPopup, WizardSteps } fro
 import { MCP_APPS, type McpApp, mcpHandoffAction, OTHER_MCP_APP_STEPS } from "./mcpApps";
 import { closeUseInAnotherApp } from "./useInAnotherAppDialogStore";
 
-export function UseInAnotherAppDialog({ requested }: { readonly requested: EnvironmentId | null }) {
+export function UseInAnotherAppDialog({
+  requested,
+  apiKeyOnly = false,
+}: {
+  readonly requested: EnvironmentId | null;
+  readonly apiKeyOnly?: boolean;
+}) {
   const gt = useGT();
   const { environment, label } = useAccessEnvironment(requested);
-  const title = gt`Use Pina Code in another app (MCP) · ${{ environment: label ?? "Pina Code" }}`;
+  const title = apiKeyOnly
+    ? gt`MCP API Key · ${{ environment: label ?? "Pina Code" }}`
+    : gt`Use Pina Code in another app (MCP) · ${{ environment: label ?? "Pina Code" }}`;
   return (
     <Dialog open onOpenChange={(open) => (open ? undefined : closeUseInAnotherApp())}>
       <WizardPopup>
         {environment !== null ? (
-          <Wizard key={environment.environmentId} environment={environment} title={title} />
+          <Wizard
+            key={environment.environmentId}
+            environment={environment}
+            title={title}
+            apiKeyOnly={apiKeyOnly}
+          />
         ) : (
           <>
             <WizardHeader title={title} />
@@ -76,11 +87,13 @@ type Step = 0 | 1 | 2;
 type Choice = McpApp | "other";
 
 function Wizard({
+  apiKeyOnly,
   environment,
   title,
 }: {
   readonly environment: EnvironmentPresentation;
   readonly title: string;
+  readonly apiKeyOnly: boolean;
 }) {
   const gt = useGT();
   const messages = useMessages();
@@ -89,23 +102,30 @@ function Wizard({
     entry: environment.entry,
     connectedTarget: Option.getOrUndefined(prepared)?.target,
   });
-  const levels = useGrantableLevels(environment);
-  const [step, setStep] = useState<Step>(0);
-  const [choice, setChoice] = useState<Choice | null>(null);
-  const [picked, setPicked] = useState<AuthMcpClientAccess | null>(null);
-  const access = picked ?? DEFAULT_LEVELS.find((level) => levels.get(level) === undefined) ?? null;
+  const session = useEnvironmentSessionState(environment.environmentId);
+  const policy = useManagedPolicy(environment.environmentId);
+  const levels = mcpAccessDenials(session.hasError ? null : session.data, policy, messages);
+  const firstStep = apiKeyOnly ? 1 : 0;
+  const [step, setStep] = useState<Step>(firstStep);
+  const [choice, setChoice] = useState<Choice | null>(apiKeyOnly ? "other" : null);
+  const [picked, setPicked] = useState<AuthMcpClientAccess | null>(apiKeyOnly ? "read-only" : null);
+  const access = picked ?? DEFAULT_LEVELS.find((level) => !levels.has(level)) ?? null;
+  const canGrant = access !== null && !levels.has(access);
   const open = mcpUrl !== null && environment.connection.phase === "connected";
-  const next = () => setStep(step === 0 ? 1 : 2);
+  const next = () => {
+    if (step === 1) setPicked(access);
+    setStep(step === 0 ? 1 : 2);
+  };
   const appName = choice === null || choice === "other" ? gt`the app` : choice.name;
   return (
     <>
       <WizardHeader title={title}>
         {open ? (
           <WizardSteps
-            steps={STEPS.map((step) => messages(step))}
-            currentStep={step}
-            isStepDisabled={(index) => index > step}
-            onStepChange={(index) => setStep(index as Step)}
+            steps={STEPS.slice(firstStep).map((step) => messages(step))}
+            currentStep={step - firstStep}
+            isStepDisabled={(index) => index + firstStep > step}
+            onStepChange={(index) => setStep((index + firstStep) as Step)}
           />
         ) : null}
       </WizardHeader>
@@ -138,14 +158,27 @@ function Wizard({
             </RadioGroup>
           </section>
         ) : choice !== null && access !== null ? (
-          <ConnectStep environment={environment} mcpUrl={mcpUrl} choice={choice} access={access} />
+          canGrant ? (
+            <ConnectStep
+              key={access}
+              environment={environment}
+              mcpUrl={mcpUrl}
+              choice={choice}
+              access={access}
+              apiKeyOnly={apiKeyOnly}
+            />
+          ) : (
+            <GateMessage
+              title={levels.get(access) ?? gt`This device cannot grant this access level.`}
+            />
+          )
         ) : null}
       </WizardPanel>
       {open ? (
         <WizardFooter
           leading={step === 2 ? <ManageAccessButton environment={environment} /> : undefined}
         >
-          {step === 1 ? (
+          {step === 1 && !apiKeyOnly ? (
             <Button variant="outline" onClick={() => setStep(0)}>
               <T>Back</T>
             </Button>
@@ -155,7 +188,7 @@ function Wizard({
               <T>Done</T>
             </Button>
           ) : (
-            <Button disabled={step === 0 ? choice === null : access === null} onClick={next}>
+            <Button disabled={step === 0 ? choice === null : !canGrant} onClick={next}>
               <T>Next</T>
             </Button>
           )}
@@ -172,31 +205,6 @@ const DEFAULT_LEVELS: readonly AuthMcpClientAccess[] = [
   "approval-required",
   "read-only",
 ];
-
-/** Why each level cannot be granted on this environment; absent when it can. */
-function useGrantableLevels(environment: EnvironmentPresentation) {
-  const environmentId = environment.environmentId;
-  const session = useEnvironmentSessionState(environmentId).data;
-  const canMint = useEnvironmentScope(environmentId, AuthAccessWriteScope);
-  const policy = useManagedPolicy(environmentId);
-  // The server refuses codes for any level when its policy keeps remote clients out.
-  const remoteDenial = managedCapabilityDenial(policy, "remoteClients");
-  return new Map(
-    AuthMcpClientAccess.literals.flatMap((level) => {
-      const reason =
-        remoteDenial ??
-        (!canMint
-          ? `This device needs the Manage access permission on ${environment.label}.`
-          : session === null ||
-              !mcpClientScopes(level).every((scope) => sessionGrantsScope(session, scope))
-            ? `This device cannot grant this on ${environment.label}.`
-            : level === "read-only"
-              ? undefined
-              : managedRuntimeModeDenial(policy, level));
-      return reason === undefined ? [] : [[level, reason] as const];
-    }),
-  );
-}
 
 function GateMessage({
   title,
@@ -267,6 +275,7 @@ function AppStep({
 }
 
 function ConnectStep({
+  apiKeyOnly,
   environment,
   mcpUrl,
   choice,
@@ -274,6 +283,7 @@ function ConnectStep({
 }: {
   readonly environment: EnvironmentPresentation;
   readonly mcpUrl: string;
+  readonly apiKeyOnly: boolean;
   readonly choice: Choice;
   readonly access: AuthMcpClientAccess;
 }) {
@@ -281,54 +291,124 @@ function ConnectStep({
   const messages = useMessages();
   const [anotherWay, setAnotherWay] = useState(choice === "other");
   const app = choice === "other" ? null : choice;
-  const code = (
-    <ApprovalCode
-      key={access}
-      environmentId={environment.environmentId}
-      name={environment.label}
-      access={access}
-    />
-  );
-  if (anotherWay || app === null) {
-    const message = app?.handoff.kind === "copy-message" ? app.handoff.message(mcpUrl) : null;
-    return (
-      <section className="space-y-4">
-        <CopyRow label="URL" value={mcpUrl} />
-        {message ? <CopyRow label={gt`Message`} value={message} /> : null}
-        <ol className="list-decimal space-y-1 ps-5 text-sm">
-          {(app?.steps ?? OTHER_MCP_APP_STEPS).map((step) => (
-            <li key={step}>{messages(step)}</li>
-          ))}
-        </ol>
-        {app === null ? (
-          <p className="text-xs text-muted-foreground">
-            <T>Apps that require their own client ID cannot connect.</T>
-          </p>
-        ) : app.docs ? (
-          <TextButton onClick={() => openLink(app.docs ?? "", messages)}>
-            {gt`${{ app: app.name }} help`}
-          </TextButton>
-        ) : null}
-        {code}
-        {app === null ? null : (
-          <TextButton onClick={() => setAnotherWay(false)}>
-            {app.handoff.kind === "commands" ? gt`Back to commands` : gt`Back to one click`}
-          </TextButton>
-        )}
-        <LinkedLine environment={environment} access={access} />
-      </section>
-    );
-  }
+  const message = app?.handoff.kind === "copy-message" ? app.handoff.message(mcpUrl) : null;
+  const supportsKeys = environment.serverConfig?.environment.capabilities.mcpApiKeys === true;
   return (
     <section className="space-y-4">
-      <PrimaryAction app={app} mcpUrl={mcpUrl} />
+      {!anotherWay && app ? <PrimaryAction app={app} mcpUrl={mcpUrl} /> : null}
       <CopyRow label="URL" value={mcpUrl} />
-      {code}
-      <TextButton onClick={() => setAnotherWay(true)}>
-        <T>Set up another way</T>
-      </TextButton>
+      {anotherWay && !apiKeyOnly ? (
+        <>
+          {message ? <CopyRow label={gt`Message`} value={message} /> : null}
+          <ol className="list-decimal space-y-1 ps-5 text-sm">
+            {(app?.steps ?? OTHER_MCP_APP_STEPS).map((step) => (
+              <li key={step}>{messages(step)}</li>
+            ))}
+          </ol>
+          {app === null ? (
+            <p className="text-xs text-muted-foreground">
+              <T>Apps that require their own client ID cannot connect.</T>
+            </p>
+          ) : app.docs ? (
+            <TextButton onClick={() => openLink(app.docs ?? "", messages)}>
+              {gt`${{ app: app.name }} help`}
+            </TextButton>
+          ) : null}
+        </>
+      ) : null}
+      {!apiKeyOnly ? (
+        <ApprovalCode
+          environmentId={environment.environmentId}
+          name={environment.label}
+          access={access}
+        />
+      ) : null}
+      {supportsKeys ? (
+        <McpApiKey environmentId={environment.environmentId} appName={app?.name} access={access} />
+      ) : null}
+      {app === null ? null : anotherWay ? (
+        <TextButton onClick={() => setAnotherWay(false)}>
+          {app.handoff.kind === "commands" ? gt`Back to commands` : gt`Back to one click`}
+        </TextButton>
+      ) : (
+        <TextButton onClick={() => setAnotherWay(true)}>
+          <T>Set up another way</T>
+        </TextButton>
+      )}
       <LinkedLine environment={environment} access={access} />
     </section>
+  );
+}
+
+function McpApiKey({
+  environmentId,
+  appName,
+  access,
+}: {
+  readonly environmentId: EnvironmentId;
+  readonly appName: string | undefined;
+  readonly access: AuthMcpClientAccess;
+}) {
+  const gt = useGT();
+  const messages = useMessages();
+  const createKey = useAtomCommand(authEnvironment.createMcpApiKey, {
+    reportFailure: false,
+    reportDefect: false,
+  });
+  const [apiKey, setApiKey] = useState<AuthMcpApiKeyResult | null>(null);
+  const [pending, setPending] = useState(false);
+  const [error, setError] = useState<string | null>(null);
+  const { copyToClipboard, isCopied } = useCopyToClipboard({
+    target: namedClipboardTarget("Authorization"),
+    onCopy: () => setError(null),
+    onError: () => setError(gt`Could not copy Authorization. Try again.`),
+  });
+  const level = messages(accessConfig[access].label);
+  const generate = async () => {
+    setPending(true);
+    setError(null);
+    const result = await createKey({
+      environmentId,
+      input: { access, label: mcpApiKeyLabel(level, messages, appName) },
+    });
+    setPending(false);
+    if (result._tag === "Success") setApiKey(result.value);
+    else setError(gt`Could not generate the API key. Try again.`);
+  };
+  return (
+    <div className="space-y-2 border-t border-border pt-4">
+      <div className="flex flex-wrap items-center justify-between gap-2">
+        <span className="text-sm font-medium">{gt`API Key · ${{ level }}`}</span>
+        <div className="flex flex-wrap gap-2">
+          <Button
+            size="sm"
+            variant="outline"
+            disabled={pending || apiKey !== null}
+            onClick={() => void generate()}
+          >
+            {apiKey ? <CheckIcon /> : null}
+            {apiKey ? gt`Generated` : pending ? gt`Generating…` : gt`Generate API Key`}
+          </Button>
+          <Button
+            size="sm"
+            variant="outline"
+            disabled={!apiKey}
+            onClick={() => apiKey && copyToClipboard(mcpAuthorizationValue(apiKey), undefined)}
+          >
+            {isCopied ? <CheckIcon /> : <CopyIcon />}
+            {isCopied ? gt`Copied` : gt`Copy Authorization`}
+          </Button>
+        </div>
+      </div>
+      <p role="status" className="text-xs text-muted-foreground">
+        {mcpApiKeyHint(apiKey, messages)}
+      </p>
+      {error ? (
+        <p role="alert" className="text-xs text-destructive-foreground">
+          {error}
+        </p>
+      ) : null}
+    </div>
   );
 }
 

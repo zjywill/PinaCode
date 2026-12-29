@@ -14267,6 +14267,14 @@
   "ba804d5da65a41af": "Ele é desconectado agora. Se for outro dispositivo, precisa ser aprovado aqui antes de poder se conectar novamente.",
   "8d9150851ebc6c50": "Os outros clientes pareados vão precisar de um novo link de pareamento para se reconectar.",
   "5bb21a819caa40da": "A aprovação de novos dispositivos está desativada, então um dispositivo revogado conectado à sua conta Pina Connect pode se conectar novamente sozinho.",
+  "a41bb0385ed2ab75": "Este dispositivo não pode conceder esse nível de acesso.",
+  "4e18f3a24f32a11f": "Chave de API do MCP",
+  "49abbdb784ce827c": "Para apps sem OAuth. Cole o token Bearer copiado no cabeçalho Authorization.",
+  "4a25e22f5bda8b3a": [
+    "Expira em ",
+    ["date"],
+    ". Copie o valor de Authorization antes de sair desta tela."
+  ],
   "a6f846052b290492": ["Não recomendamos gerenciar várias contas ", ["provider"], " no Pina Code."],
   "f306be01566c4212": "É assim que os arquivos de configurações se referem a este provedor. Não pode ser alterado depois.",
   "22e56aecc51e83e3": [
@@ -14420,6 +14428,14 @@
   "760204a47c7d40fd": "Esta conexão pode criar links de acesso, mas não pode ver os clientes autorizados.",
   "298626ac75c60f72": "Nenhum link de pareamento.",
   "21a479a4e2ae9e93": ["Link criado às ", ["time"]],
+  "f17140b650358166": "Escolha o nível de acesso para um app que usa o cabeçalho Authorization. Revogue a chave em “Clientes autorizados”.",
+  "d3f2d7c283fd0151": "Não foi possível gerar a chave de API. Tente novamente.",
+  "dda2ef87b67e26c9": "Não foi possível copiar Authorization. Tente novamente.",
+  "0010f5e691c73936": "Acesso",
+  "cbd886a9eb4918dc": "URL do MCP",
+  "4364e1ed046abcb5": "Gerada",
+  "bcb5e16258de0cfa": "Gerar chave de API",
+  "7a02c005fcf180bc": "Copiar Authorization",
   "fc16bd10975f3208": [
     "Diminui sozinho com o tempo. Recuperar o espaço agora reinicia o Pina Code nessa máquina. Ele ficará offline por cerca de ",
     ["minutes"],

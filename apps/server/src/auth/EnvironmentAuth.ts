@@ -12,8 +12,10 @@ import {
   type AuthClientMetadata,
   type AuthClientSession,
   type AuthConnectDevice,
+  type AuthCreateMcpApiKeyInput,
   type AuthCreatePairingCredentialInput,
   type AuthEnvironmentScope,
+  type AuthMcpApiKeyResult,
   type AuthPairingLink,
   type AuthPairingCredentialResult,
   type AuthSessionState,
@@ -31,6 +33,7 @@ import {
   EnvironmentAuthCredentialFailureReason,
   type EnvironmentAuthCredentialFailureReason as EnvironmentAuthCredentialFailureReasonType,
 } from "@t3tools/contracts/environmentHttp";
+import { isRuntimeModeAbove } from "@t3tools/contracts/providerPolicy";
 import { isLocalLoopbackHost } from "@t3tools/shared/hostClassification";
 import { encodeOAuthScope } from "@t3tools/shared/oauthScope";
 import * as Context from "effect/Context";
@@ -690,6 +693,15 @@ export class EnvironmentAuth extends Context.Service<
     ) => Effect.Effect<boolean, ServerAuthInternalError>;
     /** How many times "revoke all others" has run since this server started. */
     readonly otherSessionRevocationCount: Effect.Effect<number>;
+    readonly issueMcpApiKey: (
+      input: AuthCreateMcpApiKeyInput,
+      callerSessionId: AuthSessionId,
+    ) => Effect.Effect<
+      AuthMcpApiKeyResult,
+      | ServerAuthInvalidCredentialError
+      | ServerAuthInternalError
+      | ManagedLimits.ManagedPolicyRefusedError
+    >;
     readonly issueMcpClientSession: (input: {
       readonly label: string;
       readonly access: AuthMcpClientAccess;
@@ -1823,6 +1835,34 @@ export const make = Effect.gen(function* () {
     ).pipe(Effect.withSpan("EnvironmentAuth.issueMcpClientSession"));
   };
 
+  const issueMcpApiKey = Effect.fn("EnvironmentAuth.issueMcpApiKey")(function* (
+    { access, label }: AuthCreateMcpApiKeyInput,
+    callerSessionId: AuthSessionId,
+  ) {
+    if (!ManagedLimits.allowsRemoteClients(managedPolicy)) {
+      return yield* ManagedLimits.refuseRemoteClients(managedPolicy);
+    }
+    const policy = managedPolicy.document;
+    if (
+      policy &&
+      access !== "read-only" &&
+      isRuntimeModeAbove(access, policy.limits?.maxRuntimeMode)
+    ) {
+      return yield* new ManagedLimits.ManagedPolicyRefusedError({
+        organization: policy.organization,
+        action: "this MCP access level",
+      });
+    }
+    yield* sessions.verifyActive(callerSessionId).pipe(mapSessionVerificationErrors);
+    const issued = yield* issueMcpClientSession({
+      access,
+      label,
+      peerLink: false,
+      client: { deviceType: "bot" },
+    });
+    return { token: Redacted.make(issued.token), expiresAt: DateTime.toUtc(issued.expiresAt) };
+  }, connectTrustLock.withPermits(1));
+
   const consumeMcpApprovalCode: EnvironmentAuth["Service"]["consumeMcpApprovalCode"] = (
     code,
     access,
@@ -1886,6 +1926,7 @@ export const make = Effect.gen(function* () {
     authenticateMcpClient,
     revokeMcpClientToken,
     otherSessionRevocationCount: Ref.get(otherSessionRevocations),
+    issueMcpApiKey,
     issueMcpClientSession,
     consumeMcpApprovalCode,
   });
