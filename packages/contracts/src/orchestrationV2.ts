@@ -3725,8 +3725,8 @@ export const OrchestrationV2Command = Schema.Union([
         url: TrimmedNonEmptyString,
       }),
     ),
-    /** The group the new thread starts in. Ignored while Thread groups is off. */
-    group: Schema.optional(ThreadGroup),
+    /** Omit to inherit the launcher's group. Null keeps a reporting task ungrouped. */
+    group: Schema.optional(Schema.NullOr(ThreadGroup)),
     /** Only the server sets this; a client's thread.create never carries one. */
     linkOrigin: Schema.optional(OrchestrationV2LinkOrigin),
     /** Only the server sets this, with `linkOrigin`, for a linked environment's delegated task. */

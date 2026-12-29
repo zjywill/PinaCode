@@ -12335,7 +12335,21 @@
       }
     ]
   ],
-  "653692a820450798": [["passed"], " z ", ["total"], " przeszło"],
+  "653692a820450798": [
+    ["passed"],
+    " z ",
+    ["total"],
+    " ",
+    [
+      "passed",
+      "plural",
+      {
+        "few": "przeszły",
+        "one": "przeszła",
+        "other": "przeszło"
+      }
+    ]
+  ],
   "31d72dc8c4834ab1": [
     [
       "count",

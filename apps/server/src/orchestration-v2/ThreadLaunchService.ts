@@ -149,8 +149,8 @@ export interface ThreadLaunchInput {
   readonly runtimeMode: RuntimeMode;
   readonly interactionMode: ProviderInteractionMode;
   readonly toolOverrides?: ThreadToolOverrides;
-  /** The group a new thread starts in. */
-  readonly group?: ThreadGroup;
+  /** Null opts out of grouping with the launching thread. */
+  readonly group?: ThreadGroup | null;
   readonly workspaceStrategy: ThreadLaunchWorkspaceStrategy;
   readonly initialMessage?: ThreadLaunchInitialMessage;
   readonly importedNativeThread?: {

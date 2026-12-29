@@ -11308,7 +11308,20 @@
       }
     ]
   ],
-  "653692a820450798": [["passed"], " de ", ["total"], " passaram"],
+  "653692a820450798": [
+    ["passed"],
+    " de ",
+    ["total"],
+    " ",
+    [
+      "passed",
+      "plural",
+      {
+        "=1": "passou",
+        "other": "passaram"
+      }
+    ]
+  ],
   "31d72dc8c4834ab1": [
     [
       "count",

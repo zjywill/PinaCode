@@ -11212,7 +11212,20 @@
       }
     ]
   ],
-  "653692a820450798": [["passed"], " av ", ["total"], " godkända"],
+  "653692a820450798": [
+    ["passed"],
+    " av ",
+    ["total"],
+    " ",
+    [
+      "passed",
+      "plural",
+      {
+        "one": "godkänd",
+        "other": "godkända"
+      }
+    ]
+  ],
   "31d72dc8c4834ab1": [
     [
       "count",

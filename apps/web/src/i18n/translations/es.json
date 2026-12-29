@@ -12404,8 +12404,32 @@
   "5ff008032f77bf33": "Unirse",
   "bbdf85f06b8cc315": "El propietario ve tu nombre y aprueba cada mensaje antes de que le llegue al agente.",
   "dc1543f009a27f50": "El propietario aprueba cada mensaje",
-  "adbd941b0bcc0657": ["Quedan ", ["hours"], " h"],
-  "ef237bd6b17dbad7": ["Quedan ", ["minutes"], " min"],
+  "adbd941b0bcc0657": [
+    [
+      "hours",
+      "plural",
+      {
+        "one": "Queda",
+        "other": "Quedan"
+      }
+    ],
+    " ",
+    ["hours"],
+    " h"
+  ],
+  "ef237bd6b17dbad7": [
+    [
+      "minutes",
+      "plural",
+      {
+        "one": "Queda",
+        "other": "Quedan"
+      }
+    ],
+    " ",
+    ["minutes"],
+    " min"
+  ],
   "9c9580fffa6eb6c2": ["Adjunta hasta ", ["count"], " archivos a un mensaje."],
   "c82c2e3732669c2f": "Los archivos adjuntos pueden sumar hasta 10 MB por mensaje.",
   "b8fa79bd3694a4d5": "Este archivo no se puede adjuntar. Las imágenes deben ser PNG, JPEG, GIF o WebP.",
@@ -15055,7 +15079,20 @@
   "e9b143ff56fcc911": [["failed"], " fallidas"],
   "65188586054eb059": [["failed"], " de ", ["total"], " fallando"],
   "6ec90227c1607200": "Todas las comprobaciones se superaron",
-  "60da053abc3c4c8d": [["passed"], " de ", ["total"], " superadas"],
+  "60da053abc3c4c8d": [
+    ["passed"],
+    " de ",
+    ["total"],
+    " ",
+    [
+      "passed",
+      "plural",
+      {
+        "one": "superada",
+        "other": "superadas"
+      }
+    ]
+  ],
   "e8e00a75a64613fd": [
     "abrió esta ",
     [
@@ -15241,7 +15278,20 @@
       "plural",
       {
         "one": ["Se cerraron ", ["closed"], " de ", ["total"], " pull request"],
-        "other": ["Se cerraron ", ["closed"], " de ", ["total"], " pull requests"]
+        "other": [
+          [
+            "closed",
+            "plural",
+            {
+              "one": "Se cerró ",
+              "other": "Se cerraron "
+            }
+          ],
+          ["closed"],
+          " de ",
+          ["total"],
+          " pull requests"
+        ]
       }
     ]
   ],
@@ -16559,12 +16609,34 @@
   "8b13cec7d974839e": [["label"], ", seleccionada"],
   "19dc308cff111a9d": "Mapa de tus máquinas",
   "eecfcadd76f5b188": "Las flechas mueven entre máquinas. Intro abre los detalles de una máquina, con sus rutas y vínculos. Espacio selecciona una máquina para vincular varias a la vez. Tab desde un entorno llega a su botón de vincular. Más y menos hacen zoom, cero ajusta el mapa.",
-  "6f65538547a7a4fb": [["access"], ". ", ["reachable"], " de ", ["count"], " accesibles"],
+  "6f65538547a7a4fb": [
+    ["access"],
+    ". ",
+    ["reachable"],
+    " de ",
+    ["count"],
+    [
+      "reachable",
+      "plural",
+      {
+        "=1": " accesible",
+        "other": " accesibles"
+      }
+    ]
+  ],
   "97c82934bf5a0577": [
     ["reachable"],
     " de ",
     ["count"],
-    " accesibles, desde ",
+    [
+      "reachable",
+      "plural",
+      {
+        "=1": " accesible",
+        "other": " accesibles"
+      }
+    ],
+    ", desde ",
     ["sources"],
     " entornos"
   ],

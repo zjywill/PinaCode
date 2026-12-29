@@ -15105,7 +15105,20 @@
   "e9b143ff56fcc911": [["failed"], " en échec"],
   "65188586054eb059": [["failed"], " sur ", ["total"], " en échec"],
   "6ec90227c1607200": "Tous les checks sont passés",
-  "60da053abc3c4c8d": [["passed"], " sur ", ["total"], " réussis"],
+  "60da053abc3c4c8d": [
+    ["passed"],
+    " sur ",
+    ["total"],
+    " ",
+    [
+      "passed",
+      "plural",
+      {
+        "=1": "réussi",
+        "other": "réussis"
+      }
+    ]
+  ],
   "e8e00a75a64613fd": [
     "a ouvert cette ",
     [
@@ -15286,7 +15299,7 @@
   "5aeab156de5a401f": "L’hôte a refusé. Vérifiez que la fusion automatique est activée pour ce dépôt et que vous avez l’accès en écriture.",
   "7d63b633f9abbc41": [
     [
-      "total",
+      "closed",
       "plural",
       {
         "one": [["closed"], " pull request fermée sur ", ["total"]],
@@ -16627,12 +16640,34 @@
   "8b13cec7d974839e": [["label"], ", sélectionnée"],
   "19dc308cff111a9d": "Carte de vos machines",
   "eecfcadd76f5b188": "Les flèches déplacent entre les machines. Entrée ouvre les détails d'une machine, avec ses routes et ses liens. Espace sélectionne une machine pour en lier plusieurs à la fois. Tab depuis un environnement atteint son bouton de lien. Plus et moins zooment, zéro ajuste la carte.",
-  "6f65538547a7a4fb": [["access"], ". ", ["reachable"], " sur ", ["count"], " joignables"],
+  "6f65538547a7a4fb": [
+    ["access"],
+    ". ",
+    ["reachable"],
+    " sur ",
+    ["count"],
+    [
+      "reachable",
+      "plural",
+      {
+        "=1": " joignable",
+        "other": " joignables"
+      }
+    ]
+  ],
   "97c82934bf5a0577": [
     ["reachable"],
     " sur ",
     ["count"],
-    " joignables, depuis ",
+    [
+      "reachable",
+      "plural",
+      {
+        "=1": " joignable",
+        "other": " joignables"
+      }
+    ],
+    ", depuis ",
     ["sources"],
     " environnements"
   ],

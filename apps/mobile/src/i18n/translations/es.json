@@ -11312,7 +11312,20 @@
       }
     ]
   ],
-  "653692a820450798": [["passed"], " de ", ["total"], " correctas"],
+  "653692a820450798": [
+    ["passed"],
+    " de ",
+    ["total"],
+    " ",
+    [
+      "passed",
+      "plural",
+      {
+        "one": "correcta",
+        "other": "correctas"
+      }
+    ]
+  ],
   "31d72dc8c4834ab1": [
     [
       "count",

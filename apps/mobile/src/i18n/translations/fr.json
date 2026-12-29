@@ -11366,7 +11366,20 @@
       }
     ]
   ],
-  "653692a820450798": [["passed"], " sur ", ["total"], " réussies"],
+  "653692a820450798": [
+    ["passed"],
+    " sur ",
+    ["total"],
+    " ",
+    [
+      "passed",
+      "plural",
+      {
+        "=1": "réussie",
+        "other": "réussies"
+      }
+    ]
+  ],
   "31d72dc8c4834ab1": [
     [
       "count",

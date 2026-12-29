@@ -14974,7 +14974,20 @@
   "e9b143ff56fcc911": [["failed"], " misslyckades"],
   "65188586054eb059": [["failed"], " av ", ["total"], " misslyckas"],
   "6ec90227c1607200": "Alla kontroller godkända",
-  "60da053abc3c4c8d": [["passed"], " av ", ["total"], " godkända"],
+  "60da053abc3c4c8d": [
+    ["passed"],
+    " av ",
+    ["total"],
+    " ",
+    [
+      "passed",
+      "plural",
+      {
+        "one": "godkänd",
+        "other": "godkända"
+      }
+    ]
+  ],
   "e8e00a75a64613fd": [
     "öppnade den här ",
     [
@@ -16472,8 +16485,37 @@
   "8b13cec7d974839e": [["label"], ", vald"],
   "19dc308cff111a9d": "Karta över dina maskiner",
   "eecfcadd76f5b188": "Piltangenterna flyttar mellan maskiner. Enter öppnar en maskins detaljer med dess rutter och länkar. Blanksteg väljer en maskin för att länka flera på en gång. Tabb från en miljö når dess länkknapp. Plus och minus zoomar, noll anpassar kartan.",
-  "6f65538547a7a4fb": [["access"], ". ", ["reachable"], " av ", ["count"], " nåbara"],
-  "97c82934bf5a0577": [["reachable"], " av ", ["count"], " nåbara, från ", ["sources"], " miljöer"],
+  "6f65538547a7a4fb": [
+    ["access"],
+    ". ",
+    ["reachable"],
+    " av ",
+    ["count"],
+    [
+      "reachable",
+      "plural",
+      {
+        "=1": " nåbar",
+        "other": " nåbara"
+      }
+    ]
+  ],
+  "97c82934bf5a0577": [
+    ["reachable"],
+    " av ",
+    ["count"],
+    [
+      "reachable",
+      "plural",
+      {
+        "=1": " nåbar",
+        "other": " nåbara"
+      }
+    ],
+    ", från ",
+    ["sources"],
+    " miljöer"
+  ],
   "266f294dbd384a34": [["group"], ": ", ["count"], " miljöer utan länkar, ", ["range"]],
   "d982ce66f5d5bfba": [
     ["range"],
