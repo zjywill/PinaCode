@@ -1142,7 +1142,7 @@ function markdownLinkTailScanner(markdown: string) {
 // link's opening parenthesis while that parenthesis counts toward this depth.
 const MAX_BARE_DESTINATION_PAREN_DEPTH = 32;
 
-export function bareMarkdownLinkDestinationEnd(markdown: string, start: number): number | null {
+function bareMarkdownLinkDestinationEnd(markdown: string, start: number): number | null {
   // Destinations end at ASCII spaces and controls but not NUL, which micromark reads as U+FFFD.
   const delimiter = /[\x01-\x20\x7f()\\]/g;
   delimiter.lastIndex = start;
@@ -1281,24 +1281,6 @@ function visitLinkTails(
       visit?.(href, match.index + 1, destination.end, opener.start, image);
     }
   }
-}
-
-/**
- * Preserve offsets, quote markers and list indentation for line-based Markdown scans. With
- * `skipComments`, no backtick in an HTML comment opens or closes a span.
- */
-export function maskMultilineCodeSpans(text: string, skipComments = false): string {
-  if (!text.includes("`") || !text.includes("\n")) return text;
-  let masked = "";
-  let cursor = 0;
-  const visitCode = (start: number, end: number) => {
-    const span = text.slice(start, end);
-    if (!span.includes("\n")) return;
-    masked += text.slice(cursor, start) + span.replace(/[^> \t\r\n]/g, "x");
-    cursor = end;
-  };
-  visitLinkTails(text, undefined, visitCode, linkScanSource(text, skipComments), skipComments);
-  return cursor === 0 ? text : masked + text.slice(cursor);
 }
 
 /** Where each inline code span starts and ends, including spans that run over line breaks. */

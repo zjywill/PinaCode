@@ -207,7 +207,7 @@ export const issueRemoteDpopWebSocketTicket = Effect.fn(
 });
 
 /** The socket address on a host, at `/ws` unless the base address has a path, with `params`. */
-export const rpcSocketUrl = (
+const rpcSocketUrl = (
   wsBaseUrl: string,
   params: Readonly<Record<string, string | undefined>>,
 ): string =>

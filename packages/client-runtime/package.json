@@ -13,7 +13,6 @@
     "./provider-advanced": "./src/providerAdvanced.ts",
     "./mobile-terminal-input": "./src/mobileTerminalInput.ts",
     "./mobile-thread-title": "./src/mobileThreadTitle.ts",
-    "./browser-address-edit": "./src/browserAddressEdit.ts",
     "./list-format": "./src/listFormat.ts",
     "./read-aloud": "./src/readAloud.ts",
     "./navigation-entries": "./src/navigationEntries.ts",

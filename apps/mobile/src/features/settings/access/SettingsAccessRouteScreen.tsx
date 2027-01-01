@@ -29,6 +29,7 @@ import { EnvironmentMatrix, MatrixListRow } from "../components/EnvironmentMatri
 import { SettingsScreen } from "../components/SettingsScreen";
 import { SettingsSection } from "../components/SettingsSection";
 import { pushSettingsPage } from "../settings-navigation";
+import { SharedThreadsSection } from "../SharedThreadsSection";
 import { CLIENT_ICONS, refreshAccess, useAccessClients } from "./accessClients";
 import { EnvironmentAccess } from "./EnvironmentAccess";
 
@@ -78,6 +79,7 @@ export function SettingsAccessRouteScreen({
           {side === "clients" ? <Clients {...access} /> : <Environments {...access} />}
         </>
       )}
+      {environments.length > 0 ? <SharedThreadsSection environments={environments} /> : null}
     </AccessPage>
   );
 }
