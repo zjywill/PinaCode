@@ -282,6 +282,7 @@ Japanese, or Korean character uses only that character, so `健康顾问` become
 In Source control & issues, enable **Automatically pull** to keep the default-branch checkout up to date
 with its configured upstream. Choose an environment to set the default or a project to override it.
 On mobile, use **Settings → Source control & issues** to change selected environment defaults or project overrides.
+Local changes or commits block the fast-forward, and so does an ignored file that the new commits would replace.
 
 T3 Code only pulls when it can fast-forward and the checkout has no changed files, untracked files,
 or local commits. It skips checkouts on another branch or without an upstream. If a checkout has
