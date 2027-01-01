@@ -61,7 +61,7 @@ ${widgetRouting ? WIDGET_ROUTING : ""}${themeRouting ? THEME_ROUTING : ""}- ${
   `### Visuals and preview
 
 - Answer data with a trend or comparison with a chart and show any visual asked for here: pass an HTML file or inline HTML to \`pinacode_html_preview\`, then \`pinacode_html_render\`. A screenshot file or text reply doesn't show it. Never start a server for it. Local images: absolute paths, unresized. Page tools write only on user request. Never use them to show results. An image to post, send or use elsewhere: a \`.png\` file path, never \`pinacode_html_render\`.
-- Never use \`pinacode_preview_*\` unasked to verify or show your own edit. Use them when the current request asks for browser work, including recording edits, or names a page or tab. Don't repeat preview calls from an earlier turn. Public pages: web fetch or search unless browser work was asked; then preview tools only, no web fetch. Close a tab you opened before you reply, unless the user asked for it or uses it.`,
+- Never use \`pinacode_preview_*\` unasked to verify or show your own edit. Use them when the current request asks for browser work, including recording edits, or names a page or tab. Don't repeat preview calls from an earlier turn. Public pages: web fetch or search unless browser work was asked; then preview tools only. Close a tab you opened before you reply, unless the user asked for it or uses it.`,
 ];
 
 export const t3CodeOrchestrationInstructions = (options: T3CodeOrchestrationOptions = {}) => `
@@ -70,6 +70,7 @@ ${t3CodeOrchestrationSections(true, options).join("\n\n")}
 `;
 
 export const T3_CODE_ORCHESTRATION_INSTRUCTIONS = t3CodeOrchestrationInstructions();
+const T3_CODE_DELEGATE_ONLY_INSTRUCTIONS = t3CodeOrchestrationSections(false).join("\n\n");
 
 export const T3_CODE_BROWSER_TOOL_INSTRUCTIONS = `
 
@@ -245,8 +246,12 @@ export function stripT3PromptInstructions(text: string): string {
   return text.slice(...t3UserTextRange(text));
 }
 
-const orchestrationInstructions = (hasDeviceTools: boolean, hasBrowserTools: boolean) =>
-  T3_CODE_ORCHESTRATION_INSTRUCTIONS +
+const orchestrationInstructions = (
+  hasDeviceTools: boolean,
+  hasBrowserTools: boolean,
+  nativeSubagents = true,
+) =>
+  (nativeSubagents ? T3_CODE_ORCHESTRATION_INSTRUCTIONS : T3_CODE_DELEGATE_ONLY_INSTRUCTIONS) +
   (hasBrowserTools ? `\n${T3_CODE_BROWSER_TOOL_INSTRUCTIONS.trim()}\n` : "") +
   (hasDeviceTools ? `\n${T3_CODE_DEVICE_TOOL_INSTRUCTIONS}\n` : "");
 
@@ -254,21 +259,24 @@ function prependT3OrchestrationInstructions(prompt: string, instructions: string
   return `<pinacode_code_orchestration_instructions>${instructions.trim()}</pinacode_code_orchestration_instructions>\n\n<user_request>\n${prompt}\n</user_request>`;
 }
 
-/** For providers whose instructions ride on the prompt, so a compacted conversation loses them. */
-export function t3OrchestrationPrompt(input: {
-  readonly prompt: string;
+interface T3OrchestrationDelivery {
   readonly hasT3Mcp: boolean;
   readonly hasDeviceTools: boolean;
   readonly hasBrowserTools: boolean;
   readonly orchestrationDelivered: boolean;
   readonly deviceInstructionsDelivered: boolean;
   readonly browserInstructionsDelivered: boolean;
+  /** False sends every subagent through `pinacode_delegate_task`, for providers whose own block the turn. */
+  readonly nativeSubagents?: boolean;
   /** Guidance for this provider's own tools, sent until `providerInstructionsDelivered`. */
   readonly providerInstructions?: string;
   readonly providerInstructionsDelivered?: boolean;
-}): string {
-  if (!input.hasT3Mcp) return input.prompt;
-  const instructions = [
+}
+
+/** The instructions a conversation still lacks; empty when it has them all or has no PinaCode tools. */
+export function t3PendingOrchestrationInstructions(input: T3OrchestrationDelivery): string {
+  if (!input.hasT3Mcp) return "";
+  return [
     ...(input.orchestrationDelivered
       ? [
           input.hasBrowserTools && !input.browserInstructionsDelivered
@@ -278,12 +286,27 @@ export function t3OrchestrationPrompt(input: {
             ? T3_CODE_DEVICE_TOOL_INSTRUCTIONS
             : undefined,
         ]
-      : [orchestrationInstructions(input.hasDeviceTools, input.hasBrowserTools)]),
+      : [
+          orchestrationInstructions(
+            input.hasDeviceTools,
+            input.hasBrowserTools,
+            input.nativeSubagents,
+          ),
+        ]),
     input.providerInstructionsDelivered === true ? undefined : input.providerInstructions,
-  ].flatMap((part) => (part === undefined ? [] : [part.trim()]));
+  ]
+    .flatMap((part) => (part === undefined ? [] : [part.trim()]))
+    .join("\n\n");
+}
+
+/** For providers whose instructions ride on the prompt, so a compacted conversation loses them. */
+export function t3OrchestrationPrompt(
+  input: T3OrchestrationDelivery & { readonly prompt: string },
+): string {
+  const instructions = t3PendingOrchestrationInstructions(input);
   return instructions.length === 0
     ? input.prompt
-    : prependT3OrchestrationInstructions(input.prompt, instructions.join("\n\n"));
+    : prependT3OrchestrationInstructions(input.prompt, instructions);
 }
 
 export function t3OrchestrationSystemPrompt(

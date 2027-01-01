@@ -102,8 +102,9 @@ function PairingForm({
     };
   }, []);
   const [scannerLocked, setScannerLocked] = useState(false);
-  // A good scan parks the camera so it can't re-read the code over later edits.
-  const [scanComplete, setScanComplete] = useState(false);
+  const addsRoute = routeFor !== undefined && linked === null;
+  const [scannerPaused, setScannerPaused] = useState(false);
+  const cameraActive = cameraPermission?.granted === true && screenFocused && !scannerPaused;
 
   const headerIconColor = useUniwindTheme()["--color-icon"];
 
@@ -114,26 +115,29 @@ function PairingForm({
     setOwnAttempt(true);
   };
 
-  const handleHostChange = (value: string) => {
+  // A pasted pairing link fills both fields, whichever one it lands in.
+  const fillFromPairingLink = (value: string): boolean => {
     const pairing = parsePairingUrl(value);
-    if (pairing.code) {
-      setHostInput(pairing.host);
-      setCodeInput(pairing.code);
-    } else {
-      setHostInput(value);
-    }
+    if (!pairing.code) return false;
+    setHostInput(pairing.host);
+    setCodeInput(pairing.code);
+    return true;
+  };
+
+  const handleHostChange = (value: string) => {
+    if (!fillFromPairingLink(value)) setHostInput(value);
     clearError();
   };
 
   const handleCodeChange = (value: string) => {
-    setCodeInput(value);
+    if (!fillFromPairingLink(value)) setCodeInput(value);
     clearError();
   };
 
   const handleScanPress = async () => {
     const permission = await requestCameraPermission();
     if (permission.granted) {
-      setScanComplete(false);
+      setScannerPaused(false);
       return;
     }
     if (permission.canAskAgain) return;
@@ -160,7 +164,7 @@ function PairingForm({
       setHostInput(host);
       setCodeInput(code);
       onChangeConnectionPairingUrl(pairingUrl);
-      setScanComplete(true);
+      setScannerPaused(true);
       setScannerLocked(false);
     } catch (error) {
       void Haptics.notificationAsync(Haptics.NotificationFeedbackType.Error);
@@ -205,12 +209,20 @@ function PairingForm({
 
   return (
     <SettingsScreen
-      title={linked ? gt`Connect to ${{ environment: linked.label }}` : gt`Add environment`}
+      title={
+        linked
+          ? gt`Connect to ${{ environment: linked.label }}`
+          : addsRoute
+            ? gt`Add route`
+            : gt`Add environment`
+      }
       actions={[
         {
           accessibilityLabel: connecting
             ? gt({ context: "connection status" })`Connecting`
-            : gt`Add environment`,
+            : addsRoute
+              ? gt`Add route`
+              : gt`Add environment`,
           loading: connecting,
           icon: "checkmark",
           tintColor: headerIconColor,
@@ -236,7 +248,7 @@ function PairingForm({
       >
         <View collapsable={false} className="gap-6.5">
           <PairingScanCard
-            cameraActive={cameraPermission?.granted === true && screenFocused && !scanComplete}
+            cameraActive={cameraActive}
             onScan={handleQrScan}
             onScanPress={() => {
               void handleScanPress();

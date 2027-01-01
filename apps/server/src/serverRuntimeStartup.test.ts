@@ -1,3 +1,4 @@
+import * as OrchestrationMilestones from "./milestones/OrchestrationMilestones.ts";
 import { assert, it } from "@effect/vitest";
 import * as NodeCrypto from "@effect/platform-node/NodeCrypto";
 import * as NodeServices from "@effect/platform-node/NodeServices";
@@ -400,6 +401,7 @@ const layerStartupDependencies = (options: {
     Layer.succeed(
       ThreadLaunch.ThreadLaunchService,
       ThreadLaunch.ThreadLaunchService.of({
+        admitChild: () => Effect.undefined,
         openPina: () => Effect.die("unused"),
         launch:
           options.launchThread ??
@@ -433,6 +435,13 @@ const layerStartupDependencies = (options: {
           requestUpdate: () => Effect.succeed("unused"),
           prepareTrial: () => Effect.undefined,
         }),
+    ),
+    Layer.succeed(
+      OrchestrationMilestones.OrchestrationMilestones,
+      OrchestrationMilestones.OrchestrationMilestones.of({
+        start: () => Effect.void,
+        handle: () => Effect.void,
+      }),
     ),
     AnalyticsService.layer.pipe(
       Layer.provide(

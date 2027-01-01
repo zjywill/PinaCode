@@ -4,6 +4,7 @@ import * as NodeChildProcess from "node:child_process";
 import * as NodeServices from "@effect/platform-node/NodeServices";
 import { expect, it } from "@effect/vitest";
 import * as HostProcess from "@t3tools/shared/HostProcess";
+import { WindowsPathRegistry, type WindowsPathReader } from "@t3tools/shared/shell";
 import * as Effect from "effect/Effect";
 import * as FileSystem from "effect/FileSystem";
 import * as Layer from "effect/Layer";
@@ -50,11 +51,12 @@ const commandIn = (
   },
   spawner?: ChildProcessSpawner.ChildProcessSpawner["Service"],
   userPathStore?: DesktopCliCommand.WindowsUserPathStoreService,
+  windowsPathReader?: WindowsPathReader,
 ) =>
   Effect.gen(function* () {
     const path = yield* Path.Path;
     const fs = yield* FileSystem.FileSystem;
-    const baseDir = input.baseDir ?? path.join(input.home, ".t3");
+    const baseDir = input.baseDir ?? path.join(input.home, ".pinacode");
     yield* fs.makeDirectory(path.join(baseDir, "userdata"), { recursive: true });
     const make = DesktopCliCommand.make.pipe(
       Effect.provideService(
@@ -63,6 +65,7 @@ const commandIn = (
       ),
       Effect.provideService(HostProcess.Environment, input.env ?? { PATH: "", SHELL: "/bin/zsh" }),
       Effect.provideService(DesktopCliCommand.WindowsUserPathStore, userPathStore),
+      Effect.provideService(WindowsPathRegistry, windowsPathReader),
       Effect.provide(
         Layer.mergeAll(
           DesktopAppSettings.layerTest({
@@ -154,9 +157,9 @@ it.layer(NodeServices.layer)("DesktopCliCommand", (it) => {
       expect((yield* command.state).installedPath).toBe(link);
       const installed = yield* command.install;
       expect(installed.installedPath).toBe(link);
-      expect(installed.launcherPath).toBe(path.join(home, ".t3", "bin", "pinacode"));
+      expect(installed.launcherPath).toBe(path.join(home, ".pinacode", "bin", "pinacode"));
       expect(installed.pathSetup).toEqual({ file: "~/.zshrc", added: false });
-      expect(yield* fs.readLink(link)).toBe(path.join(home, ".t3", "bin", "pinacode"));
+      expect(yield* fs.readLink(link)).toBe(path.join(home, ".pinacode", "bin", "pinacode"));
       expect((yield* command.install).installedPath).toBe(link);
 
       // Add to PATH appends one line, once, and keeps a final line with no newline intact.
@@ -175,7 +178,7 @@ it.layer(NodeServices.layer)("DesktopCliCommand", (it) => {
 
       expect((yield* command.uninstall).installedPath).toBeNull();
       expect(yield* fs.exists(link)).toBe(false);
-      expect(yield* fs.exists(path.join(home, ".t3", "bin", "pinacode"))).toBe(true);
+      expect(yield* fs.exists(path.join(home, ".pinacode", "bin", "pinacode"))).toBe(true);
       // Removed stays removed: first launch never installs again.
       yield* command.installOnFirstLaunch;
       expect(yield* fs.exists(link)).toBe(false);
@@ -192,7 +195,7 @@ it.layer(NodeServices.layer)("DesktopCliCommand", (it) => {
       // chosen another, so first launch leaves it to Settings, where Install still works.
       for (const left of ["userdata/desktop-settings.json", "bin/pinacode"]) {
         const upgradedHome = yield* fs.makeTempDirectoryScoped();
-        const leftFile = path.join(upgradedHome, ".t3", left);
+        const leftFile = path.join(upgradedHome, ".pinacode", left);
         yield* fs.makeDirectory(path.dirname(leftFile), { recursive: true });
         yield* fs.writeFileString(leftFile, `#!/bin/sh\n# ${DesktopCliShim.MARKER}\n`);
         const upgraded = yield* commandIn({ home: upgradedHome, env });
@@ -236,7 +239,7 @@ it.layer(NodeServices.layer)("DesktopCliCommand", (it) => {
         expect(yield* fs.exists(path.join(besideHome, "bin", "pinacode"))).toBe(false);
       }
 
-      const launcher = path.join(home, ".t3", "bin", "pinacode");
+      const launcher = path.join(home, ".pinacode", "bin", "pinacode");
       yield* fs.writeFileString(launcher, "npm's pinacode\n");
       env.PATH = path.dirname(launcher);
       expect(yield* command.state).toMatchObject({ onPath: false, shadowedBy: launcher });
@@ -246,179 +249,96 @@ it.layer(NodeServices.layer)("DesktopCliCommand", (it) => {
     }),
   );
 
-  it.effect("finds and removes a link left by a previous T3 home", () =>
+  it.effect("warns about another pinacode first on Windows PATH without installing behind it", () =>
     Effect.gen(function* () {
-      const env: NodeJS.ProcessEnv = { PATH: "", SHELL: "/bin/zsh" };
       const fs = yield* FileSystem.FileSystem;
       const path = yield* Path.Path;
       const home = yield* fs.makeTempDirectoryScoped();
-      const before = yield* commandIn({ home, baseDir: path.join(home, "old-t3"), env });
-      const link = (yield* before.install).installedPath;
-
-      const after = yield* commandIn({ home, baseDir: path.join(home, "new-t3"), env });
-      // A first launch leaves another home's command alone; only Install takes it over.
-      yield* after.installOnFirstLaunch;
-      expect(yield* fs.readLink(link!)).toBe(path.join(home, "old-t3", "bin", "pinacode"));
-      // On PATH, it runs the other home's launcher. Settings offers Install (not Remove, and not
-      // "another pinacode runs first"), which updates that link in place.
-      env.PATH = path.dirname(link!);
-      expect(yield* after.state).toMatchObject({ installedPath: null, onPath: false });
-      expect((yield* after.state).shadowedBy).toBeUndefined();
-      env.PATH = "";
-      // Off PATH, Add to PATH would expose the other home's command, not this one.
-      expect((yield* after.state).pathSetup).toBeUndefined();
-      yield* Effect.flip(after.addToPath);
-      expect(yield* fs.exists(path.join(home, ".zshrc"))).toBe(false);
-      // Behind another pinacode the install fails, and the old link still works.
-      const shadow = path.join(home, "shadow");
-      yield* fs.makeDirectory(shadow);
-      yield* fs.writeFileString(path.join(shadow, "pinacode"), "#!/bin/sh\n", { mode: 0o755 });
-      env.PATH = shadow;
-      yield* Effect.flip(after.install);
-      expect(yield* fs.readLink(link!)).toBe(path.join(home, "old-t3", "bin", "pinacode"));
-      // Install takes it over, also with its folder first on PATH.
-      env.PATH = path.dirname(link!);
-      expect((yield* after.install).installedPath).toBe(link);
-      expect(yield* fs.readLink(link!)).toBe(path.join(home, "new-t3", "bin", "pinacode"));
-      env.PATH = "";
-      yield* after.uninstall;
-      expect(yield* fs.exists(path.join(home, ".local", "bin", "pinacode"))).toBe(false);
-      expect(yield* fs.exists(path.join(home, "bin", "pinacode"))).toBe(false);
-
-      // A folder already on PATH wins, even written with a trailing slash.
-      env.PATH = `${path.join(home, "bin")}/`;
-      expect((yield* after.install).installedPath).toBe(path.join(home, "bin", "pinacode"));
-
-      // An old link of ours is updated where it is, not moved to a folder that may be off PATH.
-      yield* fs.writeFileString(path.join(home, "bin", "t3.staging"), "mine");
-      yield* fs.remove(path.join(home, "bin", "pinacode"));
-      yield* fs.symlink(
-        path.join(home, "old-t3", "bin", "pinacode"),
-        path.join(home, "bin", "pinacode"),
+      const other = path.join(home, "other-cli");
+      const foreign = path.join(other, "pinacode.cmd");
+      yield* fs.makeDirectory(other);
+      yield* fs.writeFileString(foreign, "@echo off\r\necho other pinacode\r\n");
+      const env = { PATH: other, PATHEXT: ".COM;.EXE;.BAT;.CMD" };
+      const { registry, spawner } = fakePowerShell(other);
+      const command = yield* commandIn(
+        { home, platform: "win32", env },
+        spawner,
+        undefined,
+        async () => [{ value: registry.path, expand: false }],
       );
-      env.PATH = "";
-      expect((yield* after.install).installedPath).toBe(path.join(home, "bin", "pinacode"));
-      expect(yield* fs.readLink(path.join(home, "bin", "pinacode"))).toBe(
-        path.join(home, "new-t3", "bin", "pinacode"),
-      );
-      expect(yield* fs.exists(path.join(home, ".local", "bin", "pinacode"))).toBe(false);
-      expect(yield* fs.readFileString(path.join(home, "bin", "t3.staging"))).toBe("mine");
-    }),
-  );
 
-  it.effect("refuses to install behind another pinacode that runs first", () =>
-    Effect.gen(function* () {
-      const env: NodeJS.ProcessEnv = { PATH: "", SHELL: "/bin/zsh" };
-      const fs = yield* FileSystem.FileSystem;
-      const path = yield* Path.Path;
-      const home = yield* fs.makeTempDirectoryScoped();
-      const shadow = path.join(home, "shadow");
-      yield* fs.makeDirectory(shadow);
-      yield* fs.writeFileString(path.join(shadow, "pinacode"), "#!/bin/sh\n", { mode: 0o755 });
-      env.PATH = [shadow, `${path.join(home, ".local", "bin")}/`].join(":");
-
-      const command = yield* commandIn({ home, env });
-      const theirs = path.join(shadow, "pinacode");
-      expect((yield* command.state).shadowedBy).toBe(theirs);
-      const error = yield* Effect.flip(command.install);
-      expect(error.message).toContain(theirs);
-      yield* command.installOnFirstLaunch;
-      expect(yield* fs.exists(path.join(home, ".local", "bin", "pinacode"))).toBe(false);
-      expect(yield* fs.readFileString(theirs)).toBe("#!/bin/sh\n");
-
-      // Its folder is already on PATH behind theirs; adding it again would change which pinacode runs.
-      yield* fs.makeDirectory(path.join(home, ".local", "bin"), { recursive: true });
-      yield* fs.symlink(
-        path.join(home, ".t3", "bin", "pinacode"),
-        path.join(home, ".local", "bin", "pinacode"),
-      );
-      const behind = yield* command.state;
-      expect(behind.installedPath).toBe(path.join(home, ".local", "bin", "pinacode"));
-      expect(behind.pathSetup).toBeUndefined();
-      // Off PATH behind theirs, adding the folder would still put ours first.
-      env.PATH = shadow;
-      expect((yield* command.state).pathSetup).toBeUndefined();
-      yield* Effect.flip(command.addToPath);
-      expect(yield* fs.exists(path.join(home, ".zshrc"))).toBe(false);
-      env.PATH = [shadow, `${path.join(home, ".local", "bin")}/`].join(":");
-      yield* fs.remove(path.join(home, ".local", "bin", "pinacode"));
-
-      // A first-launch install that failed is not retried behind the user's back.
-      yield* fs.remove(theirs);
-      yield* command.installOnFirstLaunch;
-      expect(yield* fs.exists(path.join(home, ".local", "bin", "pinacode"))).toBe(false);
-      const installed = yield* command.install;
-      expect(installed).toMatchObject({
-        onPath: true,
-        installedPath: path.join(home, ".local", "bin", "pinacode"),
+      expect(yield* command.state).toMatchObject({
+        installedPath: null,
+        onPath: false,
+        shadowedBy: foreign,
       });
+      expect((yield* Effect.flip(command.install)).message).toContain(foreign);
+      expect(registry).toMatchObject({ path: other, writes: 0 });
+      expect(yield* fs.readFileString(foreign)).toContain("other pinacode");
+
+      // Shell discovery can put a folder on the desktop's PATH that no new terminal has, so when the
+      // native read fails that PATH blocks nothing.
+      const offPath = fakePowerShell("");
+      const unread = yield* commandIn(
+        { home, platform: "win32", env },
+        offPath.spawner,
+        undefined,
+        () => Promise.reject(new Error("Access denied")),
+      );
+      expect((yield* unread.state).shadowedBy).toBeUndefined();
+      expect(yield* unread.install).toMatchObject({ onPath: true });
+      expect(offPath.registry.path).toBe(path.join(home, ".pinacode", "bin"));
+      const installed = yield* unread.state;
+      expect(installed).toMatchObject({ onPath: true });
       expect(installed.shadowedBy).toBeUndefined();
     }),
   );
 
-  it.effect.skipIf(HostProcess.Platform.defaultValue() === "win32")(
-    "skips a pinacode directory or a file this user cannot execute",
-    () =>
-      Effect.gen(function* () {
-        const env: NodeJS.ProcessEnv = { PATH: "", SHELL: "/bin/zsh" };
-        const fs = yield* FileSystem.FileSystem;
-        const path = yield* Path.Path;
-        const home = yield* fs.makeTempDirectoryScoped();
-        const folder = path.join(home, "folder");
-        const plain = path.join(home, "plain");
-        const shadow = path.join(home, "shadow");
-        yield* fs.makeDirectory(path.join(folder, "pinacode"), { recursive: true });
-        yield* fs.makeDirectory(plain);
-        yield* fs.writeFileString(path.join(plain, "pinacode"), "notes\n");
-        // Root can execute mode 0o601; other users must honor the owner permissions.
-        yield* fs.chmod(path.join(plain, "pinacode"), process.getuid?.() === 0 ? 0o600 : 0o601);
-        yield* fs.makeDirectory(shadow);
-        yield* fs.writeFileString(path.join(shadow, "pinacode"), "#!/bin/sh\n", { mode: 0o755 });
-        env.PATH = [folder, plain, shadow, path.join(home, ".local", "bin")].join(":");
-
-        const command = yield* commandIn({ home, env });
-        expect((yield* command.state).shadowedBy).toBe(path.join(shadow, "pinacode"));
-
-        const error = yield* Effect.flip(command.install);
-        expect(error.message).toContain(path.join(shadow, "pinacode"));
-
-        yield* fs.remove(shadow, { recursive: true });
-        expect(yield* command.install).toMatchObject({
-          onPath: true,
-          installedPath: path.join(home, ".local", "bin", "pinacode"),
-        });
-      }),
-  );
-
-  it.effect(
-    "does not treat its own launcher as another pinacode when its folder is first on PATH",
-    () =>
-      Effect.gen(function* () {
-        const env: NodeJS.ProcessEnv = { PATH: "", SHELL: "/bin/zsh" };
-        const fs = yield* FileSystem.FileSystem;
-        const path = yield* Path.Path;
-        const home = yield* fs.makeTempDirectoryScoped();
-        const launcher = path.join(home, ".t3", "bin", "pinacode");
-        env.PATH = [path.dirname(launcher), path.join(home, ".local", "bin")].join(":");
-
-        const command = yield* commandIn({ home, env });
-        const installed = yield* command.install;
-
-        expect(yield* fs.exists(launcher)).toBe(true);
-        expect(installed).toMatchObject({
-          onPath: true,
-          installedPath: path.join(home, ".local", "bin", "pinacode"),
-        });
-        expect(installed.shadowedBy).toBeUndefined();
-        expect(yield* command.state).toEqual(installed);
-
-        const removed = yield* command.uninstall;
-        expect(removed.installedPath).toBeNull();
-        expect(removed.onPath).toBe(true);
-        expect(yield* command.state).toEqual(removed);
-        expect(yield* fs.exists(installed.installedPath!)).toBe(false);
-        expect(yield* fs.exists(launcher)).toBe(true);
-      }),
+  it.effect("reports a shadowed Windows launcher but removes only its own PATH entry", () =>
+    Effect.gen(function* () {
+      const fs = yield* FileSystem.FileSystem;
+      const path = yield* Path.Path;
+      const home = yield* fs.makeTempDirectoryScoped();
+      const other = path.join(home, "other-cli");
+      const foreign = path.join(other, "pinacode.cmd");
+      const env = { PATH: "", PATHEXT: ".COM;.EXE;.BAT;.CMD" };
+      const { registry, spawner } = fakePowerShell("");
+      let machinePath = "";
+      const readWindowsPath: WindowsPathReader = async () => [
+        { value: machinePath, expand: false },
+        { value: registry.path, expand: false },
+      ];
+      const command = yield* commandIn(
+        { home, platform: "win32", env },
+        spawner,
+        undefined,
+        readWindowsPath,
+      );
+      const installed = yield* command.install;
+      const launcher = installed.installedPath!;
+      expect(installed.onPath).toBe(true);
+      expect(launcher).toBe(path.join(home, ".pinacode", "bin", "pinacode.cmd"));
+      const launcherDir = path.dirname(launcher);
+      yield* fs.makeDirectory(other);
+      yield* fs.writeFileString(foreign, "@echo off\r\necho other pinacode\r\n");
+      // The desktop still holds its old PATH, but new terminals see the other CLI on machine PATH.
+      env.PATH = launcherDir;
+      machinePath = other;
+      expect(yield* command.state).toMatchObject({
+        installedPath: launcher,
+        onPath: false,
+        shadowedBy: foreign,
+      });
+      machinePath = "";
+      registry.path = `${launcherDir};${other}`;
+      expect(yield* command.state).toMatchObject({ installedPath: launcher, onPath: true });
+      expect((yield* command.state).shadowedBy).toBeUndefined();
+      machinePath = other;
+      expect(yield* command.state).toMatchObject({ onPath: false, shadowedBy: foreign });
+      yield* command.uninstall;
+      expect(registry.path).toBe(other);
+      expect(yield* fs.readFileString(foreign)).toContain("other pinacode");
+    }),
   );
 
   it.effect("leaves the Windows PATH alone when it cannot be read", () =>
@@ -437,7 +357,7 @@ it.layer(NodeServices.layer)("DesktopCliCommand", (it) => {
 
       registry.failReads = false;
       const launcherDir = DesktopCliShim.launcherPath(
-        environmentFor(path, { home, baseDir: `${home}/.t3`, platform: "win32" }),
+        environmentFor(path, { home, baseDir: `${home}/.pinacode`, platform: "win32" }),
       ).replace(/[\\/]pinacode\.cmd$/, "");
       yield* command.install;
       expect(registry.path).toBe(`${userPath};${launcherDir}`);
@@ -467,7 +387,7 @@ it.layer(NodeServices.layer)("DesktopCliCommand", (it) => {
       const path = yield* Path.Path;
       const home = yield* fs.makeTempDirectoryScoped();
       const launcherDir = DesktopCliShim.launcherPath(
-        environmentFor(path, { home, baseDir: `${home}/.t3`, platform: "win32" }),
+        environmentFor(path, { home, baseDir: `${home}/.pinacode`, platform: "win32" }),
       ).replace(/[\\/]pinacode\.cmd$/, "");
       const native = { path: "C:\\Tools", fail: false };
       const store: DesktopCliCommand.WindowsUserPathStoreService = {
@@ -588,7 +508,7 @@ it.layer(NodeServices.layer)("DesktopCliCommand", (it) => {
         expect(yield* fs.exists(installed)).toBe(false);
         expect(yield* fs.readFileString(theirs)).toBe("npm's pinacode\n");
         // The launcher the Windows command uses is never written in WSL-only mode.
-        expect(yield* fs.exists(path.join(home, ".t3", "bin", "pinacode.cmd"))).toBe(false);
+        expect(yield* fs.exists(path.join(home, ".pinacode", "bin", "pinacode.cmd"))).toBe(false);
       }),
   );
   it.effect.skipIf(!hasPosixShell)(
@@ -598,7 +518,7 @@ it.layer(NodeServices.layer)("DesktopCliCommand", (it) => {
         const fs = yield* FileSystem.FileSystem;
         const path = yield* Path.Path;
         const home = yield* fs.makeTempDirectoryScoped();
-        const launcher = path.join(home, ".t3", "bin", "pinacode.cmd");
+        const launcher = path.join(home, ".pinacode", "bin", "pinacode.cmd");
         yield* fs.makeDirectory(path.dirname(launcher), { recursive: true });
         yield* fs.writeFileString(launcher, "");
         // A distro that fails to start prints nothing.

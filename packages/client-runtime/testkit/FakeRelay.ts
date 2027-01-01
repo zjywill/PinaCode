@@ -36,6 +36,7 @@ const readFetchBody = (body: BodyInit | null | undefined): string | null => {
 export const TEST_RELAY_URL = "https://relay.example.test";
 
 export interface RecordedDpopProof {
+  readonly proof: string;
   readonly method: string;
   readonly url: string;
   readonly accessToken: string | undefined;
@@ -44,6 +45,8 @@ export interface RecordedDpopProof {
 export interface FakeDpopSigner {
   readonly thumbprint: string;
   readonly proofs: Array<RecordedDpopProof>;
+  /** How long the proof for a socket takes to sign. Other proofs are ready at once. */
+  socketProofDelay: Duration.Input;
   readonly layer: Layer.Layer<ManagedRelay.ManagedRelayDpopSigner>;
 }
 
@@ -52,21 +55,26 @@ export const makeFakeDpopSigner = (thumbprint = "thumbprint-1"): FakeDpopSigner 
   let counter = 0;
   const service = ManagedRelay.ManagedRelayDpopSigner.of({
     thumbprint: Effect.succeed(thumbprint),
-    createProof: (input) =>
-      Effect.sync(() => {
-        proofs.push({
-          method: input.method,
-          url: input.url,
-          accessToken: input.accessToken,
-        });
-        return `dpop-proof-${++counter}:${input.method}:${new URL(input.url).pathname}`;
-      }),
+    createProof: Effect.fnUntraced(function* (input) {
+      const { pathname } = new URL(input.url);
+      if (pathname === "/ws") yield* Effect.sleep(signer.socketProofDelay);
+      const proof = `dpop-proof-${++counter}:${input.method}:${pathname}`;
+      proofs.push({
+        proof,
+        method: input.method,
+        url: input.url,
+        accessToken: input.accessToken,
+      });
+      return proof;
+    }),
   });
-  return {
+  const signer: FakeDpopSigner = {
     thumbprint,
     proofs,
+    socketProofDelay: 0,
     layer: Layer.succeed(ManagedRelay.ManagedRelayDpopSigner, service),
   };
+  return signer;
 };
 
 export interface LinkedRelayEnvironment {
@@ -84,6 +92,7 @@ export interface LinkedRelayEnvironment {
     | null
     | { readonly kind: "tunnel_not_enabled"; readonly traceId?: string }
     | { readonly kind: "unavailable"; readonly status?: number }
+    | { readonly kind: "network_error" }
     | { readonly kind: "silent" }
     | { readonly kind: "delay"; readonly delay: Duration.Input }
     | { readonly kind: "gate"; readonly gate: Deferred.Deferred<void> };
@@ -93,6 +102,9 @@ export interface FakeRelay {
   readonly relayUrl: string;
   readonly origin: string;
   readonly environments: Map<EnvironmentId, LinkedRelayEnvironment>;
+  /** How long `/v1/client/dpop-token` takes. */
+  tokenExchangeDelay: Duration.Input;
+  readonly bootstrapCredentials: Array<string>;
   readonly connectCalls: Array<{ readonly environmentId: EnvironmentId; readonly count: number }>;
   readonly listCalls: Array<{ readonly atMillis: number }>;
   readonly statusCalls: Array<{ readonly environmentId: EnvironmentId }>;
@@ -167,7 +179,7 @@ export const makeFakeRelay = Effect.fn("ClientTestkit.makeFakeRelay")(function* 
   const listCalls: Array<{ readonly atMillis: number }> = [];
   const statusCalls: Array<{ readonly environmentId: EnvironmentId }> = [];
   let tokenSeq = 0;
-  let credentialSeq = 0;
+  const bootstrapCredentials: Array<string> = [];
 
   const linkHost: FakeRelay["linkHost"] = (host, options) => {
     const httpBaseUrl = options?.httpBaseUrl ?? host.httpBaseUrl;
@@ -196,6 +208,7 @@ export const makeFakeRelay = Effect.fn("ClientTestkit.makeFakeRelay")(function* 
       const now = yield* Clock.currentTimeMillis;
 
       if (url.pathname === "/v1/client/dpop-token") {
+        yield* Effect.sleep(relay.tokenExchangeDelay);
         let requestedScope = "environment:connect";
         const bodyText = readFetchBody(init.body);
         if (bodyText !== null) {
@@ -216,7 +229,7 @@ export const makeFakeRelay = Effect.fn("ClientTestkit.makeFakeRelay")(function* 
           access_token: `relay-dpop-access-${++tokenSeq}`,
           issued_token_type: RelayAccessTokenType,
           token_type: "DPoP",
-          expires_in: 3_600,
+          expires_in: 1_800,
           scope: requestedScope,
         });
       }
@@ -266,8 +279,8 @@ export const makeFakeRelay = Effect.fn("ClientTestkit.makeFakeRelay")(function* 
         const environmentId = EnvironmentId.make(decodeURIComponent(connectMatch[1]));
         connectCalls.push({ environmentId, count: connectCalls.length + 1 });
         const env = environments.get(environmentId);
-        if (env === undefined) {
-          return Response.json(
+        const notLinked = () =>
+          Response.json(
             {
               _tag: "RelayEnvironmentConnectNotAuthorizedError",
               code: "environment_connect_not_authorized",
@@ -276,14 +289,18 @@ export const makeFakeRelay = Effect.fn("ClientTestkit.makeFakeRelay")(function* 
             },
             { status: 403 },
           );
-        }
+        if (env === undefined) return notLinked();
         const fault = env.connectFault;
         if (fault !== undefined && fault !== null) {
           if (fault.kind === "silent") {
             return yield* Effect.never;
           }
+          if (fault.kind === "network_error") {
+            return yield* Effect.die(new TypeError("Failed to fetch"));
+          }
           if (fault.kind === "delay") {
             yield* Effect.sleep(fault.delay);
+            if (!environments.has(environmentId)) return notLinked();
           } else if (fault.kind === "gate") {
             yield* Deferred.await(fault.gate);
           } else if (fault.kind === "tunnel_not_enabled") {
@@ -310,9 +327,10 @@ export const makeFakeRelay = Effect.fn("ClientTestkit.makeFakeRelay")(function* 
         const response: RelayEnvironmentConnectResponse = {
           environmentId: env.connectEnvironmentIdOverride ?? env.environmentId,
           endpoint: env.endpoint,
-          credential: `relay-bootstrap-${++credentialSeq}`,
+          credential: `relay-bootstrap-${bootstrapCredentials.length + 1}`,
           expiresAt: DateTime.formatIso(DateTime.makeUnsafe(now + 300_000)),
         };
+        bootstrapCredentials.push(response.credential);
         return Response.json(response);
       }
 
@@ -326,7 +344,9 @@ export const makeFakeRelay = Effect.fn("ClientTestkit.makeFakeRelay")(function* 
     relayUrl,
     origin,
     environments,
+    tokenExchangeDelay: 0,
     connectCalls,
+    bootstrapCredentials,
     listCalls,
     statusCalls,
     linkHost,

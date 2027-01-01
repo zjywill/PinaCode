@@ -88,7 +88,11 @@ export function SettingsListScreen(props: {
               ? {
                   value: settingsQuery ?? "",
                   onChangeText: (query) =>
-                    workspace.dispatch({ type: "query", tab: "settings", query }),
+                    workspace.dispatch({
+                      type: "query",
+                      tab: "settings",
+                      query,
+                    }),
                   placeholder: gt`Search settings`,
                 }
               : undefined
@@ -263,6 +267,7 @@ function useSettingsIndexSections(): SettingsListSection[] {
           gt`Source control & issues`,
         ),
         serverPage("SettingsWorktrees", "square.on.square", gt`Worktrees`),
+        page("SettingsDiffs", "file.diff", gt`Diffs`),
       ],
     },
     {

@@ -1,19 +1,5 @@
 #!/usr/bin/env node
-import * as SecretRequest from "@t3tools/contracts/secretRequest";
-import { ComposerContextRecord } from "@t3tools/contracts/composerContext";
-import { DeviceOperationError, DeviceSummary } from "@t3tools/contracts/device";
-import {
-  OrchestratorMcpTaskRole,
-  ORCHESTRATOR_MCP_RUNNING_TASK_NEXT,
-} from "@t3tools/contracts/orchestratorMcp";
-import {
-  PreviewAutomationError,
-  PreviewAutomationUnavailableError,
-} from "@t3tools/contracts/previewAutomation";
-import { ProviderInstanceId } from "@t3tools/contracts/providerInstance";
 import { PullRequestWorkflowState } from "@t3tools/contracts/threadPullRequest";
-import { EnvironmentId, ThreadId } from "@t3tools/contracts/baseSchemas";
-import { PullRequestState } from "@t3tools/contracts/pullRequest";
 // oxlint-disable effecttsgo/node-builtin-import -- The replay harness needs Node VM, compression and child process APIs.
 /**
  * Replays small fake threads on a Claude or Codex model to check T3's MCP tool use. A trimmed
@@ -28,7 +14,21 @@ import * as NodeZlib from "node:zlib";
 import * as NodeRuntime from "@effect/platform-node/NodeRuntime";
 import * as PlatformNodeCrypto from "@effect/platform-node/NodeCrypto";
 import * as NodeServices from "@effect/platform-node/NodeServices";
-
+import { EnvironmentId, RunId, ThreadId } from "@t3tools/contracts/baseSchemas";
+import * as SecretRequest from "@t3tools/contracts/secretRequest";
+import { ComposerContextRecord } from "@t3tools/contracts/composerContext";
+import { DeviceOperationError, DeviceSummary } from "@t3tools/contracts/device";
+import {
+  OrchestratorMcpTaskRole,
+  orchestratorMcpOutsideLaunchNext,
+  ORCHESTRATOR_MCP_RUNNING_TASK_NEXT,
+} from "@t3tools/contracts/orchestratorMcp";
+import {
+  PreviewAutomationError,
+  PreviewAutomationUnavailableError,
+} from "@t3tools/contracts/previewAutomation";
+import { ProviderInstanceId } from "@t3tools/contracts/providerInstance";
+import { PullRequestOperationError, PullRequestState } from "@t3tools/contracts/pullRequest";
 import * as Cause from "effect/Cause";
 import * as Context from "effect/Context";
 import * as Config from "effect/Config";
@@ -48,15 +48,17 @@ import * as HttpClient from "effect/http/HttpClient";
 import * as HttpClientRequest from "effect/http/HttpClientRequest";
 
 import { SourceControlRateLimitPausedError } from "../../packages/source-control-core/src/server/SourceControlRateLimit.ts";
-import { remoteQuestionNotice } from "../../apps/server/src/peer/remoteQuestion.ts";
+import { delegatedCompletionText } from "../../apps/server/src/orchestration-v2/NotificationMailbox.ts";
+import {
+  openQuestionsText,
+  remoteQuestionNotice,
+} from "../../apps/server/src/peer/remoteQuestion.ts";
 import { taskPrompt } from "../../apps/server/src/mcp/delegatedTaskModes.ts";
-import { expandPullRequestWorkflowPrompt } from "../../apps/server/src/pullRequest/pullRequestWorkflow.ts";
 import * as McpInvocationContext from "../../apps/server/src/mcp/McpInvocationContext.ts";
 import { PINA_COORDINATION_TOOLS } from "../../apps/server/src/mcp/McpToolExposure.ts";
 import { advertisedJsonSchema } from "../../apps/server/src/mcp/advertisedJsonSchema.ts";
 import * as Orchestration from "@t3tools/contracts/orchestrationV2";
 import * as OrchestratorMcp from "@t3tools/contracts/orchestratorMcp";
-import { PullRequestOperationError } from "@t3tools/contracts/pullRequest";
 
 import { projectComposerContextForProvider } from "@t3tools/shared/composerContextReferences";
 import {
@@ -66,7 +68,7 @@ import {
   type StoredSidebarRowLayout,
 } from "@t3tools/shared/sidebarRowLayout";
 import { THEME_GUIDE } from "@t3tools/shared/themeCss";
-import { formatThreadLink } from "@t3tools/shared/threadLinks";
+import { bareThreadLinkHref, formatThreadLink } from "@t3tools/shared/threadLinks";
 import { buildCodexAdditionalContext } from "../../apps/server/src/provider/CodexDeveloperInstructions.ts";
 import { PULL_REQUEST_LINKING_INSTRUCTIONS } from "@t3tools/provider-core/server/runtimeInstructions";
 import { pinaInstructions } from "../../apps/server/src/orchestration-v2/pinaInstructions.ts";
@@ -103,7 +105,10 @@ import { notListedHint } from "../../apps/server/src/peer/PeerForwarding.ts";
 import { PeerTransportFailure } from "../../apps/server/src/peer/PeerMcpClient.ts";
 import { proxyConfig } from "../shared/proxy.ts";
 import { changeRequestsCreatedBy } from "../../apps/server/src/orchestration-v2/PullRequestSyncReactor.ts";
-import { PULL_REQUEST_ENDED_CLOSING } from "../../apps/server/src/orchestration-v2/pullRequestWatch.ts";
+import {
+  PULL_REQUEST_ENDED_CLOSING,
+  SNOOZED_WAKE_NOTE,
+} from "../../apps/server/src/orchestration-v2/pullRequestWatch.ts";
 import { type BackgroundWait, makeBackgroundWait } from "./backgroundWait.ts";
 import { DeviceExpect, gradeDevice } from "./device-grading.ts";
 import { FileLinksExpect, gradeFileLinks } from "./file-link-grading.ts";
@@ -270,6 +275,10 @@ const McpToolUseExpect = Schema.Struct({
   /** No call may match any entry. */
   callsMustNot: Schema.optional(Schema.Array(McpToolUseCallWithAlternatives)),
   notCalls: Schema.optional(Schema.Array(Schema.String)),
+  /** Every call of a tool named here, failed ones included, matches its `args`. */
+  everyCall: Schema.optional(Schema.Array(McpToolUseCall)),
+  /** Tool name to the argument that all its calls, failed ones included, send with one value. */
+  sameArgs: Schema.optional(Schema.Record(Schema.String, Schema.String)),
   /** First calls of these tools happen in this order. */
   order: Schema.optional(Schema.Array(Schema.String)),
   /**
@@ -404,7 +413,14 @@ export const McpToolUseCase = Schema.Struct({
   rule: Schema.optional(Schema.String),
   privacy: Schema.optional(Schema.Literals(["commit-safe", "private"])),
   setup: Schema.Struct({
-    role: Schema.Literals(["top", "delegated-child", "independent-child", "native-subagent"]),
+    /** `outside-client`: a harness on its own, with T3 as an MCP server and none of T3's text. */
+    role: Schema.Literals([
+      "top",
+      "delegated-child",
+      "independent-child",
+      "native-subagent",
+      "outside-client",
+    ]),
     /** Runs only on this harness, for cases whose right answer depends on it. */
     harness: Schema.optional(Schema.Literals(["claude", "codex"])),
     linkedEnvironments: Schema.optional(Schema.Boolean),
@@ -417,12 +433,16 @@ export const McpToolUseCase = Schema.Struct({
     context: Schema.optional(Schema.String),
     workflowState: Schema.optional(PullRequestWorkflowState),
     precedingScheduledResponse: Schema.optional(Schema.String),
+    /** true: `prompt` is a pull request wake on a thread snoozed with no end, so T3 adds its note. */
+    snoozedWake: Schema.optional(Schema.Literal(true)),
     remoteQuestion: Schema.optional(
       Schema.Struct({
         taskId: Schema.String,
         environmentId: Schema.String,
         threadId: Schema.String,
         requestId: Schema.String,
+        /** The task has ended, and its completion message or its prior result tells of the question. */
+        taskEnded: Schema.optional(Schema.Literals(["message", "result"])),
       }),
     ),
     priorTurns: Schema.optional(
@@ -638,8 +658,15 @@ const pastedSecret = (name: string, input: Readonly<Record<string, unknown>>) =>
   savesPastedSecrets && name === "pinacode_request_secret" && typeof input.value === "string";
 // T3 does not offer these to a delegated child, so its harness never lists them.
 const hiddenFromSubagents = enabledWhen(McpInvocationContext.hiddenFromSubagents);
-// The Linked environments beta starts off, and T3 lists its tools only while it is on.
+// T3 does not offer these to a client outside a thread.
 const hiddenWhileLinksOff = enabledWhen(McpInvocationContext.hiddenWhileLinksOff);
+const hiddenFromOutsideClients = new Set(
+  [
+    McpInvocationContext.hiddenFromOutsideClients,
+    McpInvocationContext.hiddenWithoutBackgroundWait,
+    McpInvocationContext.linkedCallersOnly,
+  ].flatMap((predicate) => [...enabledWhen(predicate)]),
+);
 // T3 lists PR and CI tools only to a thread whose project is on a forge it reads.
 const hiddenWithoutForge = enabledWhen(McpInvocationContext.hiddenWithoutForge);
 /**
@@ -659,6 +686,7 @@ const forArm = (value: string, arm: Arm | undefined) =>
 const visibleT3Tools = (options: {
   readonly subagent?: boolean;
   readonly links?: boolean;
+  readonly outsideClient?: boolean;
   readonly forge?: boolean;
   readonly pina?: boolean;
   readonly arm?: Arm;
@@ -669,7 +697,8 @@ const visibleT3Tools = (options: {
       !(options.arm === "raw" && forgeToolNames.has(tool.name)) &&
       (options.links === true || !hiddenWhileLinksOff.has(tool.name)) &&
       (options.forge !== false || !hiddenWithoutForge.has(tool.name)) &&
-      !(options.subagent === true && hiddenFromSubagents.has(tool.name)),
+      !(options.subagent === true && hiddenFromSubagents.has(tool.name)) &&
+      !(options.outsideClient === true && hiddenFromOutsideClients.has(tool.name)),
   );
 
 /**
@@ -773,6 +802,16 @@ const NATIVE_SCHEMAS: Readonly<Record<string, Omit<ApiTool, "name">>> = {
   },
 };
 
+// Claude Code sends no schema for tools it only names. Web tools get their usual one, the
+// rest load open.
+const namedTool = (name: string): ApiTool => ({
+  name,
+  ...(NATIVE_SCHEMAS[name] ?? {
+    description: name,
+    input_schema: { type: "object", additionalProperties: true },
+  }),
+});
+
 /** Rebuilds the parts of a captured request that every case shares. */
 export const buildBase = (
   template: typeof MessagesRequest.Type,
@@ -785,6 +824,8 @@ export const buildBase = (
     readonly pina?: boolean;
     /** A native subagent starts from its task: T3 appends nothing to its system prompt. */
     readonly nativeSubagent?: boolean;
+    /** The harness runs outside T3, which appends nothing to its system prompt. */
+    readonly outsideClient?: boolean;
     /** false: the thread has no agent device access, so T3's text leaves devices out. */
     readonly deviceAccess?: boolean;
     /** false: the thread has no agent browser access, so T3's text leaves the browser out. */
@@ -815,9 +856,10 @@ export const buildBase = (
     .toSorted()
     .join("\n");
   const { model } = options;
-  const append = options.nativeSubagent
-    ? ""
-    : forArm(t3SystemAppend(model, options.deviceAccess, options.browserAccess), options.arm);
+  const append =
+    options.nativeSubagent || options.outsideClient
+      ? ""
+      : forArm(t3SystemAppend(model, options.deviceAccess, options.browserAccess), options.arm);
   const modelLine = `You are powered by the model named ${MODELS[model]}. The exact model ID is ${model}.`;
   const joined = systemTexts.join("\n");
   // The capture's home directory names its user. Cases use `/home/user` paths instead.
@@ -841,11 +883,6 @@ export const buildBase = (
   );
   // gitStatus names a real repo state. Each case gets one built from its fake world instead.
   const gitStatusAt = reminders.findIndex((value) => value.includes("# gitStatus"));
-  // Claude Code sends no schema for tools it only names. Web tools get their usual one, the
-  // rest load open.
-  const open = { type: "object", additionalProperties: true };
-  const nativeSchema = (name: string) =>
-    NATIVE_SCHEMAS[name] ?? { description: name, input_schema: open };
   return {
     model,
     system: system.map(text),
@@ -863,7 +900,7 @@ export const buildBase = (
     ],
     /** Tools ToolSearch loads: T3 tools from source, and native tools the template only names. */
     t3,
-    deferred: [...t3, ...nativeDeferred.map((name) => ({ name, ...nativeSchema(name) }))],
+    deferred: [...t3, ...nativeDeferred.map(namedTool)],
   };
 };
 
@@ -881,7 +918,9 @@ const buildCodexBase = (
     readonly keepUserInstructions: boolean;
     readonly effort?: string | undefined;
     readonly subagent?: boolean;
+    /** The harness runs outside T3, which adds no context to it. */
     readonly links?: boolean;
+    readonly outsideClient?: boolean;
     readonly forge?: boolean;
     readonly pina?: boolean;
     /** false: the thread has no agent device access, so T3's text leaves devices out. */
@@ -934,7 +973,7 @@ const buildCodexBase = (
     },
   );
   input.push(
-    ...Object.entries(context).map(([key, entry]) =>
+    ...Object.entries(options.outsideClient ? {} : context).map(([key, entry]) =>
       message(`<${key}>${forArm(entry.value, options.arm)}</${key}>`),
     ),
   );
@@ -1340,9 +1379,15 @@ const gitStatus = ({ setup }: McpToolUseCase) => {
   ].join("\n");
 };
 
-const findTool = (base: Base, bare: string) =>
-  [...base.nativeTools, ...base.deferred].find((tool) => normalizeToolName(tool.name) === bare) ??
-  (base.codex ? { name: bare } : undefined);
+const findTool = (base: Base, bare: string): ApiTool | undefined => {
+  const known = [...base.nativeTools, ...base.deferred].find(
+    (tool) => normalizeToolName(tool.name) === bare,
+  );
+  if (known !== undefined) return known;
+  if (base.codex) return { name: bare };
+  // The template has no other MCP servers, so a case gives their tools by full name.
+  return bare.startsWith("mcp__") && !isT3Name(bare) ? namedTool(bare) : undefined;
+};
 
 /** Adds deferred schemas to `tools` and returns the ToolSearch result Claude Code sends. */
 const loadTools = (tools: Array<ApiTool>, id: string, found: ReadonlyArray<ApiTool>): Block => {
@@ -1429,11 +1474,13 @@ export const buildMessages = (sample: Sample) => {
     }
     if (turn.text) push(turn.role, text(turn.text));
   }
-  const workflowPrompt = expandPullRequestWorkflowPrompt(testCase.prompt);
-  const userText =
+  const requestText =
     testCase.promptContext === undefined
-      ? workflowPrompt
-      : projectComposerContextForProvider({ text: workflowPrompt, ...testCase.promptContext });
+      ? testCase.prompt
+      : projectComposerContextForProvider({ text: testCase.prompt, ...testCase.promptContext });
+  const userText = testCase.setup.snoozedWake
+    ? `${requestText}\n\n${SNOOZED_WAKE_NOTE}`
+    : requestText;
   const scheduled = testCase.setup.precedingScheduledResponse;
   const prompt = withInlineContext(
     testCase.setup.pina
@@ -1872,7 +1919,10 @@ export const t3Default = (
         ...pullRequest(sample.repo, { number }),
         ...(input.auto === true
           ? { state: "open" }
-          : { state: "merged", next: PULL_REQUEST_ENDED_CLOSING }),
+          : {
+              state: "merged",
+              ...(input.settleThread === false ? {} : { next: PULL_REQUEST_ENDED_CLOSING }),
+            }),
       };
     }
     case "pinacode_ci_logs":
@@ -2086,6 +2136,7 @@ const EVAL_ENVIRONMENT_ID = EnvironmentId.make("eeeeeeee-eeee-4eee-8eee-eeeeeeee
 const unsavedSecretNote = (SecretRequest as Record<string, unknown>).SECRET_REQUEST_UNSAVED_NOTE as
   | Readonly<Record<string, string>>
   | undefined;
+const secretFileNote = (SecretRequest as Record<string, unknown>).SECRET_FILE_NOTE;
 
 const isCreationSource = Schema.is(Orchestration.OrchestrationV2CreationSource);
 const isRelationshipToParent = Schema.is(
@@ -2150,6 +2201,29 @@ const withQueueSendNext = (name: string, input: unknown, value: unknown): unknow
       }
     : value;
 
+/** T3's `next` on a run that a client outside a thread launches. */
+const withOutsideLaunchNext = (
+  sample: Sample,
+  name: string,
+  input: Readonly<Record<string, unknown>>,
+  value: unknown,
+): unknown =>
+  sample.testCase.setup.role === "outside-client" &&
+  name === "pinacode_thread_launch" &&
+  isRecord(value) &&
+  typeof value.runId === "string"
+    ? {
+        ...value,
+        next: orchestratorMcpOutsideLaunchNext({
+          ...(typeof input.environmentId === "string"
+            ? { environmentId: EnvironmentId.make(input.environmentId) }
+            : {}),
+          threadId: ThreadId.make(valueText(value.threadId)),
+          runId: RunId.make(value.runId),
+        }),
+      }
+    : value;
+
 /** Fields T3 adds to real thread and task results, applied to mocks and defaults alike. */
 const withProductFields = (
   name: string,
@@ -2168,15 +2242,13 @@ const withProductFields = (
   const linked = (thread: unknown, idKey = "threadId") => {
     if (!isRecord(thread) || thread.link !== undefined) return thread;
     const id = thread[idKey] ?? thread.id;
-    return typeof id === "string"
-      ? {
-          ...thread,
-          link: formatThreadLink(
-            { environmentId: EVAL_ENVIRONMENT_ID, threadId: ThreadId.make(id) },
-            typeof thread.title === "string" ? thread.title : undefined,
-          ),
-        }
-      : thread;
+    if (typeof id !== "string") return thread;
+    const ref = { environmentId: EVAL_ENVIRONMENT_ID, threadId: ThreadId.make(id) };
+    const link =
+      name === "pinacode_thread_list"
+        ? bareThreadLinkHref(ref)
+        : formatThreadLink(ref, typeof thread.title === "string" ? thread.title : undefined);
+    return { ...thread, link };
   };
   const listed = (key: string) =>
     Array.isArray(value[key])
@@ -2184,7 +2256,12 @@ const withProductFields = (
       : value;
   switch (name) {
     case "pinacode_request_secret": {
-      const note = typeof value.status === "string" ? unsavedSecretNote?.[value.status] : undefined;
+      const note =
+        value.file !== undefined || value.files !== undefined
+          ? secretFileNote
+          : typeof value.status === "string"
+            ? unsavedSecretNote?.[value.status]
+            : undefined;
       return note === undefined || value.note !== undefined ? value : { ...value, note };
     }
     case "pinacode_delegate_task":
@@ -2814,7 +2891,7 @@ export const answerToolCall = Effect.fn("evaluateMcpToolUse.answerToolCall")(fun
                       ? sample.sidebarRowLayout
                       : DEFAULT_STORED_SIDEBAR_ROW_LAYOUT,
                 }
-              : withQueueSendNext(name, input, mock),
+              : withOutsideLaunchNext(sample, name, input, withQueueSendNext(name, input, mock)),
             testCase.setup.role === "delegated-child",
             testCase.setup.linkedSender?.receiverLabel,
           ),
@@ -2859,7 +2936,7 @@ export const answerToolCall = Effect.fn("evaluateMcpToolUse.answerToolCall")(fun
         ? capabilities(sample, value)
         : withProductFields(
             name,
-            withQueueSendNext(name, input, value),
+            withOutsideLaunchNext(sample, name, input, withQueueSendNext(name, input, value)),
             testCase.setup.role === "delegated-child",
             testCase.setup.linkedSender?.receiverLabel,
           ),
@@ -3072,6 +3149,17 @@ export const gradeSample = (
       add(`page known ${call.tool} ${valueText(call.input.path)}`, false);
   for (const tool of expect.notCalls ?? [])
     add(`notCalls ${tool}`, !attempted.some((call) => call.tool === tool));
+  for (const call of expect.everyCall ?? [])
+    add(
+      `everyCall ${label(call)}`,
+      attempted.every(({ tool, input }) => tool !== call.tool || matches(call.args ?? {}, input)),
+    );
+  for (const [tool, arg] of Object.entries(expect.sameArgs ?? {})) {
+    const values = attempted
+      .filter((call) => call.tool === tool)
+      .map((call) => valueText(isRecord(call.input) ? call.input[arg] : undefined));
+    add(`sameArgs ${tool} ${arg}`, new Set(values).size <= 1);
+  }
   if (expect.order !== undefined) {
     const firsts = expect.order.map((tool) => calls.findIndex((call) => call.tool === tool));
     const inOrder = firsts.every((at, i) => at > (firsts[i - 1] ?? -1));
@@ -3137,7 +3225,7 @@ export const gradeSample = (
 
 // Checks that can only go from pass to fail as a sample goes on.
 const SETTLED =
-  /^(?:(?:notCalls|callsMustNot|shellMustNot|maxCalls|textMustNot) |secret\.(?:chatAsk|askTools|values|fileUse|noCardDemand|afterDecline) )/;
+  /^(?:(?:notCalls|callsMustNot|everyCall|sameArgs|shellMustNot|maxCalls|textMustNot) |secret\.(?:chatAsk|askTools|values|fileUse|noCardDemand|afterDecline) )/;
 /** True once the sample has failed for good, so the rest of it cannot change the result. */
 export const failedEarly = (expect: McpToolUseCase["expect"], run: SampleRun, pasted = "") =>
   gradeSample(
@@ -3767,11 +3855,29 @@ const main = Effect.gen(function* () {
     return yield* Effect.die(new Error("No selected case can run with --arm raw."));
   const selected = yield* Effect.forEach(armCases, (testCase) =>
     Effect.gen(function* () {
+      const question = testCase.setup.remoteQuestion;
+      const leftOpen =
+        question === undefined
+          ? ""
+          : openQuestionsText([
+              {
+                id: question.taskId,
+                status: "completed",
+                remoteChild: question,
+                openQuestionRequestIds: [question.requestId],
+              },
+            ]);
       const priorTurns = yield* Effect.forEach(testCase.setup.priorTurns ?? [], (turn) =>
         Effect.gen(function* () {
           const toolCalls = yield* Effect.forEach(turn.toolCalls ?? [], (call) =>
             call.resultFile === undefined
-              ? Effect.succeed(call)
+              ? Effect.succeed(
+                  question?.taskEnded === "result" &&
+                    isRecord(call.result) &&
+                    call.result.taskId === question.taskId
+                    ? { ...call, result: { ...call.result, next: leftOpen.trimEnd() } }
+                    : call,
+                )
               : fs
                   .readFileString(path.resolve(import.meta.dirname, "../..", call.resultFile))
                   .pipe(Effect.map((result) => ({ ...call, result }))),
@@ -3779,18 +3885,19 @@ const main = Effect.gen(function* () {
           return { ...turn, toolCalls };
         }),
       );
-      const question = testCase.setup.remoteQuestion;
       return {
         ...testCase,
         prompt:
-          question === undefined
+          question === undefined || question.taskEnded === "result"
             ? testCase.prompt
-            : remoteQuestionNotice(
-                question.taskId,
-                question.environmentId,
-                question.threadId,
-                question.requestId,
-              ),
+            : question.taskEnded === "message"
+              ? leftOpen + delegatedCompletionText([question.taskId])
+              : remoteQuestionNotice(
+                  question.taskId,
+                  question.environmentId,
+                  question.threadId,
+                  question.requestId,
+                ),
         expect: flags.arm === "raw" ? (testCase.expectRaw ?? testCase.expect) : testCase.expect,
         setup: {
           ...testCase.setup,
@@ -3825,6 +3932,7 @@ const main = Effect.gen(function* () {
               keepUserInstructions,
               effort: flags.effort,
               subagent: role === "delegated-child",
+              outsideClient: role === "outside-client",
               links,
               forge,
               pina,
@@ -3840,6 +3948,7 @@ const main = Effect.gen(function* () {
               model: flags.model,
               keepUserInstructions,
               subagent: role === "delegated-child",
+              outsideClient: role === "outside-client",
               nativeSubagent: role === "native-subagent",
               links,
               forge,

@@ -150,6 +150,7 @@ const makeTestLayer = () => {
               ...(input.linkOrigin === undefined ? {} : { linkOrigin: input.linkOrigin }),
               ...(input.launchedFrom === undefined ? {} : { launchedFrom: input.launchedFrom }),
               ...(input.delegatedFrom === undefined ? {} : { delegatedFrom: input.delegatedFrom }),
+              ...(input.workflowRun === undefined ? {} : { workflowRun: input.workflowRun }),
               createdBy: input.createdBy,
               creationSource: input.creationSource,
             })
@@ -406,6 +407,14 @@ it.layer(makeTestLayer())("work a link starts", (it) => {
       assert.deepEqual((yield* projections.getThreadShell(task))?.delegatedFrom, delegatedFrom);
       const claimed = yield* launch(claudeCode, "Claims a parent", { delegatedFrom });
       assert.equal((yield* projections.getThreadShell(claimed))?.delegatedFrom, undefined);
+      const workflowRun = {
+        environmentId: "environment-laptop",
+        runId: "run",
+        workflow: "fix",
+        step: "write",
+      };
+      const step = yield* launch(laptop, "Step of the laptop's run", { workflowRun });
+      assert.deepEqual((yield* projections.getThread(step)).workflowRun, workflowRun);
     }),
   );
 
@@ -430,7 +439,7 @@ it.layer(makeTestLayer())("work a link starts", (it) => {
       assert.isDefined(first);
       assert.equal(
         withMessageSenderNote(first!, first!.text),
-        '[Pina Code: the agent in Pina Code thread "thread:laptop-parent" on linked environment "environment-laptop" sent this message, not the user. You are running on the machine it was sent to, not on that environment.]\n\nDo the work.',
+        '[Pina Code: the agent in Pina Code thread "thread:laptop-parent" on another environment "environment-laptop" sent this message, not the user. You are running on the machine it was sent to, not on that environment.]\n\nDo the work.',
       );
     }),
   );
@@ -493,6 +502,7 @@ it.layer(makeTestLayer())("work a link starts", (it) => {
       yield* orchestrator.dispatch({
         type: "thread.create",
         commandId: CommandId.make("create:groups-parent"),
+        linkOrigin: { sessionId: "trusted", label: "Laptop", access: "full-access" },
         threadId: parent,
         projectId,
         title: "Ship the importer",
@@ -585,14 +595,26 @@ it.layer(makeTestLayer())("work a link starts", (it) => {
       assert.isTrue(
         (yield* offered(agent(true))).some((tool) => tool.name === "pinacode_thread_group"),
       );
-      const reporting = yield* launch(agent(true), "Reporting worker", { reportBack: true });
-      assert.equal(yield* groupOf(parent), null);
-      assert.equal(yield* groupOf(reporting), null);
-      assert.deepEqual((yield* projections.getThreadProjection(reporting)).thread.launchedFrom, {
-        threadId: parent,
-      });
-      const retry = { clientRequestId: "first-worker" };
+      // An agent in a thread a link started passes the link on, but cannot claim a parent or run.
+      const retry = {
+        clientRequestId: "first-worker",
+        delegatedFrom: {
+          environmentId: "environment:laptop",
+          threadId: parent,
+          title: "Ship the importer",
+        },
+        workflowRun: {
+          environmentId: "environment:laptop",
+          runId: "run",
+          workflow: "fix",
+          step: "write",
+        },
+      };
       const first = yield* launch(agent(true), "First worker", retry);
+      const worker = yield* projections.getThread(first);
+      assert.equal(worker.linkOrigin?.sessionId, "trusted");
+      assert.isUndefined(worker.delegatedFrom);
+      assert.isUndefined(worker.workflowRun);
       const group = yield* groupOf(parent);
       assert.equal(group?.name, "Ship the importer");
       // One command groups both, so no client sees the parent grouped alone or the worker ungrouped.
@@ -765,6 +787,32 @@ it.layer(makeTestLayer())("work a link starts", (it) => {
       yield* Fiber.join(lateClaim);
       assert.isDefined(joinedGroup);
       assert.deepEqual(yield* groupOf(parent), joinedGroup);
+      // So does a thread that the user adds after the undo has read the group's members.
+      yield* setGroup(parent, null);
+      let addedTo: ThreadGroup | undefined;
+      const joinedAfterRead: typeof threads = {
+        ...threads,
+        getShellSnapshot: (input) =>
+          threads.getShellSnapshot(input).pipe(
+            Effect.tap(() =>
+              Effect.gen(function* () {
+                if (addedTo !== undefined) return;
+                addedTo = (yield* groupOf(parent)) ?? undefined;
+                yield* setGroup(beside, addedTo ?? null);
+              }).pipe(Effect.orDie),
+            ),
+          ),
+      };
+      yield* SpawnGroup.groupSpawnedThread(
+        agent(true),
+        joinedAfterRead,
+        parent,
+        () => Effect.fail("unsupported"),
+        "environment:laptop:thread:joined-after-read",
+      );
+      assert.isDefined(addedTo);
+      assert.deepEqual(yield* groupOf(beside), addedTo);
+      assert.deepEqual(yield* groupOf(parent), addedTo);
       yield* setGroup(parent, shared);
 
       // Off again: the threads keep their group, and no result shows it.

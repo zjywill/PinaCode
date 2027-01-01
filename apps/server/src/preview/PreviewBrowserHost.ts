@@ -19,7 +19,7 @@ const USERNS_RESTRICTION = "/proc/sys/kernel/apparmor_restrict_unprivileged_user
 export const APPARMOR_PROFILE_PATH = "/etc/apparmor.d/t3-chrome-headless-shell";
 
 /** Match Ubuntu's Chrome profile; unconfined adds nothing beyond userns. */
-export const APPARMOR_PROFILE = `# Written by \`t3 browser setup\`: lets T3 Code's headless browser use Chrome's sandbox.
+export const APPARMOR_PROFILE = `# Written by \`pinacode browser setup\`: lets Pina Code's headless browser use Chrome's sandbox.
 abi <abi/4.0>,
 include <tunables/global>
 
@@ -53,9 +53,12 @@ export const DEBIAN_PACKAGES: ReadonlyArray<ReadonlyArray<string>> = [
 
 export class PreviewBrowserSandboxError extends Schema.TaggedError<PreviewBrowserSandboxError>()(
   "PreviewBrowserSandboxError",
-  { setupCommand: Schema.String },
+  { setupCommand: Schema.optionalKey(Schema.String) },
 ) {
   override get message(): string {
+    if (this.setupCommand === undefined) {
+      return `Chrome's sandbox cannot start. Check the host's user namespace policy. In Incus or LXC, check the container's host too. If AppArmor restricts user namespaces, ask the administrator to install Pina Code's profile on that host, then run apparmor_parser -r ${APPARMOR_PROFILE_PATH}.`;
+    }
     return `This host blocks the sandbox Pina Code's browser runs in (AppArmor on Ubuntu 23.10+). Run \`${this.setupCommand}\` on the host once to allow it, then try again.`;
   }
 }
@@ -75,7 +78,7 @@ export class PreviewBrowserRootError extends Schema.TaggedError<PreviewBrowserRo
   {},
 ) {
   override get message(): string {
-    return "T3 server is running as root; Chrome's sandbox cannot start. Run T3 as a nonroot user. Otherwise set `T3CODE_SERVER_BROWSER_SANDBOX=0` in the T3 server's environment and restart the server; this disables Chrome's sandbox. Manual: `T3CODE_SERVER_BROWSER_SANDBOX=0 t3 serve`. Systemd: add `Environment=T3CODE_SERVER_BROWSER_SANDBOX=0` under `[Service]`, reload systemd, then restart the service. `t3 browser setup` cannot fix root sandboxing.";
+    return "Pina Code server is running as root; Chrome's sandbox cannot start. Run Pina Code as a nonroot user. Otherwise set `T3CODE_SERVER_BROWSER_SANDBOX=0` in the Pina Code server's environment and restart the server; this disables Chrome's sandbox. Manual: `T3CODE_SERVER_BROWSER_SANDBOX=0 pinacode serve`. Systemd: add `Environment=T3CODE_SERVER_BROWSER_SANDBOX=0` under `[Service]`, reload systemd, then restart the service. `pinacode browser setup` cannot fix root sandboxing.";
   }
 }
 
@@ -97,9 +100,8 @@ export const diagnoseLaunchFailure = Effect.fn("PreviewBrowserHost.diagnoseLaunc
     if (input.output.includes(ROOT_SANDBOX_SIGNATURE)) return new PreviewBrowserRootError();
     if (input.output.includes(NO_SANDBOX_SIGNATURE)) {
       // Playwright reports Chrome's refusal to sandbox as root as a sandbox failure too.
-      return (yield* HostProcess.UserId) === 0
-        ? new PreviewBrowserRootError()
-        : new PreviewBrowserSandboxError({ setupCommand });
+      if ((yield* HostProcess.UserId) === 0) return new PreviewBrowserRootError();
+      return new PreviewBrowserSandboxError((yield* sandboxBlocked) ? { setupCommand } : {});
     }
     if ((yield* HostProcess.Platform) !== "linux") return undefined;
     const libraries = yield* missingLibraries(input.executable);

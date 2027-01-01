@@ -3428,6 +3428,7 @@
   "d6064ab3de2ceb9b": "Zapomnieć tę próbę wysłania?",
   "95f6e6eb39eb739a": "Nie potwierdzono dostarczenia wiadomości. Pierwotna wiadomość może jeszcze dotrzeć.",
   "5862b59a59f2ffb3": "Wersja robocza zostanie tutaj. Jeśli zapomnisz tę próbę, ponowne wysłanie rozpocznie osobny czat boczny.",
+  "f4ea1470d6780864": "zaktualizuj Pina Code na tym komputerze",
   "df4fdf30955a7955": "Kompaktowanie przed wygaśnięciem cache…",
   "01072a167f10eb08": "Kompaktowanie…",
   "cd7b04b6cf312a8e": "Automatycznie skompaktowano przed wygaśnięciem cache",
@@ -3479,6 +3480,7 @@
   "84d2e00915e85ac4": "Nie udało się utworzyć dowodu autoryzacji środowiska.",
   "bb92b468263bf828": "Nie udało się załadować klucza autoryzacji środowiska.",
   "10a08bee0ec77b65": "Minął limit czasu podczas odnawiania poświadczenia środowiska.",
+  "0bd64c3d33137073": "Nie udało się załadować logowania Pina Connect.",
   "9c707077ee352c90": [
     "Ten klient nie jest obsługiwany przez ten serwer. Zaktualizuj aplikację lub użyj zgodnego wydania, aby połączyć się z ",
     ["host"],
@@ -4201,7 +4203,7 @@
   "0c09a0edd1762e4d": "Brak danych",
   "c9e7bc311a041f09": "Projekt",
   "d842d00ea0b81447": "Gałąź",
-  "b92ed6e2a1ff7185": "Worktree",
+  "b92ed6e2a1ff7185": "Katalog roboczy",
   "4e224d52b9ff3685": "Workspace",
   "63288c286cbe98fd": [
     [
@@ -4508,30 +4510,6 @@
             }
           ]
         ]
-      }
-    ]
-  ],
-  "435de8cfdaf4f8f6": [
-    [
-      "total",
-      "plural",
-      {
-        "few": [["live"], " z ", ["total"], " agentów pracuje"],
-        "many": [["live"], " z ", ["total"], " agentów pracuje"],
-        "one": [["live"], " z ", ["total"], " agenta pracuje"],
-        "other": [["live"], " z ", ["total"], " agentów pracuje"]
-      }
-    ]
-  ],
-  "fdef871fce25764a": [
-    [
-      "count",
-      "plural",
-      {
-        "few": [["count"], " agenci gotowi"],
-        "many": [["count"], " agentów gotowych"],
-        "one": [["count"], " agent gotowy"],
-        "other": [["count"], " agentów gotowych"]
       }
     ]
   ],
@@ -7035,7 +7013,7 @@
   "6da640c1bb806b85": "Tylko najwyższy poziom",
   "c9b52596d9e065c0": "Pomiń",
   "3156e97be5954f86": "Bieżący worktree",
-  "cd3933c4d1740135": "Worktree",
+  "cd3933c4d1740135": "Katalog roboczy",
   "beb2286a4d9c291d": "Lokalny checkout",
   "b1c1e5a7e24221a9": ["Poprzedni worktree (", ["branch"], ")"],
   "f21a2cf51b1d4f5b": "Poprzedni worktree",
@@ -7986,7 +7964,6 @@
       "v": "v"
     }
   ],
-  "e7f16bdbdf14c95c": "Nieprawidłowa konfiguracja skrótów klawiszowych",
   "5f1cce2a6ac695db": "Przywracanie Twoich wątków…",
   "a1c67239ce1621a9": [
     [
@@ -9711,6 +9688,7 @@
     ["environments"],
     ". Zachowano tam dotychczasowy wybór."
   ],
+  "c6a38205241da795": "To środowisko nie obsługuje tego ustawienia. Zaktualizuj na nim Pina Code.",
   "5ddd22b70b76ed3e": "Otwórz w panelu bocznym",
   "8d739f39efade9eb": ["Nie udało się skopiować. Wpisz zamiast tego ", ["command"], "."],
   "5d3ec9d6b326fe06": "Nie udało się rozpocząć triażu",
@@ -12071,7 +12049,6 @@
   "1e18736c5a0b0c8f": ["na ", ["environment"]],
   "173bb3a942561a0e": "Nowa sesja",
   "1ab7245a1a413ac2": "Kontekst scalono z powrotem. Twoja następna wiadomość go uwzględni.",
-  "e068ab7312d3a55a": "Przekazanie kontekstu oczekuje",
   "50f167ba2a9765f4": "Przekazanie kontekstu",
   "37c5c772522019f5": [
     "Utworzono wątek · ",
@@ -12623,6 +12600,8 @@
   "03f60bfa49fac05f": [["environment"], " jest offline"],
   "231ebd12f91c2ba1": "Ponów teraz",
   "79be67c8885af022": "Połącz ponownie",
+  "688280f8a1e75025": "Wyłącz",
+  "e0ba31a8b02bd1a8": "Włącz",
   "48ce6c77a1a4c1a7": ["Nie udało się zaktualizować serwera ", ["environment"]],
   "58c3051c49053aca": ["Aktualizowanie serwera ", ["environment"]],
   "4ed36b1c42bbf339": "Nie udało się zaktualizować serwera",
@@ -16494,7 +16473,21 @@
   "89db2c7440f09a28": "Napraw uwagi w tym wątku",
   "de362c885cc0eb94": "Napraw uwagi w wątku",
   "1e4cf3ff5b623253": [["pending"], " z ", ["total"], " uruchomionych"],
-  "d9d94f6262580527": [["actionRequired"], " z ", ["total"], " oczekuje na działania"],
+  "d9d94f6262580527": [
+    ["actionRequired"],
+    " z ",
+    ["total"],
+    " ",
+    [
+      "actionRequired",
+      "plural",
+      {
+        "few": "oczekują",
+        "other": "oczekuje"
+      }
+    ],
+    " na działania"
+  ],
   "e9b143ff56fcc911": [["failed"], " nieudanych"],
   "65188586054eb059": [["failed"], " z ", ["total"], " nieudanych"],
   "6ec90227c1607200": "Wszystkie sprawdzenia zakończyły się powodzeniem",
@@ -16795,7 +16788,6 @@
   "159a22a3fe191ef2": "Nie udało się skopiować wersji",
   "e747678bca485d48": ["Kopiuj wersję ", ["version"]],
   "18040c4f55f3b533": "Wersja",
-  "fd1d2853467e6195": "Kopiuj wersję",
   "c1700d02d01e7577": "Szukaj w rejestrze ACP",
   "63d9d513f86087ec": "Szukaj agentów…",
   "c7cec4c4386e7d75": "Przeszukiwanie rejestru ACP.",
@@ -17039,9 +17031,6 @@
   "8945d4f46f6f548f": "Przywróć domyślne wyświetlanie poziomu rozumowania",
   "ed11c79aa6b8865d": "Wyświetlanie poziomu rozumowania",
   "09e3374ce6e149d0": "Słowo (domyślnie)",
-  "45b09710cf223ed7": "Ukryj na ekranie wykryte adresy e-mail, adresy IP i klucze API. Niektóre dane mogą pozostać widoczne. Wysyłany i kopiowany tekst pozostaje bez zmian.",
-  "6dc726736afd7440": "Po zamknięciu okna Pina Code nadal działa w zasobniku systemowym, więc agenci i połączenia zdalne pozostają aktywne. Za pomocą ikony w zasobniku możesz otworzyć lub zamknąć aplikację. Jeśli pulpit nie ma zasobnika systemowego, zamknięcie okna kończy działanie Pina Code.",
-  "e02bf2715c35881a": "Po zamknięciu okna Pina Code nadal działa w zasobniku systemowym, więc agenci i połączenia zdalne pozostają aktywne. Za pomocą ikony w zasobniku możesz otworzyć lub zamknąć aplikację.",
   "49bce89fbd863d75": "Działaj dalej w zasobniku systemowym",
   "b39959839820cb3f": "Składaj matematykę LaTeX, taką jak $x^2$ albo \\[x^2\\], w wiadomościach i podglądach Markdown. Edytor zachowuje edytowalne źródło TeX.",
   "fbf55f7b88a7ed01": "Przywróć domyślne renderowanie matematyki",
@@ -18642,6 +18631,7 @@
   "4db91e06263028d3": "Edytuj klauzulę when dla nowego skrótu klawiszowego",
   "b5efb85b6c107222": "Anuluj nowy skrót klawiszowy",
   "e742dda6f2e965a4": "Nowy skrót klawiszowy",
+  "3aba61957f831992": "Pina Code ignoruje te wpisy w keybindings.json, dopóki nie zostaną poprawione lub usunięte.",
   "a6b2496af352c6c2": "Niektóre skróty może jako pierwsza przechwycić przeglądarka. Aplikacja pulpikowa odbiera je wszystkie.",
   "ef443da2fcc2c71f": "Plik skrótów klawiszowych nie został otwarty.",
   "d311efa3f66c37c2": "Nie udało się zapisać skrótu klawiszowego",
@@ -18662,31 +18652,20 @@
   "30744965b7824336": "Wyłączone",
   "7649181bd2173f19": "Automatyczne",
   "9d32746c0e493ffb": "Beta",
-  "305873990baf4738": "Grupuj wątki panelu bocznego w foldery projektów. Przypięte wątki zostają na górze, a Uśpione i Dokończone pod folderami.",
   "36cb362e5532a52c": "Wyłącz nieciekawy panel boczny",
   "2538540e3b2f58ed": "Włącz nieciekawy panel boczny",
   "ccc1e5c173b087a2": "Nieciekawy panel boczny (grupowanie po projekcie)",
-  "163de303cac06994": "Na pasku bocznym wybierz „Dodaj do grupy…” lub „Przenieś do grupy…” (w „Uporządkuj”, jeśli jest widoczne). Forki i wątki uruchomione przez agenta dołączają automatycznie. Subagenci pozostają osobno.",
   "2f50aa20dc2b1bf0": "Grupy wątków",
   "5e44213d3518a6cd": "beta grupa powiązane wątki panel boczny komputery dodaj do grupy przenieś do grupy organizuj uporządkuj według tematu projekty forki subagenci",
-  "d15c3375b72fa1de": "Pokazuj wątki w folderach w dwóch wierszach: tytuł, a pod nim elementy, które umieścisz na karcie wątku na pasku bocznym w sekcji Wygląd.",
   "6601877529f4e924": "Wiersze folderów w dwóch liniach",
-  "ce10c93218c1a0df": "Zabarwia grupę wątków i jej wątki kolorem ikony grupy.",
-  "76d55f86413808ad": "Tło w kolorze grupy",
-  "0fe6e693462795bc": "beta grupa wątków odcień kolor tło wyróżnienie pasek boczny tint colour background",
   "8d64869059ad6f90": "Linki dla gości",
   "1c1929d5704758d3": "Powiązane środowiska",
   "b43641ed4dc3539a": "Przepływy pracy",
-  "1740c3938dd7faa9": "Ile pominiętych uruchomień każdy workflow przechowuje w swojej historii. Starsze pominięte uruchomienia są usuwane, a uruchomienia, które coś zrobiły, są zawsze przechowywane.",
-  "a8db80235fa5f820": "Przywróć domyślną liczbę przechowywanych pominiętych uruchomień",
-  "b02798098387a77e": "Przechowywane pominięte uruchomienia",
   "bb45f1f3e73b1a88": "Mieszane",
   "8c876bf61f962449": "Pokazuj przewidywaną następną wiadomość w pustym composerze po turze, u dostawców, którzy to obsługują. W przeglądarce i na komputerze wpisuje ją Tab, na telefonie spacja. Każda to dodatkowe zapisane żądanie w ramach Twojego planu. Otwarte wątki mogą wymagać restartu, by uwzględnić zmianę.",
   "ab8c13ed56c1c28b": "Proponuj następny prompt",
   "bfe8496c33b2169d": "Kompaktowanie w tle",
-  "067782c1b7be5387": "W systemach Windows i Linux przygotowuje worktree nowego wątku podczas pisania. Jeśli nie wyślesz wiadomości, zostanie usunięty po pięciu minutach. Na Macu klonuje nowe worktree z checkoutu w pamięci podręcznej, usuwanego po wyłączeniu tej opcji.",
   "eaa192350a5a77de": "Szybki checkout worktree",
-  "770555c758a61386": "Trwale usuwa wywołania narzędzi i rozumowanie, gdy subagent jest nieaktywny przez 2 dni, a inny wątek przez 30 dni, oraz długie dane wejściowe i wyjściowe narzędzi sprzed kompaktowania po 2 dniach. Wiadomości i odpowiedzi pozostają. Działa tylko wtedy, gdy baza danych przekracza 1 GiB.",
   "5d4bc25be26e6736": "Usuwaj stare wywołania narzędzi",
   "438623164fe8ee89": "To są funkcje EKSPERYMENTALNE.",
   "4ce090096269a1dc": "To, co tu jest, może w każdej chwili przestać działać, zmienić się lub zniknąć",
@@ -19047,13 +19026,6 @@
   "7e4d1ce9725c2327": "Śledź repozytorium lub folder w dowolnym miejscu na komputerze tego projektu.",
   "477d4252dc7c3df4": "Ścieżka folderu",
   "d00aa47a947923ee": "Wczytywanie folderów…",
-  "a4203e75586b0b84": [
-    {
-      "i": 1,
-      "v": "v"
-    },
-    " więcej. Pisz dalej, aby zawęzić listę."
-  ],
   "f08b0edca3adb547": "To połączenie nie może przeglądać folderów. Podaj ścieżkę bezwzględną.",
   "0aed6e958d5fffcd": "Nie udało się zapisać reguły grupowania",
   "15acc9e2fc4d0919": ["Reguła grupowania dla ", ["path"], " na ", ["environment"]],
@@ -19512,11 +19484,12 @@
   "e91d7f236678f00d": ["Routing pull requestów ", ["environment"]],
   "ae4761ddc038b102": "Komputery, którym tu ufasz, mogą odczytywać dane pull requestów przez dostęp do kontroli wersji innych komputerów. Włącz oba komputery. Odczyt i działanie może korzystać z szerszych uprawnień niż komputer, do którego należą. Dotyczy tylko tego urządzenia.",
   "add9fe899cdbb545": "Połącz się z tym środowiskiem, aby zmienić jego nazwę.",
+  "1aa4b14fb86fd282": "Zaktualizuj Pina Code w tym środowisku, aby zmienić jego nazwę.",
   "d9b307729a2ddeaf": "Nazwa komputera",
   "7a5b4572ef7aeae7": "Zmień nazwę środowiska",
   "5316e9d9a5da0eb9": [["value"], "s"],
-  "0c53d0b57b217d4b": [["value"], "m"],
-  "23fe7d8dce85d3f8": [["value"], "h"],
+  "0c53d0b57b217d4b": [["value"], " min"],
+  "23fe7d8dce85d3f8": [["value"], " godz."],
   "2c50aed59a4f08c7": [["value"], " min"],
   "7fd6e543b3d475d1": [["value"], " godz."],
   "f0d5a188e60dd51a": "Próbkowanie na żądanie",
@@ -20358,7 +20331,6 @@
   "cbf6a6bbc17e75e1": "Pokazuj powiadomienie, gdy inny wątek kończy się, kończy się niepowodzeniem lub wymaga danych wejściowych lub zatwierdzenia, gdy ta aplikacja ma fokus.",
   "83ca942c7163904f": "Łącz pasujące repozytoria między środowiskami.",
   "609da998ca13521e": "Kolejność projektów w selektorze projektów na pasku bocznym i palecie poleceń.",
-  "b4c541137a76b351": "Zwiń wątki robocze i monitorowane do sekcji roboczej. Wracają na górę skrzynki odbiorczej, gdy potrzebują Cię. Nudny pasek boczny w Laboratorium nie ma sekcji roboczej.",
   "e815f49e5abedcfd": "Pytaj przed odpięciem wątku z sekcji przypiętych.",
   "41210f99adeeba78": "Wymagaj drugiego kliknięcia akcji archiwizacji w wierszu, zanim wątek zostanie zarchiwizowany.",
   "84f3d2cefc8d2a74": "Pytaj przed usunięciem wątku i jego historii czatu.",
@@ -21143,7 +21115,6 @@
   "d368f8bcfca38fdd": "Niestandardowe instrukcje commitów i pull requestów",
   "dbfe853f1c951250": "Dodaje zakładkę Przewodnik do pull requestów. Agent wyjaśnia zmiany i wskazuje decyzje wymagające przeglądu.",
   "1376d0133ea47960": "Przewodniki przeglądu",
-  "d5369c73812d6bce": "Musi to być agent kodujący: czyta pull request wieloma krokami. Opcja Wył. używa modelu zapisu albo Codex lub Claude, jeśli ten model jest generatorem tekstu.",
   "dec43e2a35a7a286": "Model przewodnika przeglądu",
   "6250776b73dd2d26": "Nie zapisano modelu przewodnika przeglądu",
   "74892f6cb1b355a4": "Użyj osobnego modelu przewodnika przeglądu",
@@ -21337,9 +21308,6 @@
   ],
   "9e2be427e443b069": "Dziedzicz",
   "d292627e33bc2cc2": "Niestandardowe",
-  "a899361f5deb3476": "Dowolne lokalne pliki",
-  "8c92f29a2b29adb5": "Niezacommitowane zmiany",
-  "deb572d6e83f3818": "Edytowane pliki śledzone",
   "d359c0e820b71a1f": "Punkt końcowy trace'ów",
   "e3c9ceb7fbf1f7e7": "Punkt końcowy metryk",
   "92331a279d905231": "Punkt końcowy logów",
@@ -22380,17 +22348,13 @@
   "79cc709a153be9b7": "użycie limit limit zapytań reset obudź odzyskaj kontynuuj",
   "97159b8f9c3349a4": "użycie limit limit zapytań reset odzyskaj kontynuuj",
   "cac7d70a0cd22347": "ukryj zwiń uruchomione monitorowane wątki skrzynka panel boczny półka",
-  "743dda5e37bdd614": "beta foldery drzewo projektu klasyczny panel boczny",
-  "43eeee8c6cc810b8": "beta nudny panel boczny foldery wiersze wielolinijkowe gałąź pull request szczegóły",
   "87826b0c9c56666e": "ukryj wywołania narzędzi komendy edycje wyszukiwania dziennik pracy aktywność cichy czat zen tylko ostateczne odpowiedzi",
   "c5fe746ec731243f": "dostępność a11y czytnik ekranu nvda jaws voiceover orca narrator mowa ogłaszaj czytaj na głos wiadomości aktywność kroki",
   "6a6e92b79568d715": "dostępność a11y czytnik ekranu nvda jaws voiceover orca narrator tytuł okna tytuł karty alt tab pasek zadań status wątku kolejność praca zatwierdzenie",
   "250a9fc4b7e8bbda": "beta przepływ pracy trwałe uruchomienia automatyzacja kroki harmonogram webhook folder",
-  "ad9c3407cab83d7a": "workflow przepływ pracy historia retencja usuwanie stare pominięte uruchomienia webhook",
   "ab8f35e31aabf233": "beta kompaktuj kompaktowanie kontekst okno kontekstu podsumowanie przerwa codex claude pi opencode",
   "d2f2aa0fd4e21fc9": "tab complete autouzupełnianie uzupełnianie przewiduj następny prompt wiadomość claude codex tekst widmo",
   "c6fcc247fc1ddb08": "Przywróć domyślne ustawienie sugerowania następnego promptu",
-  "53893f6abff70b43": "beta szybki worktree checkout klon apfs copy-on-write pamięć podręczna macos szybkość",
   "058e1fec997e39e2": "beta baza danych rozmiar dysk pamięć czyszczenie przechowywanie narzędzie dane wyjściowe rozumowanie",
   "7980d0b2268783f3": "wyślij mikrofon audio dyktowanie cel mowa głos stt transkrypcja środowisko maszyna zgoda prywatność chmura OpenAI Grok OpenRouter",
   "3645943f4c91d7ff": "mikrofon wejście urządzenie audio kolejność priorytet preferowany",
@@ -24562,7 +24526,6 @@
   "9bcd5d376f71671d": "Ta karta przeglądarki jest w głównym oknie",
   "8d5cae422ef84b98": "Wróć do głównego okna, aby zobaczyć przeglądarkę",
   "33f48a29f21532b7": "Wątek: Otwórz w osobnym oknie",
-  "4d8fc9313e363b2d": "Otwórz wątek w osobnym oknie z menu jego tytułu lub menu pod prawym przyciskiem myszy.",
   "d5955ff43dc976f4": "Osobne okna wątków",
   "0419a86dcbff1088": "beta popout odłącz pływające osobne wątek okno",
   "1157f537c401b4c1": "Pokaż subagentów",
@@ -25082,13 +25045,6 @@
   "4412335bf4a482f1": ["Mieszane · wył. w ", ["environment"]],
   "eccdc8dd7a6b0ddd": ["Mieszane · wł. w ", ["environment"]],
   "2218eeffd86ecfd6": ["Mieszane · wł. w ", ["count"], " z ", ["total"]],
-  "0f385dc0b2639280": [
-    "Przygotowuj kontekst, gdy agent pracuje z ",
-    ["providers"],
-    ". W przypadku ",
-    ["openCode"],
-    " zmiany zaczną obowiązywać przy następnym uruchomieniu serwera przez Pina Code. W testach Codex przerwy skróciły się z 7–8 sekund do około 20 ms. Codex wymaga zdalnej kompakcji v2 i stosuje zmiany od następnej tury."
-  ],
   "bf60cc833b8ad1a8": "Użyty lub unieważniony",
   "b1c25b819d6487a3": "macOS może wliczać pamięć lokalnych agentów i ich narzędzi do pamięci używanej przez Pina Code.",
   "3c5ee04295e10b20": [
@@ -26000,7 +25956,6 @@
   "229961ee1c32a532": "Ograniczone uprawnienia",
   "2ed2c209d7d5f72d": "Nie ma jeszcze dostawców. Dodaj pierwszego, aby zacząć pracę z agentem.",
   "3d282d3f4d66e263": "To jest Pina Code. Odpowiedź Twojego agenta jest gotowa do przeczytania na głos.",
-  "05bd4e47e6b67a7f": "Zaktualizuj Pina Code w tym środowisku, aby zmienić jego nazwę.",
   "fc3e29f4fed3a218": "Pina Code process",
   "24c70fc548e18c6e": "Pina Code system footprint",
   "f573e54095557d02": "Native counters identify which process is reading or writing. These application-level counters identify known Pina Code operations so process spikes can be correlated with specific persistence and logging paths.",
@@ -26051,7 +26006,6 @@
   "864f0a31bf1635a1": ["Collapse delegated sessions for ", ["thread"]],
   "c0626cc19819968a": ["Expand delegated sessions for ", ["thread"]],
   "5444079f8bd3a9bf": [["active"], " active · ", ["blocked"], " blocked"],
-  "d99fafd47e01df67": "zaktualizuj Pina Code na tym komputerze",
   "7122e892893dceb7": [
     "Pina Code jest nadal na ",
     ["current"],
@@ -26129,8 +26083,236 @@
   "7e11663d5385e332": "Udostępnione wątki",
   "7281db75fc850ed0": "link gościa przestań udostępniać cofnij zakończ dostęp",
   "4e571ddcd370f1fc": "Zwolnij teraz",
-  "8d657deca274c0d6": "Zwija krótkie aktualizacje subagentów i pull requestów, gdy zastąpi je nowsza odpowiedź. Rozwiń czas pracy, aby zobaczyć je ponownie.",
   "344b046f45cf423f": "Zwijaj aktualizacje w tle",
   "d5bb83c5a9dc2b6a": "beta zwiń ukryj subagent recenzja pull request obserwowanie status odpowiedzi czat",
-  "b69a52f49e86a2bd": ["Nie udało się sprawdzić aktualizacji dostawców: ", ["machines"]]
+  "b69a52f49e86a2bd": ["Nie udało się sprawdzić aktualizacji dostawców: ", ["machines"]],
+  "01a382db3895412a": ["Kompaktuj wątki w tle, aby uniknąć przestojów (", ["providers"], ")."],
+  "859221343f0df9b3": "BARDZO WCZESNY ETAP, OSTRZEGAMY",
+  "b13c63b71d95f74c": "Zapisz lub anuluj bieżącą edycję, aby edytować inną wiadomość",
+  "cecfa113874fcc15": "Dostępne · Relay online",
+  "239a8083dfb963d2": "Nie na tym urządzeniu",
+  "f2435b5aff67d882": "Relay jest offline.",
+  "5fb7334533a92221": "Plik jest za duży. Spróbuj użyć mniejszego pliku.",
+  "34a48077ac17fa02": "Za mało miejsca na dysku. Zwolnij miejsce na serwerze i spróbuj ponownie.",
+  "efd34a6dc18c92d0": "Nie można użyć umiejętności bez rozpoczęcia nowej tury",
+  "2182c7f2aee573b4": "Ten dostawca nie pozwala wysyłać umiejętności w wiadomości sterującej.",
+  "64bfe794bd8e034c": "Zatrzymaj turę i wyślij",
+  "28897dbb50d56dd9": "Zostaw w kolejce",
+  "eab743bce3abce63": "Nie zapisano wersji roboczej",
+  "3854041106796b33": "Pamięć może być pełna. Skopiuj tekst, zanim odświeżysz lub zamkniesz Pina Code.",
+  "10fc810bc2db5c6f": [
+    [
+      "term",
+      "select",
+      {
+        "cr": "Zgłoszenia zmian w stosie",
+        "mr": "Merge requesty w stosie",
+        "other": "Pull requesty w stosie"
+      }
+    ],
+    ": ",
+    ["count"]
+  ],
+  "14068ea29f98b30d": [
+    [
+      "term",
+      "select",
+      {
+        "cr": "Zgłoszenia zmian",
+        "mr": "Merge requesty",
+        "other": "Pull requesty"
+      }
+    ],
+    ": ",
+    ["count"]
+  ],
+  "b5fa95a459dfe3be": "Plik nie jest prawidłową listą JSON, więc używane są skróty domyślne.",
+  "5b799b200e563336": "Ta wersja PinaCode nie ma polecenia o tej nazwie.",
+  "579b0da24c1396aa": "To nie jest prawidłowa kombinacja klawiszy.",
+  "ebc3309f59fae7d9": "Warunek „when” jest nieprawidłowy.",
+  "2ecc9d24e7f62de7": "Ten wpis nie jest prawidłowym skrótem klawiszowym.",
+  "d76d3850d22344f5": "Skrót klawiszowy wymaga klawisza i polecenia.",
+  "3bfbac24e037f28e": ["Wpis ", ["position"]],
+  "4d76c55c33a91e34": ["Jeszcze ", ["count"]],
+  "b7a65aa632e54eb0": "Pokaż w ustawieniach",
+  "9907cee303e52631": "Nie udało się odczytać skrótów klawiszowych",
+  "5aa493a690b9b832": "Niektóre skróty klawiszowe zostały zignorowane",
+  "db403fb62a8e472f": "Połącz ponownie lub wybierz inne miejsce transkrypcji w Ustawieniach głosu.",
+  "7dd7ebedf9658ef7": "Połączono na tym urządzeniu",
+  "1825aab22014131b": ["Połączono przez ", ["route"]],
+  "936b3b33d7e0c544": ["Brak połączenia · ponowna próba za ", ["seconds"], " s"],
+  "9f8126f4ba0d14c7": "Nieużywana",
+  "10213058d2bbcf19": "Kopiuj adres URL MCP",
+  "6f84ddbca3a40eed": "Skopiuj diagnostykę",
+  "c58aa238eb28e2e4": "Usuń z tego urządzenia",
+  "caff9e960d27a0aa": ["Zarządzane przez ", ["organization"]],
+  "513d89bb3dc1272b": ["Uzyskaj pomoc od ", ["organization"]],
+  "6b6453201faee1da": "Nie można zaktualizować stąd",
+  "7c47ae41ef58ede0": "Kopiuj klatkę filmu",
+  "5b3a4435a203a555": "Nie udało się skopiować klatki filmu",
+  "f67b21529215df98": "Kopiuj wersję",
+  "27f6fc207e47123e": [
+    "Porządkuj wątki w folderach projektów, podobnie jak w ",
+    ["claudeCode"],
+    " i ",
+    ["codex"],
+    "."
+  ],
+  "71747b820a61654d": "Wyświetlaj wątki w dwóch wierszach: tytuł na górze, szczegóły z Wyglądu pod spodem.",
+  "33568e1ec527ca9b": "Ponowne uruchamianie i łączenie…",
+  "b87311431b699e09": "Instalowanie aktualizacji…",
+  "2afa39d723d2310b": "Pobieranie aktualizacji…",
+  "7d82ef78877d13cc": "Ostatnia próba się nie udała",
+  "8970e5abf453eb43": "Aplikacja desktopowa na tym komputerze zamknie się i uruchomi ponownie, aby się zaktualizować.",
+  "00634da59dea747c": "Uruchamia PinaCode ponownie. Działające wątki mogą zostać przerwane.",
+  "9f7959b0f74fd04c": "Gotowe",
+  "57a22d22bafcb893": "Brak odpowiedzi",
+  "58781dc210c29b9b": "Przypnij",
+  "3627518da68c5083": "Odepnij",
+  "1afbc0959f2ae04c": "Grupuj powiązane wątki na pasku bocznym.",
+  "ed0863a7b6d80508": "Maskuj e-maile, adresy IP i klucze API na ekranie.",
+  "62b452e3059529ad": "Pozostawiaj Pina Code w zasobniku po zamknięciu. Zamyka się normalnie bez zasobnika.",
+  "f3516a3b27af7125": "Pozostawiaj Pina Code w zasobniku po zamknięciu, aby agenty pozostały aktywne.",
+  "e74365d6a749236e": "nudny panel boczny foldery wiersze wielolinijkowe gałąź pull request szczegóły",
+  "5614b3a1b5f5225f": "Trwale usuwaj przestarzałe wywołania narzędzi ze starych wątków.",
+  "522bf49a1beaa703": [
+    {
+      "i": 1,
+      "v": "v"
+    },
+    " więcej. Pisz dalej, aby zawęzić listę."
+  ],
+  "e3e4e4e98806b070": "Wprowadź wartość.",
+  "00c12f8344d62e35": "Zarządzane",
+  "6bf140af465efa9f": "Zwiń wątki robocze i monitorowane do sekcji roboczej. Wracają na górę skrzynki odbiorczej, gdy potrzebują Cię. Nudny pasek boczny nie ma sekcji roboczej.",
+  "8c90379238e33099": "Dostępne · Sprawdzanie stanu Relay...",
+  "55d3e5896e6959d2": "Dostępne · Stan Relay nieznany",
+  "cb1afbe8d2d7f549": "Zapisano",
+  "3340b7dfee1a3a28": "Musi to być agent kodujący: czyta pull request wieloma krokami. Opcja Wył. używa modelu zapisu albo Codex, Claude lub Grok Build, jeśli ten model jest generatorem tekstu.",
+  "090873a9148d7a14": "Użyj najwyżej 48 znaków.",
+  "e16b34af251301d1": "Inny motyw ma już tę nazwę.",
+  "b1735c6043d3add0": ["Wpisz kolor, na przykład ", ["example"], "."],
+  "563cc9b14501eed8": "Ten plik jest za duży na motyw.",
+  "a54b2471ccd887b8": "Przyspieszaj nowe worktree przez pamięć podręczną macOS lub przygotowanie podczas pisania.",
+  "2db8b2975c00e338": "foldery drzewo projektu klasyczny panel boczny",
+  "8a659046b81efb3c": "szybki worktree checkout klon apfs copy-on-write pamięć podręczna macos szybkość",
+  "29ae57a173db626e": "Nowsza wersja nie jest jeszcze dostępna.",
+  "33339fcfc1305805": "Ta aplikacja wymaga tam nowszego PinaCode.",
+  "87f0262a354172ab": "Nowsza kompilacja tej wersji",
+  "b6ba202011db0af1": ["Teraz ", ["version"]],
+  "cc6d88f9820517a8": "Zaktualizuj aplikację desktopową na tej maszynie.",
+  "41b67c1c5549c994": ["Zaktualizuj i uruchom ponownie ", ["product"], " na tej maszynie."],
+  "02e1dc929e434bfc": ["Dostępna jest wersja ", ["version"]],
+  "d240222a428cc3e9": [
+    [
+      "count",
+      "plural",
+      {
+        "one": [["count"], " komputer można zaktualizować"],
+        "few": [["count"], " komputery można zaktualizować"],
+        "many": [["count"], " komputerów można zaktualizować"],
+        "other": [["count"], " komputera można zaktualizować"]
+      }
+    ]
+  ],
+  "907b91a97e105bf0": ["Do ", ["version"]],
+  "288053c2606e44d6": "Zwijaj krótkie aktualizacje podagentów i PR, gdy pojawi się nowsza odpowiedź.",
+  "22ff9f071eaa84b1": "Ten wątek czeka na zatwierdzenie lub odpowiedź na pytanie. Odpowiedz przed jego dokończeniem.",
+  "5513b9b073717b6a": "Ten wątek nadal działa. Zatrzymaj go przed jego dokończeniem.",
+  "df01d5f7dda1f185": "Ten wątek ma wiadomość w kolejce. Wyślij ją lub usuń z kolejki przed jego dokończeniem.",
+  "82339f75928d3421": "Ten wątek nadal uruchamia agentów lub polecenia w tle, a jego dokończenie je zakończy. Poczekaj na ich zakończenie, otwórz wątek, aby je zatrzymać, lub zamiast tego go uśpij.",
+  "e56ad0fd25259308": "Serwer",
+  "a2e678c91d964003": [
+    [
+      "count",
+      "plural",
+      {
+        "one": ["Zaktualizowano ", ["count"], " serwer."],
+        "few": ["Zaktualizowano ", ["count"], " serwery."],
+        "many": ["Zaktualizowano ", ["count"], " serwerów."],
+        "other": ["Zaktualizowano ", ["count"], " serwera."]
+      }
+    ]
+  ],
+  "7801e3c6a59955a4": "Połączone serwery są aktualne.",
+  "31f40adcb3ad78b5": ["Nie zaktualizowano: ", ["environment"]],
+  "b1f6f1d936661710": [
+    [
+      "count",
+      "plural",
+      {
+        "one": [["count"], " serwer nie został zaktualizowany"],
+        "few": [["count"], " serwery nie zostały zaktualizowane"],
+        "many": [["count"], " serwerów nie zostało zaktualizowanych"],
+        "other": [["count"], " serwera nie zostało zaktualizowane"]
+      }
+    ]
+  ],
+  "0252bf89fc49c890": "Wyłączone",
+  "8429b8325dd012e1": "Brak połączenia · ponawianie",
+  "f5416717675d12c3": "Połączono",
+  "334e3eabe5154891": "To środowisko nie jest już zapisane na tym urządzeniu.",
+  "7f5cfe1a85fac4f2": "Połącz to środowisko, aby nim zarządzać.",
+  "3506f333d9e42368": "To połączenie nie ma uprawnienia do zarządzania środowiskiem.",
+  "0cfed793dfcdcda3": "Powiązane środowiska nie są dostępne w tym środowisku.",
+  "c0c0088eed04bdaa": "Zachowuj żądania kontroli wersji na tym środowisku.",
+  "ee277fa06d5b661e": "Udostępniaj dane PR innym włączonym środowiskom.",
+  "50b9cb99643f1b8c": "Akcje mogą używać szerszych uprawnień kontroli wersji niż środowisko źródłowe.",
+  "82df9f0ab72e3080": ["Włączone: ", ["count"]],
+  "1e9a035939d073a1": "Otwieraj dowolny wątek w osobnym oknie z nagłówka lub menu kontekstowego.",
+  "679d363a6d7ea46a": "Folder bazowy",
+  "eff7084a512aa140": [
+    "Dodawanie projektu zaczyna się w tym folderze. Zostaw puste, aby użyć ",
+    ["path"],
+    "."
+  ],
+  "f40146e8bbf3761e": "Brak",
+  "3eb70b43b74b6b09": "Własne",
+  "20a81e67862a0c7b": "Instrukcje tytułów",
+  "3a8efe91af5691da": "Uwzględnia pliki ignorowane, poza node_modules.",
+  "1076a32182269155": "Zachowuje edycje i pliki nieśledzone. Usuwa pliki ignorowane, w tym .env.",
+  "57b6da999c6ba69d": "Usuwa pliki nieśledzone i ignorowane, w tym .env.",
+  "9a3b1725b04145eb": "Wył.",
+  "5558452323257b22": "Od razu",
+  "69753ecd20aba656": [
+    [
+      "count",
+      "plural",
+      {
+        "one": ["Po ", ["count"], " dniu"],
+        "few": ["Po ", ["count"], " dniach"],
+        "many": ["Po ", ["count"], " dniach"],
+        "other": ["Po ", ["count"], " dnia"]
+      }
+    ]
+  ],
+  "e7431ee50141e23a": "Aby zmienić, wybierz Wszystkie projekty",
+  "a9441aac26d163eb": "Brak uprawnień",
+  "9b0330fdb23be18a": ["Model niedostępny na: ", ["environments"], "."],
+  "9c8ace2d70d93be6": [["variable"], " jest ustawiona na serwerze i zastępuje ten wybór."],
+  "db250ece72d9837f": [
+    "Wybrane konto jest wylogowane, więc używane jest aktywne konto ",
+    ["cli"],
+    "."
+  ],
+  "0e943684150dec45": "Wkrótce",
+  "693ea2b78c273b2a": "Zainstalowano",
+  "0b0f57c90ecf9e63": "Poświadczenie odrzucone",
+  "a61bfb1d0cb752e3": ["Połączono jako ", ["account"]],
+  "8a5d555e3af13dd3": ["Różnie · połączono na ", ["environment"]],
+  "2e62b451b5a37d4a": ["Różnie · niepołączone na ", ["environment"]],
+  "29da9c9ab2dbdeee": ["Różnie · poświadczenie odrzucone na ", ["environment"]],
+  "0dcc336eb6d2a321": "Nie można zweryfikować",
+  "69a884e0636c4ba8": ["Zalogowano jako ", ["account"]],
+  "29e7d3a9c617a433": ["Różnie · zalogowano na ", ["environment"]],
+  "946cb715a86c34dd": ["Różnie · niezalogowany na ", ["environment"]],
+  "abdb9c15ec34be59": ["Różnie · wyłączone na ", ["environment"]],
+  "1c65d18c199f142a": ["Różnie · nie można zweryfikować ", ["environment"]],
+  "7a6e8954f57e1303": ["Różnie · niedostępne na ", ["environment"]],
+  "49d1d39add4e2ca7": ["Sprawdzanie ", ["environment"], "…"],
+  "57cdf8a072906efa": ["Różnie · nie sprawdzono ", ["environment"]],
+  "b6a3887f9f88accc": ["Różnie · połączono na ", ["count"], " z ", ["total"]],
+  "48f84d1e9a268072": ["Różnie · zalogowano na ", ["count"], " z ", ["total"]],
+  "e093287cf174e3bb": "Brak uprawnień do zmiany",
+  "2b2a670d42a82cb0": "Wyłączone"
 }

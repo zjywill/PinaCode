@@ -1,10 +1,26 @@
+import type { ServerProvider } from "@t3tools/contracts/server";
+export function canUpdateEnvironmentProvider(provider: ServerProvider) {
+  const compatibility = provider.compatibilityAdvisory?.latestVersionStatus;
+  return (
+    provider.enabled &&
+    provider.availability !== "unavailable" &&
+    provider.versionAdvisory?.canUpdate === true &&
+    (provider.installed
+      ? provider.versionAdvisory.status === "behind_latest" &&
+        provider.versionAdvisory.latestVersion !== null
+      : provider.driver === "dim") &&
+    compatibility !== "broken" &&
+    compatibility !== "unsupported" &&
+    provider.updateState?.status !== "running" &&
+    provider.updateState?.status !== "queued"
+  );
+}
+
 import {
   AuthEnvironmentMaintainScope,
   sessionGrantsScope,
   type AuthSessionState,
 } from "@t3tools/contracts/auth";
-import type { ExecutionEnvironmentCapabilities } from "@t3tools/contracts/environment";
-import type { ServerProvider } from "@t3tools/contracts/server";
 import {
   CLI_RELEASES_PAGE_URL,
   cliReleaseChannelOf,
@@ -20,32 +36,6 @@ export function canMaintainEnvironment(session: AuthSessionState | null, connect
     connected &&
     session?.authenticated === true &&
     sessionGrantsScope(session, AuthEnvironmentMaintainScope)
-  );
-}
-
-export function supportsEnvironmentUpdate(
-  capabilities: Pick<ExecutionEnvironmentCapabilities, "serverSelfUpdate" | "desktopAppUpdate">,
-) {
-  return (
-    capabilities.serverSelfUpdate !== undefined &&
-    (capabilities.serverSelfUpdate !== "desktop-managed" || capabilities.desktopAppUpdate === true)
-  );
-}
-
-export function canUpdateEnvironmentProvider(provider: ServerProvider) {
-  const compatibility = provider.compatibilityAdvisory?.latestVersionStatus;
-  return (
-    provider.enabled &&
-    provider.availability !== "unavailable" &&
-    provider.versionAdvisory?.canUpdate === true &&
-    (provider.installed
-      ? provider.versionAdvisory.status === "behind_latest" &&
-        provider.versionAdvisory.latestVersion !== null
-      : provider.driver === "dim") &&
-    compatibility !== "broken" &&
-    compatibility !== "unsupported" &&
-    provider.updateState?.status !== "running" &&
-    provider.updateState?.status !== "queued"
   );
 }
 

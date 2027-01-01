@@ -500,7 +500,7 @@ const T3_MCP_TOOL_DEFINITIONS = {
     "thread-organize",
   ),
   pinacode_thread_update: tool(
-    ["Update", "Updating", "Updated", "T3 thread metadata"],
+    ["Update", "Updating", "Updated", "Pina Code thread metadata"],
     "thread-update",
   ),
   pinacode_worktree_list: tool(
@@ -553,6 +553,10 @@ const T3_MCP_TOOL_DEFINITIONS = {
   pinacode_thread_import: tool(
     ["Import", "Importing", "Imported", "a thread from another environment"],
     "thread-create",
+  ),
+  pinacode_thread_delegation_claims: tool(
+    ["Update", "Updating", "Updated", "Pina Code thread metadata"],
+    "thread-update",
   ),
   pinacode_project_list: tool(["List", "Listing", "Listed", "projects"], "project-list"),
   pinacode_project_read: tool(["Read", "Reading", "Read", "a project"], "project-read"),
