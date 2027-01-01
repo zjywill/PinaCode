@@ -160,7 +160,10 @@ const connectOverRoutes = Effect.fn("ConnectionDriver.connectOverRoutes")(functi
   pause: (ms: number) => Effect.Effect<void>,
   options?: ConnectionConnectOptions,
 ) {
-  const allRoutes = usableRoutes(entry);
+  const allRoutes = usableRoutes(entry).filter(
+    (route) =>
+      options?.onlyRouteId === undefined || connectionRouteId(route.target) === options.onlyRouteId,
+  );
   const attemptScope = yield* Scope.Scope;
   let transient: ConnectionAttemptError | undefined;
   // Kept when `transient` is set aside below, so a relay refusal never ends retries.
@@ -907,7 +910,9 @@ export const make = Effect.gen(function* () {
               expiresAtEpochMs: prepared.httpAuthorization.expiresAtEpochMs,
               ...(prepared.httpAuthorization.directConnection
                 ? { directConnection: prepared.httpAuthorization.directConnection }
-                : {}),
+                : prepared.target._tag === "RelayConnectionTarget"
+                  ? {}
+                  : { directHttpBaseUrl: prepared.httpBaseUrl }),
             })
             .pipe(
               Effect.catch((error) =>

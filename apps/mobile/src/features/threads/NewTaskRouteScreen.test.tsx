@@ -32,7 +32,7 @@ const regular = project("app", "/repo/app");
 const scratch = project("scratch", "/scratch");
 
 const harness = vi.hoisted(() => ({
-  setProject: vi.fn(),
+  setProject: vi.fn(() => true),
   openScratch: vi.fn(),
   openPina: vi.fn(),
   discardShare: vi.fn(),
@@ -54,9 +54,11 @@ const harness = vi.hoisted(() => ({
   },
 }));
 
+vi.mock("../../lib/uuid", () => ({ uuidv4: () => "test-draft-id" }));
 vi.mock("react-native", () => ({
   Platform: { OS: "ios" },
   ActivityIndicator: () => null,
+  Text: ({ children }: { children?: ReactNode }) => <span>{children}</span>,
   View: ({ children }: { children?: ReactNode }) => <div>{children}</div>,
   Pressable: (props: {
     accessibilityLabel: string;
@@ -125,12 +127,8 @@ vi.mock("../../components/ui/ScreenContent", () => ({
 vi.mock("../../components/ui/ScreenScrollView", () => ({
   ScreenScrollView: ({ children }: { children?: ReactNode }) => <>{children}</>,
 }));
-vi.mock("../../components/ui/AppText", () => ({
-  AppText: ({ children }: { children?: ReactNode }) => <span>{children}</span>,
-}));
 vi.mock("../../components/ProjectFavicon", () => ({ ProjectFavicon: () => null }));
 vi.mock("../../components/PinaAvatar", () => ({ PinaAvatar: () => null }));
-vi.mock("../connection/environmentStatusText", () => ({ runtimeConnectionErrorText: () => null }));
 vi.mock("../../state/entities", () => ({
   useProjects: () => [regular, scratch],
   useServerConfigs: () =>
@@ -185,19 +183,21 @@ vi.mock("../sharing/IncomingShareProvider", () => ({
 vi.mock("../layout/workspace/useSelectWorkspaceDetail", () => ({
   useSelectWorkspaceDetail: () => harness.selectDetail,
 }));
+vi.mock("./use-new-task-project-scopes", () => ({
+  useNewTaskProjectScopes: () => [
+    {
+      key: "app",
+      title: "app",
+      representative: regular,
+      projects: [regular],
+      projectRefs: [],
+      pinned: false,
+      archived: false,
+    },
+  ],
+}));
 vi.mock("./new-task-flow-provider", () => ({
   useNewTaskFlow: () => ({
-    projectScopes: [
-      {
-        key: "app",
-        title: "app",
-        representative: regular,
-        projects: [regular],
-        projectRefs: [],
-        pinned: false,
-        archived: false,
-      },
-    ],
     selectedEnvironmentId: environmentId,
     setProject: harness.setProject,
   }),

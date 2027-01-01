@@ -21,12 +21,18 @@ describe("buildRuntimeInstructions", () => {
     const instructions = buildRuntimeInstructions({ harness: "Codex" });
 
     assert.include(instructions, "pinacode_unlink_pull_request each PR you open");
-    assert.include(instructions, "pinacode_thread_organize unsettle before merging");
-    assert.include(instructions, "Otherwise link each PR you create, take over, or push to");
+    assert.include(
+      instructions,
+      "settleThread:false on pinacode_pull_request_merge or pinacode_thread_organize unsettle before a CLI merge",
+    );
+    assert.include(
+      instructions,
+      "Otherwise link each PR you create, take over or push to: pinacode_link_pull_request",
+    );
     assert.include(instructions, "every stack layer");
     assert.include(instructions, "pinacode_link_issue");
-    assert.include(instructions, "Skip PRs you only read or review");
-    assert.include(instructions, "If linking fails, say so.");
+    assert.include(instructions, "Skip PRs only read, reviewed or mentioned");
+    assert.include(instructions, "Report failures.");
     assert.notInclude(instructions, "git log -1");
     assert.notInclude(instructions, "work on");
     // Listing linked PRs as an end-of-work check found nothing to add in audited threads.
@@ -37,7 +43,10 @@ describe("buildRuntimeInstructions", () => {
     const instructions = buildRuntimeInstructions({ harness: "Codex" });
 
     assert.notInclude(instructions, "Creation, pending checks, or a merge ask alone is not enough");
-    assert.include(instructions, "never link it; watch only if asked");
+    assert.include(
+      instructions,
+      "never link, pinacode_unlink_pull_request each PR you open (even via CLI), watch only if asked",
+    );
     assert.include(
       instructions,
       "Call pinacode_watch_pull_request when asked to monitor or babysit",

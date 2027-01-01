@@ -39,7 +39,7 @@ const CURSOR_SLASH_COMMANDS = [
   COMPACT_SLASH_COMMAND,
   {
     name: "goal",
-    description: "Set a goal Grok Build keeps working toward until it is done",
+    description: "Set a goal Cursor keeps working toward until it is done",
     input: { hint: "Objective, or pause, resume, clear" },
   },
 ];
@@ -298,7 +298,7 @@ function buildCursorProviderSnapshot(input: {
       input.cursorSettings.customModels,
       EMPTY_CAPABILITIES,
     ),
-    slashCommands: [COMPACT_SLASH_COMMAND],
+    slashCommands: CURSOR_SLASH_COMMANDS,
     probe: {
       installed: true,
       version: input.parsed.version,
@@ -380,8 +380,8 @@ export const checkCursorProviderStatus = Effect.fn("checkCursorProviderStatus")(
     } else if (failure.planRequired) {
       message =
         authenticationType === "browser"
-          ? "Cursor needs a paid plan to run in T3 Code. Upgrade this account or sign in with a different one."
-          : "Cursor needs a paid plan to run in T3 Code. Upgrade the account that owns CURSOR_API_KEY or use a key from a paid account.";
+          ? "Cursor needs a paid plan to run in Pina Code. Upgrade this account or sign in with a different one."
+          : "Cursor needs a paid plan to run in Pina Code. Upgrade the account that owns CURSOR_API_KEY or use a key from a paid account.";
     }
     return buildServerProvider({
       presentation: CURSOR_PRESENTATION,

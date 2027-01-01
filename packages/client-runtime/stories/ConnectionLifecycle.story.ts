@@ -419,8 +419,7 @@ describe("Spec: Connection Lifecycle, Routing, Wakeups, and Registry", () => {
     );
   });
 
-  // A token sent later than the address check can reach another machine.
-  it.effect("a socket carries no token while the device id still loads from storage", () => {
+  it.effect("a DPoP socket uses a ticket when the client cannot set upgrade headers", () => {
     const box = Story.Host.define("env-ticket-only", {
       label: "Ticket Only",
       httpBaseUrl: "http://192.168.1.63:3773",
@@ -428,12 +427,15 @@ describe("Spec: Connection Lifecycle, Routing, Wakeups, and Registry", () => {
     });
     return Story.make({
       name: "header-upgrade-not-offered",
-      connection: { directWebSocketHeaders: "dpop" },
       hosts: [box],
     })(
       Story.Client.pair(box),
       Connection.stepUntil(box, { step: "50 millis", maxSteps: 20, connected: true }),
       Connection.expectState(box, { phase: "connected" }),
+      Connection.expectTransport(box, {
+        socketCount: 1,
+        httpRequests: { pathname: "/api/auth/websocket-ticket/rpc", count: 1 },
+      }),
       Story.do("the only socket used a ticket", (state) => {
         expect(state.host(box).sockets.map((socket) => socket.headers)).toEqual([undefined]);
       }),

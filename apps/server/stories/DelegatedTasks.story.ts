@@ -226,7 +226,7 @@ describe("Spec: Delegated Completion Delivery", () => {
       ),
       Story.turnStarts(
         parent,
-        /^Delegated task \(….{4}\) left a question open\. .*"requestId":"node".*\n\nDelegated task \[completed\] \(….{4}\):\nBUILT$/,
+        /^Delegated task \(….{4}\) left a question open\. .*"requestId":"node".*\n\nDelegated task \S+ .*\[completed\] .*:\nBUILT$/,
       ),
       Story.emit(Provider.turnCompleted(parent)),
       Story.runs(parent, ["completed", "completed"]),
@@ -1127,29 +1127,37 @@ describe("Regressions: Delegated Completion & Restart Recovery", () => {
     );
   });
 
-  it.effect("a queued result cannot reopen a settled parent with an undated limit", () => {
-    const parent = Thread.ref("settled-limited-parent");
-    const child = Thread.ref("settled-limited-child");
-    return noContinueStory(
-      Story.runningTurn(parent, "Delegate a job"),
-      Story.when(Thread.delegate(parent, "Do it", { as: child, completionWake: "always" })),
-      Story.turnStarts(child),
-      Story.emit(
-        Provider.turnFailed(parent, { class: "usage_limit", message: "Sharing cap reached" }),
-      ),
-      Story.when(Thread.settle(parent)),
-      Story.call(Provider.unloadThread, { threadId: parent }),
-      Story.succeed(Provider.unloadThread),
-      Story.emit(Provider.turnCompleted(child)),
-      Story.runs(parent, ["failed", "queued:held"]),
-      Story.projection(parent, ({ thread }) => assert.equal(thread.settledOverride, "settled")),
-      Story.shell(parent, (shell) => assert.deepEqual(shell.pendingBackgroundTasks ?? [], [])),
-    );
-  });
+  it.effect(
+    "a parent with an undated limit can settle only after its delegated work finishes",
+    () => {
+      const parent = Thread.ref("settled-limited-parent");
+      const child = Thread.ref("settled-limited-child");
+      return noContinueStory(
+        Story.runningTurn(parent, "Delegate a job"),
+        Story.when(Thread.delegate(parent, "Do it", { as: child, completionWake: "always" })),
+        Story.turnStarts(child),
+        Story.emit(
+          Provider.turnFailed(parent, { class: "usage_limit", message: "Sharing cap reached" }),
+        ),
+        Story.when(Thread.settle(parent)),
+        Story.rejected("OrchestratorDispatchError", /waiting for a delegated task to finish/),
+        Story.emit(Provider.assistantMessage(child, "CHILD_DONE")),
+        Story.emit(Provider.turnCompleted(child)),
+        Story.turnStarts(parent, /CHILD_DONE/),
+        Story.emit(Provider.turnCompleted(parent)),
+        Story.when(Thread.settle(parent)),
+        Story.call(Provider.unloadThread, { threadId: parent }),
+        Story.succeed(Provider.unloadThread),
+        Story.runs(parent, ["failed", "completed"]),
+        Story.projection(parent, ({ thread }) => assert.equal(thread.settledOverride, "settled")),
+        Story.shell(parent, (shell) => assert.deepEqual(shell.pendingBackgroundTasks ?? [], [])),
+      );
+    },
+  );
 
   it.effect.each([
     "its auto-resume is cancelled",
-    "its owner settles before reset",
+    "its owner tries to settle before reset",
     "its resumed turn fails",
     "a queued result hits a limit",
   ] as const)(
@@ -1183,24 +1191,23 @@ describe("Regressions: Delegated Completion & Restart Recovery", () => {
               Story.emit(Provider.turnCompleted(child)),
               Story.runs(parent, ["failed", "queued:held"]),
               Story.runs(outer, ["completed"]),
-              ...(ending === "its owner settles before reset"
+              ...(ending === "its owner tries to settle before reset"
                 ? [
                     Story.when(Thread.settle(outer)),
-                    Story.call(Provider.unloadThread, { threadId: outer }),
-                    Story.succeed(Provider.unloadThread),
+                    Story.rejected(
+                      "OrchestratorDispatchError",
+                      /waiting for a delegated task to finish/,
+                    ),
+                    Story.projection(outer, (p) => assert.isNull(p.thread.settledOverride)),
                     Story.advance("61 minutes"),
                     recover(parent, false),
-                    Story.projection(parent, (p) =>
-                      assert.isFalse(p.thread.limitRecovery?.autoResume),
-                    ),
-                    Story.projection(outer, (p) => {
-                      assert.equal(p.subagents[0]?.status, "failed");
-                      assert.match(p.subagents[0]?.result ?? "", /Usage limit reached/);
-                      assert.equal(p.subagents[0]?.completionDelivery?.state, "disposed");
-                      assert.equal(p.thread.settledOverride, "settled");
-                    }),
-                    Story.runs(outer, ["completed"]),
-                    Story.runs(parent, ["failed", "queued:held"]),
+                    Story.turnStarts(parent, /Continue where you left off/),
+                    Story.emit(Provider.turnCompleted(parent)),
+                    Story.turnStarts(parent, /Delegated task/),
+                    Story.emit(Provider.assistantMessage(parent, "Resumed work finished")),
+                    Story.emit(Provider.turnCompleted(parent)),
+                    Story.turnStarts(outer, /Resumed work finished/),
+                    Story.runs(outer, ["completed", "running"]),
                   ]
                 : ending === "its auto-resume is cancelled"
                   ? [

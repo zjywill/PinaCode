@@ -3141,7 +3141,7 @@ describe("CursorAdapter", () => {
       });
       const reviewedTurn = yield* reviewed.thread.startTurn("Go.");
       const flagged = yield* Effect.forkChild(
-        handlers[1]!(mcp("t3-code", "pinacode_delegate_task")),
+        handlers[1]!(mcp("pinacode", "pinacode_delegate_task")),
       );
       const flaggedRequest = yield* reviewedTurn.awaitRequest(() => true);
       yield* reviewedTurn.respond({ requestId: flaggedRequest.id, decision: "decline" });
@@ -3169,7 +3169,7 @@ describe("CursorAdapter", () => {
         return yield* Fiber.join(asked);
       });
 
-      assert.deepEqual(yield* ask(mcp("t3-code", "pinacode_delegate_task")), { kind: "approved" });
+      assert.deepEqual(yield* ask(mcp("pinacode", "pinacode_delegate_task")), { kind: "approved" });
       assert.equal(
         (yield* ask({ kind: "teleport" } as unknown as ToolApprovalRequest)).kind,
         "rejected",

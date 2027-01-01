@@ -6035,7 +6035,7 @@ it.layer(testLayer)("OpenCode2 adapter", (it) => {
           fingerprint: url,
         });
       yield* setDocs("https://docs.example/mcp");
-      const t3 = { server: "t3-code-c26f2f1fb6fbbcc2", "location[directory]": WORK };
+      const t3 = { server: "pinacode-c26f2f1fb6fbbcc", "location[directory]": WORK };
       const docs = { server: "t3u-c26f2f1f-docs", "location[directory]": WORK };
       const freshSession = "ses_fresh_context";
       const turnOf = (sid: string, docsList = listMcp(docs.server, "connected")) => [
@@ -6051,7 +6051,7 @@ it.layer(testLayer)("OpenCode2 adapter", (it) => {
         ...docsList,
         ...req("session.instructions.entry.put", {
           sessionID: sid,
-          key: "t3-code",
+          key: "pinacode",
           value: "<any>",
         }),
         ...promptSeq("<any>", undefined, sid),

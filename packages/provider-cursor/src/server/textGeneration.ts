@@ -41,7 +41,7 @@ const isTextGenerationError = Schema.is(TextGenerationError);
 
 const TEXT_GENERATION_STAGE_DETAIL: Readonly<Record<string, string>> = {
   "textGenerate.load": "Cursor SDK could not be loaded.",
-  "textGenerate.checkout": "Grok Build could not open the checkout to read it.",
+  "textGenerate.checkout": "Cursor could not open the checkout to read it.",
   "textGenerate.store": "Cursor SDK agent store could not be opened.",
   "textGenerate.create": "Cursor SDK agent could not be created.",
   "textGenerate.dispose": "Cursor SDK agent could not be disposed.",
@@ -61,9 +61,9 @@ function cursorSdkResultDetail(result: RunResult): string {
     case "error":
       switch (cursorLimitKind(result.error)) {
         case "usage":
-          return "Grok Build usage limit reached. Try again later or choose another text-generation provider.";
+          return "Cursor usage limit reached. Try again later or choose another text-generation provider.";
         case "rate":
-          return "Grok Build is rate-limiting requests or temporarily out of capacity. Try again shortly or choose another text-generation provider.";
+          return "Cursor is rate-limiting requests or temporarily out of capacity. Try again shortly or choose another text-generation provider.";
         case undefined:
           return "Cursor SDK request finished with an error.";
       }
