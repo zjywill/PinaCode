@@ -27,8 +27,6 @@ const childCode = `
     listener.listen(0, "127.0.0.1", () => process.send(listener.address().port));
     setTimeout(() => listener.close(), 30_000).unref();
   });
-  // The task runner can exec a wrapper before Node. Only Node can confirm its identity is ready.
-  process.send("ready");
 `;
 
 const launcherCode = `
